@@ -6,64 +6,62 @@
 <title>말만 하면 돌봄 기록지가 써져요 - 체험형 설문</title>
 <style>
   * { box-sizing: border-box; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif; }
-  body { margin: 0; padding: 0; background-color: #f3f6f9; color: #1e293b; line-height: 1.6; }
-  .container { max-width: 680px; margin: 0 auto; background: #ffffff; padding: 24px 18px 48px; box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
-  .header { background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%); color: #fff; padding: 24px 20px; border-radius: 16px; margin-bottom: 24px; }
-  .header .badge { display: inline-block; background: rgba(255,255,255,0.2); padding: 4px 10px; border-radius: 20px; font-size: 13px; font-weight: bold; margin-bottom: 10px; }
-  .header h1 { margin: 0 0 10px; font-size: 24px; line-height: 1.35; letter-spacing: -0.5px; }
-  .header p { margin: 0 0 12px; font-size: 16px; opacity: 0.95; }
-  .reward-box { background: #fef08a; color: #713f12; padding: 12px 14px; border-radius: 10px; font-size: 14.5px; font-weight: bold; line-height: 1.45; }
-  .step-title { background: #eff6ff; border-left: 5px solid #2563eb; padding: 12px 14px; font-size: 19px; font-weight: bold; color: #1e3a8a; margin: 28px 0 18px; border-radius: 0 10px 10px 0; }
-  .q-card { border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 18px 16px; margin-bottom: 18px; background: #fff; }
-  .q-title { font-size: 17.5px; font-weight: bold; margin: 0 0 14px; color: #0f172a; line-height: 1.45; }
-  .q-sub { display: block; font-size: 14px; font-weight: normal; color: #475569; margin-top: 4px; }
-  .opt-label { display: flex; align-items: flex-start; padding: 11px 12px; margin-bottom: 8px; border: 1.5px solid #cbd5e1; border-radius: 10px; cursor: pointer; font-size: 16px; transition: all 0.15s; background: #f8fafc; }
-  .opt-label:hover { border-color: #2563eb; background: #eff6ff; }
-  .opt-label input { width: 20px; height: 20px; margin-right: 10px; margin-top: 3px; flex-shrink: 0; accent-color: #2563eb; }
-  .text-input { width: 100%; padding: 12px; border: 1.5px solid #cbd5e1; border-radius: 10px; font-size: 16px; margin-top: 6px; }
-  .text-input:focus { outline: none; border-color: #2563eb; }
-  .demo-zone { background: #fffbeb; border: 2.5px solid #f59e0b; border-radius: 16px; padding: 20px 16px; margin: 26px 0; }
-  .demo-zone h2 { margin: 0 0 10px; font-size: 20px; color: #b45309; }
-  .demo-desc { font-size: 15.5px; color: #451a03; margin-bottom: 14px; }
-  .inapp-warn { display: none; background: #fee2e2; border: 2px solid #dc2626; color: #991b1b; padding: 12px; border-radius: 10px; font-size: 14.5px; font-weight: bold; margin-bottom: 12px; }
-  .mic-btn { width: 100%; padding: 18px; background: #dc2626; color: #fff; border: none; border-radius: 14px; font-size: 19.5px; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; box-shadow: 0 4px 12px rgba(220,38,38,0.3); }
+  body { margin: 0; padding: 0; background-color: #f3f6f9; color: #1e293b; line-height: 1.55; }
+  .container { max-width: 680px; margin: 0 auto; background: #ffffff; padding: 22px 16px 48px; box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+  .header { background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%); color: #fff; padding: 22px 18px; border-radius: 16px; margin-bottom: 22px; }
+  .header .badge { display: inline-block; background: rgba(255,255,255,0.2); padding: 4px 10px; border-radius: 20px; font-size: 13px; font-weight: bold; margin-bottom: 8px; }
+  .header h1 { margin: 0 0 8px; font-size: 23px; line-height: 1.35; }
+  .header p { margin: 0 0 12px; font-size: 15.5px; opacity: 0.95; }
+  .reward-box { background: #fef08a; color: #713f12; padding: 11px 13px; border-radius: 10px; font-size: 14px; font-weight: bold; }
+  .step-title { background: #eff6ff; border-left: 5px solid #2563eb; padding: 11px 14px; font-size: 18.5px; font-weight: bold; color: #1e3a8a; margin: 26px 0 16px; border-radius: 0 10px 10px 0; }
+  .q-card { border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 16px 14px; margin-bottom: 16px; background: #fff; }
+  .q-title { font-size: 17px; font-weight: bold; margin: 0 0 12px; color: #0f172a; }
+  .q-sub { display: block; font-size: 13.5px; font-weight: normal; color: #475569; margin-top: 3px; }
+  .opt-label { display: flex; align-items: flex-start; padding: 10px 11px; margin-bottom: 7px; border: 1.5px solid #cbd5e1; border-radius: 10px; cursor: pointer; font-size: 15.5px; background: #f8fafc; }
+  .opt-label input { width: 19px; height: 19px; margin-right: 9px; margin-top: 3px; flex-shrink: 0; accent-color: #2563eb; }
+  .text-input { width: 100%; padding: 11px; border: 1.5px solid #cbd5e1; border-radius: 10px; font-size: 15.5px; margin-top: 6px; }
+  .demo-zone { background: #fffbeb; border: 2.5px solid #f59e0b; border-radius: 16px; padding: 18px 13px; margin: 24px 0; }
+  .demo-zone h2 { margin: 0 0 8px; font-size: 19.5px; color: #b45309; }
+  .demo-desc { font-size: 15px; color: #451a03; margin-bottom: 12px; }
+  .inapp-warn { display: none; background: #fee2e2; border: 2px solid #dc2626; color: #991b1b; padding: 11px; border-radius: 10px; font-size: 14px; font-weight: bold; margin-bottom: 10px; }
+  .mic-btn { width: 100%; padding: 17px; background: #dc2626; color: #fff; border: none; border-radius: 14px; font-size: 19px; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 4px 12px rgba(220,38,38,0.3); }
   .mic-btn.recording { background: #16a34a; animation: pulse 1.2s infinite; }
   @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.02); } 100% { transform: scale(1); } }
   .preset-row { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
-  .preset-btn { flex: 1; min-width: 140px; padding: 11px 10px; background: #fff; border: 1.5px solid #d97706; color: #92400e; border-radius: 10px; font-size: 14.5px; font-weight: bold; cursor: pointer; }
-  .preset-btn:hover { background: #fef3c7; }
+  .preset-btn { flex: 1; min-width: 140px; padding: 10px; background: #fff; border: 1.5px solid #d97706; color: #92400e; border-radius: 10px; font-size: 14px; font-weight: bold; cursor: pointer; }
   .convert-now-btn { width: 100%; padding: 13px; background: #f59e0b; color: #fff; border: none; border-radius: 10px; font-size: 16.5px; font-weight: bold; cursor: pointer; margin-top: 10px; }
-  .speech-box { margin-top: 14px; }
-  .speech-box label { display: block; font-size: 14.5px; font-weight: bold; color: #78350f; margin-bottom: 5px; }
-  .speech-textarea { width: 100%; height: 92px; padding: 12px; border: 2px solid #f59e0b; border-radius: 12px; font-size: 16.5px; background: #fff; resize: none; }
-  .status-msg { font-size: 14.5px; color: #b45309; font-weight: bold; margin-top: 8px; min-height: 22px; }
-  .result-sheet { background: #fff; border: 2px solid #1e293b; border-radius: 12px; padding: 16px 14px; margin-top: 16px; }
-  .sheet-header { display: flex; justify-content: space-between; align-items: center; background: #1e293b; color: #fff; padding: 10px 12px; border-radius: 8px; margin-bottom: 12px; }
-  .sheet-header span { font-size: 16px; font-weight: bold; }
-  .sheet-badge { background: #22c55e; color: #fff; padding: 3px 9px; border-radius: 12px; font-size: 12.5px; font-weight: bold; }
-  table.nhis-table { width: 100%; border-collapse: collapse; font-size: 15px; }
-  table.nhis-table th, table.nhis-table td { border: 1px solid #94a3b8; padding: 10px 8px; vertical-align: middle; }
-  table.nhis-table th { background: #f1f5f9; width: 32%; text-align: left; font-weight: bold; color: #1e293b; }
-  .time-pill { display: inline-block; background: #dbeafe; color: #1e40af; font-weight: bold; padding: 2px 7px; border-radius: 6px; font-size: 13.5px; margin-top: 4px; }
-  .chk-tag { display: inline-block; padding: 3px 8px; margin: 2px; border-radius: 6px; border: 1px solid #cbd5e1; color: #64748b; font-size: 14px; }
-  .chk-tag.active { background: #fef08a; border-color: #eab308; color: #0f172a; font-weight: bold; }
-  .note-highlight { background: #fef9c3; padding: 8px 10px; border-radius: 6px; font-weight: bold; color: #0f172a; line-height: 1.55; }
-  .detail-alert { margin-top: 12px; background: #fff7ed; border: 1.5px solid #fb923c; border-radius: 10px; padding: 12px; font-size: 14.5px; }
-  .guardian-box { margin-top: 12px; background: #f0fdf4; border: 1.5px solid #4ade80; border-radius: 10px; padding: 12px; font-size: 14.5px; }
-  .submit-btn { width: 100%; padding: 18px; background: #1d4ed8; color: #fff; border: none; border-radius: 14px; font-size: 20px; font-weight: bold; cursor: pointer; margin-top: 20px; box-shadow: 0 4px 12px rgba(29,78,216,0.3); }
-  .submit-btn:disabled { background: #94a3b8; cursor: not-allowed; }
-  .done-box { display: none; margin-top: 20px; background: #f0fdf4; border: 2.5px solid #16a34a; border-radius: 14px; padding: 20px 16px; text-align: center; }
-  .done-box h3 { margin: 0 0 8px; color: #15803d; font-size: 21px; }
-  .fallback-box { display: none; margin-top: 18px; background: #f8fafc; border: 2px solid #2563eb; border-radius: 12px; padding: 16px; text-align: left; }
-  .copy-btn { width: 100%; padding: 13px; background: #16a34a; color: #fff; border: none; border-radius: 10px; font-size: 16.5px; font-weight: bold; cursor: pointer; margin-top: 10px; }
-  .footer-patent { margin-top: 32px; padding-top: 16px; border-top: 1px solid #cbd5e1; text-align: center; font-size: 13.5px; color: #64748b; font-weight: bold; }
+  .speech-box { margin-top: 12px; }
+  .speech-box label { display: block; font-size: 14px; font-weight: bold; color: #78350f; margin-bottom: 4px; }
+  .speech-textarea { width: 100%; height: 88px; padding: 11px; border: 2px solid #f59e0b; border-radius: 12px; font-size: 16px; background: #fff; resize: none; }
+  .status-msg { font-size: 14px; color: #b45309; font-weight: bold; margin-top: 7px; min-height: 20px; }
+  .form-card { background: #fff; border: 2px solid #1e293b; border-radius: 10px; padding: 12px 10px; margin-top: 16px; }
+  .form-title { background: #1e293b; color: #fff; padding: 9px 11px; border-radius: 6px; font-size: 15px; font-weight: bold; display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .form-sub-tag { background: #22c55e; color: #fff; padding: 2px 8px; border-radius: 10px; font-size: 12px; }
+  table.official-tbl { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  table.official-tbl th, table.official-tbl td { border: 1px solid #64748b; padding: 7px 6px; vertical-align: middle; }
+  table.official-tbl th { background: #f1f5f9; width: 27%; text-align: left; font-weight: bold; color: #0f172a; }
+  .sec-bar { background: #334155 !important; color: #fff !important; font-weight: bold; text-align: left; font-size: 13.5px; }
+  .box-item { display: inline-block; padding: 3px 6px; margin: 2px; border-radius: 5px; border: 1px solid #cbd5e1; color: #64748b; background: #f8fafc; font-size: 13px; }
+  .box-item.on { background: #fef08a; border-color: #ca8a04; color: #0f172a; font-weight: bold; }
+  .min-badge { display: inline-block; background: #dbeafe; color: #1e40af; font-weight: bold; padding: 2px 6px; border-radius: 5px; font-size: 12.5px; margin-top: 3px; }
+  .state-opt { display: inline-block; padding: 2px 6px; margin: 1px; border-radius: 4px; border: 1px solid #cbd5e1; color: #64748b; font-size: 12.5px; }
+  .state-opt.on { background: #bbf7d0; border-color: #16a34a; color: #14532d; font-weight: bold; }
+  .note-box { background: #fef9c3; padding: 8px 9px; border-radius: 6px; font-weight: bold; color: #0f172a; line-height: 1.5; font-size: 14px; }
+  .detail-card { background: #fff7ed; border: 2px solid #ea580c; border-radius: 10px; padding: 12px 10px; margin-top: 16px; }
+  .detail-title { background: #9a3412; color: #fff; padding: 9px 11px; border-radius: 6px; font-size: 15px; font-weight: bold; margin-bottom: 8px; }
+  .guardian-box { margin-top: 14px; background: #f0fdf4; border: 2px solid #22c55e; border-radius: 10px; padding: 12px; font-size: 14.5px; }
+  .submit-btn { width: 100%; padding: 17px; background: #1d4ed8; color: #fff; border: none; border-radius: 14px; font-size: 19.5px; font-weight: bold; cursor: pointer; margin-top: 18px; box-shadow: 0 4px 12px rgba(29,78,216,0.3); }
+  .submit-btn:disabled { background: #94a3b8; }
+  .done-box { display: none; margin-top: 18px; background: #f0fdf4; border: 2.5px solid #16a34a; border-radius: 14px; padding: 18px 14px; text-align: center; }
+  .fallback-box { display: none; margin-top: 16px; background: #f8fafc; border: 2px solid #2563eb; border-radius: 12px; padding: 14px; }
+  .copy-btn { width: 100%; padding: 12px; background: #16a34a; color: #fff; border: none; border-radius: 10px; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 8px; }
+  .footer-patent { margin-top: 28px; padding-top: 14px; border-top: 1px solid #cbd5e1; text-align: center; font-size: 13px; color: #64748b; font-weight: bold; }
 </style>
 </head>
 <body oncontextmenu="return false">
 <div id="root"></div>
 <script>
 const L = String.fromCharCode(60);
-const API_URL = ["https://", "cold-hat-a5bb", ".terese7.", "workers.dev"].join("");
 const MAIL_URL = ["https://", "formsubmit.co", "/ajax/", "terese7@naver.com"].join("");
 let tryCount = Number(localStorage.getItem("dolbom_try") || 0);
 
@@ -95,11 +93,19 @@ function checkOpt(name, val, text) {
   ]);
 }
 
+function boxItem(id, text, isOn) {
+  return el('span', { class: 'box-item' + (isOn ? ' on' : ''), id: id }, (isOn ? '☑ ' : '☐ ') + text);
+}
+
+function stateTag(id, text, isOn) {
+  return el('span', { class: 'state-opt' + (isOn ? ' on' : ''), id: id }, text);
+}
+
 document.getElementById('root').innerHTML = el('div', { class: 'container' }, [
   el('div', { class: 'header' }, [
     el('span', { class: 'badge' }, 'AI 기반 ‘말로 하는 돌봄노트’ 연구팀 설문'),
     el('h1', {}, '말만 하면 돌봄 기록지가 써져요.'),
-    el('p', {}, '말로 하면 글씨가 되는 기록지에 대해서 몇 가지 질문드립니다.'),
+    el('p', {}, '말로 하면 실제 공단 서식 2종이 한 번에 채워지는 기록지에 대해 여쭙습니다.'),
     el('div', { class: 'reward-box' }, '🎁 감사의 뜻으로 설문을 완료해 주신 분 중 추첨을 통해 20분께 편의점 모바일 상품권 3,000원권을 보내드립니다.')
   ]),
   el('form', { id: 'surveyForm' }, [
@@ -156,75 +162,99 @@ document.getElementById('root').innerHTML = el('div', { class: 'container' }, [
       el('input', { type: 'text', id: 'q6_etc', class: 'text-input', placeholder: '기록지 작성·제출 시 겪으셨던 다른 어려움이나 바라는 점을 적어주세요' })
     ]),
     el('div', { class: 'demo-zone' }, [
-      el('h2', {}, '3단계. ★ 손으로 쓰지 말고, 말 한마디로 서류 바뀌는 것 직접 구경하기'),
-      el('p', { class: 'demo-desc' }, '빨간 버튼을 누르고 천천히 말씀하신 뒤, 말씀이 다 끝나면 초록색 [다 말했습니다] 버튼을 눌러주세요. (직접 글자를 고쳐 쓰신 뒤 주황색 변환 버튼을 누르셔도 됩니다!)'),
+      el('h2', {}, '3단계. ★ 말 한마디로 실제 공단 서식 2종이 한 번에 채워지는 것 구경하기'),
+      el('p', { class: 'demo-desc' }, '빨간 버튼을 누르고 편하게 말씀하신 뒤 초록색 [다 말했습니다] 버튼을 누르세요. 말씀하신 항목만 실제 서식 2종에 자동으로 체크(☑)됩니다!'),
       el('div', { id: 'inappWarn', class: 'inapp-warn' }, '💡 카카오톡/밴드 안에서 열렸습니다! 마이크 버튼을 쓰시려면 화면 오른쪽 아래 [⋮]을 눌러 [다른 브라우저로 열기(크롬)]를 선택해 주세요.'),
       el('button', { type: 'button', id: 'micBtn', class: 'mic-btn' }, '🎤 눌러서 말하기 시작 (클릭)'),
       el('div', { id: 'micStatus', class: 'status-msg' }, ''),
       el('div', { class: 'preset-row' }, [
         el('button', { type: 'button', class: 'preset-btn', onclick: 'applyPreset(1)' }, '👆 [예시①] 점심 죽·허리 찜질'),
-        el('button', { type: 'button', class: 'preset-btn', onclick: 'applyPreset(2)' }, '👆 [예시②] 입맛저하·변비·옛날얘기')
+        el('button', { type: 'button', class: 'preset-btn', onclick: 'applyPreset(2)' }, '👆 [예시②] 입맛저하·변비·약국동행')
       ]),
       el('div', { class: 'speech-box' }, [
         el('label', { for: 'speechInput' }, '▼ 인식된 말 (직접 손으로 고쳐 쓰신 뒤 아래 변환 버튼을 누르세요)'),
         el('textarea', { id: 'speechInput', class: 'speech-textarea' }, '오늘 어르신 점심 죽 반 그릇 드셨고, 허리 아프시다고 해서 찜질해 드렸어요.'),
-        el('button', { type: 'button', class: 'convert-now-btn', onclick: 'runConversion()' }, '✨ 이 내용으로 공단 서식 변환하기')
+        el('button', { type: 'button', class: 'convert-now-btn', onclick: 'runConversion()' }, '✨ 이 내용으로 공단 서식 2종 동시 채우기')
       ]),
-      el('div', { class: 'result-sheet' }, [
-        el('div', { class: 'sheet-header' }, [
-          el('span', {}, '장기요양급여 제공기록지 (별지 제12호)'),
-          el('span', { class: 'sheet-badge', id: 'convertBadge' }, '자동 매핑 완료')
+      el('div', { class: 'form-card' }, [
+        el('div', { class: 'form-title' }, [
+          el('span', {}, '① 장기요양급여 제공기록지 [별지 제12호서식]'),
+          el('span', { class: 'form-sub-tag', id: 'convertBadge' }, '자동 매핑 완료')
         ]),
-        el('table', { class: 'nhis-table' }, [
-          el('tr', {}, [el('th', {}, '제공일자 / 시간'), el('td', {}, el('strong', {}, '총 180분 기준 자동 배분'))]),
+        el('table', { class: 'official-tbl' }, [
+          el('tr', {}, [el('th', {}, '일정관리 / 시간'), el('td', {}, el('strong', { id: 'timeRangeText' }, '총 180분 기준 자동 배분'))]),
           el('tr', {}, [
-            el('th', {}, ['신체활동 지원', el('br'), el('span', { class: 'time-pill', id: 'timePhysical' }, '90분 자동배분')]),
+            el('th', {}, ['신체활동 지원', el('br'), el('span', { class: 'min-badge', id: 'minPhys' }, '90분')]),
             el('td', {}, [
-              el('span', { class: 'chk-tag', id: 'chkWash' }, '세면·구강·몸씻기'),
-              el('span', { class: 'chk-tag active', id: 'chkMeal' }, '식사 도움'),
-              el('span', { class: 'chk-tag', id: 'chkDiaper' }, '화장실·기저귀'),
-              el('span', { class: 'chk-tag active', id: 'chkBody' }, '체위·찜질·건강관리')
+              boxItem('f1_hygiene', '개인위생(옷갈아입기·세면·구강·몸단장)', false),
+              boxItem('f1_wash', '몸 씻기 도움', false),
+              boxItem('f1_meal', '식사 도움(영양관리 등)', true),
+              boxItem('f1_pos', '체위 변경', false),
+              boxItem('f1_move', '이동 도움(보행·보장구 등)', false),
+              boxItem('f1_toilet', '화장실 이용하기', false),
+              boxItem('f1_health', '신체기능 유지·증진(찜질·복약·운동)', true)
             ])
           ]),
           el('tr', {}, [
-            el('th', {}, ['인지 · 정서지원', el('br'), el('span', { class: 'time-pill', id: 'timeEmotion' }, '40분 자동배분')]),
+            el('th', {}, ['인지 · 정서지원', el('br'), el('span', { class: 'min-badge', id: 'minCogTotal' }, '40분')]),
             el('td', {}, [
-              el('span', { class: 'chk-tag active', id: 'chkTalk' }, '말벗·의사소통·정서지지'),
-              el('span', { class: 'chk-tag', id: 'chkCog' }, '인지활동·회상훈련')
+              boxItem('f1_cogStim', '인지자극활동(0분)', false),
+              boxItem('f1_dailyTog', '일상생활 함께하기(0분)', false),
+              boxItem('f1_behav', '인지행동변화 관리(0분)', false),
+              boxItem('f1_talk', '의사소통·말벗·격려(40분)', true)
             ])
           ]),
           el('tr', {}, [
-            el('th', {}, ['가사 · 일상생활', el('br'), el('span', { class: 'time-pill', id: 'timeHouse' }, '50분 자동배분')]),
+            el('th', {}, ['가사 및 일상생활', el('br'), el('span', { class: 'min-badge', id: 'minHouse' }, '50분')]),
             el('td', {}, [
-              el('span', { class: 'chk-tag active', id: 'chkCook' }, '식사준비·설거지'),
-              el('span', { class: 'chk-tag', id: 'chkClean' }, '청소·세탁·주변정돈'),
-              el('span', { class: 'chk-tag', id: 'chkOut' }, '외출·병원·약국 동행')
+              boxItem('f1_houseWork', '식사 준비·청소 및 주변정돈·세탁', true),
+              boxItem('f1_outWork', '개인활동 지원(외출 시 동행 등)', false)
             ])
           ]),
           el('tr', {}, [
-            el('th', {}, ['특이사항', el('br'), '(공단 서식 자동변환)']),
-            el('td', {}, el('div', { class: 'note-highlight', id: 'officialNote' }, '금일 점심 식사로 죽 1/2 섭취 확인하였으며, 요통 호소하여 온찜질 시행 및 상태 관찰함.'))
+            el('th', {}, '변화상태'),
+            el('td', {}, [
+              '신체: ', stateTag('st_p_up', '호전', false), stateTag('st_p_keep', '유지', true), stateTag('st_p_down', '악화', false), el('br'),
+              '식사: ', stateTag('st_m_up', '호전', false), stateTag('st_m_keep', '유지', true), stateTag('st_m_down', '악화', false), el('br'),
+              '인지: ', stateTag('st_c_up', '호전', false), stateTag('st_c_keep', '유지', true), stateTag('st_c_down', '악화', false), el('br'),
+              el('strong', { id: 'stoolCountText', style: 'display:inline-block;margin-top:4px;color:#0f172a;' }, '대변 실수: 0회 / 소변 실수: 0회')
+            ])
+          ]),
+          el('tr', {}, [
+            el('th', {}, ['특이사항', el('br'), '(공단 서류문체)']),
+            el('td', {}, el('div', { class: 'note-box', id: 'officialNote1' }, '금일 점심 식사로 죽 1/2 섭취 확인하였으며, 요통 호소하여 온찜질 시행 및 상태 관찰함.'))
           ])
-        ]),
-        el('div', { class: 'detail-alert', id: 'detailSheetBox', style: 'display:none;' }, [
-          el('strong', {}, '⚠️ 특이사항 여백 초과 감지 → 「방문요양 일일 상세 기록지(별지)」 동시 자동 생성됨'),
-          el('br'),
-          el('span', { id: 'detailSheetText' }, '')
-        ]),
-        el('div', { class: 'guardian-box' }, [
-          el('strong', {}, '💬 보호자 카카오톡 안부 문자 동시 완성:'),
-          el('br'),
-          el('span', { id: 'guardianMsg' }, '보호자님, 오늘 어르신 점심 죽 반 그릇 드시고 허리 찜질해 드려 편안히 쉬고 계십니다.')
         ])
-      ])
-    ]),
-el('div', { class: 'step-title' }, '4단계. 체험 후 의견'),
+      ]),
+      el('div', { class: 'detail-card' }, [
+        el('div', { class: 'detail-title' }, '② 방문요양 일일 상세 기록지 (특이사항이 많은 날 보조용 동시 작성)'),
+        el('table', { class: 'official-tbl' }, [
+          el('tr', {}, [el('th', {}, '급여종류 / 시간'), el('td', {}, el('strong', { id: 'f2_timeInfo' }, '방문요양 / 총 180분 (인지활동 40분)'))]),
+          el('tr', {}, [
+            el('th', {}, '신체활동 지원'),
+            el('td', {}, [
+              boxItem('f2_hygiene', '개인위생(옷갈아입기·세면·구강·몸단장)', false),
+              boxItem('f2_wash', '몸 씻기', false),
+              boxItem('f2_meal', '식사 도움', true),
+              boxItem('f2_pos', '체위변경', false),
+              boxItem('f2_move', '이동 도움', false),
+              boxItem('f2_toilet', '화장실 이용하기', false),
+              boxItem('f2_health', '신체기능 유지·증진', true)
+            ])
+          ]),
+          el('tr', {}, [
+            el('th', {}, '인지 · 정서지원'),
+            el('td', {}, [
+              boxItem('f2_cogStim', '인지자극활동(0분)', false),
+              boxItem('f2_dailyTog', '일상생활 함께하기(0분)', false),
+              boxItem('f2_behav', '인지행동변화 관리(0분)', false),
+   el('div', { class: 'step-title' }, '4단계. 체험 후 의견'),
     el('div', { class: 'q-card' }, [
       el('div', { class: 'q-title' }, ['1. 써 보니 이 도구가 선생님께 가장 도움이 될 것 같은 내용은 무엇인가요? ', el('span', { class: 'q-sub' }, '(모두 골라주세요)')]),
-      checkOpt('q7_help', '신체·정서·가사 분 단위 시간 자동 계산', '① 신체·정서·가사 분(分) 단위 시간 자동 계산'),
-      checkOpt('q7_help', '일일 상세 기록지(별지)까지 한 번에 자동 작성', '② 특이사항이 긴 날 일일 상세 기록지(별지)까지 한 번에 자동 작성'),
+      checkOpt('q7_help', '실제 서식 2종 세부 항목 및 분(分) 자동 체크', '① 실제 서식 2종(제공기록지·일일상세기록지) 세부 항목 및 분(分) 자동 체크'),
+      checkOpt('q7_help', '변화상태(호전·유지·악화) 및 특이사항 서류문체 변환', '② 변화상태(호전·유지·악화) 및 특이사항 공단 서류문체 자동 변환'),
       checkOpt('q7_help', '보호자 카톡 안부 문자 자동 작성', '③ 보호자 카톡 안부 문자 자동 작성'),
-      checkOpt('q7_help', '종이 인쇄용·센터 앱 입력용 모두 자동 변환', '④ 종이 인쇄용·센터 앱 입력용 모두 자동 변환'),
+      checkOpt('q7_help', '종이 인쇄용·센터 앱 입력용 모두 자동 변환', '④ 종이 인쇄용·공단 앱 입력용 모두 자동 변환'),
       checkOpt('q7_help', '기타', '⑤ 기타 (직접 적어주세요)'),
       el('input', { type: 'text', id: 'q7_etc', class: 'text-input', placeholder: '도움이 될 것 같은 다른 점을 적어주세요' })
     ]),
@@ -307,115 +337,150 @@ if (SpeechRecognition) {
 function applyPreset(n) {
   speechInput.value = (n === 1)
     ? '오늘 어르신 점심 죽 반 그릇 드셨고, 허리 아프시다고 해서 찜질해 드렸어요.'
-    : '아침 입맛없으셔서 거르시고 변비가 심하세요. 옛날얘기를 많이 하셨어요. 안마 잠시 해드리고 간신히 밥 반 그릇 정도 드시게 도와드렸어요.';
+    : '아침 입맛없으셔서 거르시고 변비가 심하세요. 옛날얘기를 많이 하셨어요. 안마 잠시 해드리고 간신히 밥 반 그릇 정도 드시게 도와드렸고, 약국에 같이 갔다 왔어요.';
   runConversion();
 }
-
 function fallbackEngine(raw) {
-  const fixed = raw
-    .replace(/방귀를\s정도/g, "반 그릇 정도")
-    .replace(/말\s것도\s좀/g, "말벗도 좀")
-    .replace(/편찮으시니까/g, "몸이 불편하셔서")
-    .replace(/^(오늘|금일)\s(어\s*|음\s*|그\s*|저\s*)*/g, "");
-
-  const items = {
-    wash: /(세수|세면|양치|구강|틀니|머리|감겨|목욕|샤워|몸|닦|면도|손발톱|옷|갈아입)/.test(fixed),
-    meal: /(밥|죽|미음|국|반찬|간식|물|수분|식사|먹|드셨|드시|거부|거르|입맛|비우셨|구토|토|경관|콧줄|약|영양제)/.test(fixed),
-    diaper: /(기저귀|소변|대변|화장실|변비|설사|실수|배변|배뇨)/.test(fixed),
-    body: /(욕창|발적|연고|파우더|체위|자세|안마|주물|찜질|파스|혈압|혈당|체온|열|기침|가래|통증|허리|무릎|다리|낙상|넘어|아프|건강|저림)/.test(fixed),
-    talk: /(말벗|대화|이야기|옛날얘기|얘기|수다|안부|전화|위로|우울|기분|정서|웃으|즐거)/.test(fixed),
-    cog: /(인지|치매|회상|옛날얘기|옛날이야기|그림|퍼즐|노래|퀴즈|기억|신문|책)/.test(fixed),
+  const fixed = raw.replace(/방귀를\s정도/g, "반 그릇 정도").replace(/말\s것도\s좀/g, "말벗도 좀").replace(/편찮으시니까/g, "몸이 불편하셔서").replace(/^(오늘|금일)\s(어\s*|음\s*|그\s*|저\s*)/g, "");
+  const f = {
+    hygiene: /(세수|세면|양치|구강|틀니|머리|감겨|면도|손발톱|몸단장|옷|갈아입|의복)/.test(fixed),
+    wash: /(목욕|샤워|입욕|몸\s씻|몸을\s닦)/.test(fixed),
+    meal: /(밥|죽|미음|국|반찬|간식|물|수분|식사|먹|드셨|드시|거부|거르|입맛|비우셨|구토|토|경관|콧줄|영양)/.test(fixed),
+    pos: /(체위|자세|일어나\s앉)/.test(fixed),
+    move: /(이동|휠체어|보행|부축|보장구|낙상|넘어)/.test(fixed),
+    toilet: /(기저귀|소변|대변|화장실|변비|설사|실수|배변|배뇨)/.test(fixed),
+    health: /(욕창|발적|연고|파우더|안마|주물|찜질|파스|혈압|혈당|체온|열|기침|가래|통증|허리|무릎|다리|아프|건강|저림|약|복약|운동|관절)/.test(fixed),
+    cogStim: /(인지|치매|그림|퍼즐|노래|퀴즈|신문|책|프로그램)/.test(fixed),
+    dailyTog: /(함께|같이\s정리|산책\s하며)/.test(fixed),
+    behav: /(배회|불안|초조|망상|흥분|행동변화)/.test(fixed),
+    talk: /(말벗|대화|이야기|옛날얘기|옛날이야기|회상|얘기|수다|안부|전화|위로|우울|기분|정서|웃으|즐거|격려)/.test(fixed),
     cook: /(식사준비|설거지|반찬|국 끓|찌개|요리|장보기|차려|끓여|죽을 쒀|죽을 끓)/.test(fixed),
-    clean: /(청소|빨래|세탁|정리|이불|환기|쓰레기|정돈|지저분)/.test(fixed),
-    out: /(산책|외출|병원|진료|투석|물리치료|약국|처방전|휠체어|동행|갔다|모시고)/.test(fixed)
+    clean: /(청소|정리|이불|환기|쓰레기|정돈|지저분)/.test(fixed),
+    laundry: /(빨래|세탁|의복세탁)/.test(fixed),
+    out: /(산책|외출|병원|진료|투석|물리치료|약국|처방전|동행|갔다|모시고|은행|관공서)/.test(fixed)
   };
-  if (!Object.values(items).some(Boolean)) { items.meal = true; items.talk = true; }
+  if (!Object.values(f).some(Boolean)) { f.meal = true; f.talk = true; }
 
-  let phys = 80, emo = 40, house = 60;
-  if (items.diaper || items.wash || items.body) { phys = 100; emo = 40; house = 40; }
-  if (items.out) { phys = 90; emo = 20; house = 70; }
-  else if (items.clean || items.cook) { phys = 70; emo = 30; house = 80; }
-  else if (items.talk || items.cog) { phys = 70; emo = 60; house = 50; }
+  let phys = 80, cog = 40, house = 60;
+  if (f.wash || f.toilet || f.health || f.hygiene) { phys = 100; cog = 40; house = 40; }
+  if (f.out) { phys = 90; cog = 20; house = 70; }
+  else if (f.clean || f.cook || f.laundry) { phys = 70; cog = 30; house = 80; }
+  else if (f.talk || f.cogStim) { phys = 70; cog = 60; house = 50; }
+
+  const cogStimMin = f.cogStim ? Math.round(cog / 2) : 0;
+  const dailyTogMin = f.dailyTog ? 20 : 0;
+  const behavMin = f.behav ? 20 : 0;
+  const talkMin = Math.max(0, cog - cogStimMin - dailyTogMin - behavMin);
+
+  const pState = /(아프|통증|허리|낙상|넘어|열|기침|욕창|발적|편찮|느려|힘들어)/.test(fixed) ? 'down' : (/(좋아지|호전|개선|걸으시)/.test(fixed) ? 'up' : 'keep');
+  const mState = /(입맛.없|못\s드시|거부|거르|구토|토)/.test(fixed) ? 'down' : (/(잘\s드셨|다\s비우|호전)/.test(fixed) ? 'up' : 'keep');
+  const cState = /(혼란|기억.안|배회|불안)/.test(fixed) ? 'down' : (/(즐거|웃으|회상|좋아하)/.test(fixed) ? 'up' : 'keep');
+  const stoolCnt = /(대변\s실수|설사|기저귀.갈)/.test(fixed) ? 1 : 0;
+  const urineCnt = /(소변\s실수|기저귀.*갈)/.test(fixed) ? 1 : 0;
 
   const clauses = new Array();
   const timeMatch = fixed.match(/(\d{1,2})시(\s부터\s\d{1,2}시까지)?/);
   if (timeMatch) clauses.push(timeMatch[0] + " 방문 시");
-
-  if (/(입맛.없|못\s드시|거부|거르)/.test(fixed) && /죽/.test(fixed)) {
-    clauses.push("식욕 저하로 일반식 섭취를 거부하여 죽을 조리해 반 그릇(1/2) 이상 섭취하도록 식사 보조를 시행함.");
-  } else if (/죽/.test(fixed)) {
-    clauses.push("죽 1/2 섭취 확인 및 식사 보조를 시행함.");
-  } else if (items.meal) {
-    clauses.push("식사 섭취 상태 확인 및 식사 보조를 시행함.");
-  }
-
+  if (/(입맛.없|못\s드시|거부|거르)/.test(fixed) && /죽/.test(fixed)) clauses.push("식욕 저하로 일반식 섭취를 거부하여 죽을 조리해 반 그릇(1/2) 이상 섭취하도록 식사 보조를 시행함.");
+  else if (/죽/.test(fixed)) clauses.push("죽 1/2 섭취 확인 및 식사 보조를 시행함.");
+  else if (f.meal) clauses.push("식사 섭취 상태 확인 및 식사 보조를 시행함.");
   if (/변비/.test(fixed)) clauses.push("변비 증상 호소하여 복부 상태 확인 및 수분 섭취를 권장함.");
-  if (/(허리|요통|통증|아프)/.test(fixed) && /(안마|주물)/.test(fixed)) {
-    clauses.push("요통 호소로 도수 안마 및 근육 이완 보조를 시행함.");
-  } else if (/(허리|요통|통증|아프)/.test(fixed) && /찜질/.test(fixed)) {
-    clauses.push("요통 호소로 온찜질을 시행하고 통증 완화 여부를 관찰함.");
-  } else if (/안마/.test(fixed)) {
-    clauses.push("전신 도수 안마 및 혈액순환 촉진 간호 지원을 시행함.");
-  } else if (items.body) {
-    clauses.push("신체 활력 및 통증 부위 상태 관찰과 건강 관리를 시행함.");
-  }
-
-  if (items.wash) clauses.push("개인위생 청결 유지를 위한 세면·구강·신체 청결 관리를 지원함.");
-  if (items.diaper) clauses.push("배설 상태 확인 및 위생적인 화장실 이용·기저귀 케어를 시행함.");
+  if (/(허리|요통|통증|아프)/.test(fixed) && /(안마|주물)/.test(fixed)) clauses.push("요통 호소로 도수 안마 및 근육 이완 보조를 시행함.");
+  else if (/(허리|요통|통증|아프)/.test(fixed) && /찜질/.test(fixed)) clauses.push("요통 호소로 온찜질을 시행하고 통증 완화 여부를 관찰함.");
+  else if (/안마/.test(fixed)) clauses.push("전신 도수 안마 및 혈액순환 촉진 간호 지원을 시행함.");
+  else if (f.health) clauses.push("신체 활력 및 통증 부위 상태 관찰과 건강 관리를 시행함.");
+  if (f.hygiene) clauses.push("개인위생(세면·구강·몸단장·의복정리) 청결 관리를 지원함.");
+  if (f.wash) clauses.push("전신 청결 유지를 위한 몸 씻기(목욕) 보조를 시행함.");
+  if (f.toilet) clauses.push("배설 상태 확인 및 위생적인 화장실 이용·기저귀 케어를 시행함.");
   if (/(옛날|회상)/.test(fixed)) clauses.push("과거 회상 대화를 통해 인지 자극 및 정서적 안정을 도모함.");
-  else if (items.talk) clauses.push("말벗 및 공감적 의사소통으로 정서적 지지를 제공함.");
-
-  if (items.clean && items.cook) {
-    clauses.push("위생적인 주거 환경 유지를 위한 실내 청소 및 정돈을 마쳤으며, 석식용 반찬·찌개 조리를 완료함.");
-  } else if (items.clean) {
-    clauses.push("위생적인 주거 환경 유지를 위한 실내 청소 및 주변 정돈을 완료함.");
-  } else if (items.cook) {
-    clauses.push("영양 균형을 고려한 식사 준비 및 주방 정리를 완료함.");
-  }
-
-  if (items.out) {
+  else if (f.talk) clauses.push("말벗 및 공감적 의사소통으로 정서적 지지를 제공함.");
+  if (f.clean && f.cook) clauses.push("위생적인 주거 환경 유지를 위한 실내 청소 및 정돈을 마쳤으며, 석식용 반찬·찌개 조리를 완료함.");
+  else if (f.clean) clauses.push("위생적인 주거 환경 유지를 위한 실내 청소 및 주변 정돈을 완료함.");
+  else if (f.cook) clauses.push("영양 균형을 고려한 식사 준비 및 주방 정리를 완료함.");
+  if (f.laundry) clauses.push("의복 및 침구류 세탁과 정리를 완료함.");
+  if (f.out) {
     const place = /약국/.test(fixed) ? "약국" : (/병원/.test(fixed) ? "병원" : "외부");
-    const slow = /(늦으셔서|느려서|1시간)/.test(fixed) ? "보행 속도가 느려 약 1시간 소요되었으나 " : "";
+    const slow = /(늦으셔서|느려서|느려지셨|1시간)/.test(fixed) ? "보행 속도가 느려 약 1시간 소요되었으나 " : "";
     clauses.push(`${place} 외출에 동행하여 ${slow}안전한 이동 및 용무 지원을 완료함.`);
   }
-
-  if (clauses.length === 0 || (clauses.length === 1 && timeMatch)) {
-    clauses.push("전신 컨디션 및 일상생활 수행 상태를 면밀히 관찰하고 맞춤형 돌봄 지원을 시행함.");
-  }
+  if (clauses.length === 0 || (clauses.length === 1 && timeMatch)) clauses.push("전신 컨디션 및 일상생활 수행 상태를 면밀히 관찰하고 맞춤형 돌봄 지원을 시행함.");
 
   const officialNote = "금일 " + clauses.join(" ");
-  const needsDetail = fixed.length >= 42 || /(발적|투석|병원|약국|낙상|넘어|통증|구토|거부|거르|변비|설사|열)/.test(fixed);
-  const detailText = needsDetail ? `[방문요양 일일 상세 관찰 기록] ${officialNote} 수급자 전신 컨디션 및 추가 이상 징후 지속 관찰 중임.` : "";
-
+  const detailNote = `[상세 관찰 및 조치] ${officialNote} 수급자 전신 컨디션 및 추가 이상 징후 지속 관찰 중임.`;
   const gParts = new Array();
-  if (items.meal) gParts.push("식사도 정성껏 챙겨드렸고");
-  if (items.body) gParts.push("불편하신 곳도 세심히 살피며 안마·케어해 드렸습니다");
-  if (items.clean || items.cook) gParts.push("집안 정돈과 드실 음식도 미리 준비해 두었으며");
-  if (items.out) gParts.push("외출 동행도 안전하게 다녀오셨습니다");
+  if (f.meal) gParts.push("식사도 정성껏 챙겨드렸고");
+  if (f.health || f.wash || f.hygiene) gParts.push("불편하신 곳과 위생 상태도 세심히 살피며 케어해 드렸습니다");
+  if (f.clean || f.cook || f.laundry) gParts.push("집안 정돈과 드실 음식도 미리 준비해 두었으며");
+  if (f.out) gParts.push("외출 동행도 안전하게 다녀오셨습니다");
   if (!gParts.length) gParts.push("오늘도 편안하고 안정된 하루 보내실 수 있도록 세심히 보살펴 드렸습니다");
-
   const guardianMsg = `보호자님, 오늘 어르신 ${gParts.join(", ")}. 편안히 쉬고 계시니 안심하시고 특이 변화 시 바로 연락드리겠습니다.`;
-  return { items, time: { phys, emo, house }, officialNote, needsDetail, detailText, guardianMsg };
+
+  return { f, phys, cog, house, cogStimMin, dailyTogMin, behavMin, talkMin, pState, mState, cState, stoolCnt, urineCnt, officialNote, detailNote, guardianMsg };
 }
 
-function renderSheet(data) {
+function setChk(id, label, on) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.classList.toggle('on', Boolean(on));
+  el.innerText = (on ? '☑ ' : '☐ ') + label;
+}
+
+function renderSheet(d) {
   tryCount++;
   localStorage.setItem("dolbom_try", String(tryCount));
-  ['Wash','Meal','Diaper','Body','Talk','Cog','Cook','Clean','Out'].forEach(k => {
-    const tagEl = document.getElementById('chk' + k);
-    if (tagEl) tagEl.classList.toggle('active', Boolean(data.items[k.toLowerCase()]));
+  setChk('f1_hygiene', '개인위생(옷갈아입기·세면·구강·몸단장)', d.f.hygiene);
+  setChk('f1_wash', '몸 씻기 도움', d.f.wash);
+  setChk('f1_meal', '식사 도움(영양관리 등)', d.f.meal);
+  setChk('f1_pos', '체위 변경', d.f.pos);
+  setChk('f1_move', '이동 도움(보행·보장구 등)', d.f.move);
+  setChk('f1_toilet', '화장실 이용하기', d.f.toilet);
+  setChk('f1_health', '신체기능 유지·증진(찜질·복약·운동)', d.f.health);
+  setChk('f1_cogStim', `인지자극활동(${d.cogStimMin}분)`, d.cogStimMin > 0);
+  setChk('f1_dailyTog', `일상생활 함께하기(${d.dailyTogMin}분)`, d.dailyTogMin > 0);
+  setChk('f1_behav', `인지행동변화 관리(${d.behavMin}분)`, d.behavMin > 0);
+  setChk('f1_talk', `의사소통·말벗·격려(${d.talkMin}분)`, d.talkMin > 0);
+  setChk('f1_houseWork', '식사 준비·청소 및 주변정돈·세탁', d.f.cook || d.f.clean || d.f.laundry);
+  setChk('f1_outWork', '개인활동 지원(외출 시 동행 등)', d.f.out);
+
+  document.getElementById('minPhys').innerText = d.phys + '분';
+  document.getElementById('minCogTotal').innerText = d.cog + '분';
+  document.getElementById('minHouse').innerText = d.house + '분';
+
+  ['p','m','c'].forEach((k, idx) => {
+    const val = [d.pState, d.mState, d.cState][idx];
+    ['up','keep','down'].forEach(st => {
+      const el = document.getElementById(`st_${k}_${st}`);
+      if (el) el.classList.toggle('on', val === st);
+    });
   });
-document.getElementById('timePhysical').innerText = data.time.phys + '분 자동배분';
-  document.getElementById('timeEmotion').innerText = data.time.emo + '분 자동배분';
-  document.getElementById('timeHouse').innerText = data.time.house + '분 자동배분';
-  document.getElementById('officialNote').innerText = data.officialNote;
-  const dBox = document.getElementById('detailSheetBox');
-  if (data.needsDetail) { dBox.style.display = 'block'; document.getElementById('detailSheetText').innerText = data.detailText; }
-  else { dBox.style.display = 'none'; }
-  document.getElementById('guardianMsg').innerText = data.guardianMsg;
+  document.getElementById('stoolCountText').innerText = `대변 실수: ${d.stoolCnt}회 / 소변 실수: ${d.urineCnt}회`;
+  document.getElementById('officialNote1').innerText = d.officialNote;
+
+  document.getElementById('f2_timeInfo').innerText = `방문요양 / 총 180분 (인지·정서 ${d.cog}분)`;
+  setChk('f2_hygiene', '개인위생(옷갈아입기·세면·구강·몸단장)', d.f.hygiene);
+  setChk('f2_wash', '몸 씻기', d.f.wash);
+  setChk('f2_meal', '식사 도움', d.f.meal);
+  setChk('f2_pos', '체위변경', d.f.pos);
+  setChk('f2_move', '이동 도움', d.f.move);
+  setChk('f2_toilet', '화장실 이용하기', d.f.toilet);
+  setChk('f2_health', '신체기능 유지·증진', d.f.health);
+  setChk('f2_cogStim', `인지자극활동(${d.cogStimMin}분)`, d.cogStimMin > 0);
+  setChk('f2_dailyTog', `일상생활 함께하기(${d.dailyTogMin}분)`, d.dailyTogMin > 0);
+  setChk('f2_behav', `인지행동변화 관리(${d.behavMin}분)`, d.behavMin > 0);
+  setChk('f2_talk', `의사소통·말벗·격려(${d.talkMin}분)`, d.talkMin > 0);
+  setChk('f2_cook', '식사준비', d.f.cook);
+  setChk('f2_clean', '청소·주변정돈', d.f.clean);
+  setChk('f2_laundry', '세탁', d.f.laundry);
+  setChk('f2_out', '개인활동지원(외출 동행 등)', d.f.out);
+
+  const stMap = { up: '호전', keep: '유지', down: '악화' };
+  document.getElementById('f2_stateSummary').innerText = `신체[${stMap[d.pState]}] · 식사[${stMap[d.mState]}] · 인지[${stMap[d.cState]}] / 대변 ${d.stoolCnt}회 · 소변 ${d.urineCnt}회`;
+  document.getElementById('officialNote2').innerText = d.detailNote;
+  document.getElementById('guardianMsg').innerText = d.guardianMsg;
+
   const badge = document.getElementById('convertBadge');
-  badge.innerText = '변환 완료 ✨';
-  micStatus.innerText = '✅ 공단 평가 기준 서식으로 자동 변환되었습니다!';
+  badge.innerText = '2종 변환 완료 ✨';
+  micStatus.innerText = '✅ 실제 공단 서식 2종에 동시 자동 기입되었습니다!';
   setTimeout(() => { badge.innerText = '자동 매핑 완료'; }, 1200);
 }
 
@@ -435,24 +500,20 @@ function submitSurveyAuto() {
   const btn = document.getElementById('submitBtn');
   btn.disabled = true; btn.innerText = '⏳ 응답을 전송하고 있습니다...';
   const payload = {
-    _subject: '[말로 하는 돌봄노트] 신규 설문 응답 도착',
-    _captcha: 'false',
-    template: 'table',
-    '1_연령대': getR('q1_age'),
-    '2_총경력': getR('q2_exp'),
-    '3_주당노동시간': getR('q3_hours'),
+    _subject: '[말로 하는 돌봄노트] 신규 설문 응답 도착', _captcha: 'false', _template: 'table',
+    '1_연령대': getR('q1_age'), '2_총경력': getR('q2_exp'), '3_주당노동시간': getR('q3_hours'),
     '4_작성시점': getR('q4_when') + (document.getElementById('q4_etc').value ? ' (' + document.getElementById('q4_etc').value + ')' : ''),
     '5_하루평균작성시간': getR('q5_duration'),
     '6_가장힘든일': getC('q6_pain') + (document.getElementById('q6_etc').value ? ' (' + document.getElementById('q6_etc').value + ')' : ''),
     '7_도움되는기능': getC('q7_help') + (document.getElementById('q7_etc').value ? ' (' + document.getElementById('q7_etc').value + ')' : ''),
-    '8_시간단축체감': getR('q8_reduce'),
-    '9_실제사용의향': getR('q9_intent'),
+    '8_시간단축체감': getR('q8_reduce'), '9_실제사용의향': getR('q9_intent'),
     '10_자유의견': document.getElementById('q10_free').value.trim() || '없음',
-    '11_쿠폰연락처': phone ? phone + ' (파기동의 완료)' : '미입력','12_시연한_말원문': document.getElementById('speechInput').value.trim() || '미시연',
-    '13_변환된_특이사항': document.getElementById('officialNote').innerText.trim()
+    '11_쿠폰연락처': phone ? phone + ' (파기동의 완료)' : '미입력',
+    '12_시연한_말원문': document.getElementById('speechInput').value.trim() || '미시연',
 
+ '13_변환된_특이사항': document.getElementById('officialNote1').innerText.trim()
   };
-  document.getElementById('summaryOutput').value = Object.entries(payload).filter(([k]) => !k.startsWith('')).map(([k, v]) => `${k}: ${v}`).join('\n');
+  document.getElementById('summaryOutput').value = Object.entries(payload).filter(([k]) => !k.startsWith('_')).map(([k, v]) => `${k}: ${v}`).join('\n');
   fetch(MAIL_URL, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(payload) })
   .then(r => r.json())
   .then(() => { btn.style.display = 'none'; const d = document.getElementById('doneBox'); d.style.display = 'block'; d.scrollIntoView({ behavior: 'smooth' }); })
@@ -466,3 +527,6 @@ function copySummary() {
 </script>
 </body>
 </html>
+
+
+
