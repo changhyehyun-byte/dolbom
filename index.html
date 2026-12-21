@@ -448,7 +448,9 @@ function submitSurveyAuto() {
     '8_시간단축체감': getR('q8_reduce'),
     '9_실제사용의향': getR('q9_intent'),
     '10_자유의견': document.getElementById('q10_free').value.trim() || '없음',
-    '11_쿠폰연락처': phone ? phone + ' (파기동의 완료)' : '미입력'
+    '11_쿠폰연락처': phone ? phone + ' (파기동의 완료)' : '미입력','12_시연한_말원문': document.getElementById('speechInput').value.trim() || '미시연',
+    '13_변환된_특이사항': document.getElementById('officialNote').innerText.trim()
+
   };
   document.getElementById('summaryOutput').value = Object.entries(payload).filter(([k]) => !k.startsWith('')).map(([k, v]) => `${k}: ${v}`).join('\n');
   fetch(MAIL_URL, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(payload) })
