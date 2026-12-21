@@ -248,6 +248,35 @@ document.getElementById('root').innerHTML = el('div', { class: 'container' }, [
               boxItem('f2_cogStim', '인지자극활동(0분)', false),
               boxItem('f2_dailyTog', '일상생활 함께하기(0분)', false),
               boxItem('f2_behav', '인지행동변화 관리(0분)', false),
+                           boxItem('f2_talk', '의사소통·말벗·격려(40분)', true)
+            ])
+          ]),
+          el('tr', {}, [
+            el('th', {}, '가사 · 일상생활'),
+            el('td', {}, [
+              boxItem('f2_cook', '식사준비', true),
+              boxItem('f2_clean', '청소·주변정돈', false),
+              boxItem('f2_laundry', '세탁', false),
+              boxItem('f2_out', '개인활동지원(외출 동행 등)', false)
+            ])
+          ]),
+          el('tr', {}, [
+            el('th', {}, '변화상태 / 배변'),
+            el('td', {}, el('span', { id: 'f2_stateSummary', style: 'font-weight:bold;' }, '신체[유지] · 식사[유지] · 인지[유지] / 대변 0회 · 소변 0회'))
+          ]),
+          el('tr', {}, [
+            el('th', {}, ['특이사항 /', el('br'), '조치내용']),
+            el('td', {}, el('div', { class: 'note-box', id: 'officialNote2' }, '[상세 관찰 및 조치] 금일 점심 식사로 죽 1/2 섭취 확인하였으며, 요통 호소하여 온찜질 시행 및 상태 관찰함. 수급자 전신 컨디션 양호함.'))
+          ])
+        ])
+      ]),
+      el('div', { class: 'guardian-box' }, [
+        el('strong', {}, '💬 보호자 카카오톡 안부 문자 동시 완성:'),
+        el('br'),
+        el('span', { id: 'guardianMsg' }, '보호자님, 오늘 어르신 점심 죽 반 그릇 드시고 허리 찜질해 드려 편안히 쉬고 계십니다.')
+      ])
+    ]),
+
    el('div', { class: 'step-title' }, '4단계. 체험 후 의견'),
     el('div', { class: 'q-card' }, [
       el('div', { class: 'q-title' }, ['1. 써 보니 이 도구가 선생님께 가장 도움이 될 것 같은 내용은 무엇인가요? ', el('span', { class: 'q-sub' }, '(모두 골라주세요)')]),
