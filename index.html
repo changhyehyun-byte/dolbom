@@ -155,7 +155,7 @@ document.getElementById('root').innerHTML = el('div', { class: 'container' }, [
       checkOpt('q6_pain', '기타', '⑦ 기타 (직접 적어주세요)'),
       el('input', { type: 'text', id: 'q6_etc', class: 'text-input', placeholder: '기록지 작성·제출 시 겪으셨던 다른 어려움이나 바라는 점을 적어주세요' })
     ]),
-  el('div', { class: 'demo-zone' }, [
+    el('div', { class: 'demo-zone' }, [
       el('h2', {}, '3단계. ★ 손으로 쓰지 말고, 말 한마디로 서류 바뀌는 것 직접 구경하기'),
       el('p', { class: 'demo-desc' }, '빨간 버튼을 누르고 천천히 말씀하신 뒤, 말씀이 다 끝나면 초록색 [다 말했습니다] 버튼을 눌러주세요. (직접 글자를 고쳐 쓰신 뒤 주황색 변환 버튼을 누르셔도 됩니다!)'),
       el('div', { id: 'inappWarn', class: 'inapp-warn' }, '💡 카카오톡/밴드 안에서 열렸습니다! 마이크 버튼을 쓰시려면 화면 오른쪽 아래 [⋮]을 눌러 [다른 브라우저로 열기(크롬)]를 선택해 주세요.'),
@@ -218,7 +218,7 @@ document.getElementById('root').innerHTML = el('div', { class: 'container' }, [
         ])
       ])
     ]),
-    el('div', { class: 'step-title' }, '4단계. 체험 후 의견'),
+el('div', { class: 'step-title' }, '4단계. 체험 후 의견'),
     el('div', { class: 'q-card' }, [
       el('div', { class: 'q-title' }, ['1. 써 보니 이 도구가 선생님께 가장 도움이 될 것 같은 내용은 무엇인가요? ', el('span', { class: 'q-sub' }, '(모두 골라주세요)')]),
       checkOpt('q7_help', '신체·정서·가사 분 단위 시간 자동 계산', '① 신체·정서·가사 분(分) 단위 시간 자동 계산'),
@@ -267,6 +267,7 @@ document.getElementById('root').innerHTML = el('div', { class: 'container' }, [
   ]),
   el('div', { class: 'footer-patent' }, '※ 특허출원 중(출원번호: 10-2026-0262432) / 무단복제 금지')
 ]);
+
 if (/KAKAOTALK|BAND|NAVER/i.test(navigator.userAgent || '')) document.getElementById('inappWarn').style.display = 'block';
 
 const micBtn = document.getElementById('micBtn'), micStatus = document.getElementById('micStatus'), speechInput = document.getElementById('speechInput');
@@ -311,47 +312,90 @@ function applyPreset(n) {
 }
 
 function fallbackEngine(raw) {
+  const fixed = raw
+    .replace(/방귀를\s정도/g, "반 그릇 정도")
+    .replace(/말\s것도\s좀/g, "말벗도 좀")
+    .replace(/편찮으시니까/g, "몸이 불편하셔서")
+    .replace(/^(오늘|금일)\s(어\s*|음\s*|그\s*|저\s*)*/g, "");
+
   const items = {
-    wash: /(세수|세면|양치|구강|틀니|머리|감겨|목욕|샤워|몸|닦|면도|손발톱|옷|갈아입)/.test(raw),
-    meal: /(밥|죽|미음|국|반찬|간식|물|수분|식사|먹|드셨|드시|거부|거르|입맛|구토|토|경관|콧줄|약|영양제)/.test(raw),
-    diaper: /(기저귀|소변|대변|화장실|변비|설사|실수|배변|배뇨)/.test(raw),
-    body: /(욕창|발적|연고|파우더|체위|자세|안마|주물|찜질|파스|혈압|혈당|체온|열|기침|가래|통증|허리|무릎|다리|낙상|넘어|아프|건강|저림)/.test(raw),
-    talk: /(말벗|대화|이야기|옛날얘기|얘기|수다|안부|전화|위로|우울|기분|정서|웃으|즐거)/.test(raw),
-    cog: /(인지|치매|회상|옛날얘기|옛날이야기|그림|퍼즐|노래|퀴즈|기억|신문|책)/.test(raw),
-    cook: /(식사준비|설거지|반찬|국 끓|요리|장보기|차려|끓여)/.test(raw),
-    clean: /(청소|빨래|세탁|정리|이불|환기|쓰레기|정돈)/.test(raw),
-    out: /(산책|외출|병원|진료|투석|물리치료|약국|처방전|휠체어|동행|갔다)/.test(raw)
+    wash: /(세수|세면|양치|구강|틀니|머리|감겨|목욕|샤워|몸|닦|면도|손발톱|옷|갈아입)/.test(fixed),
+    meal: /(밥|죽|미음|국|반찬|간식|물|수분|식사|먹|드셨|드시|거부|거르|입맛|비우셨|구토|토|경관|콧줄|약|영양제)/.test(fixed),
+    diaper: /(기저귀|소변|대변|화장실|변비|설사|실수|배변|배뇨)/.test(fixed),
+    body: /(욕창|발적|연고|파우더|체위|자세|안마|주물|찜질|파스|혈압|혈당|체온|열|기침|가래|통증|허리|무릎|다리|낙상|넘어|아프|건강|저림)/.test(fixed),
+    talk: /(말벗|대화|이야기|옛날얘기|얘기|수다|안부|전화|위로|우울|기분|정서|웃으|즐거)/.test(fixed),
+    cog: /(인지|치매|회상|옛날얘기|옛날이야기|그림|퍼즐|노래|퀴즈|기억|신문|책)/.test(fixed),
+    cook: /(식사준비|설거지|반찬|국 끓|찌개|요리|장보기|차려|끓여|죽을 쒀|죽을 끓)/.test(fixed),
+    clean: /(청소|빨래|세탁|정리|이불|환기|쓰레기|정돈|지저분)/.test(fixed),
+    out: /(산책|외출|병원|진료|투석|물리치료|약국|처방전|휠체어|동행|갔다|모시고)/.test(fixed)
   };
   if (!Object.values(items).some(Boolean)) { items.meal = true; items.talk = true; }
+
   let phys = 80, emo = 40, house = 60;
   if (items.diaper || items.wash || items.body) { phys = 100; emo = 40; house = 40; }
   if (items.out) { phys = 90; emo = 20; house = 70; }
   else if (items.clean || items.cook) { phys = 70; emo = 30; house = 80; }
   else if (items.talk || items.cog) { phys = 70; emo = 60; house = 50; }
-  const parts = raw.split(/[.?!。\n]+/).map(s => s.trim()).filter(Boolean).map(s => {
-    let t = s.replace(/^(오늘|금일)\s*(우리\s*)?(어르신|할머니|할아버지)(께서|이|가|은|는)?\s*/g, "")
-      .replace(/(어르신|할머니|할아버지)(께서|이|가|은|는)?\s*/g, "")
-      .replace(/아침\s입맛\s없으셔서\s거르시고/g, "조식 시 식욕 저하로 식사를 거부하였으며")
-      .replace(/입맛\s없으셔서\s거르시고/g, "식욕 저하로 식사를 거부하였으며")
-      .replace(/변비가\s심하세요|변비가\s심하심/g, "심한 변비 증상을 호소함")
-      .replace(/옛날\s얘기를\s많이\s하셨어요|옛날\s이야기를\s많이\s하셨어요/g, "과거 회상 및 옛날이야기를 나누며 정서적 안정을 도모함")
-      .replace(/안마\s잠시\s해드리고|안마를?\s해드리고/g, "도수 안마 및 혈액순환 촉진 간호 지원을 시행한 후")
-      .replace(/간신히\s밥\s반\s그릇\s정도\s드시게\s도와드렸어요/g, "일반식 1/2 섭취하도록 식사 보조 지원함")
-      .replace(/약국에?\s같이\s갔다\s왔어요|약국에?\s다녀왔어요/g, "약국 외출 동행 및 처방 약 수령 지원 완료함")
-      .replace(/병원에?\s같이\s갔다\s왔어요|병원에?\s다녀왔어요/g, "병원 외출 동행 및 진료 보조 지원 완료함")
-      .replace(/드셨고|드셨어요|먹었어요/g, "섭취 확인하였으며")
-      .replace(/해\s드렸어요|해드렸어요/g, "시행함")
-      .replace(/하셨어요|했어요|했음|이에요|예요|하세요/g, "확인됨");
-    if (!/(함|음|임|됨)$/.test(t)) t += " 확인 및 돌봄 지원 시행함";
-    return t + ".";
-  });
-  const officialNote = "금일 " + parts.join(" ");
-  const needsDetail = raw.length >= 42 || /(발적|투석|병원|약국|낙상|넘어|통증|구토|거부|거르|변비|설사|열)/.test(raw);
+
+  const clauses = new Array();
+  const timeMatch = fixed.match(/(\d{1,2})시(\s부터\s\d{1,2}시까지)?/);
+  if (timeMatch) clauses.push(timeMatch[0] + " 방문 시");
+
+  if (/(입맛.없|못\s드시|거부|거르)/.test(fixed) && /죽/.test(fixed)) {
+    clauses.push("식욕 저하로 일반식 섭취를 거부하여 죽을 조리해 반 그릇(1/2) 이상 섭취하도록 식사 보조를 시행함.");
+  } else if (/죽/.test(fixed)) {
+    clauses.push("죽 1/2 섭취 확인 및 식사 보조를 시행함.");
+  } else if (items.meal) {
+    clauses.push("식사 섭취 상태 확인 및 식사 보조를 시행함.");
+  }
+
+  if (/변비/.test(fixed)) clauses.push("변비 증상 호소하여 복부 상태 확인 및 수분 섭취를 권장함.");
+  if (/(허리|요통|통증|아프)/.test(fixed) && /(안마|주물)/.test(fixed)) {
+    clauses.push("요통 호소로 도수 안마 및 근육 이완 보조를 시행함.");
+  } else if (/(허리|요통|통증|아프)/.test(fixed) && /찜질/.test(fixed)) {
+    clauses.push("요통 호소로 온찜질을 시행하고 통증 완화 여부를 관찰함.");
+  } else if (/안마/.test(fixed)) {
+    clauses.push("전신 도수 안마 및 혈액순환 촉진 간호 지원을 시행함.");
+  } else if (items.body) {
+    clauses.push("신체 활력 및 통증 부위 상태 관찰과 건강 관리를 시행함.");
+  }
+
+  if (items.wash) clauses.push("개인위생 청결 유지를 위한 세면·구강·신체 청결 관리를 지원함.");
+  if (items.diaper) clauses.push("배설 상태 확인 및 위생적인 화장실 이용·기저귀 케어를 시행함.");
+  if (/(옛날|회상)/.test(fixed)) clauses.push("과거 회상 대화를 통해 인지 자극 및 정서적 안정을 도모함.");
+  else if (items.talk) clauses.push("말벗 및 공감적 의사소통으로 정서적 지지를 제공함.");
+
+  if (items.clean && items.cook) {
+    clauses.push("위생적인 주거 환경 유지를 위한 실내 청소 및 정돈을 마쳤으며, 석식용 반찬·찌개 조리를 완료함.");
+  } else if (items.clean) {
+    clauses.push("위생적인 주거 환경 유지를 위한 실내 청소 및 주변 정돈을 완료함.");
+  } else if (items.cook) {
+    clauses.push("영양 균형을 고려한 식사 준비 및 주방 정리를 완료함.");
+  }
+
+  if (items.out) {
+    const place = /약국/.test(fixed) ? "약국" : (/병원/.test(fixed) ? "병원" : "외부");
+    const slow = /(늦으셔서|느려서|1시간)/.test(fixed) ? "보행 속도가 느려 약 1시간 소요되었으나 " : "";
+    clauses.push(`${place} 외출에 동행하여 ${slow}안전한 이동 및 용무 지원을 완료함.`);
+  }
+
+  if (clauses.length === 0 || (clauses.length === 1 && timeMatch)) {
+    clauses.push("전신 컨디션 및 일상생활 수행 상태를 면밀히 관찰하고 맞춤형 돌봄 지원을 시행함.");
+  }
+
+  const officialNote = "금일 " + clauses.join(" ");
+  const needsDetail = fixed.length >= 42 || /(발적|투석|병원|약국|낙상|넘어|통증|구토|거부|거르|변비|설사|열)/.test(fixed);
   const detailText = needsDetail ? `[방문요양 일일 상세 관찰 기록] ${officialNote} 수급자 전신 컨디션 및 추가 이상 징후 지속 관찰 중임.` : "";
-  const hasSymptom = /(변비|거르|거부|발적|통증|아프|투석|병원|낙상|구토|열)/.test(raw);
-  const cleanRaw = raw.replace(/^(오늘\s)?(어르신|할머니|할아버지)(께서|이|가|은|는)?\s*/g, "").replace(/[.?!]+$/g, "").trim();
-  const closing = hasSymptom ? "불편하신 부분 세심히 살피며 정성껏 보살펴 드렸으니 안심하시고, 특이 변화 시 바로 연락드리겠습니다." : "오늘도 편안하고 안정된 하루 보내실 수 있도록 세심히 보살펴 드렸습니다.";
-  return { items, time: { phys, emo, house }, officialNote, needsDetail, detailText, guardianMsg: `보호자님, 오늘 어르신께서 ${cleanRaw}. ${closing}` };
+
+  const gParts = new Array();
+  if (items.meal) gParts.push("식사도 정성껏 챙겨드렸고");
+  if (items.body) gParts.push("불편하신 곳도 세심히 살피며 안마·케어해 드렸습니다");
+  if (items.clean || items.cook) gParts.push("집안 정돈과 드실 음식도 미리 준비해 두었으며");
+  if (items.out) gParts.push("외출 동행도 안전하게 다녀오셨습니다");
+  if (!gParts.length) gParts.push("오늘도 편안하고 안정된 하루 보내실 수 있도록 세심히 보살펴 드렸습니다");
+
+  const guardianMsg = `보호자님, 오늘 어르신 ${gParts.join(", ")}. 편안히 쉬고 계시니 안심하시고 특이 변화 시 바로 연락드리겠습니다.`;
+  return { items, time: { phys, emo, house }, officialNote, needsDetail, detailText, guardianMsg };
 }
 
 function renderSheet(data) {
@@ -361,66 +405,7 @@ function renderSheet(data) {
     const tagEl = document.getElementById('chk' + k);
     if (tagEl) tagEl.classList.toggle('active', Boolean(data.items[k.toLowerCase()]));
   });
-  document.getElementById('timePhysical').innerText = data.time.phys + '분 자동배분';
-  document.getElementById('timeEmotion').innerText = data.time.emo + '분 자동배분';
-  document.getElementById('timeHouse').innerText = data.time.house + '분 자동배분';
-  document.getElementById('officialNote').innerText = data.officialNote;
-  const dBox = document.getElementById('detailSheetBox');
-  if (data.needsDetail) { dBox.style.display = 'block'; document.getElementById('detailSheetText').innerText = data.detailText; }
-  else { dBox.style.display = 'none'; }
-  document.getElementById('guardianMsg').innerText = data.guardianMsg;
-  const badge = document.getElementById('convertBadge');
-  badge.innerText = '변환 완료 ✨';
-  micStatus.innerText = '✅ 공단 평가 기준 서식으로 자동 변환되었습니다!';
-  setTimeout(() => { badge.innerText = '자동 매핑 완료'; }, 1200);
-}
-
-function runConversion() {
-  const raw = String(speechInput.value || '').trim();
-  if (!raw || raw === 'undefined') { micStatus.innerText = '⚠️ 변환할 내용을 말씀하시거나 입력해 주세요.'; return; }
-  if (tryCount >= 15) { micStatus.innerText = '⚠️ 체험 횟수가 완료되었습니다. 아래 4단계 설문 의견을 남겨주세요!'; return; }
-  document.getElementById('convertBadge').innerText = '변환 중...';
-  fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text: raw }) })
-  .then(r => r.json())
-  .then(d => { if (d && d.items) renderSheet(d); else renderSheet(fallbackEngine(raw)); })
-  .catch(() => { renderSheet(fallbackEngine(raw)); });
-}
-
-function submitSurveyAuto() {
-  const getR = n => { const rEl = document.querySelector(`input[name="${n}"]:checked`); return rEl ? rEl.value : '미선택'; };
-  const getC = n => { const cEls = document.querySelectorAll(`input[name="${n}"]:checked`); return cEls.length ? Array.from(cEls).map(e => e.value).join(', ') : '미선택'; };
-  const phone = document.getElementById('phoneInput').value.trim(), agree = document.getElementById('privacyAgree').checked;
-  if (phone && !agree) { alert('휴대폰 번호를 남기실 경우 [쿠폰 발송 후 즉시 파기에 동의합니다] 칸에 체크해 주세요.'); return; }
-  const btn = document.getElementById('submitBtn');
-  btn.disabled = true; btn.innerText = '⏳ 응답을 전송하고 있습니다...';
-  const payload = {
-    _subject: '[말로 하는 돌봄노트] 신규 설문 응답 도착',
-    _captcha: 'false',
-    template: 'table',
-    '1_연령대': getR('q1_age'),
-    '2_총경력': getR('q2_exp'),
-    '3_주당노동시간': getR('q3_hours'),
-    '4_작성시점': getR('q4_when') + (document.getElementById('q4_etc').value ? ' (' + document.getElementById('q4_etc').value + ')' : ''),
-    '5_하루평균작성시간': getR('q5_duration'),
-    '6_가장힘든일': getC('q6_pain') + (document.getElementById('q6_etc').value ? ' (' + document.getElementById('q6_etc').value + ')' : ''),
-    '7_도움되는기능': getC('q7_help') + (document.getElementById('q7_etc').value ? ' (' + document.getElementById('q7_etc').value + ')' : ''),
-    '8_시간단축체감': getR('q8_reduce'),
-    '9_실제사용의향': getR('q9_intent'),
-    '10_자유의견': document.getElementById('q10_free').value.trim() || '없음',
-    '11_쿠폰연락처': phone ? phone + ' (파기동의 완료)' : '미입력'
-  };
-  document.getElementById('summaryOutput').value = Object.entries(payload).filter(([k]) => !k.startsWith('')).map(([k, v]) => `${k}: ${v}`).join('\n');
-  fetch(MAIL_URL, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(payload) })
-  .then(r => r.json())
-  .then(() => { btn.style.display = 'none'; const d = document.getElementById('doneBox'); d.style.display = 'block'; d.scrollIntoView({ behavior: 'smooth' }); })
-  .catch(() => { btn.disabled = false; btn.innerText = '✅ 설문 응답 완료하기'; const f = document.getElementById('fallbackBox'); f.style.display = 'block'; f.scrollIntoView({ behavior: 'smooth' }); });
-}
-
-function copySummary() {
-  const out = document.getElementById('summaryOutput'); out.select();
-  navigator.clipboard.writeText(out.value).then(() => { alert('✅ 응답 내용이 복사되었습니다!'); });
 }
 </script>
 </body>
 </html>
-
