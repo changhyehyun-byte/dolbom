@@ -405,6 +405,61 @@ function renderSheet(data) {
     const tagEl = document.getElementById('chk' + k);
     if (tagEl) tagEl.classList.toggle('active', Boolean(data.items[k.toLowerCase()]));
   });
+document.getElementById('timePhysical').innerText = data.time.phys + '분 자동배분';
+  document.getElementById('timeEmotion').innerText = data.time.emo + '분 자동배분';
+  document.getElementById('timeHouse').innerText = data.time.house + '분 자동배분';
+  document.getElementById('officialNote').innerText = data.officialNote;
+  const dBox = document.getElementById('detailSheetBox');
+  if (data.needsDetail) { dBox.style.display = 'block'; document.getElementById('detailSheetText').innerText = data.detailText; }
+  else { dBox.style.display = 'none'; }
+  document.getElementById('guardianMsg').innerText = data.guardianMsg;
+  const badge = document.getElementById('convertBadge');
+  badge.innerText = '변환 완료 ✨';
+  micStatus.innerText = '✅ 공단 평가 기준 서식으로 자동 변환되었습니다!';
+  setTimeout(() => { badge.innerText = '자동 매핑 완료'; }, 1200);
+}
+
+function runConversion() {
+  const raw = String(speechInput.value || '').trim();
+  if (!raw || raw === 'undefined') { micStatus.innerText = '⚠️ 변환할 내용을 말씀하시거나 입력해 주세요.'; return; }
+  if (tryCount >= 100) { micStatus.innerText = '⚠️ 체험 횟수가 완료되었습니다. 아래 4단계 설문 의견을 남겨주세요!'; return; }
+  document.getElementById('convertBadge').innerText = '변환 중...';
+  renderSheet(fallbackEngine(raw));
+}
+
+function submitSurveyAuto() {
+  const getR = n => { const rEl = document.querySelector(`input[name="${n}"]:checked`); return rEl ? rEl.value : '미선택'; };
+  const getC = n => { const cEls = document.querySelectorAll(`input[name="${n}"]:checked`); return cEls.length ? Array.from(cEls).map(e => e.value).join(', ') : '미선택'; };
+  const phone = document.getElementById('phoneInput').value.trim(), agree = document.getElementById('privacyAgree').checked;
+  if (phone && !agree) { alert('휴대폰 번호를 남기실 경우 [쿠폰 발송 후 즉시 파기에 동의합니다] 칸에 체크해 주세요.'); return; }
+  const btn = document.getElementById('submitBtn');
+  btn.disabled = true; btn.innerText = '⏳ 응답을 전송하고 있습니다...';
+  const payload = {
+    _subject: '[말로 하는 돌봄노트] 신규 설문 응답 도착',
+    _captcha: 'false',
+    template: 'table',
+    '1_연령대': getR('q1_age'),
+    '2_총경력': getR('q2_exp'),
+    '3_주당노동시간': getR('q3_hours'),
+    '4_작성시점': getR('q4_when') + (document.getElementById('q4_etc').value ? ' (' + document.getElementById('q4_etc').value + ')' : ''),
+    '5_하루평균작성시간': getR('q5_duration'),
+    '6_가장힘든일': getC('q6_pain') + (document.getElementById('q6_etc').value ? ' (' + document.getElementById('q6_etc').value + ')' : ''),
+    '7_도움되는기능': getC('q7_help') + (document.getElementById('q7_etc').value ? ' (' + document.getElementById('q7_etc').value + ')' : ''),
+    '8_시간단축체감': getR('q8_reduce'),
+    '9_실제사용의향': getR('q9_intent'),
+    '10_자유의견': document.getElementById('q10_free').value.trim() || '없음',
+    '11_쿠폰연락처': phone ? phone + ' (파기동의 완료)' : '미입력'
+  };
+  document.getElementById('summaryOutput').value = Object.entries(payload).filter(([k]) => !k.startsWith('')).map(([k, v]) => `${k}: ${v}`).join('\n');
+  fetch(MAIL_URL, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(payload) })
+  .then(r => r.json())
+  .then(() => { btn.style.display = 'none'; const d = document.getElementById('doneBox'); d.style.display = 'block'; d.scrollIntoView({ behavior: 'smooth' }); })
+  .catch(() => { btn.disabled = false; btn.innerText = '✅ 설문 응답 완료하기'; const f = document.getElementById('fallbackBox'); f.style.display = 'block'; f.scrollIntoView({ behavior: 'smooth' }); });
+}
+
+function copySummary() {
+  const out = document.getElementById('summaryOutput'); out.select();
+  navigator.clipboard.writeText(out.value).then(() => { alert('✅ 응답 내용이 복사되었습니다!'); });
 }
 </script>
 </body>
