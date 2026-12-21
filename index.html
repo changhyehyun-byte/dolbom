@@ -3,51 +3,57 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>말로하는 돌봄노트 - 방문요양 4종 서식</title>
+  <title>말로하는 돌봄노트 - 방문요양 일일 상세 기록지</title>
   <style>
     * { box-sizing: border-box; font-family: 'Malgun Gothic', sans-serif; }
-    body { margin: 0; padding: 12px; background: #f0f4f3; color: #222; }
-    .container { max-width: 680px; margin: 0 auto; background: #fff; border-radius: 14px; padding: 18px; box-shadow: 0 4px 16px rgba(0,0,0,0.08); }
+    body { margin: 0; padding: 10px; background: #f0f4f3; color: #111; }
+    .container { max-width: 680px; margin: 0 auto; background: #fff; border-radius: 14px; padding: 16px; box-shadow: 0 4px 16px rgba(0,0,0,0.08); }
     .badge { display: inline-block; background: #e6f4ea; color: #137333; font-weight: bold; font-size: 12px; padding: 4px 10px; border-radius: 20px; }
-    h1 { font-size: 20px; margin: 6px 0; }
-    .sub { font-size: 13px; color: #555; margin: 0 0 12px; line-height: 1.45; }
-    .info-row { display: flex; gap: 6px; margin-bottom: 10px; flex-wrap: wrap; }
-    .info-row input, .info-row select { flex: 1; min-width: 95px; padding: 8px; font-size: 13.5px; border: 1.5px solid #ccc; border-radius: 8px; }
-    .btn-mic { width: 100%; padding: 14px; font-size: 17px; font-weight: bold; border: none; border-radius: 10px; cursor: pointer; background: #2b8a3e; color: #fff; }
+    h1 { font-size: 19px; margin: 6px 0; }
+    .info-row { display: flex; gap: 6px; margin-bottom: 8px; flex-wrap: wrap; }
+    .info-row input, .info-row select { flex: 1; min-width: 90px; padding: 7px; font-size: 13px; border: 1.5px solid #ccc; border-radius: 7px; }
+    .btn-mic { width: 100%; padding: 13px; font-size: 16.5px; font-weight: bold; border: none; border-radius: 10px; cursor: pointer; background: #2b8a3e; color: #fff; }
     .btn-mic.recording { background: #d93025; }
-    .status { text-align: center; font-size: 13px; color: #555; margin: 6px 0 10px; font-weight: bold; }
-    textarea { width: 100%; height: 80px; padding: 10px; font-size: 15px; border: 1.5px solid #ccc; border-radius: 8px; resize: none; }
-    .sub-btns { display: flex; gap: 6px; margin: 6px 0 10px; }
-    .btn-sub { flex: 1; padding: 8px; font-size: 12.5px; border: 1px solid #ccc; background: #fff; border-radius: 7px; cursor: pointer; font-weight: bold; }
-    .btn-convert { width: 100%; padding: 14px; font-size: 17px; font-weight: bold; border: none; border-radius: 10px; cursor: pointer; background: #1a73e8; color: #fff; }
-    .result-wrap { display: none; margin-top: 16px; }
+    .status { text-align: center; font-size: 12.5px; color: #555; margin: 5px 0 8px; font-weight: bold; }
+    textarea { width: 100%; height: 74px; padding: 9px; font-size: 14.5px; border: 1.5px solid #ccc; border-radius: 8px; resize: none; }
+    .sub-btns { display: flex; gap: 6px; margin: 6px 0 8px; }
+    .btn-sub { flex: 1; padding: 7px; font-size: 12px; border: 1px solid #ccc; background: #fff; border-radius: 6px; cursor: pointer; font-weight: bold; }
+    .btn-convert { width: 100%; padding: 13px; font-size: 16.5px; font-weight: bold; border: none; border-radius: 10px; cursor: pointer; background: #1a73e8; color: #fff; }
+    .result-wrap { display: none; margin-top: 14px; }
     .tabs { display: flex; gap: 4px; margin-bottom: 10px; flex-wrap: wrap; }
-    .tab-btn { flex: 1; min-width: 70px; padding: 8px 4px; font-size: 12px; font-weight: bold; border: 1.5px solid #1a73e8; background: #fff; color: #1a73e8; border-radius: 8px; cursor: pointer; }
+    .tab-btn { flex: 1; min-width: 68px; padding: 7px 3px; font-size: 11.5px; font-weight: bold; border: 1.5px solid #1a73e8; background: #fff; color: #1a73e8; border-radius: 7px; cursor: pointer; }
     .tab-btn.active { background: #1a73e8; color: #fff; }
-    .doc-card { border: 2px solid #1a73e8; border-radius: 10px; padding: 12px; background: #f8fbff; margin-bottom: 12px; }
-    .doc-card.green { border-color: #2b8a3e; background: #f7fcf8; }
+    .paper-sheet { border: 2px solid #222; background: #fff; padding: 12px; margin-bottom: 14px; }
+    .paper-title { text-align: center; font-size: 18px; font-weight: bold; letter-spacing: 1px; margin: 2px 0; }
+    .paper-sub { text-align: right; font-size: 11px; color: #444; margin-bottom: 6px; }
+    .form-tbl { width: 100%; border-collapse: collapse; font-size: 12px; color: #111; }
+    .form-tbl th, .form-tbl td { border: 1px solid #333; padding: 5px 6px; line-height: 1.45; }
+    .form-tbl th { background: #e9ecef; text-align: center; font-weight: bold; }
+    .sec-bar { background: #dee2e6; font-weight: bold; text-align: left !important; padding: 5px 8px !important; font-size: 12.5px; }
+    .chk-on { font-weight: bold; color: #0b5ed7; }
+    .note-area { min-height: 68px; vertical-align: top; padding: 8px !important; font-size: 12.5px; line-height: 1.55; }
+    .sign-cell { height: 44px; text-align: center; font-weight: bold; }
+    .doc-card { border: 2px solid #2b8a3e; border-radius: 10px; padding: 12px; background: #f7fcf8; margin-bottom: 12px; }
     .doc-card.orange { border-color: #e67700; background: #fffbf5; }
     .doc-card.purple { border-color: #6741d9; background: #faf8ff; }
-    .doc-title { font-size: 14.5px; font-weight: bold; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
-    table { width: 100%; border-collapse: collapse; background: #fff; font-size: 12.5px; }
-    th, td { border: 1px solid #cbd5e1; padding: 6px 7px; text-align: left; line-height: 1.45; }
-    th { background: #eef4fc; font-weight: bold; }
-    .weekly-table th, .weekly-table td { text-align: center; font-size: 11.5px; padding: 5px 2px; }
+    .doc-title { font-size: 14px; font-weight: bold; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+    .weekly-table { width: 100%; border-collapse: collapse; background: #fff; font-size: 11.5px; }
+    .weekly-table th, .weekly-table td { border: 1px solid #cbd5e1; padding: 5px 2px; text-align: center; }
     .weekly-table td.left { text-align: left; padding-left: 6px; }
     .hl { background: #fff3bf; font-weight: bold; }
-    .btn-copy { padding: 4px 8px; font-size: 11.5px; border: 1px solid #999; background: #fff; border-radius: 5px; cursor: pointer; font-weight: bold; }
-    .g-box { background: #fff; border: 1px solid #cbd5e1; border-radius: 7px; padding: 9px; font-size: 13px; line-height: 1.5; margin-bottom: 8px; }
-    .footer { margin-top: 14px; text-align: center; font-size: 11.5px; color: #777; }
+    .btn-copy { padding: 4px 8px; font-size: 11px; border: 1px solid #999; background: #fff; border-radius: 5px; cursor: pointer; font-weight: bold; }
+    .g-box { background: #fff; border: 1px solid #cbd5e1; border-radius: 7px; padding: 9px; font-size: 12.5px; line-height: 1.5; margin-bottom: 8px; }
+    .footer { margin-top: 12px; text-align: center; font-size: 11px; color: #777; }
   </style>
 </head>
 <body>
   <div class="container">
-    <span class="badge">AI 방문요양 4종 서식 자동생성</span>
-    <h1>말만 하면 돌봄 기록지 4종이 완성돼요</h1>
-    <p class="sub"><strong>① 1일 상세 보고지 · ② 일주일 제공기록지 · ③ 상태변화기록지 · ④ 보호자 문자</strong>가 한 번에 작성됩니다.</p>
+    <span class="badge">AI 방문요양 일일 상세 기록지 자동작성</span>
+    <h1>말만 하면 방문요양 일일 상세 기록지가 채워져요</h1>
     <div class="info-row">
-      <input type="text" id="elderName" placeholder="어르신 성함" />
-      <input type="text" id="workerName" placeholder="요양보호사 성함" />
+      <input type="text" id="elderName" placeholder="수급자 성명" />
+      <input type="text" id="gradeInput" placeholder="등급 (예: 3등급)" />
+      <input type="text" id="workerName" placeholder="장기요양요원 성명" />
       <select id="daySelect">
         <option value="월">월요일</option><option value="화">화요일</option><option value="수">수요일</option>
         <option value="목">목요일</option><option value="금">금요일</option><option value="토">토요일</option><option value="일">일요일</option>
@@ -60,44 +66,105 @@
       <button class="btn-sub" onclick="fillExample()">예시 문장 넣기</button>
       <button class="btn-sub" onclick="clearAll()">내용 지우기</button>
     </div>
-    <button class="btn-convert" onclick="convertRecord()">✨ 방문요양 서식 4종 한 번에 생성하기</button>
+    <button class="btn-convert" onclick="convertRecord()">✨ 일일 상세 기록지 및 4종 서식 생성하기</button>
 
     <div id="resultWrap" class="result-wrap">
       <div class="tabs">
-        <button class="tab-btn active" onclick="showTab('all', this)">전체 4종 보기</button>
-        <button class="tab-btn" onclick="showTab('doc1', this)">① 1일 상세</button>
-        <button class="tab-btn" onclick="showTab('doc2', this)">② 일주일 표</button>
-        <button class="tab-btn" onclick="showTab('doc3', this)">③ 상태변화</button>
+        <button class="tab-btn active" onclick="showTab('doc1', this)">① 일일 상세 기록지</button>
+        <button class="tab-btn" onclick="showTab('doc2', this)">② 일주일 제공기록지</button>
+        <button class="tab-btn" onclick="showTab('doc3', this)">③ 상태변화기록지</button>
         <button class="tab-btn" onclick="showTab('doc4', this)">④ 보호자·대장</button>
+        <button class="tab-btn" onclick="showTab('all', this)">전체 펼치기</button>
       </div>
-      <div id="doc1" class="doc-card">
-        <div class="doc-title" style="color:#1a73e8;"><span>① 1일 돌봄 상세 보고지 (업무일지)</span><button class="btn-copy" onclick="copyText('resFormal')">복사</button></div>
-        <table>
-          <tr><th style="width:28%;">방문 일시</th><td id="resDate"></td></tr>
-          <tr><th>급여 분류</th><td id="resCategory"></td></tr>
-          <tr><th>세부 수행 내역</th><td id="resDetail"></td></tr>
-          <tr><th>공단 표준 문장</th><td id="resFormal"></td></tr>
+
+      <!-- ① 방문요양 일일 상세 기록지 (사진 양식 100% 동일 구현) -->
+      <div id="doc1" class="paper-sheet">
+        <div class="paper-title">방문요양 일일 상세 기록지</div>
+        <div class="paper-sub">특이사항이 많은 날 보조용</div>
+        <table class="form-tbl">
+          <tr>
+            <th style="width:20%;">제공 일자</th><td style="width:30%;" id="fDate"></td>
+            <th style="width:20%;">급여종류</th><td style="width:30%;"><strong>방문요양</strong></td>
+          </tr>
+          <tr>
+            <th>수급자 성명</th><td id="fElder"></td>
+            <th>생년월일</th><td>19__ . __ . </td>
+          </tr>
+          <tr>
+            <th>장기요양인정번호</th><td>L__________</td>
+            <th>장기요양등급</th><td id="fGrade"></td>
+          </tr>
+          <tr>
+            <th>장기요양요원 성명</th><td id="fWorker"></td>
+            <th>방문 회차</th><td>1 회차</td>
+          </tr>
+          <tr>
+            <th>시작 시간</th><td>09 : 00</td>
+            <th>종료 시간</th><td>12 : 00</td>
+          </tr>
+          <tr>
+            <th>총 제공시간</th><td id="fTotalMin">180 분</td>
+            <th>인지활동 제공시간</th><td id="fCogMin">0 분</td>
+          </tr>
+          <tr><td colspan="4" class="sec-bar">■ 제공 서비스 (제공한 항목에 √ )</td></tr>
+          <tr>
+            <th>신체활동 지원</th>
+            <td colspan="3" id="fSvcPhysical"></td>
+          </tr>
+          <tr>
+            <th>인지활동 지원</th>
+            <td colspan="3" id="fSvcCog"></td>
+          </tr>
+          <tr>
+            <th>인지관리·정서</th>
+            <td colspan="3" id="fSvcEmo"></td>
+          </tr>
+          <tr>
+            <th>가사·일상생활</th>
+            <td colspan="3" id="fSvcHouse"></td>
+          </tr>
+          <tr><td colspan="4" class="sec-bar">■ 변화상태 (해당란에 √ , 배변은 횟수)</td></tr>
+          <tr>
+            <th>신체기능</th><td id="fChgPhy"></td>
+            <th>식사기능</th><td id="fChgMeal"></td>
+          </tr>
+          <tr>
+            <th>인지기능</th><td id="fChgCog"></td>
+            <th>배변 실수</th><td id="fChgBowel"></td>
+          </tr>
+          <tr><td colspan="4" class="sec-bar">■ 특이사항 / 조치내용 <button class="btn-copy" style="float:right;" onclick="copyText('fNote')">내용 복사</button></td></tr>
+          <tr><td colspan="4" class="note-area" id="fNote"></td></tr>
+          <tr>
+            <th>장기요양요원</th><td class="sign-cell" id="fSignWorker">(서명)</td>
+            <th>수급자(보호자)</th><td class="sign-cell" id="fSignElder">(서명)</td>
+          </tr>
         </table>
       </div>
-      <div id="doc2" class="doc-card green">
+
+      <!-- ② 일주일 제공기록지 -->
+      <div id="doc2" class="doc-card" style="display:none;">
         <div class="doc-title" style="color:#2b8a3e;"><span>② 장기요양급여 제공기록지 (일주일치 · 별지 제12호)</span></div>
         <table class="weekly-table">
           <thead><tr><th style="width:24%;">구분</th><th id="th-월">월</th><th id="th-화">화</th><th id="th-수">수</th><th id="th-목">목</th><th id="th-금">금</th><th id="th-토">토</th><th id="th-일">일</th></tr></thead>
           <tbody id="weeklyBody"></tbody>
         </table>
       </div>
-      <div id="doc3" class="doc-card orange">
-        <div class="doc-title" style="color:#d9480f;"><span>③ 수급자 상태변화기록지 (특이사항 상세)</span><button class="btn-copy" onclick="copyText('resStatus')">복사</button></div>
-        <table>
-          <tr><th style="width:28%;">관찰 영역</th><td id="resArea"></td></tr>
+
+      <!-- ③ 상태변화기록지 -->
+      <div id="doc3" class="doc-card orange" style="display:none;">
+        <div class="doc-title" style="color:#d9480f;"><span>③ 수급자 상태변화기록지 (상세 경과)</span><button class="btn-copy" onclick="copyText('resStatus')">복사</button></div>
+        <table class="form-tbl">
+          <tr><th style="width:26%;">관찰 영역</th><td id="resArea"></td></tr>
           <tr><th>상세 상태 및 조치</th><td id="resStatus"></td></tr>
-          <tr><th>서명 확인</th><td id="resSign"></td></tr>
+          <tr><th>작성자 확인</th><td id="resSign"></td></tr>
         </table>
       </div>
-      <div id="doc4" class="doc-card purple">
+
+      <!-- ④ 보호자 문자 및 제공대장 -->
+      <div id="doc4" class="doc-card purple" style="display:none;">
         <div class="doc-title" style="color:#5f3dc4;"><span>④ 보호자 안부 문자 & 제공대장</span><button class="btn-copy" onclick="copyText('resGuardian')">복사</button></div>
         <div class="g-box" id="resGuardian"></div>
-        <table><tr><th style="width:28%;">제공대장 기록</th><td id="resLedger"></td></tr></table>
+        <table class="form-tbl"><tr><th style="width:26%;">제공대장 기록</th><td id="resLedger"></td></tr></table>
       </div>
     </div>
     <div class="footer">※ 특허출원 중 (출원번호: 10-2026-0262432) / 무단복제 및 상업적 이용 금지</div>
@@ -133,84 +200,138 @@
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active');
       ['doc1', 'doc2', 'doc3', 'doc4'].forEach(id => { document.getElementById(id).style.display = (target === 'all' || target === id) ? 'block' : 'none'; });
     }
+    function chk(flag, label) { return flag ? '<span class="chk-on">☑ ' + label + '</span>' : '□ ' + label; }
+
     function convertRecord() {
       const raw = document.getElementById('spokenText').value.trim();
       if (!raw) { alert('내용을 입력해 주세요.'); return; }
-      const elder = document.getElementById('elderName').value.trim() || '수급자 어르신';
-      const worker = document.getElementById('workerName').value.trim() || '담당 요양보호사';
+      const elder = document.getElementById('elderName').value.trim() || '홍길동';
+      const grade = document.getElementById('gradeInput').value.trim() || '3 등급';
+      const worker = document.getElementById('workerName').value.trim() || '이순자';
       const selDay = document.getElementById('daySelect').value;
-      const today = new Date().toLocaleDateString('ko-KR');
+      const now = new Date();
+      const dateStr = now.getFullYear() + '년 ' + (now.getMonth() + 1) + '월 ' + now.getDate() + '일 (' + selDay + '요일)';
 
-      let cats = [], tags = [], minP = 0, minC = 0, minE = 0, minH = 0;
-      if (/식사|죽|밥|드셨|드시|양치|목욕|화장실|기저귀|보행|산책|안마|마사지/.test(raw)) { cats.push('신체활동지원'); minP = 90; }
-      if (/말벗|대화|기분|우울|정서|얘기|이야기/.test(raw)) { cats.push('정서지원'); minE = 30; }
-      if (/인지|퍼즐|기억|치매/.test(raw)) { cats.push('인지관리'); minC = 30; }
-      if (/청소|빨래|세탁|정리|설거지|환기|차렸|조리|만들어/.test(raw)) { cats.push('가사및일상생활지원'); minH = 40; }
-      if (/아프|통증|허리|다리|혈압|병원|약|찜질|실수|거르|못\s*차/.test(raw)) { cats.push('상태변화(특이사항)'); }
-      if (cats.length === 0) { cats.push('신체활동지원 · 일상생활지원'); minP = 120; }
+      // 항목 자동 판별
+      const hasHygiene = /옷|세면|양치|구강|몸단장/.test(raw);
+      const hasWash = /목욕|몸\s*씻|샤워/.test(raw);
+      const hasMealHelp = /식사|죽|밥|드셨|드시|먹었/.test(raw);
+      const hasMove = /체위|이동|보행|산책|안마|마사지|주물/.test(raw);
+      const hasToilet = /화장실|기저귀|배변|소변|실수/.test(raw);
 
-      let formal = [], status = [], mealChg = '유지', bowelChg = '변화없음';
+      const hasCogStim = /인지|퍼즐|그림|기억|치매/.test(raw);
+      const hasTogether = /함께|같이/.test(raw);
+      const hasEmo = /말벗|대화|얘기|이야기|기분|우울|격려/.test(raw);
+
+      const hasMealPrep = /차렸|조리|만들어|식사준비|반찬/.test(raw);
+      const hasClean = /청소|정리|정돈|설거지|환기/.test(raw);
+      const hasLaundry = /빨래|세탁/.test(raw);
+      const hasOut = /외출|병원|동행|심부름/.test(raw);
+
+      const cogMin = (hasCogStim || hasTogether) ? 60 : 0;
+      const emoMin = hasEmo ? 30 : 0;
+
+      // 상단 표 채우기
+      document.getElementById('fDate').innerText = dateStr;
+      document.getElementById('fElder').innerText = elder;
+      document.getElementById('fGrade').innerText = grade;
+      document.getElementById('fWorker').innerText = worker;
+      document.getElementById('fTotalMin').innerText = '180 분';
+      document.getElementById('fCogMin').innerText = cogMin + ' 분';
+
+      // ■ 제공 서비스 체크박스 렌더링 (사진 양식 그대로)
+      document.getElementById('fSvcPhysical').innerHTML =
+        chk(hasHygiene, '개인위생(옷갈아입기·세면·구강청결·몸단장)') + ' ' +
+        chk(hasWash, '몸 씻기') + ' ' +
+        chk(hasMealHelp, '식사 도움') + '<br>' +
+        chk(false, '체위변경') + ' ' +
+        chk(hasMove, '이동 도움') + ' ' +
+        chk(hasToilet, '화장실 이용하기');
+
+      document.getElementById('fSvcCog').innerHTML =
+        chk(hasCogStim, '인지자극활동(' + (hasCogStim ? '60' : ' ') + ' 분)') + ' ' +
+        chk(hasTogether, '일상생활 함께하기(' + (hasTogether ? '60' : ' ') + ' 분)');
+
+      document.getElementById('fSvcEmo').innerHTML =
+        chk(false, '인지행동변화 관리( 분)') + ' ' +
+        chk(hasEmo, '의사소통·말벗·격려(' + (hasEmo ? '30' : ' ') + ' 분)');
+
+      document.getElementById('fSvcHouse').innerHTML =
+        chk(hasMealPrep, '식사준비') + ' ' +
+        chk(hasClean, '청소·주변정돈') + ' ' +
+        chk(hasLaundry, '세탁') + ' ' +
+        chk(hasOut, '개인활동지원(외출 동행 등)');
+
+      // ■ 변화상태 판별 및 렌더링
+      const phyState = /안마|찜질|좋아|편안/.test(raw) ? '호전' : (/아프|통증|악화/.test(raw) ? '악화' : '유지');
+      const mealState = (/못\s차렸|거르/.test(raw) && /드셨|드시|한\s그릇/.test(raw)) ? '호전' : (/못\s드|거르/.test(raw) ? '악화' : '유지');
+      const cogState = '유지';
+      const stoolCnt = raw.match(/대변\s(\d+)/) ? raw.match(/대변\s*(\d+)/)[1] : (hasToilet ? '1' : '0');
+      const urineCnt = raw.match(/소변\s*(\d+)/) ? raw.match(/소변\s*(\d+)/)[1] : (hasToilet ? '1' : '0');
+
+      document.getElementById('fChgPhy').innerHTML = chk(phyState === '호전', '호전') + ' ' + chk(phyState === '유지', '유지') + ' ' + chk(phyState === '악화', '악화');
+      document.getElementById('fChgMeal').innerHTML = chk(mealState === '호전', '호전') + ' ' + chk(mealState === '유지', '유지') + ' ' + chk(mealState === '악화', '악화');
+      document.getElementById('fChgCog').innerHTML = chk(cogState === '호전', '호전') + ' ' + chk(cogState === '유지', '유지') + ' ' + chk(cogState === '악화', '악화');
+      document.getElementById('fChgBowel').innerText = '대변 ' + stoolCnt + ' 회 / 소변 ' + urineCnt + ' 회';
+
+      // ■ 특이사항 / 조치내용 자동 문장 생성
+      let formal = [], status = [];
       const amtM = raw.match(/(한\s그릇|반\s그릇|두\s*그릇|절반|조금|다)/);
       const timeM = raw.match(/(아침|점심|저녁)/);
       const tStr = timeM ? timeM[0] + ' ' : '';
 
-      if (/못\s*차렸|거르|식욕.*없/.test(raw) && /만들어|차려|드시|드셨|죽|밥/.test(raw)) {
+      if (/못\s*차렸|거르/.test(raw) && /만들어|차려|드시|드셨|죽|밥/.test(raw)) {
         const amt = amtM ? ' (' + amtM[0] + ' 분량)' : '';
-        formal.push(tStr + '식사를 거르신 상태여서 직접 조리하여 안전한 섭취를 보조함' + amt + '.');
-        status.push('방문 당시 ' + tStr + '식사를 못 드신 상태였으나 기호에 맞게 조리해 드린 결과 ' + (amtM ? amtM[0] + ' 정도를' : '안정적으로') + ' 섭취하심.');
-        tags.push('식사조리·섭취보조' + amt); mealChg = '호전';
-      } else if (/죽/.test(raw)) {
-        const amt = amtM ? ' ' + amtM[0] + ' 분량의' : '';
-        formal.push(tStr + '유동식(죽)' + amt + ' 식사 섭취를 보조함.');
-        status.push('소화 상태를 고려해 유동식(죽)' + amt + ' 섭취를 도왔으며 편안히 드심.');
-        tags.push('유동식 섭취보조' + amt);
-      } else if (/식사|밥|드셨|드시/.test(raw)) {
+        formal.push(tStr + '식사를 못 차리신 상태여서 직접 조리하여 안전한 섭취를 보조함' + amt + '.');
+        status.push('방문 시 ' + tStr + '식사를 거르신 상태였으나 기호에 맞게 식사를 조리해 드려 ' + (amtM ? amtM[0] + ' 정도를' : '안정적으로') + ' 섭취하심.');
+      } else if (hasMealHelp) {
         const amt = amtM ? ' (' + amtM[0] + ' 분량)' : '';
         formal.push(tStr + '식사 준비 및 안전한 섭취를 보조함' + amt + '.');
-        status.push(tStr + '식사를 준비해 섭취를 보조한 결과 ' + (amtM ? amtM[0] + ' 분량을' : '정상적으로') + ' 드심.');
-        tags.push('식사섭취보조' + amt);
+        status.push(tStr + '식사 섭취를 보조한 결과 ' + (amtM ? amtM[0] + ' 분량을' : '정상적으로') + ' 드심.');
       }
       if (/안마|마사지|주물/.test(raw)) {
-        formal.push('신체 이완 및 혈액순환 도모를 위해 전신(부위별) 안마 케어를 제공함.');
+        formal.push('신체 이완 및 혈액순환을 위해 전신(부위별) 안마 케어를 제공함.');
         status.push('근육 경직 완화를 위해 부드럽게 안마를 시행해 드렸으며 시행 후 몸이 한결 편안하다고 표현하심.');
-        tags.push('신체 이완 안마 케어');
       }
       if (/허리|다리|무릎|어깨|머리|배/.test(raw) && /아프|통증|뻐근/.test(raw)) {
         const part = raw.match(/(허리|다리|무릎|어깨|머리|배)/)[0];
         formal.push(part + ' 부위 통증을 호소하시어 ' + (/찜질/.test(raw) ? '온찜질 케어를 제공하고' : '안정을 취하도록 돕고') + ' 경과를 관찰함.');
-        status.push(part + ' 부위 불편감을 호소하셔서 통증 완화 조치를 시행하고 경과를 면밀히 관찰함.');
-        tags.push(part + ' 통증 케어');
+        status.push(part + ' 부위 불편감에 통증 완화 조치를 시행하고 경과를 면밀히 관찰함.');
       } else if (/찜질/.test(raw)) {
         formal.push('통증 완화를 위한 온찜질 케어를 제공함.');
         status.push('불편 부위에 온찜질을 적용하여 근육 이완을 도움.');
-        tags.push('온찜질 케어');
       }
-      if (/옛날|말벗|대화|얘기|이야기/.test(raw)) {
+      if (hasEmo) {
         formal.push('경청 및 말벗 활동을 통해 정서적 안정을 지원함.');
         status.push('일상 대화 및 회상 이야기를 경청하며 정서적 교감을 나눔.');
-        tags.push('말벗·정서지원');
       }
-      if (/화장실|실수|기저귀|배변/.test(raw)) {
+      if (hasToilet) {
         formal.push('배설 케어 및 위생 청결 관리를 지원함.');
-        status.push('배설 상태를 확인하고 청결 케어 및 환복을 신속히 지원함.');
-        tags.push('배설·청결관리'); bowelChg = '케어지원';
+        status.push('배설 상태를 확인하고 청결 케어 및 환복을 지원함.');
       }
-      if (/산책|보행/.test(raw)) { formal.push('낙상 예방에 유의하며 보행 및 신체활동을 보조함.'); status.push('보행 시 균형을 살피며 안전하게 걷기 운동을 보조함.'); tags.push('보행보조'); }
-      if (/청소|빨래|정리|설거지|환기/.test(raw)) { formal.push('쾌적한 주거 환경 유지를 위해 실내 정리정돈을 지원함.'); status.push('생활 공간 환기 및 주변 정돈을 실시함.'); tags.push('주거환경 정리'); }
-      if (formal.length === 0) { formal.push('방문 돌봄 서비스를 제공하며 어르신의 전반적인 안전 상태를 관찰함.'); status.push('방문 시간 동안 어르신의 신체·정서 상태를 확인하고 안전을 지원함.'); tags.push('일상안전관찰'); }
+      if (hasClean || hasLaundry) {
+        formal.push('쾌적한 주거 환경 유지를 위해 실내 정리정돈 및 위생 관리를 지원함.');
+        status.push('생활 공간 환기 및 주변 정돈을 실시함.');
+      }
+      if (formal.length === 0) {
+        formal.push('방문 돌봄 서비스를 제공하며 어르신의 전반적인 컨디션 및 안전 상태를 세심히 관찰함. (내용: ' + raw + ')');
+        status.push('방문 시간 동안 어르신의 신체·정서 상태를 확인하고 일상생활 안전을 지원함.');
+      }
 
-      const fText = formal.join(' '), sText = status.join(' '), total = minP + minE + minC + minH;
-      document.getElementById('resDate').innerText = today + ' (' + selDay + '요일) / 수급자: ' + elder;
-      document.getElementById('resCategory').innerText = cats.join(' · ');
-      document.getElementById('resDetail').innerText = tags.join(', ');
-      document.getElementById('resFormal').innerText = fText;
+      const fText = formal.join(' '), sText = status.join(' ');
+      document.getElementById('fNote').innerText = fText;
+      document.getElementById('fSignWorker').innerText = worker + ' (서명)';
+      document.getElementById('fSignElder').innerText = elder + ' (서명)';
 
+      // ② 일주일 표 채우기
       const wDays = ['월', '화', '수', '목', '금', '토', '일'];
       wDays.forEach(d => { const th = document.getElementById('th-' + d); if (d === selDay) th.classList.add('hl'); else th.classList.remove('hl'); });
       const rows = [
-        { l: '신체활동(분)', v: minP ? minP + '분' : '-' }, { l: '인지관리(분)', v: minC ? minC + '분' : '-' },
-        { l: '정서지원(분)', v: minE ? minE + '분' : '-' }, { l: '가사·일상(분)', v: minH ? minH + '분' : '-' },
-        { l: '총 제공시간', v: total + '분' }, { l: '식사 변화', v: mealChg }, { l: '배변 변화', v: bowelChg }, { l: '보호사 서명', v: worker }
+        { l: '신체활동(분)', v: (hasHygiene || hasWash || hasMealHelp || hasMove || hasToilet) ? '90분' : '-' },
+        { l: '인지관리(분)', v: cogMin ? cogMin + '분' : '-' },
+        { l: '정서지원(분)', v: emoMin ? emoMin + '분' : '-' },
+        { l: '가사·일상(분)', v: (hasMealPrep || hasClean || hasLaundry || hasOut) ? '60분' : '-' },
+        { l: '총 제공시간', v: '180분' }, { l: '식사 변화', v: mealState }, { l: '배변 실수', v: '대' + stoolCnt + '/소' + urineCnt }, { l: '보호사 서명', v: worker }
       ];
       let html = '';
       rows.forEach(r => {
@@ -221,13 +342,9 @@
       html += '<tr><td class="left"><strong>주간 특이사항</strong></td><td colspan="7" class="left">[' + selDay + '요일] ' + fText + '</td></tr>';
       document.getElementById('weeklyBody').innerHTML = html;
 
-      document.getElementById('resArea').innerText = '식사 · 신체기능 · 정서 · 위생 영역 (' + today + ')';
+      // ③ 상태변화기록지 & ④ 보호자 문자
+      document.getElementById('resArea').innerText = '식사 · 신체기능 · 정서 · 위생 영역 (' + dateStr + ')';
       document.getElementById('resStatus').innerText = sText;
-      document.getElementById('resSign').innerText = '작성자: ' + worker + ' (인) / 수급자(보호자): ' + elder + ' (인)';
-      document.getElementById('resGuardian').innerText = '안녕하세요, ' + elder + ' 어르신 보호자님. (' + worker + ' 요양보호사) 오늘(' + today + ') 돌봄 케어 내용을 안내해 드립니다. [' + fText + '] 특이사항 시 즉시 연락드리겠습니다.';
-      document.getElementById('resLedger').innerText = '제공일: ' + today + ' | 수급자: ' + elder + ' | 방법: 문자·전자기록지 전송 | 확인: ' + worker;
-      document.getElementById('resultWrap').style.display = 'block';
-    }
-  </script>
+      </script>
 </body>
 </html>
