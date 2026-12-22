@@ -7,35 +7,35 @@
 <style>
 *{box-sizing:border-box;font-family:'Malgun Gothic',sans-serif}
 body{margin:0;padding:12px;background:#e9ecef;color:#111}
-.wrap{max-width:760px;margin:0 auto;background:#fff;border-radius:16px;padding:18px;box-shadow:0 4px 16px rgba(0,0,0,.1)}
-.top{display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #1b64da;padding-bottom:10px;margin-bottom:14px}
-.top h1{font-size:22px;color:#1b64da;margin:0}
-.badge{font-size:12px;background:#e8f3ff;color:#1b64da;padding:4px 10px;border-radius:12px;font-weight:bold}
-.chips{display:flex;gap:8px;margin-bottom:12px}
-.chip{flex:1;padding:12px;font-size:16px;font-weight:bold;border:2px solid #adb5bd;background:#f8f9fa;border-radius:12px;cursor:pointer}
+.wrap{max-width:740px;margin:0 auto;background:#fff;border-radius:14px;padding:16px;box-shadow:0 4px 16px rgba(0,0,0,.1)}
+.top{display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #1b64da;padding-bottom:10px;margin-bottom:12px}
+.top h1{font-size:21px;color:#1b64da;margin:0}
+.badge{font-size:12px;background:#e8f3ff;color:#1b64da;padding:4px 9px;border-radius:12px;font-weight:bold}
+.chips{display:flex;gap:8px;margin-bottom:10px}
+.chip{flex:1;padding:11px;font-size:15.5px;font-weight:bold;border:2px solid #adb5bd;background:#f8f9fa;border-radius:10px;cursor:pointer}
 .chip.on{background:#1b64da;color:#fff;border-color:#1b64da}
-.btn-mic{width:100%;padding:18px;font-size:21px;font-weight:bold;border:none;border-radius:14px;background:#2b8a3e;color:#fff;cursor:pointer}
+.btn-mic{width:100%;padding:17px;font-size:20px;font-weight:bold;border:none;border-radius:12px;background:#2b8a3e;color:#fff;cursor:pointer}
 .btn-mic.rec{background:#d93025}
-.msg{text-align:center;font-size:15px;font-weight:bold;color:#333;margin:8px 0}
-textarea{width:100%;height:90px;padding:12px;font-size:17px;border:2px solid #495057;border-radius:10px;resize:none;line-height:1.5}
-.btns{display:flex;gap:8px;margin:10px 0 18px}
-.btn-s{flex:1;padding:12px;font-size:15px;font-weight:bold;border:1.5px solid #495057;background:#fff;border-radius:10px;cursor:pointer}
-.btn-go{flex:2;padding:14px;font-size:18px;font-weight:bold;border:none;border-radius:10px;background:#1b64da;color:#fff;cursor:pointer}
-.sec-title{font-size:18px;font-weight:bold;color:#111;background:#f1f3f5;padding:10px 14px;border-left:5px solid #1b64da;margin:20px 0 10px}
-.paper{border:2.5px solid #000;padding:14px;background:#fff;margin-bottom:18px;overflow-x:auto}
-.paper-head{text-align:center;font-size:20px;font-weight:bold;text-decoration:underline;margin:6px 0 12px}
-table{width:100%;border-collapse:collapse;font-size:15px}
-.t-week{min-width:620px}
-th,td{border:1.5px solid #222;padding:9px 6px;text-align:center;line-height:1.4}
-th{background:#f1f3f5;font-weight:bold}
-.tl{text-align:left!important;padding-left:10px!important}
-.tod{background:#fff9db;font-weight:bold;color:#c92a2a;border:2.5px solid #f59f00!important}
-.chk{color:#d93025;font-weight:900;font-size:16px}
-.mail-box{background:#f1f8f5;border:2px solid #0ca678;border-radius:12px;padding:14px;margin-top:14px}
+.msg{text-align:center;font-size:14.5px;font-weight:bold;color:#333;margin:8px 0}
+textarea{width:100%;height:88px;padding:11px;font-size:16.5px;border:2px solid #495057;border-radius:10px;resize:none;line-height:1.45}
+.btns{display:flex;gap:8px;margin:9px 0 16px}
+.btn-s{flex:1;padding:11px;font-size:14.5px;font-weight:bold;border:1.5px solid #495057;background:#fff;border-radius:9px;cursor:pointer}
+.btn-go{flex:2;padding:13px;font-size:17px;font-weight:bold;border:none;border-radius:9px;background:#1b64da;color:#fff;cursor:pointer}
+.paper{border:2.5px solid #000;padding:14px;background:#fff;margin-top:8px}
+.p-title{text-align:center;font-size:22px;font-weight:900;letter-spacing:2px;margin:2px 0 12px}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{border:1.5px solid #111;padding:8px 7px;line-height:1.45}
+th{background:#e9ecef;font-weight:bold;text-align:center}
+.tl{text-align:left!important;padding-left:9px!important}
+.tc{text-align:center}
+.sec-bar{background:#495057;color:#fff;font-weight:bold;font-size:15px;padding:6px 10px;border:1.5px solid #111;border-top:none}
+.chk{color:#d93025;font-weight:900;background:#fff9db;padding:1px 4px;border-radius:3px}
+.fill{color:#c92a2a;font-weight:bold;background:#fff9db;padding:1px 5px}
+.mail-box{background:#f1f8f5;border:2px solid #0ca678;border-radius:12px;padding:14px;margin-top:16px}
 .mail-box input{width:100%;padding:12px;font-size:16px;border:1.5px solid #495057;border-radius:8px;margin:8px 0}
 .btn-mail{width:100%;padding:16px;font-size:18px;font-weight:bold;border:none;border-radius:10px;background:#0ca678;color:#fff;cursor:pointer}
-.btn-print{width:100%;margin-top:8px;padding:14px;font-size:16px;font-weight:bold;border:2px solid #222;border-radius:10px;background:#fff;cursor:pointer}
-@media print{.no{display:none!important}.paper{page-break-after:always}.t-week{min-width:100%;font-size:12px}}
+.btn-print{width:100%;margin-top:8px;padding:13px;font-size:15.5px;font-weight:bold;border:2px solid #222;border-radius:10px;background:#fff;cursor:pointer}
+@media print{.no{display:none!important}.paper{border:2px solid #000}}
 </style>
 </head>
 <body>
@@ -47,132 +47,57 @@ th{background:#f1f3f5;font-weight:bold}
       <button type="button" class="chip" id="c1" onclick="sel(1)">👴 박영수 어르신 (사랑센터)</button>
     </div>
     <button type="button" id="mb" class="btn-mic" onclick="mic()">🎙️ 눌러서 말하기 시작</button>
-    <div id="mg" class="msg">버튼을 누르고 말씀하시면 아래 공단 서식 2종에 자동 체크됩니다.</div>
+    <div id="mg" class="msg">말씀하시면 아래 「방문요양 일일 상세 기록지」 칸에 자동 체크됩니다.</div>
     <textarea id="tx" placeholder="여기에 말씀하신 내용이 글자로 나타납니다."></textarea>
     <div class="btns">
       <button type="button" class="btn-s" onclick="ex()">💡 예시 넣기</button>
       <button type="button" class="btn-s" onclick="clr()">🗑️ 지우기</button>
-      <button type="button" class="btn-go" onclick="conv()">✨ 서식 2종 자동 채우기</button>
+      <button type="button" class="btn-go" onclick="conv()">✨ 기록지 자동 체크·작성</button>
     </div>
   </div>
-
-  <div class="sec-title">📋 서식 1. 장기요양급여 제공기록지 (주간 누적 법정서식)</div>
   <div class="paper">
-    <div style="font-size:12px;color:#444">■ 노인장기요양보험법 시행규칙 [별지 제12호서식]</div>
-    <div class="paper-head">장기요양급여 제공기록지(방문요양)</div>
-    <table class="t-week">
-      <tr><th colspan="2" width="38%">구분 / 서비스 항목</th><th width="18%" class="tod">1일차(오늘)</th><th width="11%">2일차</th><th width="11%">3일차</th><th width="11%">4일차</th><th width="11%">5일차</th></tr>
-      <tr><th rowspan="2">일정<br>관리</th><th>방문 월 / 일</th><td id="dt" class="tod">미입력</td><td>/</td><td>/</td><td>/</td><td>/</td></tr>
-      <tr><th>제공시간(분)</th><td id="tm" class="tod">0분</td><td>분</td><td>분</td><td>분</td><td>분</td></tr>
-      <tr><th rowspan="4">서비스<br>제공<br>(분)</th><td class="tl"><strong>신체활동지원</strong> (세면·식사·이동)</td><td id="bd" class="tod">0 분</td><td>분</td><td>분</td><td>분</td><td>분</td></tr>
-      <tr><td class="tl"><strong>인지활동지원</strong> (인지자극·함께하기)</td><td id="cg" class="tod">0 분</td><td>분</td><td>분</td><td>분</td><td>분</td></tr>
-      <tr><td class="tl"><strong>정서지원</strong> (말벗·격려·의사소통)</td><td id="em" class="tod">0 분</td><td>분</td><td>분</td><td>분</td><td>분</td></tr>
-      <tr><td class="tl"><strong>가사·일상생활</strong> (식사준비·청소·외출)</td><td id="hs" class="tod">0 분</td><td>분</td><td>분</td><td>분</td><td>분</td></tr>
-      <tr><th rowspan="4">변화<br>상태</th><td class="tl">신체기능 (①호전 ②유지 ③악화)</td><td id="sb" class="tod">① ② ③</td><td>① ② ③</td><td>① ② ③</td><td>① ② ③</td><td>① ② ③</td></tr>
-      <tr><td class="tl">식사기능 (①호전 ②유지 ③악화)</td><td id="sm" class="tod">① ② ③</td><td>① ② ③</td><td>① ② ③</td><td>① ② ③</td><td>① ② ③</td></tr>
-      <tr><td class="tl">대변 실수 횟수 (회)</td><td id="fc" class="tod">0 회</td><td>회</td><td>회</td><td>회</td><td>회</td></tr>
-      <tr><td class="tl">소변 실수 횟수 (회)</td><td id="ur" class="tod">0 회</td><td>회</td><td>회</td><td>회</td><td>회</td></tr>
-      <tr><th>특이사항</th><td colspan="6" id="nt" class="tl tod" style="font-weight:normal;color:#111">말씀하시면 여기에 공단 표준 문체로 자동 기재됩니다.</td></tr>
-    </table>
-  </div>
-
-  <div class="sec-title">📝 서식 2. 방문요양 1일 상세 서비스 기록지 (매일 보고용)</div>
-  <div class="paper">
-    <div style="font-size:12px;color:#444">■ 장기요양기관 현장 실무 및 공단 현지조사 대비용</div>
-    <div class="paper-head">방문요양 1일 상세 기록지</div>
+    <div class="p-title">방문요양 일일 상세 기록지</div>
     <table>
-      <tr><th width="30%">수급자 / 소속센터</th><td id="sn2" class="tl">김순자 어르신 / 행복방문요양센터</td></tr>
-      <tr><th>서비스 제공일시</th><td id="dt2" class="tl">-</td></tr>
-      <tr><th>자동 분류 급여영역</th><td id="ct2" class="tl" style="font-weight:bold;color:#1b64da">-</td></tr>
-      <tr><th>상세 케어 내용<br>(공단 평가 표준문체)</th><td id="fm2" class="tl" style="background:#fff9db;font-weight:bold;font-size:16px">말씀하시면 상세 일지가 자동 작성됩니다.</td></tr>
-      <tr><th>보호자 안부 문자</th><td id="gd2" class="tl" style="background:#f8f9fa">-</td></tr>
+      <tr><th width="20%">제공 일자</th><td width="30%" id="f_date" class="tc">년 월 일( 요일)</td><th width="20%">급여종류</th><td width="30%" class="tc"><strong>방문요양</strong></td></tr>
+      <tr><th>수급자 성명</th><td id="f_name" class="tc">김순자</td><th>생년월일</th><td id="f_birth" class="tc">1942. 05. 10</td></tr>
+      <tr><th>장기요양인정번호</th><td id="f_reg" class="tc">L2024-1126012</td><th>장기요양등급</th><td id="f_grade" class="tc">3 등급</td></tr>
+      <tr><th>장기요양요원 성명</th><td class="tc">홍길동</td><th>방문 회차</th><td class="tc">1 회차</td></tr>
+      <tr><th>시작 시간</th><td id="f_start" class="tc">:</td><th>종료 시간</th><td id="f_end" class="tc">:</td></tr>
+      <tr><th>총 제공시간</th><td id="f_tot" class="tc">분</td><th>인지활동 제공시간</th><td id="f_cogTot" class="tc">분</td></tr>
     </table>
+    <div class="sec-bar">■ 제공 서비스 (제공한 항목에 √)</div>
+    <table>
+      <tr><th width="20%">신체활동 지원</th><td class="tl" style="line-height:1.8"><span id="ck_hyg">□</span> 개인위생(옷갈아입기·세면·구강청결·몸단장) <span id="ck_wash">□</span> 몸 씻기 <span id="ck_meal">□</span> 식사 도움<br><span id="ck_pos">□</span> 체위변경 <span id="ck_mov">□</span> 이동 도움 <span id="ck_toi">□</span> 화장실 이용하기</td></tr>
+      <tr><th>인지활동 지원</th><td class="tl"><span id="ck_cog1">□</span> 인지자극활동( <span id="m_cog1"> </span> 분) <span id="ck_cog2">□</span> 일상생활 함께하기( <span id="m_cog2"> </span> 분)</td></tr>
+      <tr><th>인지관리·정서</th><td class="tl"><span id="ck_emo1">□</span> 인지행동변화 관리( <span id="m_emo1"> </span> 분) <span id="ck_emo2">□</span> 의사소통·말벗·격려( <span id="m_emo2"> </span> 분)</td></tr>
+      <tr><th>가사·일상생활</th><td class="tl" style="line-height:1.8"><span id="ck_cook">□</span> 식사준비 <span id="ck_clean">□</span> 청소·주변정돈 <span id="ck_laundry">□</span> 세탁 <span id="ck_out">□</span> 개인활동지원(외출 동행 등)</td></tr>
+    </table>
+    <div class="sec-bar">■ 변화상태 (해당란에 √, 배변은 횟수)</div>
+    <table>
+      <tr><th width="16%">신체기능</th><td width="34%" class="tc"><span id="st_b1">□</span>호전 <span id="st_b2">□</span>유지 <span id="st_b3">□</span>악화</td><th width="16%">식사기능</th><td width="34%" class="tc"><span id="st_m1">□</span>호전 <span id="st_m2">□</span>유지 <span id="st_m3">□</span>악화</td></tr>
+      <tr><th>인지기능</th><td class="tc"><span id="st_c1">□</span>호전 <span id="st_c2">□</span>유지 <span id="st_c3">□</span>악화</td><th>배변 실수</th><td class="tc">대변 <span id="cnt_f"> </span> 회 / 소변 <span id="cnt_u"> </span> 회</td></tr>
+    </table>
+    <div class="sec-bar">■ 특이사항 / 조치내용</div>
+    <table><tr><td id="f_note" class="tl" style="height:105px;vertical-align:top;padding:10px;font-size:15.5px">말씀하시면 여기에 공단 평가 표준문체로 자동 기록됩니다.</td></tr></table>
+    <table style="border-top:none"><tr><th width="20%" style="height:48px">장기요양요원</th><td width="30%" class="tc" style="color:#555">홍길동 (서명)</td><th width="20%">수급자(보호자)</th><td width="30%" id="f_sign" class="tc" style="color:#555">김순자 (서명)</td></tr></table>
   </div>
-
   <div class="mail-box no">
-    <strong style="font-size:16px;color:#087f5b">📧 수신 센터장 이메일 (어르신 선택 시 자동 변경)</strong>
+    <strong style="font-size:15.5px;color:#087f5b">📧 수신 센터장 이메일 (어르신 선택 시 자동 지정)</strong>
     <input type="email" id="ei" value="happy_center@naver.com">
-    <button type="button" class="btn-mail" onclick="mail()">📨 센터장 메일로 서식 2종 즉시 전송</button>
+    <button type="button" class="btn-mail" onclick="mail()">📨 센터장 메일로 상세 기록지 즉시 전송</button>
     <button type="button" class="btn-print" onclick="window.print()">🖨️ 인쇄 / PDF 파일로 저장</button>
   </div>
 </div>
 <script>
 var cur=0,rec=null,on=false,sv='';
-function sel(i){
-  cur=i;
-  document.getElementById('c0').className=(i===0)?'chip on':'chip';
-  document.getElementById('c1').className=(i===1)?'chip on':'chip';
-  document.getElementById('ei').value=(i===0)?'happy_center@naver.com':'love_center@naver.com';
-  document.getElementById('sn2').innerText=(i===0)?'김순자 어르신 / 행복방문요양센터':'박영수 어르신 / 사랑방문요양센터';
-}
-var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-if(SR){
-  rec=new SR();rec.lang='ko-KR';rec.continuous=true;rec.interimResults=true;
-  rec.onstart=function(){on=true;var b=document.getElementById('mb');b.className='btn-mic rec';b.innerText='⏹️ 다 말했으면 눌러서 멈추기';document.getElementById('mg').innerText='🔴 듣고 있습니다... 천천히 말씀하세요.';};
-  rec.onresult=function(e){var t='';for(var i=e.resultIndex;i<e.results.length;i++){var r=e.results.item(i);if(r.isFinal)sv+=r.item(0).transcript+' ';else t+=r.item(0).transcript;}document.getElementById('tx').value=(sv+t).trim();};
-  rec.onerror=function(){on=false;ui();alert('마이크 권한을 허용하거나 크롬/엣지 브라우저에서 열어주세요.');};
-  rec.onend=function(){if(on){try{rec.start();}catch(x){}}else ui();};
-}
-function mic(){
-  if(!rec){alert('이 브라우저에서는 음성인식이 제한됩니다. [예시 넣기] 버튼을 눌러 테스트해 보세요.');return;}
-  if(!on){sv=document.getElementById('tx').value;if(sv)sv+=' ';try{rec.start();}catch(x){}}
-  else{on=false;rec.stop();ui();}
-}
-function ui(){var b=document.getElementById('mb');b.className='btn-mic';b.innerText='🎙️ 눌러서 말하기 시작';document.getElementById('mg').innerText='입력이 끝났습니다. 파란색 [서식 2종 자동 채우기] 버튼을 누르세요.';}
-function ex(){
-  sv='오늘 9시부터 12시까지 3시간 케어했어요. 어르신 세수랑 양치 도와드리고 죽 반 그릇 드시게 했어요. 허리 아프시다고 해서 찜질해 드리고, 30분 동안 옛날 얘기 들으면서 말벗 해드렸어요. 소변 실수 1번 있으셨어요.';
-  document.getElementById('tx').value=sv;
-  conv();
-}
-function clr(){
-  sv='';document.getElementById('tx').value='';
-  document.getElementById('dt').innerText='미입력';document.getElementById('tm').innerText='0분';
-  document.getElementById('bd').innerText='0 분';document.getElementById('cg').innerText='0 분';
-  document.getElementById('em').innerText='0 분';document.getElementById('hs').innerText='0 분';
-  document.getElementById('sb').innerText='① ② ③';document.getElementById('sm').innerText='① ② ③';
-  document.getElementById('fc').innerText='0 회';document.getElementById('ur').innerText='0 회';
-  document.getElementById('nt').innerText='말씀하시면 여기에 공단 표준 문체로 자동 기재됩니다.';
-  document.getElementById('fm2').innerText='말씀하시면 상세 일지가 자동 작성됩니다.';
-}
-function conv(){
-  var raw=document.getElementById('tx').value.trim();
-  if(!raw){alert('먼저 말씀하시거나 [예시 넣기] 버튼을 눌러주세요.');return;}
-  var d=new Date(),ds=(d.getMonth()+1)+'/'+d.getDate(),df=d.getFullYear()+'년 '+(d.getMonth()+1)+'월 '+d.getDate()+'일';
-  var tot=180,hm=raw.match(/(\d+)\s시간/);if(hm)tot=parseInt(hm.slice(1).join(''),10)60;
-  var ts='09:00~12:00',rm=raw.match(/(\d{1,2})\s시부터\s(\d{1,2})\s시/);
-  if(rm)ts=rm.slice(1,2)+'시~'+rm.slice(2,3)+'시';
-  var hB=/식사|죽|밥|세수|양치|목욕|화장실|기저귀|찜질|안마/.test(raw),hC=/인지|퍼즐|치매/.test(raw),hE=/말벗|대화|정서|얘기|이야기/.test(raw),hH=/청소|빨래|약국|외출|동행/.test(raw);
-  var mm=raw.match(/(\d+)\s분/),mv=mm?parseInt(mm.slice(1).join(''),10):30;
-  var em=hE?mv:0,cg=hC?30:0,hs=hH?30:0,bd=hB?Math.max(30,tot-(em+cg+hs)):((em+cg+hs)===0?tot:0);
-  var uc=0,fc=0,um=raw.match(/소변\s실수\s(\d+)/),fm=raw.match(/대변\s실수\s(\d+)/);
-  if(um)uc=parseInt(um.slice(1).join(''),10);if(fm)fc=parseInt(fm.slice(1).join(''),10);
-  var pain=/아프|통증|악화/.test(raw),badM=/입맛.*없|식욕.없|못\s드/.test(raw),ln='',ct='';
-  if(/세수|양치/.test(raw))ln+='개인위생(세면·구강관리) 케어를 시행함. ';
-  if(/죽|식사|밥/.test(raw))ln+='식사 섭취 확인 및 보조를 시행함. ';
-  if(/허리|다리|찜질|안마/.test(raw))ln+='통증 호소 부위 온찜질 및 이완 케어를 시행함. ';
-  if(uc>0||fc>0)ln+='배변 실수(소변 '+uc+'회/대변 '+fc+'회) 위생 케어를 시행함. ';
-  if(hE)ln+='말벗 및 정서적 지지('+em+'분)를 제공함. ';
-  if(hC)ln+='인지자극 활동('+cg+'분)을 시행함. ';
-  if(hH)ln+='일상생활 및 외출 동행 지원을 완료함. ';
-  if(hB)ct+='신체활동지원 · ';if(hC)ct+='인지활동지원 · ';if(hE)ct+='정서지원 · ';if(hH)ct+='가사·일상생활지원 · ';
-  ct=ct?ct.replace(/\s·\s$/,''):'신체활동지원';
-  var fTxt=ln?ln.trim():'일상생활 및 안전 케어 서비스를 정상 제공함.',nm=(cur===0)?'김순자 어르신':'박영수 어르신';
-  document.getElementById('dt').innerText=ds;document.getElementById('tm').innerText=tot+'분('+ts+')';
-  document.getElementById('bd').innerText=bd+' 분';document.getElementById('cg').innerText=cg+' 분';
-  document.getElementById('em').innerText=em+' 분';document.getElementById('hs').innerText=hs+' 분';
-  document.getElementById('sb').innerHTML=pain?'① ② <span class="chk">[√③]</span>':'① <span class="chk">[√②]</span> ③';
-  document.getElementById('sm').innerHTML=badM?'① ② <span class="chk">[√③]</span>':'① <span class="chk">[√②]</span> ③';
-  document.getElementById('fc').innerText=fc+' 회';document.getElementById('ur').innerText=uc+' 회';
-  document.getElementById('nt').innerText='['+ds+'] '+fTxt;
-  document.getElementById('dt2').innerText=df+' ('+ts+', 총 '+tot+'분)';
-  document.getElementById('ct2').innerText=ct;document.getElementById('fm2').innerText=fTxt;
-  document.getElementById('gd2').innerText='안녕하세요 보호자님, 오늘('+ds+') '+nm+' 케어 잘 마쳤습니다. '+fTxt;
-}
-function mail(){
-  var em=document.getElementById('ei').value.trim();if(!em){alert('수신할 센터장 이메일 주소를 입력하세요.');return;}
-  var nm=(cur===0)?'김순자 어르신':'박영수 어르신',ds=document.getElementById('dt').innerText,fm=document.getElementById('fm2').innerText;
-  location.href='mailto:'+em+'?subject='+encodeURIComponent('[말로하는 돌봄노트] '+ds+' '+nm+' 급여제공기록지 및 1일 상세일지')+'&body='+encodeURIComponent('대상자: '+nm+'\n\n[1. 장기요양급여 제공기록지]\n'+fm+'\n\n[2. 방문요양 1일 상세 기록지]\n'+fm);
-}
+function sel(i){cur=i;document.getElementById('c0').className=(i===0)?'chip on':'chip';document.getElementById('c1').className=(i===1)?'chip on':'chip';document.getElementById('ei').value=(i===0)?'happy_center@naver.com':'love_center@naver.com';document.getElementById('f_name').innerText=(i===0)?'김순자':'박영수';document.getElementById('f_birth').innerText=(i===0)?'1942. 05. 10':'1939. 11. 23';document.getElementById('f_reg').innerText=(i===0)?'L2024-1126012':'L2023-1126089';document.getElementById('f_grade').innerText=(i===0)?'3 등급':'4 등급';document.getElementById('f_sign').innerText=(i===0)?'김순자 (서명)':'박영수 (서명)';}
+function mic(){var SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){alert('현재 브라우저에서는 마이크 버튼이 제한됩니다. 아래 글자 칸을 터치하신 뒤 삼성 키보드 위의 마이크(🎙️) 버튼을 눌러 말씀해 주세요!');document.getElementById('tx').focus();return;}if(on&&rec){on=false;try{rec.stop();}catch(e){}ui();return;}rec=new SR();rec.lang='ko-KR';rec.continuous=false;rec.interimResults=true;rec.onstart=function(){on=true;var b=document.getElementById('mb');b.className='btn-mic rec';b.innerText='⏹️ 듣고 있어요... (눌러서 멈추기)';document.getElementById('mg').innerText='🔴 지금 말씀하세요! 말씀이 끝나면 글자가 들어갑니다.';};rec.onresult=function(e){var f='',t='';for(var i=0;i<e.results.length;i++){if(e.results[i].isFinal)f+=e.results[i][0].transcript+' ';else t+=e.results[i][0].transcript;}if(f)sv=(sv+' '+f).trim();document.getElementById('tx').value=(sv+' '+t).trim();};rec.onerror=function(e){on=false;ui();alert('음성인식 안내('+e.error+'): 주소창 왼쪽 아이콘에서 마이크 권한을 [허용]으로 바꾸시거나, 아래 글자 칸을 터치해 삼성 키보드 마이크(🎙️)를 사용해 주세요.');};rec.onend=function(){on=false;ui();if(document.getElementById('tx').value.trim())conv();};try{sv=document.getElementById('tx').value.trim();rec.start();}catch(err){alert('오류: '+err.message);}}
+function ui(){var b=document.getElementById('mb');b.className='btn-mic';b.innerText='🎙️ 눌러서 말하기 시작';document.getElementById('mg').innerText='말씀하시면 아래 「방문요양 일일 상세 기록지」 칸에 자동 체크됩니다.';}
+function chkOn(id,flag){var el=document.getElementById(id);if(!el)return;if(flag){el.innerText='☑';el.className='chk';}else{el.innerText='□';el.className='';}}
+function ex(){sv='오늘 9시부터 12시까지 3시간 케어했어요. 어르신 세수랑 양치 도와드리고 죽 반 그릇 드시게 했어요. 허리 아프시다고 해서 찜질해 드리고, 30분 동안 옛날 얘기 들으면서 말벗 해드렸어요. 약국도 같이 다녀왔고 소변 실수 1번 있으셨어요.';document.getElementById('tx').value=sv;conv();}
+function clr(){sv='';document.getElementById('tx').value='';var ids=['ck_hyg','ck_wash','ck_meal','ck_pos','ck_mov','ck_toi','ck_cog1','ck_cog2','ck_emo1','ck_emo2','ck_cook','ck_clean','ck_laundry','ck_out','st_b1','st_b2','st_b3','st_m1','st_m2','st_m3','st_c1','st_c2','st_c3'];for(var i=0;i<ids.length;i++)chkOn(ids[i],false);document.getElementById('m_cog1').innerText=' ';document.getElementById('m_emo2').innerText=' ';document.getElementById('cnt_f').innerText=' ';document.getElementById('cnt_u').innerText=' ';document.getElementById('f_note').innerText='말씀하시면 여기에 공단 평가 표준문체로 자동 기록됩니다.';}
+function conv(){var raw=document.getElementById('tx').value.trim();if(!raw){alert('먼저 말씀하시거나 [예시 넣기]를 눌러주세요.');return;}var d=new Date(),yoil=['일','월','화','수','목','금','토'][d.getDay()];document.getElementById('f_date').innerHTML='<span class="fill">'+d.getFullYear()+'년 '+(d.getMonth()+1)+'월 '+d.getDate()+'일('+yoil+'요일)</span>';var tot=180,hm=raw.match(/(\d+)\s시간/);if(hm)tot=parseInt(hm[1],10)60;var st='09 : 00',et='12 : 00',rm=raw.match(/(\d{1,2})\s시부터\s(\d{1,2})\s시/);if(rm){st=rm[1]+' : 00';et=rm[2]+' : 00';}document.getElementById('f_start').innerHTML='<span class="fill">'+st+'</span>';document.getElementById('f_end').innerHTML='<span class="fill">'+et+'</span>';document.getElementById('f_tot').innerHTML='<span class="fill">'+tot+' 분</span>';var isHyg=/세수|양치|구강|옷|단장/.test(raw),isWash=/목욕|몸\s씻|샤워/.test(raw),isMeal=/식사|죽|밥|드셨|드시/.test(raw),isPos=/체위|자세/.test(raw),isMov=/이동|보행|산책|걸음|부축/.test(raw),isToi=/화장실|기저귀|소변|대변/.test(raw),isCog=/인지|퍼즐|그림|기억|치매|프로그램/.test(raw),isEmo=/말벗|대화|정서|격려|얘기|이야기/.test(raw),isCook=/식사준비|반찬|요리|끓여/.test(raw),isClean=/청소|정돈|설거지|환기/.test(raw),isLaun=/세탁|빨래/.test(raw),isOut=/외출|동행|약국|병원|은행|장보기/.test(raw);chkOn('ck_hyg',isHyg);chkOn('ck_wash',isWash);chkOn('ck_meal',isMeal);chkOn('ck_pos',isPos);chkOn('ck_mov',isMov);chkOn('ck_toi',isToi);chkOn('ck_cog1',isCog);chkOn('ck_cog2',false);chkOn('ck_emo1',false);chkOn('ck_emo2',isEmo);chkOn('ck_cook',isCook);chkOn('ck_clean',isClean);chkOn('ck_laundry',isLaun);chkOn('ck_out',isOut);var mm=raw.match(/(\d+)\s분/),mv=mm?parseInt(mm[1],10):30;document.getElementById('m_cog1').innerHTML=isCog?'<span class="fill">30</span>':' ';document.getElementById('f_cogTot').innerHTML=isCog?'<span class="fill">30 분</span>':'0 분';document.getElementById('m_emo2').innerHTML=isEmo?'<span class="fill">'+mv+'</span>':' ';var pain=/아프|통증|악화/.test(raw),badM=/입맛.없|식욕.없|못\s드/.test(raw);chkOn('st_b1',false);chkOn('st_b2',!pain);chkOn('st_b3',pain);chkOn('st_m1',false);chkOn('st_m2',!badM);chkOn('st_m3',badM);chkOn('st_c1',false);chkOn('st_c2',true);chkOn('st_c3',false);var uc=0,fc=0,um=raw.match(/소변\s실수\s(\d+)/),fm=raw.match(/대변\s실수\s(\d+)/);if(um)uc=parseInt(um[1],10);if(fm)fc=parseInt(fm[1],10);document.getElementById('cnt_f').innerHTML='<span class="fill">'+fc+'</span>';document.getElementById('cnt_u').innerHTML='<span class="fill">'+uc+'</span>';var ln='';if(isHyg)ln+='개인위생(세면·구강청결) 관리를 보조함. ';if(isMeal)ln+='식사 섭취 확인 및 안전한 식사 보조를 시행함. ';if(/허리|다리|찜질|안마/.test(raw))ln+='통증 호소 부위 온찜질 및 근육 이완 케어를 시행함. ';if(uc>0||fc>0)ln+='배변 실수(대변 '+fc+'회, 소변 '+uc+'회) 발생하여 청결·환복 케어를 시행함. ';if(isEmo)ln+='회상 대화 및 말벗·정서적 지지('+mv+'분)를 제공함. ';if(isOut)ln+='약국·외출 동행 시 낙상 예방 및 안전 이동을 지원함. ';document.getElementById('f_note').innerHTML='<span class="fill">'+(ln?ln.trim():'일상생활 및 안전 케어 서비스를 정상 제공함.')+'</span>';}
+function mail(){var em=document.getElementById('ei').value.trim();if(!em){alert('이메일을 입력하세요.');return;}var nm=document.getElementById('f_name').innerText,dt=document.getElementById('f_date').innerText,nt=document.getElementById('f_note').innerText;location.href='mailto:'+em+'?subject='+encodeURIComponent('[방문요양 일일 상세 기록지] '+dt+' '+nm)+'&body='+encodeURIComponent('수급자: '+nm+'\n제공일자: '+dt+'\n특이사항 및 조치내용:\n'+nt);}
 </script>
 </body>
 </html>
