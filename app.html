@@ -110,7 +110,8 @@ function conv(){
 
 
   var r=document.getElementById('tx').value.trim();if(!r)return/네\s*번/g,'4번').replace(/한\s*회/g,'1회').replace(/두\s*회/g,'2회').replace(/세\s*회/g,'3회').replace(/한\s*시간/g,'1시간').replace(/두\s*시간/g,'2시간').replace(/세\s*시간/g,'3시간');
-  var uc=0,fc=0,um=r.match(/소변[^\d]{0,8}(\d+)/);if(um)uc=parseInt(um[1],10);var fm=r.match(/(?:대변|배변)[^\d]{0,8}(\d+)/);if(fm)fc=parseInt(fm[1],10);
+  r=r.replace(/한\s*번|한\s*회|한\s*거|이래|일회/g,'1회').replace(/두\s*번|두\s*회|이회/g,'2회').replace(/세\s*번|세\s*회|삼회/g,'3회').replace(/네\s*번|네\s*회|사회/g,'4회').replace(/한\s*시간/g,'1시간').replace(/두\s*시간/g,'2시간').replace(/세\s*시간/g,'3시간');var d=new Date(),ds=(d.getMonth()+1)+'/'+d.getDate(),df=d.getFullYear()+'년 '+(d.getMonth()+1)+'월 '+d.getDate()+'일';
+
 
   document.getElementById('f_date').innerHTML='<span class="fl">'+df+'</span>';
   var tot=180,hm=r.match(/(\d+)\s*시간/);if(hm)tot=parseInt(hm[1],10)*60;
