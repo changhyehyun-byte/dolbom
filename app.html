@@ -106,6 +106,7 @@ function ui(){var b=document.getElementById('mb');b.className='bm';b.innerText='
 function ex1(){sv='아침 9시부터 12시까지 3시간 케어했어요. 죽 반 그릇 드시게 하고 허리 찜질해 드렸어요. 배변 실수 두 번, 소변 실수 한 번 하셨어요.';document.getElementById('tx').value=sv;conv();}
 function ex2(){sv='어르신 컨디션 안 좋으셔서 세수랑 양치 도와드리고 30분 동안 말벗 해드렸어요. 약국도 같이 다녀왔어요.';document.getElementById('tx').value=sv;conv();}
 function chk(id,f){var e=document.getElementById(id);if(e){e.innerText=f?'☑':'□';e.className=f?'ck':'';}}
+function conv(){
 
 
   var r=document.getElementById('tx').value.trim();if(!r)return/네\s*번/g,'4번').replace(/한\s*회/g,'1회').replace(/두\s*회/g,'2회').replace(/세\s*회/g,'3회').replace(/한\s*시간/g,'1시간').replace(/두\s*시간/g,'2시간').replace(/세\s*시간/g,'3시간');
