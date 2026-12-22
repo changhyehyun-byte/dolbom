@@ -6,45 +6,41 @@
 <title>말로하는 돌봄노트</title>
 <style>
 *{box-sizing:border-box;font-family:'Malgun Gothic',sans-serif}
-body{margin:0;padding:12px;background:#eef2f6;color:#111}
-.w{max-width:720px;margin:0 auto;background:#fff;border-radius:14px;padding:15px}
+body{margin:0;padding:10px;background:#eef2f6}
+.w{max-width:700px;margin:0 auto;background:#fff;border-radius:12px;padding:14px}
 .top{display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #1b64da;padding-bottom:8px;margin-bottom:10px}
-.top h1{font-size:20px;color:#1b64da;margin:0}
-.cs{display:flex;gap:8px;margin-bottom:10px}
-.c{flex:1;padding:11px;font-size:15px;font-weight:bold;border:2px solid #aaa;background:#f8f9fa;border-radius:10px;cursor:pointer}
+.top b{font-size:19px;color:#1b64da}
+.cs{display:flex;gap:6px;margin-bottom:8px}
+.c{flex:1;padding:10px;font-size:14.5px;font-weight:bold;border:2px solid #aaa;background:#f8f9fa;border-radius:9px;cursor:pointer}
 .c.on{background:#1b64da;color:#fff;border-color:#1b64da}
-.bm{width:100%;padding:16px;font-size:19px;font-weight:bold;border:none;border-radius:12px;background:#2b8a3e;color:#fff;cursor:pointer}
+.bm{width:100%;padding:15px;font-size:18px;font-weight:bold;border:none;border-radius:10px;background:#2b8a3e;color:#fff;cursor:pointer}
 .bm.rec{background:#d93025}
-.mg{text-align:center;font-size:14px;font-weight:bold;color:#333;margin:8px 0}
-textarea{width:100%;height:80px;padding:10px;font-size:16px;border:2px solid #444;border-radius:10px}
-.bs{display:flex;gap:8px;margin:8px 0 14px}
-.b1{flex:1;padding:11px;font-size:14px;font-weight:bold;border:1.5px solid #444;background:#fff;border-radius:9px;cursor:pointer}
-.b2{flex:2;padding:12px;font-size:16px;font-weight:bold;border:none;border-radius:9px;background:#1b64da;color:#fff;cursor:pointer}
-.st{font-size:16px;font-weight:bold;background:#f1f3f5;padding:8px 10px;border-left:5px solid #1b64da;margin:14px 0 8px}
-.pp{border:2px solid #000;padding:12px;background:#fff;overflow-x:auto}
-.pt{text-align:center;font-size:19px;font-weight:bold;margin-bottom:8px;text-decoration:underline}
-table{width:100%;border-collapse:collapse;font-size:13.5px}
-th,td{border:1px solid #111;padding:6px;line-height:1.4}
+textarea{width:100%;height:75px;padding:9px;font-size:15.5px;border:2px solid #444;border-radius:9px;margin-top:8px}
+.bs{display:flex;gap:6px;margin:8px 0 12px}
+.b1{flex:1;padding:10px;font-size:13.5px;font-weight:bold;border:1.5px solid #444;background:#fff;border-radius:8px;cursor:pointer}
+.b2{flex:2;padding:11px;font-size:15.5px;font-weight:bold;border:none;border-radius:8px;background:#1b64da;color:#fff;cursor:pointer}
+.st{font-size:15px;font-weight:bold;background:#f1f3f5;padding:7px 9px;border-left:4px solid #1b64da;margin:12px 0 6px}
+.pp{border:2px solid #000;padding:10px;background:#fff;overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{border:1px solid #111;padding:5px}
 th{background:#e9ecef;text-align:center}
 .td{background:#fff9db;font-weight:bold;color:#c92a2a;border:2px solid #f59f00!important;text-align:center}
-.sc{background:#495057;color:#fff;font-weight:bold;padding:5px 8px;border:1px solid #111;border-top:none}
 .ck{color:#d93025;font-weight:bold;background:#fff9db}
 .fl{color:#c92a2a;font-weight:bold;background:#fff9db}
-.mb{background:#f1f8f5;border:2px solid #0ca678;border-radius:10px;padding:12px;margin-top:14px}
-.mb input{width:100%;padding:10px;font-size:15px;border:1px solid #444;border-radius:8px;margin:6px 0}
-.bml{width:100%;padding:14px;font-size:17px;font-weight:bold;border:none;border-radius:9px;background:#0ca678;color:#fff;cursor:pointer}
+.mb{background:#f1f8f5;border:2px solid #0ca678;border-radius:9px;padding:10px;margin-top:12px}
+.mb input{width:100%;padding:9px;font-size:14.5px;border:1px solid #444;border-radius:7px;margin:5px 0}
+.bml{width:100%;padding:13px;font-size:16px;font-weight:bold;border:none;border-radius:8px;background:#0ca678;color:#fff;cursor:pointer}
 </style>
 </head>
 <body>
 <div class="w">
-  <div class="top"><h1>🎙️ 말로하는 돌봄노트</h1><span>특허출원 10-2026-0262432</span></div>
+  <div class="top"><b>🎙️ 말로하는 돌봄노트</b><span>특허출원 10-2026-0262432</span></div>
   <div class="cs">
-    <button type="button" class="c on" id="c0" onclick="sel(0)">👵 김순자 어르신 (행복센터)</button>
-    <button type="button" class="c" id="c1" onclick="sel(1)">👴 박영수 어르신 (사랑센터)</button>
+    <button type="button" class="c on" id="c0" onclick="sel(0)">👵 김순자 (행복센터)</button>
+    <button type="button" class="c" id="c1" onclick="sel(1)">👴 박영수 (사랑센터)</button>
   </div>
   <button type="button" id="mb" class="bm" onclick="mic()">🎙️ 눌러서 말하기 시작</button>
-  <div id="mg" class="mg">말씀하시면 아래 서식 2종(주간표 + 1일 상세지)이 동시에 완성됩니다.</div>
-  <textarea id="tx" placeholder="여기에 말씀하신 내용이 글자로 나타납니다."></textarea>
+  <textarea id="tx" placeholder="말씀하신 내용이 여기에 나타납니다."></textarea>
   <div class="bs">
     <button type="button" class="b1" onclick="ex()">💡 예시 넣기</button>
     <button type="button" class="b1" onclick="location.reload()">🗑️ 지우기</button>
@@ -52,54 +48,48 @@ th{background:#e9ecef;text-align:center}
   </div>
   <div class="st">📋 서식 1. 장기요양급여 제공기록지 (주간 법정서식)</div>
   <div class="pp">
-    <div style="font-size:11px;color:#555">■ 노인장기요양보험법 시행규칙 [별지 제12호서식]</div>
-    <div class="pt">장기요양급여 제공기록지(방문요양)</div>
-    <table style="min-width:480px">
+    <table style="min-width:440px">
       <tr><th colspan="2">구분 / 항목</th><th class="td">1일차(오늘)</th><th>2일차</th><th>3일차</th><th>4일차</th><th>5일차</th></tr>
       <tr><th rowspan="2">일정</th><th>월/일</th><td id="w_dt" class="td">-</td><td>/</td><td>/</td><td>/</td><td>/</td></tr>
-      <tr><th>제공시간</th><td id="w_tm" class="td">-</td><td>분</td><td>분</td><td>분</td><td>분</td></tr>
+      <tr><th>시간</th><td id="w_tm" class="td">-</td><td>분</td><td>분</td><td>분</td><td>분</td></tr>
       <tr><th rowspan="4">제공<br>(분)</th><td>신체활동지원</td><td id="w_bd" class="td">0분</td><td>분</td><td>분</td><td>분</td><td>분</td></tr>
       <tr><td>인지활동지원</td><td id="w_cg" class="td">0분</td><td>분</td><td>분</td><td>분</td><td>분</td></tr>
       <tr><td>정서지원</td><td id="w_em" class="td">0분</td><td>분</td><td>분</td><td>분</td><td>분</td></tr>
       <tr><td>가사·일상생활</td><td id="w_hs" class="td">0분</td><td>분</td><td>분</td><td>분</td><td>분</td></tr>
-      <tr><th rowspan="3">변화</th><td>신체/식사상태</td><td id="w_st" class="td">① ② ③</td><td>①②③</td><td>①②③</td><td>①②③</td><td>①②③</td></tr>
+      <tr><th rowspan="3">변화</th><td>신체/식사</td><td id="w_st" class="td">① ② ③</td><td>①②③</td><td>①②③</td><td>①②③</td><td>①②③</td></tr>
       <tr><td>대변 실수</td><td id="w_fc" class="td">0회</td><td>회</td><td>회</td><td>회</td><td>회</td></tr>
       <tr><td>소변 실수</td><td id="w_ur" class="td">0회</td><td>회</td><td>회</td><td>회</td><td>회</td></tr>
       <tr><th>특이사항</th><td colspan="6" id="w_nt" class="td" style="text-align:left;font-weight:normal;color:#111">-</td></tr>
     </table>
   </div>
-  <div class="st">📝 서식 2. 방문요양 일일 상세 기록지 (매일 보고용)</div>
+  <div class="st">📝 서식 2. 방문요양 일일 상세 기록지</div>
   <div class="pp">
-    <div class="pt" style="text-decoration:none">방문요양 일일 상세 기록지</div>
     <table>
-      <tr><th width="22%">제공 일자</th><td width="28%" id="f_date">년 월 일</td><th width="22%">급여종류</th><td width="28%"><b>방문요양</b></td></tr>
-      <tr><th>수급자 성명</th><td id="f_name">김순자</td><th>생년월일/등급</th><td id="f_info">1942.05.10 / 3등급</td></tr>
-      <tr><th>시작/종료</th><td id="f_time">: ~ :</td><th>총 제공시간</th><td id="f_tot">분</td></tr>
+      <tr><th width="22%">제공 일자</th><td width="28%" id="f_date">년 월 일</td><th width="22%">수급자</th><td width="28%" id="f_name">김순자 (3등급)</td></tr>
+      <tr><th>시작/종료</th><td id="f_time">09:00 ~ 12:00</td><th>총 제공시간</th><td id="f_tot">분</td></tr>
+      <tr><th>신체활동</th><td colspan="3"><span id="ck1">□</span> 개인위생(세면·구강) &nbsp; <span id="ck2">□</span> 식사 도움 &nbsp; <span id="ck3">□</span> 이동·화장실</td></tr>
+      <tr><th>인지·정서</th><td colspan="3"><span id="ck4">□</span> 인지자극활동 &nbsp; <span id="ck5">□</span> 의사소통·말벗·격려</td></tr>
+      <tr><th>가사·일상</th><td colspan="3"><span id="ck6">□</span> 식사준비·청소·세탁 &nbsp; <span id="ck7">□</span> 개인활동지원(외출·약국 동행)</td></tr>
+      <tr><th>배변 실수</th><td colspan="3" id="f_cnt">대변 0회 / 소변 0회</td></tr>
+      <tr><th>특이사항</th><td colspan="3" id="f_note" style="height:65px">말씀하시면 공단 표준문체로 자동 기록됩니다.</td></tr>
     </table>
-    <div class="sc">■ 제공 서비스 (제공한 항목에 √)</div>
-    <table>
-      <tr><th width="22%">신체활동</th><td><span id="ck1">□</span> 개인위생(세면·구강) &nbsp; <span id="ck2">□</span> 식사 도움 &nbsp; <span id="ck3">□</span> 이동·화장실</td></tr>
-      <tr><th>인지·정서</th><td><span id="ck4">□</span> 인지자극활동 &nbsp; <span id="ck5">□</span> 의사소통·말벗·격려</td></tr>
-      <tr><th>가사·일상</th><td><span id="ck6">□</span> 식사준비·청소·세탁 &nbsp; <span id="ck7">□</span> 개인활동지원(외출·약국 동행)</td></tr>
-    </table>
-    <div class="sc">■ 변화상태 및 배변실수</div>
-    <table>
-      <tr><th width="22%">신체/식사</th><td id="f_st">신체: [유지] / 식사: [유지]</td><th width="22%">배변 실수</th><td id="f_cnt">대변 0회 / 소변 0회</td></tr>
-    </table>
-    <div class="sc">■ 특이사항 / 조치내용</div>
-    <table><tr><td id="f_note" style="height:80px;vertical-align:top">말씀하시면 공단 평가 표준문체로 자동 기록됩니다.</td></tr></table>
   </div>
   <div class="mb">
     <b>📧 수신 센터장 이메일</b>
     <input type="email" id="ei" value="happy_center@naver.com">
-    <button type="button" class="bml" onclick="mail()">📨 센터장 메일로 서식 2종 즉시 전송</button>
+    <button type="button" class="bml" onclick="mail()">📨 센터장 메일로 서식 2종 전송</button>
   </div>
 </div>
 <script>
 var cur=0,rec=null,keep=false,sv='';
-function sel(i){cur=i;document.getElementById('c0').className=i===0?'c on':'c';document.getElementById('c1').className=i===1?'c on':'c';document.getElementById('ei').value=i===0?'happy_center@naver.com':'love_center@naver.com';document.getElementById('f_name').innerText=i===0?'김순자':'박영수';document.getElementById('f_info').innerText=i===0?'1942.05.10 / 3등급':'1939.11.23 / 4등급';}
-function mic(){var SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){alert('글자 칸을 누르고 키보드 마이크를 사용해 주세요.');return;}if(keep){keep=false;try{rec.stop();}catch(e){}ui();if(document.getElementById('tx').value.trim())conv();return;}keep=true;sv=document.getElementById('tx').value.trim();go();}
-function go(){if(!keep)return;var SR=window.SpeechRecognition||window.webkitSpeechRecognition;rec=new SR();rec.lang='ko-KR';rec.continuous=true;rec.interimResults=true;rec.onstart=function(){var b=document.getElementById('mb');b.className='bm rec';b.innerText='⏹️ 다 말했으면 멈추기';document.getElementById('mg').innerText='🔴 듣고 있습니다... 다 말하면 빨간 버튼을 누르세요.';};rec.onresult=function(e){var f='',t='';for(var i=e.resultIndex;i<e.results.length;i++){var r=e.results.item(i);if(r.isFinal)f+=r.item(0).transcript+' ';else t+=r.item(0).transcript;}if(f)sv=(sv+' '+f).trim();document.getElementById('tx').value=(sv+' '+t).trim();};rec.onerror=function(e){if(e.error==='no-speech'||e.error==='aborted')return;keep=false;ui();};rec.onend=function(){if(keep){try{rec.start();}catch(x){keep=false;ui();if(document.getElementById('tx').value.trim())conv();}}else{ui();if(document.getElementById('tx').value.trim())conv();}};try{rec.start();}catch(x){keep=false;ui();}}
-function ui(){var b=document.getElementById('mb');b.className='bm';b.innerText='🎙️ 눌러서 말하기 시작';document.getElementById('mg').innerText='말씀하시면 아래 서식 2종이 동시에 완성됩니다.';}
+function sel(i){cur=i;document.getElementById('c0').className=i===0?'c on':'c';document.getElementById('c1').className=i===1?'c on':'c';document.getElementById('ei').value=i===0?'happy_center@naver.com':'love_center@naver.com';document.getElementById('f_name').innerText=i===0?'김순자 (3등급)':'박영수 (4등급)';}
+function mic(){var SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){alert('키보드 마이크를 사용해 주세요.');return;}if(keep){keep=false;try{rec.stop();}catch(e){}ui();if(document.getElementById('tx').value.trim())conv();return;}keep=true;sv=document.getElementById('tx').value.trim();go();}
+function go(){if(!keep)return;var SR=window.SpeechRecognition||window.webkitSpeechRecognition;rec=new SR();rec.lang='ko-KR';rec.continuous=true;rec.interimResults=true;rec.onstart=function(){var b=document.getElementById('mb');b.className='bm rec';b.innerText='⏹️ 다 말했으면 멈추기';};rec.onresult=function(e){var f='',t='';for(var i=e.resultIndex;i<e.results.length;i++){var r=e.results.item(i);if(r.isFinal)f+=r.item(0).transcript+' ';else t+=r.item(0).transcript;}if(f)sv=(sv+' '+f).trim();document.getElementById('tx').value=(sv+' '+t).trim();};rec.onerror=function(e){if(e.error==='no-speech'||e.error==='aborted')return;keep=false;ui();};rec.onend=function(){if(keep){try{rec.start();}catch(x){keep=false;ui();if(document.getElementById('tx').value.trim())conv();}}else{ui();if(document.getElementById('tx').value.trim())conv();}};try{rec.start();}catch(x){keep=false;ui();}}
+function ui(){var b=document.getElementById('mb');b.className='bm';b.innerText='🎙️ 눌러서 말하기 시작';}
 function ex(){sv='오늘 9시부터 12시까지 3시간 케어했어요. 어르신 세수랑 양치 도와드리고 죽 반 그릇 드시게 했어요. 30분 동안 말벗 해드리고 약국도 같이 다녀왔어요. 배변 실수 두 번 있으셨어요.';document.getElementById('tx').value=sv;conv();}
 function chk(id,f){var e=document.getElementById(id);e.innerText=f?'☑':'□';e.className=f?'ck':'';}
+function conv(){var r=document.getElementById('tx').value.trim();if(!r)return;r=r.replace(/한\s*번/g,'1번').replace(/두\s*번/g,'2번').replace(/세\s*번/g,'3번').replace(/네\s*번/g,'4번').replace(/한\s*회/g,'1회').replace(/두\s*회/g,'2회').replace(/세\s*회/g,'3회').replace(/한\s*시간/g,'1시간').replace(/두\s*시간/g,'2시간').replace(/세\s*시간/g,'3시간');var d=new Date(),ds=(d.getMonth()+1)+'/'+d.getDate();document.getElementById('f_date').innerHTML='<span class="fl">'+d.getFullYear()+'년 '+(d.getMonth()+1)+'월 '+d.getDate()+'일</span>';var tot=180,hm=r.match(/(\d+)\s*시간/);if(hm)tot=parseInt(hm[1],10)*60;document.getElementById('f_tot').innerHTML='<span class="fl">'+tot+'분</span>';var h1=/세수|양치|구강|목욕/.test(r),h2=/식사|죽|밥/.test(r),h3=/이동|화장실|기저귀|산책|배변|대변|소변/.test(r),h4=/인지|퍼즐|치매/.test(r),h5=/말벗|대화|정서|얘기/.test(r),h6=/청소|빨래|식사준비/.test(r),h7=/외출|동행|약국|병원/.test(r);chk('ck1',h1);chk('ck2',h2);chk('ck3',h3);chk('ck4',h4);chk('ck5',h5);chk('ck6',h6);chk('ck7',h7);var uc=0,fc=0,um=r.match(/소변\s*실수\s*(\d+)/),fm=r.match(/(?:대변|배변)\s*실수\s*(\d+)/);if(um)uc=parseInt(um[1],10);if(fm)fc=parseInt(fm[1],10);document.getElementById('f_cnt').innerHTML='<span class="fl">대변 '+fc+'회 / 소변 '+uc+'회</span>';var ln='';if(h1)ln+='개인위생(세면·구강관리) 케어를 시행함. ';if(h2)ln+='식사 섭취 확인 및 식사 보조를 시행함. ';if(h5)ln+='말벗 및 정서적 지지를 제공함. ';if(h7)ln+='약국·외출 동행 지원을 완료함. ';if(fc>0)ln+='배변(대변) 실수('+fc+'회) 청결·환복 케어를 시행함. ';if(uc>0)ln+='소변 실수('+uc+'회) 위생 케어를 시행함. ';var nt=ln||'일상생활 및 안전 케어 서비스를 정상 제공함.';document.getElementById('f_note').innerHTML='<span class="fl">'+nt+'</span>';var em=h5?30:0,cg=h4?30:0,hs=(h6||h7)?30:0,bd=Math.max(30,tot-(em+cg+hs));document.getElementById('w_dt').innerText=ds;document.getElementById('w_tm').innerText=tot+'분';document.getElementById('w_bd').innerText=bd+'분';document.getElementById('w_cg').innerText=cg+'분';document.getElementById('w_em').innerText=em+'분';document.getElementById('w_hs').innerText=hs+'분';document.getElementById('w_st').innerText='① [√②] ③';document.getElementById('w_fc').innerText=fc+'회';document.getElementById('w_ur').innerText=uc+'회';document.getElementById('w_nt').innerText='['+ds+'] '+nt;}
+function mail(){var em=document.getElementById('ei').value.trim(),nm=document.getElementById('f_name').innerText,dt=document.getElementById('f_date').innerText,nt=document.getElementById('f_note').innerText;var txt='[말로하는 돌봄노트 서식 2종]\n수신: '+em+'\n수급자: '+nm+'\n일자: '+dt+'\n내용:\n'+nt;if(navigator.clipboard)navigator.clipboard.writeText(txt);if(navigator.share)navigator.share({title:'[돌봄노트] '+nm,text:txt}).catch(function(){});else alert('기록지가 복사되었습니다! 메일 앱에 붙여넣어 전송하세요.');}
+</script>
+</body>
+</html>
