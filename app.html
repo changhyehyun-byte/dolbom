@@ -80,45 +80,32 @@
   </style>
 </head>
 <body>
-  <div class="app-wrap">
-    <div class="top-bar no-print">
-      <div class="top-title">🎙️ 말로하는 돌봄노트</div>
-      <span class="top-badge">현장 실사용 앱</span>
-    </div>
+  <div id="rootApp" class="app-wrap"></div>
+  <script>
+    var seniors = [
+      { id: 0, name: '김순자', birth: '1940.03.15', grade: '3등급' },
+      { id: 1, name: '이영호', birth: '1938.11.02', grade: '2등급' },
+      { id: 2, name: '박말순', birth: '1944.07.21', grade: '4등급' }
+    ];
+    var selectedSeniorId = 0;
+    var activeDay = 1;
+    var records = {};
+    var detailChecks = {
+      hygiene: false, bath: false, meal: false, move: false, toilet: false,
+      cog: false, cogTogether: false, cogCare: false, emo: false,
+      cook: false, clean: false, wash: false, out: false
+    };
 
-    <div class="senior-box no-print">
-      <div class="senior-guide">
-        <span>① 방문하신 어르신 동그라미를 누르세요</span>
-        <button type="button" class="btn-add-senior" onclick="addSenior()">+ 어르신 추가</button>
-      </div>
-      <div id="seniorList" class="senior-list"></div>
-    </div>
-
-    <div class="no-print">
-      <div class="step-label">② 돌봄 내용을 편하게 말씀하세요</div>
-      <button type="button" id="micBtn" class="btn-mic" onclick="toggleRecording()">🎙️ 눌러서 말하기 시작</button>
-      <div id="statusText" class="status-msg">버튼을 누르시면 사투리도 자동으로 알아듣습니다.</div>
-
-      <div class="text-guide">▼ 말씀하신 내용이 글자로 적혔습니다 (마음에 안 드시면 고치셔도 되고, 그대로 아래 변환 버튼을 누르세요)</div>
-      <textarea id="spokenText" placeholder="예: 아침 9시부터 12시까지 죽 반 그릇 드시게 하고 허리 찜질해 드렸어요. 말벗 30분 하고 소변 실수 1번 있었어요."></textarea>
-
-      <div class="helper-row">
-        <button type="button" class="btn-helper" onclick="fillExample(1)">예시① 죽·허리찜질</button>
-        <button type="button" class="btn-helper" onclick="fillExample(2)">예시② 약국동행·사투리</button>
-        <button type="button" class="btn-helper" onclick="clearAll()">지우기</button>
-      </div>
-
-      <button type="button" class="btn-convert" onclick="convertAllForms()">✨ ③ 공단 서식 2종 동시 완성하기</button>
-    </div>
-
-    <div id="resultSection" class="result-area">
-      <div class="summary-card no-print">
-        <div class="summary-title">📌 방금 말씀하신 핵심 요약 (<span id="sumSeniorName">김순자</span> 어르신)</div>
-        <div id="summaryText" class="summary-text"></div>
-      </div>
-
-      <div class="touch-tip no-print">
-        💡 말로 빠뜨린 항목은 아래 표의 네모 칸(□)이나 글자를 <strong>손가락으로 직접 눌러</strong> 고치실 수 있습니다!
-      </div>
-
-      <div class="tab-row no-print">
+    function buildLayout() {
+      var h = '';
+      h += '<div class="top-bar no-print"><div class="top-title">🎙️ 말로하는 돌봄노트</div><span class="top-badge">현장 실사용 앱</span></div>';
+      h += '<div class="senior-box no-print"><div class="senior-guide"><span>① 방문하신 어르신 동그라미를 누르세요</span><button type="button" class="btn-add-senior" onclick="addSenior()">+ 어르신 추가</button></div><div id="seniorList" class="senior-list"></div></div>';
+      h += '<div class="no-print">';
+      h += '<div class="step-label">② 돌봄 내용을 편하게 말씀하세요</div>';
+      h += '<button type="button" id="micBtn" class="btn-mic" onclick="toggleRecording()">🎙️ 눌러서 말하기 시작</button>';
+      h += '<div id="statusText" class="status-msg">버튼을 누르시면 사투리도 자동으로 알아듣습니다.</div>';
+      h += '<div class="text-guide">▼ 말씀하신 내용이 글자로 적혔습니다 (마음에 안 드시면 고치셔도 되고, 그대로 아래 변환 버튼을 누르세요)</div>';
+      h += '<textarea id="spokenText" placeholder="예: 아침 9시부터 12시까지 죽 반 그릇 드시게 하고 허리 찜질해 드렸어요. 말벗 30분 하고 소변 실수 1번 있었어요."></textarea>';
+      h += '<div class="helper-row">';
+      h += '<button type="button" class="btn-helper" onclick="fillExample(1)">예시① 죽·허리찜질</button>';
+      h += '<button type="button" class="btn-helper" onclick="fillExample(2)">예시② 약국동행·사투리</button>';
