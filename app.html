@@ -81,12 +81,157 @@ th{background:#e9ecef;text-align:center}
   </div>
 </div>
 <script>
-var cur=0,rec=null,keep=false,sv='';
-function sel(i){cur=i;document.getElementById('c0').className=i===0?'c on':'c';document.getElementById('c1').className=i===1?'c on':'c';document.getElementById('ei').value=i===0?'happy_center@naver.com':'love_center@naver.com';document.getElementById('f_name').innerText=i===0?'김순자 (3등급)':'박영수 (4등급)';}
-function mic(){var SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){alert('키보드 마이크를 사용해 주세요.');return;}if(keep){keep=false;try{rec.stop();}catch(e){}ui();if(document.getElementById('tx').value.trim())conv();return;}keep=true;sv=document.getElementById('tx').value.trim();go();}
-function go(){if(!keep)return;var SR=window.SpeechRecognition||window.webkitSpeechRecognition;rec=new SR();rec.lang='ko-KR';rec.continuous=true;rec.interimResults=true;rec.onstart=function(){var b=document.getElementById('mb');b.className='bm rec';b.innerText='⏹️ 다 말했으면 멈추기';};rec.onresult=function(e){var f='',t='';for(var i=e.resultIndex;i<e.results.length;i++){var r=e.results.item(i);if(r.isFinal)f+=r.item(0).transcript+' ';else t+=r.item(0).transcript;}if(f)sv=(sv+' '+f).trim();document.getElementById('tx').value=(sv+' '+t).trim();};rec.onerror=function(e){if(e.error==='no-speech'||e.error==='aborted')return;keep=false;ui();};rec.onend=function(){if(keep){try{rec.start();}catch(x){keep=false;ui();if(document.getElementById('tx').value.trim())conv();}}else{ui();if(document.getElementById('tx').value.trim())conv();}};try{rec.start();}catch(x){keep=false;ui();}}
-function ui(){var b=document.getElementById('mb');b.className='bm';b.innerText='🎙️ 눌러서 말하기 시작';}
-function ex(){sv='오늘 9시부터 12시까지 3시간 케어했어요. 어르신 세수랑 양치 도와드리고 죽 반 그릇 드시게 했어요. 30분 동안 말벗 해드리고 약국도 같이 다녀왔어요. 배변 실수 두 번 있으셨어요.';document.getElementById('tx').value=sv;conv();}
-function chk(id,f){var e=document.getElementById(id);e.innerText=f?'☑':'□';e.className=f?'ck':'';}
-function conv(){var r=document.getElementById('tx').value.trim();if(!r)return;r=r.replace(/한\s*번/g,'1번').replace(/두\s*번/g,'2번').replace(/세\s*번/g,'3번').replace(/네\s*번/g,'4번').replace(/한\s*회/g,'1회').replace(/두\s*회/g,'2회').replace(/세\s*회/g,'3회').replace(/한\s*시간/g,'1시간').replace(/두\s*시간/g,'2시간').replace(/세\s*시간/g,'3시간');var d=new Date(),ds=(d.getMonth()+1)+'/'+d.getDate();document.getElementById('f_date').innerHTML='<span class="fl">'+d.getFullYear()+'년 '+(d.getMonth()+1)+'월 '+d.getDate()+'일</span>';var tot=180,hm=r.match(/(\d+)\s*시간/);if(hm)tot=parseInt(hm.slice(1).join(''),10)*60;document.getElementById('f_tot').innerHTML='<span class="fl">'+tot+'분</span>';var h1=/세수|양치|구강|목욕/.test(r),h2=/식사|죽|밥/.test(r),h3=/이동|화장실|기저귀|산책|배변|대변|소변/.test(r),h4=/인지|퍼즐|치매/.test(r),h5=/말벗|대화|정서|얘기/.test(r),h6=/청소|빨래|식사준비/.test(r),h7=/외출|동행|약국|병원/.test(r);chk('ck1',h1);chk('ck2',h2);chk('ck3',h3);chk('ck4',h4);chk('ck5',h5);chk('ck6',h6);chk('ck7',h7);var uc=0,fc=0,um=r.match(/소변\s*실수\s*(\d+)/),fm=r.match(/(?:대변|배변)\s*실수\s*(\d+)/);if(um)uc=parseInt(um.slice(1).join(''),10);if(fm)fc=parseInt(fm.slice(1).join(''),10);document.getElementById('f_cnt').innerHTML='<span class="fl">대변 '+fc+'회 / 소변 '+uc+'회</span>';var ln='';if(h1)ln+='개인위생(세면·구강관리) 케어를 시행함. ';if(h2)ln+='식사 섭취 확인 및 식사 보조를 시행함. ';if(h5)ln+='말벗 및 정서적 지지를 제공함. ';if(h7)ln+='약국·외출 동행 지원을 완료함. ';if(fc>0)ln+='배변(대변) 실수('+fc+'회) 청결·환복 케어를 시행함. ';if(uc>0)ln+='소변 실수('+uc+'회) 위생 케어를 시행함. ';var nt=ln||'일상생활 및 안전 케어 서비스를 정상 제공함.';document.getElementById('f_note').innerHTML='<span class="fl">'+nt+'</span>';var em=h5?30:0,cg=h4?30:0,hs=(h6||h7)?30:0,bd=Math.max(30,tot-(em+cg+hs));document.getElementById('w_dt').innerText=ds;document.getElementById('w_tm').innerText=tot+'분';document.getElementById('w_bd').innerText=bd+'분';document.getElementById('w_cg').innerText=cg+'분';document.getElementById('w_em').innerText=em+'분';document.getElementById('w_hs').innerText=hs+'분';document.getElementById('w_st').innerText='① [√②] ③';document.getElementById('w_fc').innerText=fc+'회';document.getElementById('w_ur').innerText=uc+'회';document.getElementById('w_nt').innerText='['+ds+'] '+nt;}
-function mail(){var em=document.getElementById('ei').value.trim(),nm=document.getElementById('f_name').innerText,dt=document.getElementById('f_date').innerText,nt=document.getElementById('f_note').innerText;var txt='[말로하는 돌봄노트 서식 2종]\n수신: '+em+'\n수급자: '+nm+'\n일자: '+dt+'\n내용:\n'+nt;if(navigator.clipboard)navigator.clipboard.writeText(txt);if(navigator.share)navigator.share({title:'[돌봄노트] '+nm,text:txt}).catch(function(){});else alert('기록지가 복사되었습니다! 메일 앱에 붙여넣어 전송하세요.');}
+var cur = 0;
+var rec = null;
+var keep = false;
+var sv = '';
+
+function sel(i) {
+  cur = i;
+  document.getElementById('c0').className = (i === 0) ? 'chip on' : 'chip';
+  document.getElementById('c1').className = (i === 1) ? 'chip on' : 'chip';
+  document.getElementById('ei').value = (i === 0) ? 'happy_center@naver.com' : 'love_center@naver.com';
+  document.getElementById('f_name').innerText = (i === 0) ? '김순자 (3등급)' : '박영수 (4등급)';
+}
+
+function mic() {
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) {
+    alert('글자 칸을 누르고 키보드 마이크를 사용해 주세요.');
+    return;
+  }
+  if (keep) {
+    keep = false;
+    try { if (rec) rec.stop(); } catch (e) {}
+    ui();
+    if (document.getElementById('tx').value.trim()) conv();
+    return;
+  }
+  keep = true;
+  sv = document.getElementById('tx').value.trim();
+  go();
+}
+
+function go() {
+  if (!keep) return;
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  rec = new SR();
+  rec.lang = 'ko-KR';
+  rec.continuous = true;
+  rec.interimResults = true;
+  rec.onstart = function () {
+    var b = document.getElementById('mb');
+    b.className = 'bm rec';
+    b.innerText = '⏹️ 다 말했으면 멈추기';
+  };
+  rec.onresult = function (e) {
+    var f = '', t = '';
+    for (var i = e.resultIndex; i < e.results.length; i++) {
+      var r = e.results[i];
+      if (r.isFinal) f += r[0].transcript + ' ';
+      else t += r[0].transcript;
+    }
+    if (f) sv = (sv + ' ' + f).trim();
+    document.getElementById('tx').value = (sv + ' ' + t).trim();
+  };
+  rec.onerror = function (e) {
+    if (e.error === 'no-speech' || e.error === 'aborted') return;
+    keep = false;
+    ui();
+  };
+  rec.onend = function () {
+    if (keep) {
+      try { rec.start(); } catch (x) { keep = false; ui(); }
+    } else {
+      ui();
+      if (document.getElementById('tx').value.trim()) conv();
+    }
+  };
+  try { rec.start(); } catch (x) { keep = false; ui(); }
+}
+
+function ui() {
+  var b = document.getElementById('mb');
+  b.className = 'bm';
+  b.innerText = '🎙️ 눌러서 말하기 시작';
+}
+
+function ex() {
+  sv = '오늘 9시부터 12시까지 3시간 케어했어요. 어르신 세수랑 양치 도와드리고 죽 반 그릇 드시게 했어요. 30분 동안 말벗 해드리고 약국도 같이 다녀왔어요. 배변 실수 두 번 있으셨어요.';
+  document.getElementById('tx').value = sv;
+  conv();
+}
+
+function chk(id, f) {
+  var e = document.getElementById(id);
+  e.innerText = f ? '☑' : '□';
+  e.className = f ? 'ck' : '';
+}
+
+function conv() {
+  var r = document.getElementById('tx').value.trim();
+  if (!r) return;
+  r = r.replace(/한\s번/g, '1번').replace(/두\s번/g, '2번').replace(/세\s번/g, '3번').replace(/네\s번/g, '4번');
+  r = r.replace(/한\s회/g, '1회').replace(/두\s회/g, '2회').replace(/세\s회/g, '3회');
+  r = r.replace(/한\s시간/g, '1시간').replace(/두\s시간/g, '2시간').replace(/세\s시간/g, '3시간');
+
+  var d = new Date(), ds = (d.getMonth() + 1) + '/' + d.getDate();
+  document.getElementById('f_date').innerHTML = '<span class="fl">' + d.getFullYear() + '년 ' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일</span>';
+
+  var tot = 180, hm = r.match(/(\d+)\s*시간/);
+  if (hm) tot = parseInt(hm[1], 10) * 60;
+  document.getElementById('f_tot').innerHTML = '<span class="fl">' + tot + '분</span>';
+
+  var h1 = /세수|양치|구강|목욕/.test(r);
+  var h2 = /식사|죽|밥/.test(r);
+  var h3 = /이동|화장실|기저귀|산책|배변|대변|소변/.test(r);
+  var h4 = /인지|퍼즐|치매/.test(r);
+  var h5 = /말벗|대화|정서|얘기/.test(r);
+  var h6 = /청소|빨래|식사준비/.test(r);
+  var h7 = /외출|동행|약국|병원/.test(r);
+
+  chk('ck1', h1); chk('ck2', h2); chk('ck3', h3); chk('ck4', h4); chk('ck5', h5); chk('ck6', h6); chk('ck7', h7);
+
+  var uc = 0, fc = 0;
+  var um = r.match(/소변\s실수\s(\d+)/);
+  var fm = r.match(/(?:대변|배변)\s실수\s(\d+)/);
+  if (um) uc = parseInt(um[1], 10);
+  if (fm) fc = parseInt(fm[1], 10);
+  document.getElementById('f_cnt').innerHTML = '<span class="fl">대변 ' + fc + '회 / 소변 ' + uc + '회</span>';
+
+  var ln = '';
+  if (h1) ln += '개인위생(세면·구강관리) 케어를 시행함. ';
+  if (h2) ln += '식사 섭취 확인 및 식사 보조를 시행함. ';
+  if (h5) ln += '말벗 및 정서적 지지를 제공함. ';
+  if (h7) ln += '약국·외출 동행 지원을 완료함. ';
+  if (fc > 0) ln += '배변(대변) 실수(' + fc + '회) 청결·환복 케어를 시행함. ';
+  if (uc > 0) ln += '소변 실수(' + uc + '회) 위생 케어를 시행함. ';
+  var nt = ln || '일상생활 및 안전 케어 서비스를 정상 제공함.';
+  document.getElementById('f_note').innerHTML = '<span class="fl">' + nt + '</span>';
+
+  var em = h5 ? 30 : 0, cg = h4 ? 30 : 0, hs = (h6 || h7) ? 30 : 0, bd = Math.max(30, tot - (em + cg + hs));
+  document.getElementById('w_dt').innerText = ds;
+  document.getElementById('w_tm').innerText = tot + '분';
+  document.getElementById('w_bd').innerText = bd + '분';
+  document.getElementById('w_cg').innerText = cg + '분';
+  document.getElementById('w_em').innerText = em + '분';
+  document.getElementById('w_hs').innerText = hs + '분';
+  document.getElementById('w_st').innerText = '① [√②] ③';
+  document.getElementById('w_fc').innerText = fc + '회';
+  document.getElementById('w_ur').innerText = uc + '회';
+  document.getElementById('w_nt').innerText = '[' + ds + '] ' + nt;
+}
+
+function mail() {
+  var em = document.getElementById('ei').value.trim();
+  var nm = document.getElementById('f_name').innerText;
+  var dt = document.getElementById('f_date').innerText;
+  var nt = document.getElementById('f_note').innerText;
+  var txt = '[말로하는 돌봄노트 서식 2종]\n수신: ' + em + '\n수급자: ' + nm + '\n일자: ' + dt + '\n내용:\n' + nt;
+  if (navigator.clipboard) navigator.clipboard.writeText(txt);
+  if (navigator.share) navigator.share({ title: '[돌봄노트] ' + nm, text: txt }).catch(function () {});
+  else alert('기록지가 복사되었습니다! 메일 앱에 붙여넣어 전송하세요.');
+}
+</script>
+</body>
+</html>
