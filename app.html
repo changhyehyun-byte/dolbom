@@ -134,17 +134,12 @@ function mail(){
   var txt='[말로하는 돌봄노트 서식 2종 + 보호자 알림]\n수신: '+em+'\n수급자: '+nm+'\n일자: '+dt+'\n\n'+nt+'\n\n'+gd;
   if(navigator.clipboard)navigator.clipboard.writeText(txt);
   if(navigator.share){navigator.share({title:'[돌봄노트] '+nm,text:txt}).catch(function(){});}
-  else{window.open('https://naver.com('[돌봄노트] '+dt+' '+nm),'_blank');}
+  else{alert('기록지와 보호자 알림이 복사되었습니다! 메일·카톡에 붙여넣어 전송하세요.');}
 }
 </script>
 </body>
 </html>
 
-
-
-
-  
-  
  
 
 
