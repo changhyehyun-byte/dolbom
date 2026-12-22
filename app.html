@@ -202,6 +202,225 @@ function mail() {
     window.open('https://naver.com' + encodeURIComponent(em) + '&subject=' + encodeURIComponent('[방문요양 일일 상세 기록지] ' + dt + ' ' + nm), '_blank');
   }
 }
+<script>
+var cur = 0;
+var rec = null;
+var keepMic = false;
+var sv = '';
+
+function sel(i) {
+  cur = i;
+  document.getElementById('c0').className = (i === 0) ? 'chip on' : 'chip';
+  document.getElementById('c1').className = (i === 1) ? 'chip on' : 'chip';
+  document.getElementById('ei').value = (i === 0) ? 'happy_center@naver.com' : 'love_center@naver.com';
+  document.getElementById('f_name').innerText = (i === 0) ? '김순자' : '박영수';
+  document.getElementById('f_birth').innerText = (i === 0) ? '1942. 05. 10' : '1939. 11. 23';
+  document.getElementById('f_reg').innerText = (i === 0) ? 'L2024-1126012' : 'L2023-1126089';
+  document.getElementById('f_grade').innerText = (i === 0) ? '3 등급' : '4 등급';
+  document.getElementById('f_sign').innerText = (i === 0) ? '김순자 (서명)' : '박영수 (서명)';
+}
+
+function mic() {
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) {
+    alert('아래 글자 칸을 터치하신 뒤 삼성 키보드 위의 마이크(🎙️) 버튼을 눌러 말씀해 주세요!');
+    document.getElementById('tx').focus();
+    return;
+  }
+  if (keepMic) {
+    keepMic = false;
+    try { if (rec) rec.stop(); } catch (e) {}
+    ui();
+    if (document.getElementById('tx').value.trim()) conv();
+    return;
+  }
+  keepMic = true;
+  sv = document.getElementById('tx').value.trim();
+  startRec();
+}
+
+function startRec() {
+  if (!keepMic) return;
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  rec = new SR();
+  rec.lang = 'ko-KR';
+  rec.continuous = true;
+  rec.interimResults = true;
+
+  rec.onstart = function () {
+    var b = document.getElementById('mb');
+    b.className = 'btn-mic rec';
+    b.innerText = '⏹️ 다 말했으면 눌러서 멈추기';
+    document.getElementById('mg').innerText = '🔴 계속 듣고 있습니다... 천천히 말씀하신 뒤 다 끝나면 빨간 버튼을 누르세요.';
+  };
+
+  rec.onresult = function (e) {
+    var finalPart = '';
+    var interimPart = '';
+    for (var i = e.resultIndex; i < e.results.length; i++) {
+      var res = e.results[i];
+      if (res.isFinal) {
+        finalPart += res[0].transcript + ' ';
+      } else {
+        interimPart += res[0].transcript;
+      }
+    }
+    if (finalPart) {
+      sv = (sv + ' ' + finalPart).trim();
+    }
+    document.getElementById('tx').value = (sv + ' ' + interimPart).trim();
+  };
+
+  rec.onerror = function (e) {
+    if (e.error === 'no-speech' || e.error === 'aborted') return;
+    keepMic = false;
+    ui();
+  };
+
+  rec.onend = function () {
+    if (keepMic) {
+      try {
+        rec.start();
+      } catch (err) {
+        keepMic = false;
+        ui();
+        if (document.getElementById('tx').value.trim()) conv();
+      }
+    } else {
+      ui();
+      if (document.getElementById('tx').value.trim()) conv();
+    }
+  };
+
+  try {
+    rec.start();
+  } catch (err) {
+    keepMic = false;
+    ui();
+  }
+}
+
+function ui() {
+  var b = document.getElementById('mb');
+  b.className = 'btn-mic';
+  b.innerText = '🎙️ 눌러서 말하기 (이어 말하기)';
+  document.getElementById('mg').innerText = '말씀하신 내용 뒤에 계속 이어서 말할 수 있습니다.';
+}
+
+function chkOn(id, flag) {
+  var el = document.getElementById(id);
+  if (!el) return;
+  if (flag) { el.innerText = '☑'; el.className = 'chk'; }
+  else { el.innerText = '□'; el.className = ''; }
+}
+
+function ex() {
+  sv = '오늘 9시부터 12시까지 3시간 케어했어요. 어르신 세수랑 양치 도와드리고 죽 반 그릇 드시게 했어요. 허리 아프시다고 해서 찜질해 드리고, 30분 동안 옛날 얘기 들으면서 말벗 해드렸어요. 약국도 같이 다녀왔고 소변 실수 1번 있으셨어요.';
+  document.getElementById('tx').value = sv;
+  conv();
+}
+
+function clr() {
+  location.reload();
+}
+
+function conv() {
+  var raw = document.getElementById('tx').value.trim();
+  if (!raw) { alert('먼저 말씀하시거나 [예시 넣기]를 눌러주세요.'); return; }
+  var d = new Date();
+  var yoil = ['일','월','화','수','목','금','토'][d.getDay()];
+  document.getElementById('f_date').innerHTML = '<span class="fill">' + d.getFullYear() + '년 ' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일(' + yoil + '요일)</span>';
+
+  var tot = 180;
+  var hm = raw.match(/(\d+)\s*시간/);
+  if (hm) tot = parseInt(hm[1], 10) * 60;
+
+  var st = '09 : 00', et = '12 : 00';
+  var rm = raw.match(/(\d{1,2})\s시부터\s(\d{1,2})\s*시/);
+  if (rm) { st = rm[1] + ' : 00'; et = rm[2] + ' : 00'; }
+  document.getElementById('f_start').innerHTML = '<span class="fill">' + st + '</span>';
+  document.getElementById('f_end').innerHTML = '<span class="fill">' + et + '</span>';
+  document.getElementById('f_tot').innerHTML = '<span class="fill">' + tot + ' 분</span>';
+
+  var isHyg = /세수|양치|구강|옷|단장/.test(raw);
+  var isWash = /목욕|몸\s*씻|샤워/.test(raw);
+  var isMeal = /식사|죽|밥|드셨|드시/.test(raw);
+  var isPos = /체위|자세/.test(raw);
+  var isMov = /이동|보행|산책|걸음|부축/.test(raw);
+  var isToi = /화장실|기저귀|소변|대변/.test(raw);
+  var isCog = /인지|퍼즐|그림|기억|치매|프로그램/.test(raw);
+  var isEmo = /말벗|대화|정서|격려|얘기|이야기/.test(raw);
+  var isCook = /식사준비|반찬|요리|끓여/.test(raw);
+  var isClean = /청소|정돈|설거지|환기/.test(raw);
+  var isLaun = /세탁|빨래/.test(raw);
+  var isOut = /외출|동행|약국|병원|은행|장보기/.test(raw);
+
+  chkOn('ck_hyg', isHyg); chkOn('ck_wash', isWash); chkOn('ck_meal', isMeal);
+  chkOn('ck_pos', isPos); chkOn('ck_mov', isMov); chkOn('ck_toi', isToi);
+  chkOn('ck_cog1', isCog); chkOn('ck_cog2', false);
+  chkOn('ck_emo1', false); chkOn('ck_emo2', isEmo);
+  chkOn('ck_cook', isCook); chkOn('ck_clean', isClean); chkOn('ck_laundry', isLaun); chkOn('ck_out', isOut);
+
+  var mm = raw.match(/(\d+)\s*분/);
+  var mv = mm ? parseInt(mm[1], 10) : 30;
+  document.getElementById('m_cog1').innerHTML = isCog ? '<span class="fill">30</span>' : ' ';
+  document.getElementById('f_cogTot').innerHTML = isCog ? '<span class="fill">30 분</span>' : '0 분';
+  document.getElementById('m_emo2').innerHTML = isEmo ? '<span class="fill">' + mv + '</span>' : ' ';
+
+  var pain = /아프|통증|악화/.test(raw);
+  var badM = /입맛.*없|식욕.없|못\s드/.test(raw);
+  chkOn('st_b1', false); chkOn('st_b2', !pain); chkOn('st_b3', pain);
+  chkOn('st_m1', false); chkOn('st_m2', !badM); chkOn('st_m3', badM);
+  chkOn('st_c1', false); chkOn('st_c2', true); chkOn('st_c3', false);
+
+  var uc = 0, fc = 0;
+  var um = raw.match(/소변\s실수\s(\d+)/);
+  var fm = raw.match(/대변\s실수\s(\d+)/);
+  if (um) uc = parseInt(um[1], 10);
+  if (fm) fc = parseInt(fm[1], 10);
+  document.getElementById('cnt_f').innerHTML = '<span class="fill">' + fc + '</span>';
+  document.getElementById('cnt_u').innerHTML = '<span class="fill">' + uc + '</span>';
+
+  var ln = '';
+  if (isHyg) ln += '개인위생(세면·구강청결) 관리를 보조함. ';
+  if (isMeal) ln += '식사 섭취 확인 및 안전한 식사 보조를 시행함. ';
+  if (/허리|다리|찜질|안마/.test(raw)) ln += '통증 호소 부위 온찜질 및 근육 이완 케어를 시행함. ';
+  if (uc > 0 || fc > 0) ln += '배변 실수(대변 ' + fc + '회, 소변 ' + uc + '회) 발생하여 청결·환복 케어를 시행함. ';
+  if (isEmo) ln += '회상 대화 및 말벗·정서적 지지(' + mv + '분)를 제공함. ';
+  if (isOut) ln += '약국·외출 동행 시 낙상 예방 및 안전 이동을 지원함. ';
+  document.getElementById('f_note').innerHTML = '<span class="fill">' + (ln ? ln.trim() : '일상생활 및 안전 케어 서비스를 정상 제공함.') + '</span>';
+}
+
+function mail() {
+  var em = document.getElementById('ei').value.trim();
+  if (!em) { alert('수신할 센터장 이메일을 입력하세요.'); return; }
+  var nm = document.getElementById('f_name').innerText;
+  var dt = document.getElementById('f_date').innerText;
+  var tm = document.getElementById('f_tot').innerText;
+  var nt = document.getElementById('f_note').innerText;
+
+  var fullReport =
+    '[방문요양 일일 상세 기록지]\n' +
+    '수신 센터장 이메일: ' + em + '\n' +
+    '수급자 성명: ' + nm + '\n' +
+    '제공 일자: ' + dt + ' (총 ' + tm + ')\n' +
+    '특이사항 및 조치내용:\n' + nt;
+
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(fullReport);
+  }
+
+  if (navigator.share) {
+    navigator.share({
+      title: '[방문요양 일일 상세 기록지] ' + nm,
+      text: fullReport
+    }).catch(function () {});
+  } else {
+    alert('기록지 내용이 복사되었습니다! 메일 쓰기 창이 열리면 본문에 붙여넣기 해주세요.');
+    window.open('https://naver.com' + encodeURIComponent(em) + '&subject=' + encodeURIComponent('[방문요양 일일 상세 기록지] ' + dt + ' ' + nm), '_blank');
+  }
+}
 </script>
 </body>
 </html>
+
