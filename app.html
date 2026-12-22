@@ -1,1 +1,145 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>말로하는 돌봄노트 - 요양보호사 현장 전용 앱</title>
+  <style>
+    * { box-sizing: border-box; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif; }
+    body { margin: 0; padding: 0; background-color: #eef2f6; color: #111; }
+    .app-wrap { width: 100%; max-width: 820px; margin: 0 auto; background: #fff; min-height: 100vh; padding: 14px 12px 36px; box-shadow: 0 2px 14px rgba(0,0,0,0.06); }
 
+    /* 상단 헤더 */
+    .top-bar { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #2b8a3e; padding-bottom: 10px; margin-bottom: 12px; }
+    .top-title { font-size: 21px; font-weight: 900; color: #1b5e20; letter-spacing: -0.5px; }
+    .top-badge { background: #e6f4ea; color: #137333; font-size: 12px; font-weight: bold; padding: 4px 10px; border-radius: 14px; }
+
+    /* 0단계: 어르신 동그라미 선택 (태그 방식) */
+    .senior-box { background: #f4fbf6; border: 2px solid #2b8a3e; border-radius: 14px; padding: 12px; margin-bottom: 14px; }
+    .senior-guide { font-size: 15px; font-weight: bold; color: #1b5e20; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+    .btn-add-senior { background: #fff; border: 1.5px solid #2b8a3e; color: #1b5e20; font-size: 13px; font-weight: bold; padding: 5px 10px; border-radius: 8px; cursor: pointer; }
+    .senior-list { display: flex; flex-direction: column; gap: 8px; }
+    .senior-item { display: flex; align-items: center; gap: 10px; background: #fff; border: 1.5px solid #cde4d3; border-radius: 10px; padding: 11px 12px; cursor: pointer; font-size: 17px; font-weight: bold; }
+    .senior-item.selected { border-color: #2b8a3e; background: #e8f5e9; box-shadow: 0 2px 6px rgba(43,138,62,0.15); }
+    .senior-item input[type="radio"] { width: 22px; height: 22px; accent-color: #2b8a3e; margin: 0; cursor: pointer; }
+    .senior-sub { font-size: 13.5px; color: #555; font-weight: normal; margin-left: auto; }
+
+    /* 1단계: 말하기 버튼 */
+    .step-label { font-size: 16.5px; font-weight: bold; color: #222; margin: 14px 0 8px; }
+    .btn-mic { width: 100%; padding: 18px 12px; font-size: 20px; font-weight: bold; border: none; border-radius: 14px; cursor: pointer; background: #2b8a3e; color: #fff; box-shadow: 0 4px 10px rgba(43,138,62,0.25); }
+    .btn-mic.recording { background: #d93025; animation: pulse 1.2s infinite; }
+    @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.82; } 100% { opacity: 1; } }
+
+    .status-msg { text-align: center; font-size: 14.5px; color: #444; font-weight: bold; margin: 8px 0 10px; min-height: 22px; }
+    .text-guide { font-size: 14px; color: #333; font-weight: bold; margin-bottom: 6px; line-height: 1.4; }
+    textarea { width: 100%; height: 105px; padding: 12px; font-size: 17px; border: 2px solid #bbb; border-radius: 12px; line-height: 1.5; resize: vertical; }
+    textarea:focus { outline: none; border-color: #1a73e8; }
+
+    .helper-row { display: flex; gap: 8px; margin: 8px 0 12px; }
+    .btn-helper { flex: 1; padding: 11px 6px; font-size: 14px; font-weight: bold; border: 1.5px solid #ccc; background: #f8f9fa; border-radius: 10px; cursor: pointer; color: #333; }
+
+    .btn-convert { width: 100%; padding: 18px 12px; font-size: 19px; font-weight: bold; border: none; border-radius: 14px; cursor: pointer; background: #1a73e8; color: #fff; box-shadow: 0 4px 10px rgba(26,115,232,0.25); }
+
+    /* 결과 영역 */
+    .result-area { display: none; margin-top: 22px; border-top: 3px solid #1a73e8; padding-top: 16px; }
+    .summary-card { background: #fff9db; border: 2px solid #f59f00; border-radius: 12px; padding: 14px; margin-bottom: 14px; }
+    .summary-title { font-size: 16px; font-weight: bold; color: #d9480f; margin-bottom: 6px; }
+    .summary-text { font-size: 16.5px; font-weight: bold; color: #222; line-height: 1.55; }
+
+    .touch-tip { background: #eef6ff; border-radius: 8px; padding: 9px 12px; font-size: 14px; color: #1864ab; font-weight: bold; margin-bottom: 12px; text-align: center; }
+
+    /* 서식 전환 탭 */
+    .tab-row { display: flex; gap: 8px; margin-bottom: 12px; }
+    .tab-btn { flex: 1; padding: 14px 6px; font-size: 15.5px; font-weight: bold; border: 2px solid #1a73e8; background: #fff; color: #1a73e8; border-radius: 12px; cursor: pointer; }
+    .tab-btn.active { background: #1a73e8; color: #fff; }
+
+    /* 1~7일차 원터치 이동 버튼 */
+    .day-nav { display: flex; gap: 5px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 8px; }
+    .day-btn { flex: 1; min-width: 58px; padding: 10px 4px; font-size: 14px; font-weight: bold; border: 1.5px solid #adb5bd; background: #f8f9fa; border-radius: 8px; cursor: pointer; color: #333; }
+    .day-btn.active { background: #d9480f; color: #fff; border-color: #d9480f; }
+
+    /* 공단 서식 표 + 왼쪽 항목 고정(sticky) */
+    .doc-box { border: 2px solid #222; padding: 10px; background: #fff; border-radius: 6px; }
+    .doc-law { font-size: 11.5px; color: #444; }
+    .doc-title { text-align: center; font-size: 20px; font-weight: bold; margin: 4px 0 10px; text-decoration: underline; }
+    .table-scroll { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid #333; }
+    table.form-table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 760px; }
+    table.form-table.doc2-table { min-width: 100%; }
+    table.form-table th, table.form-table td { border: 1px solid #333; padding: 8px 6px; text-align: center; line-height: 1.45; background: #fff; }
+    table.form-table th { background: #f1f3f5; font-weight: bold; }
+
+    /* 왼쪽 제목칸 고정 */
+    .sticky-col1 { position: sticky; left: 0; z-index: 2; background: #f1f3f5 !important; min-width: 66px; max-width: 66px; }
+    .sticky-col2 { position: sticky; left: 66px; z-index: 2; background: #f8f9fa !important; min-width: 145px; max-width: 145px; text-align: left !important; padding-left: 8px !important; border-right: 2px solid #333 !important; }
+
+    .active-day-col { background-color: #fff9db !important; font-weight: bold; }
+    .left-align { text-align: left !important; padding-left: 8px !important; }
+
+    /* 터치 수정 가능한 체크박스/옵션 스타일 */
+    .tap-chk { display: inline-block; padding: 4px 7px; margin: 2px 3px 2px 0; border-radius: 6px; border: 1px solid #ced4da; background: #fff; cursor: pointer; font-size: 14.5px; user-select: none; }
+    .tap-chk.on { border-color: #d93025; background: #fff5f5; color: #d93025; font-weight: bold; }
+    .tap-stat { display: inline-block; padding: 3px 6px; border-radius: 5px; cursor: pointer; font-weight: bold; }
+    .tap-stat.on { background: #d93025; color: #fff; }
+    .editable-note { width: 100%; min-height: 76px; font-size: 15.5px; border: 1.5px dashed #1a73e8; border-radius: 8px; padding: 8px; background: #fffdf5; color: #111; line-height: 1.5; }
+
+    /* 하단 전송·PDF 버튼 */
+    .bottom-actions { display: flex; flex-direction: column; gap: 10px; margin-top: 18px; }
+    .btn-pdf { width: 100%; padding: 16px; font-size: 17.5px; font-weight: bold; border: none; border-radius: 12px; cursor: pointer; background: #343a40; color: #fff; }
+    .btn-mail { width: 100%; padding: 16px; font-size: 17.5px; font-weight: bold; border: none; border-radius: 12px; cursor: pointer; background: #0ca678; color: #fff; }
+
+    .mail-panel { display: none; margin-top: 10px; padding: 14px; background: #f1f8f5; border: 2px solid #0ca678; border-radius: 12px; }
+    .mail-row { display: flex; gap: 8px; margin-top: 8px; }
+    .mail-row input { flex: 1; padding: 12px; border: 1.5px solid #aaa; border-radius: 8px; font-size: 16px; }
+    .btn-send-now { padding: 12px 18px; background: #0ca678; color: #fff; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; }
+
+    .footer { margin-top: 24px; text-align: center; font-size: 12px; color: #777; }
+
+    @media print {
+      body { background: #fff; }
+      .app-wrap { box-shadow: none; max-width: 100%; padding: 0; }
+      .no-print { display: none !important; }
+      .result-area { display: block !important; border: none; margin: 0; padding: 0; }
+      .doc-box { display: block !important; page-break-after: always; border: 1.5px solid #000; margin-bottom: 18px; }
+      .table-scroll { overflow: visible; border: none; }
+      table.form-table { min-width: 100%; font-size: 11px; }
+      .sticky-col1, .sticky-col2 { position: static; }
+      .editable-note { border: none; background: transparent; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-wrap">
+    <div class="top-bar no-print">
+      <div class="top-title">🎙️ 말로하는 돌봄노트</div>
+      <span class="top-badge">현장 실사용 앱</span>
+    </div>
+
+    <!-- 0단계: 어르신 동그라미 선택 (공단 태그 방식) -->
+    <div class="senior-box no-print">
+      <div class="senior-guide">
+        <span>① 방문하신 어르신 동그라미를 누르세요</span>
+        <button class="btn-add-senior" onclick="addSenior()">+ 어르신 추가</button>
+      </div>
+      <div id="seniorList" class="senior-list"></div>
+    </div>
+
+    <!-- 1단계: 말하기 & 변환 -->
+    <div class="no-print">
+      <div class="step-label">② 돌봄 내용을 편하게 말씀하세요</div>
+      <button id="micBtn" class="btn-mic" onclick="toggleRecording()">🎙️ 눌러서 말하기 시작</button>
+      <div id="statusText" class="status-msg">버튼을 누르시면 사투리도 자동으로 알아듣습니다.</div>
+
+      <div class="text-guide">▼ 말씀하신 내용이 글자로 적혔습니다 (마음에 안 드시면 고치셔도 되고, 그대로 아래 변환 버튼을 누르세요)</div>
+      <textarea id="spokenText" placeholder="예: 아침 9시부터 12시까지 죽 반 그릇 드시게 하고 허리 찜질해 드렸어요. 말벗 30분 하고 소변 실수 1번 있었어요."></textarea>
+
+      <div class="helper-row">
+        <button class="btn-helper" onclick="fillExample(1)">예시① 죽·허리찜질</button>
+        <button class="btn-helper" onclick="fillExample(2)">예시② 약국동행·사투리</button>
+        <button class="btn-helper" onclick="clearAll()">지우기</button>
+      </div>
+
+      <button class="btn-convert" onclick="convertAllForms()">✨ ③ 공단 서식 2종 동시 완성하기</button>
+    </div>
+
+    <!-- 결과 영역 -->
+    <div id="resultSection" class="result-area">
