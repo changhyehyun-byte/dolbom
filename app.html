@@ -1,171 +1,213 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5" />
-  <title>말로하는 돌봄노트 - 요양보호사 현장 전용 앱</title>
-  <style>
-    * { box-sizing: border-box; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif; }
-    body { margin: 0; padding: 10px; background-color: #eef2f6; color: #111; }
-    .app-wrap { max-width: 480px; margin: 0 auto; background: #fff; border-radius: 16px; padding: 16px; box-shadow: 0 4px 16px rgba(0,0,0,0.08); }
-    
-    /* 상단 헤더 및 어르신 선택 바 */
-    .top-bar { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #e9ecef; padding-bottom: 10px; margin-bottom: 12px; }
-    .app-title { font-size: 19px; font-weight: 800; color: #1b64da; margin: 0; }
-    .badge-patent { font-size: 11px; background: #e8f3ff; color: #1b64da; padding: 3px 8px; border-radius: 12px; font-weight: bold; }
-    
-    .senior-bar { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px; }
-    .senior-chip { padding: 9px 14px; font-size: 15px; font-weight: bold; border: 1.5px solid #ced4da; background: #f8f9fa; color: #495057; border-radius: 20px; cursor: pointer; white-space: nowrap; }
-    .senior-chip.active { background: #1b64da; color: #fff; border-color: #1b64da; }
-    
-    /* 음성 입력 영역 (일반 바형 폰 상단 절반에 딱 들어오도록 압축) */
-    .btn-mic { width: 100%; padding: 16px; font-size: 19px; font-weight: bold; border: none; border-radius: 12px; cursor: pointer; background: #2b8a3e; color: #fff; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 3px 8px rgba(43,138,62,0.25); }
-    .btn-mic.recording { background: #d93025; animation: pulse 1.2s infinite; }
-    @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.8; } 100% { opacity: 1; } }
-    
-    .status-msg { text-align: center; font-size: 14px; font-weight: bold; color: #495057; margin: 8px 0; }
-    
-    textarea { width: 100%; height: 84px; padding: 10px 12px; font-size: 16px; border: 2px solid #adb5bd; border-radius: 10px; resize: none; line-height: 1.45; color: #111; }
-    textarea:focus { outline: none; border-color: #1b64da; }
-    
-    .control-row { display: flex; gap: 8px; margin-top: 8px; margin-bottom: 12px; }
-    .btn-small { flex: 1; padding: 10px; font-size: 14px; font-weight: bold; border: 1px solid #adb5bd; background: #fff; border-radius: 8px; cursor: pointer; color: #333; }
-    .btn-convert { width: 100%; padding: 15px; font-size: 18px; font-weight: bold; border: none; border-radius: 12px; cursor: pointer; background: #1b64da; color: #fff; box-shadow: 0 3px 8px rgba(27,100,218,0.25); }
-
-    /* 결과 영역 (일반 바형 폰 하단 절반에 즉시 표시) */
-    .result-area { display: none; margin-top: 16px; border-top: 2px dashed #ced4da; padding-top: 14px; }
-    .tab-group { display: flex; gap: 6px; margin-bottom: 10px; }
-    .tab-btn { flex: 1; padding: 11px 4px; font-size: 14.5px; font-weight: bold; border: 1.5px solid #1b64da; background: #fff; color: #1b64da; border-radius: 10px; cursor: pointer; }
-    .tab-btn.active { background: #1b64da; color: #fff; }
-
-    /* 서식 카드 스타일 (모바일 가독성 최적화) */
-    .sheet-card { border: 2px solid #212529; border-radius: 6px; padding: 12px; background: #fff; }
-    .sheet-law { font-size: 11px; color: #495057; margin-bottom: 2px; }
-    .sheet-title { font-size: 17px; font-weight: bold; text-align: center; margin: 4px 0 10px; text-decoration: underline; }
-    
-    /* 모바일에서도 글씨가 작아지지 않도록 핵심 '오늘(1일차)' 중심 반응형 표 */
-    .scroll-hint { font-size: 12px; color: #d9480f; font-weight: bold; text-align: right; margin-bottom: 4px; }
-    .table-scroll { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
-    table.std-table { width: 100%; min-width: 520px; border-collapse: collapse; font-size: 13.5px; }
-    table.std-table th, table.std-table td { border: 1px solid #343a40; padding: 7px 6px; text-align: center; line-height: 1.35; }
-    table.std-table th { background: #f1f3f5; font-weight: bold; }
-    .col-today { background-color: #fff9db; font-weight: bold; color: #c92a2a; border: 2px solid #f59f00 !important; }
-    .chk-red { color: #d93025; font-weight: 800; }
-    .txt-left { text-align: left !important; padding-left: 8px !important; }
-
-    /* 1일 상세 기록지 전용 표 */
-    table.daily-table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
-    table.daily-table th, table.daily-table td { border: 1px solid #343a40; padding: 9px 8px; line-height: 1.45; }
-    table.daily-table th { background: #f1f3f5; width: 30%; text-align: center; font-weight: bold; }
-
-    /* 하단 전송 및 저장 버튼 */
-    .send-box { margin-top: 14px; background: #f1f8f5; border: 1.5px solid #0ca678; border-radius: 12px; padding: 12px; }
-    .send-label { font-size: 14px; font-weight: bold; color: #087f5b; margin-bottom: 6px; display: block; }
-    .email-input-row { display: flex; gap: 6px; margin-bottom: 8px; }
-    .email-input-row input { flex: 1; padding: 11px; font-size: 15px; border: 1.5px solid #adb5bd; border-radius: 8px; }
-    .btn-send-mail { width: 100%; padding: 15px; font-size: 17px; font-weight: bold; border: none; border-radius: 10px; background: #0ca678; color: #fff; cursor: pointer; }
-    .btn-print-pdf { width: 100%; margin-top: 8px; padding: 12px; font-size: 15px; font-weight: bold; border: 1.5px solid #495057; border-radius: 10px; background: #fff; color: #212529; cursor: pointer; }
-
-    .footer-copy { margin-top: 16px; text-align: center; font-size: 11.5px; color: #868e96; }
-
-    @media print {
-      body { background: #fff; padding: 0; }
-      .app-wrap { box-shadow: none; max-width: 100%; padding: 0; }
-      .no-print { display: none !important; }
-      .result-area { display: block !important; border: none; margin: 0; padding: 0; }
-      .sheet-card { display: block !important; page-break-after: always; margin-bottom: 16px; }
-      table.std-table { min-width: 100%; font-size: 11.5px; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>말로하는 돌봄노트</title>
+<style>
+*{box-sizing:border-box;font-family:'Malgun Gothic',sans-serif}
+body{margin:0;padding:10px;background:#eef2f6;color:#111}
+.wrap{max-width:480px;margin:0 auto;background:#fff;border-radius:16px;padding:16px;box-shadow:0 4px 16px rgba(0,0,0,.08)}
+.top{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #e9ecef;padding-bottom:10px;margin-bottom:12px}
+.title{font-size:19px;font-weight:800;color:#1b64da;margin:0}
+.badge{font-size:11px;background:#e8f3ff;color:#1b64da;padding:3px 8px;border-radius:12px;font-weight:bold}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px}
+.chip{padding:9px 14px;font-size:14.5px;font-weight:bold;border:1.5px solid #ced4da;background:#f8f9fa;color:#495057;border-radius:20px;cursor:pointer;white-space:nowrap}
+.chip.on{background:#1b64da;color:#fff;border-color:#1b64da}
+.btn-mic{width:100%;padding:16px;font-size:19px;font-weight:bold;border:none;border-radius:12px;cursor:pointer;background:#2b8a3e;color:#fff}
+.btn-mic.rec{background:#d93025}
+.msg{text-align:center;font-size:14px;font-weight:bold;color:#495057;margin:8px 0}
+textarea{width:100%;height:84px;padding:10px 12px;font-size:16px;border:2px solid #adb5bd;border-radius:10px;resize:none;line-height:1.45}
+.row{display:flex;gap:8px;margin:8px 0 12px}
+.btn-s{flex:1;padding:10px;font-size:14px;font-weight:bold;border:1px solid #adb5bd;background:#fff;border-radius:8px;cursor:pointer}
+.btn-go{width:100%;padding:15px;font-size:18px;font-weight:bold;border:none;border-radius:12px;cursor:pointer;background:#1b64da;color:#fff}
+.res{display:none;margin-top:16px;border-top:2px dashed #ced4da;padding-top:14px}
+.tabs{display:flex;gap:6px;margin-bottom:10px}
+.tab{flex:1;padding:11px 4px;font-size:14px;font-weight:bold;border:1.5px solid #1b64da;background:#fff;color:#1b64da;border-radius:10px;cursor:pointer}
+.tab.on{background:#1b64da;color:#fff}
+.card{border:2px solid #212529;border-radius:6px;padding:12px;background:#fff}
+.law{font-size:11px;color:#495057}
+.stitle{font-size:17px;font-weight:bold;text-align:center;margin:4px 0 10px;text-decoration:underline}
+.hint{font-size:12px;color:#d9480f;font-weight:bold;text-align:right;margin-bottom:4px}
+.sc{width:100%;overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+.t1{min-width:500px}
+th,td{border:1px solid #343a40;padding:7px 6px;text-align:center;line-height:1.35}
+th{background:#f1f3f5}
+.tod{background:#fff9db;font-weight:bold;color:#c92a2a;border:2px solid #f59f00!important}
+.red{color:#d93025;font-weight:800}
+.tl{text-align:left!important;padding-left:8px!important}
+.sbox{margin-top:14px;background:#f1f8f5;border:1.5px solid #0ca678;border-radius:12px;padding:12px}
+.sbox input{width:100%;padding:11px;font-size:15px;border:1.5px solid #adb5bd;border-radius:8px;margin:6px 0 8px}
+.btn-m{width:100%;padding:15px;font-size:17px;font-weight:bold;border:none;border-radius:10px;background:#0ca678;color:#fff;cursor:pointer}
+.btn-p{width:100%;margin-top:8px;padding:12px;font-size:15px;font-weight:bold;border:1.5px solid #495057;border-radius:10px;background:#fff;cursor:pointer}
+.ft{margin-top:16px;text-align:center;font-size:11.5px;color:#868e96}
+@media print{.no{display:none!important}.res{display:block!important;border:none}.card{display:block!important;page-break-after:always;margin-bottom:16px}.t1{min-width:100%;font-size:11.5px}}
+</style>
 </head>
 <body>
-  <div class="app-wrap">
-    <div class="no-print">
-      <div class="top-bar">
-        <h1 class="app-title">🎙️ 말로하는 돌봄노트</h1>
-        <span class="badge-patent">특허출원 10-2026-0262432</span>
-      </div>
+<div class="wrap">
+  <div class="no">
+    <div class="top">
+      <h1 class="title">🎙️ 말로하는 돌봄노트</h1>
+      <span class="badge">특허출원 10-2026-0262432</span>
+    </div>
+    <div class="chips">
+      <button type="button" class="chip on" id="c0" onclick="selS(0)">👵 김순자 어르신 (행복센터)</button>
+      <button type="button" class="chip" id="c1" onclick="selS(1)">👴 박영수 어르신 (사랑센터)</button>
+    </div>
+    <button type="button" id="mBtn" class="btn-mic" onclick="togMic()">🎙️ 눌러서 말하기 시작</button>
+    <div id="msg" class="msg">버튼을 누르고 오늘 케어 내용을 말씀하세요.</div>
+    <textarea id="txt" placeholder="말씀하신 내용이 여기에 큼직하게 글자로 나옵니다."></textarea>
+    <div class="row">
+      <button type="button" class="btn-s" onclick="putEx()">💡 예시 말하기 넣기</button>
+      <button type="button" class="btn-s" onclick="clrAll()">🗑️ 지우기</button>
+    </div>
+    <button type="button" class="btn-go" onclick="doConv()">✨ 공단 서식 2종 동시 완성하기</button>
+  </div>
 
-      <!-- 여러 어르신 선택 바 -->
-      <div class="senior-bar">
-        <button class="senior-chip active" id="chip0" onclick="selectSenior(0)">👵 김순자 어르신 (행복센터)</button>
-        <button class="senior-chip" id="chip1" onclick="selectSenior(1)">👴 박영수 어르신 (사랑센터)</button>
-      </div>
-
-      <button id="micBtn" class="btn-mic" onclick="toggleMic()">🎙️ 눌러서 말하기 시작</button>
-      <div id="statusMsg" class="status-msg">버튼을 누르고 오늘 케어 내용을 말씀하세요.</div>
-
-      <textarea id="spokenText" placeholder="말씀하신 내용이 여기에 큼직하게 글자로 나옵니다."></textarea>
-
-      <div class="control-row">
-        <button class="btn-small" onclick="putSample()">💡 예시 말하기 넣기</button>
-        <button class="btn-small" onclick="resetAll()">🗑️ 지우기</button>
-      </div>
-
-      <button class="btn-convert" onclick="runConvert()">✨ 공단 서식 2종 동시 완성하기</button>
+  <div id="res" class="res">
+    <div class="tabs no">
+      <button type="button" id="tb1" class="tab on" onclick="shTab(1)">📋 ① 주간 급여제공기록지</button>
+      <button type="button" id="tb2" class="tab" onclick="shTab(2)">📝 ② 1일 상세 기록지</button>
     </div>
 
-    <!-- 변환 결과 영역 -->
-    <div id="resultArea" class="result-area">
-      <div class="tab-group no-print">
-        <button id="tBtn1" class="tab-btn active" onclick="showSheet(1)">📋 ① 주간 급여제공기록지</button>
-        <button id="tBtn2" class="tab-btn" onclick="showSheet(2)">📝 ② 1일 상세 기록지</button>
+    <div id="sh1" class="card">
+      <div class="law">■ 노인장기요양보험법 시행규칙 [별지 제12호서식]</div>
+      <div class="stitle">장기요양급여 제공기록지(방문요양)</div>
+      <div class="hint no">👉 표를 옆으로 밀면 2~5일차 칸이 보입니다</div>
+      <div class="sc">
+        <table class="t1">
+          <tr>
+            <th colspan="2" width="38%">구분 / 서비스 항목</th>
+            <th width="18%" class="tod">1일차(오늘)</th>
+            <th width="11%">2일차</th>
+            <th width="11%">3일차</th>
+            <th width="11%">4일차</th>
+            <th width="11%">5일차</th>
+          </tr>
+          <tr>
+            <th rowspan="2">일정</th>
+            <th>방문 월/일</th>
+            <td id="d_dt" class="tod">-</td>
+            <td>/</td><td>/</td><td>/</td><td>/</td>
+          </tr>
+          <tr>
+            <th>제공시간</th>
+            <td id="d_tm" class="tod">-</td>
+            <td>분</td><td>분</td><td>분</td><td>분</td>
+          </tr>
+          <tr>
+            <th rowspan="4">서비스<br>제공<br>(분)</th>
+            <td class="tl"><strong>신체활동지원</strong></td>
+            <td id="d_bd" class="tod">0 분</td>
+            <td>분</td><td>분</td><td>분</td><td>분</td>
+          </tr>
+          <tr>
+            <td class="tl"><strong>인지활동지원</strong></td>
+            <td id="d_cg" class="tod">0 분</td>
+            <td>분</td><td>분</td><td>분</td><td>분</td>
+          </tr>
+          <tr>
+            <td class="tl"><strong>정서지원</strong></td>
+            <td id="d_em" class="tod">0 분</td>
+            <td>분</td><td>분</td><td>분</td><td>분</td>
+          </tr>
+          <tr>
+            <td class="tl"><strong>가사·일상생활</strong></td>
+            <td id="d_hs" class="tod">0 분</td>
+            <td>분</td><td>분</td><td>분</td><td>분</td>
+          </tr>
+          <tr>
+            <th rowspan="4">변화<br>상태</th>
+            <td class="tl">신체(①호전②유지③악화)</td>
+            <td id="d_sb" class="tod">① <span class="red">[√②]</span> ③</td>
+            <td>①②③</td><td>①②③</td><td>①②③</td><td>①②③</td>
+          </tr>
+          <tr>
+            <td class="tl">식사(①호전②유지③악화)</td>
+            <td id="d_sm" class="tod">① <span class="red">[√②]</span> ③</td>
+            <td>①②③</td><td>①②③</td><td>①②③</td><td>①②③</td>
+          </tr>
+          <tr>
+            <td class="tl">대변 실수 횟수</td>
+            <td id="d_fc" class="tod">0 회</td>
+            <td>회</td><td>회</td><td>회</td><td>회</td>
+          </tr>
+          <tr>
+            <td class="tl">소변 실수 횟수</td>
+            <td id="d_ur" class="tod">0 회</td>
+            <td>회</td><td>회</td><td>회</td><td>회</td>
+          </tr>
+          <tr>
+            <th>특이사항</th>
+            <td colspan="6" id="d_nt" class="tl tod" style="font-weight:normal;color:#111">-</td>
+          </tr>
+        </table>
       </div>
+    </div>
 
-      <!-- 서식 1: 법정 별지 제12호서식 -->
-      <div id="sheet1" class="sheet-card">
-        <div class="sheet-law">■ 노인장기요양보험법 시행규칙 [별지 제12호서식]</div>
-        <div class="sheet-title">장기요양급여 제공기록지(방문요양)</div>
-        <div class="scroll-hint no-print">👉 표를 옆으로 밀면 2~7일차 칸이 보입니다</div>
+    <div id="sh2" class="card" style="display:none">
+      <div class="law">■ 장기요양기관 현장 실무 및 공단 평가 대비용</div>
+      <div class="stitle">방문요양 1일 상세 기록지</div>
+      <table>
+        <tr><th width="32%">수급자 / 센터</th><td id="d2_sn" class="tl">김순자 어르신 / 행복방문요양센터</td></tr>
+        <tr><th>제공 일시</th><td id="d2_dt" class="tl">-</td></tr>
+        <tr><th>급여 분류</th><td id="d2_ct" class="tl" style="font-weight:bold;color:#1b64da">-</td></tr>
+        <tr><th>상세 케어 내용<br>(공단 표준문체)</th><td id="d2_fm" class="tl" style="background:#fff9db;font-weight:bold">-</td></tr>
+        <tr><th>보호자 안부문자</th><td id="d2_gd" class="tl" style="background:#f8f9fa">-</td></tr>
+      </table>
+    </div>
 
-        <div class="table-scroll">
-          <table class="std-table">
-            <tr>
-              <th colspan="2" width="38%">구분 / 서비스 항목</th>
-              <th width="18%" class="col-today">1일차(오늘)</th>
-              <th width="11%">2일차</th>
-              <th width="11%">3일차</th>
-              <th width="11%">4일차</th>
-              <th width="11%">5일차</th>
-            </tr>
-            <tr>
-              <th rowspan="2">일정<br>관리</th>
-              <th>방문 월/일</th>
-              <td id="s1_date" class="col-today">-</td>
-              <td>/</td><td>/</td><td>/</td><td>/</td>
-            </tr>
-            <tr>
-              <th>제공시간 (분)</th>
-              <td id="s1_time" class="col-today">-</td>
-              <td>분</td><td>분</td><td>분</td><td>분</td>
-            </tr>
-            <tr>
-              <th rowspan="4">서비스<br>제공<br>(분)</th>
-              <td class="txt-left"><strong>신체활동지원</strong><br><span style="font-size:11px;">세면·구강·식사·이동</span></td>
-              <td id="s1_body" class="col-today">0 분</td>
-              <td>분</td><td>분</td><td>분</td><td>분</td>
-            </tr>
-            <tr>
-              <td class="txt-left"><strong>인지활동지원</strong><br><span style="font-size:11px;">인지자극·일상함께</span></td>
-              <td id="s1_cog" class="col-today">0 분</td>
-              <td>분</td><td>분</td><td>분</td><td>분</td>
-            </tr>
-            <tr>
-              <td class="txt-left"><strong>정서지원</strong><br><span style="font-size:11px;">말벗·격려·의사소통</span></td>
-              <td id="s1_emo" class="col-today">0 분</td>
-              <td>분</td><td>분</td><td>분</td><td>분</td>
-            </tr>
-            <tr>
-              <td class="txt-left"><strong>가사·일상생활</strong><br><span style="font-size:11px;">식사준비·청소·외출</span></td>
-              <td id="s1_house" class="col-today">0 분</td>
-              <td>분</td><td>분</td><td>분</td><td>분</td>
-            </tr>
-            <tr>
-              <th rowspan="4">변화<br>상태</th>
-              <td class="txt-left">신체 (①호전 ②유지 ③악화)</td>
-              <td id="s1_stBody" class="col-today">① <span class="chk-red">[√②]</span> ③</td>
-              <td>① ② ③</td><td>① ② ③</td><td>① ② ③</td><td>① ② ③</td>
-            </tr>
-            <tr>
-              <td class="txt-left">식사 (①호전 ②유지 ③악화)</td>
-              <td id="s1_stMeal" class="col-today">① <span class="chk-red">[√②]</span> ③</td>
+    <div class="sbox no">
+      <strong style="font-size:14px;color:#087f5b">📧 수신 센터장 이메일 (어르신 선택 시 자동 지정)</strong>
+      <input type="email" id="emIn" value="happy_center@naver.com">
+      <button type="button" class="btn-m" onclick="sndMail()">📨 센터장 메일로 서식 2종 즉시 전송</button>
+      <button type="button" class="btn-p" onclick="window.print()">🖨️ 인쇄 / PDF 파일로 저장</button>
+    </div>
+  </div>
+  <div class="ft no">개발: 쿠패스알파 | 특허출원 제10-2026-0262432호</div>
+</div>
+
+<script>
+const list = [
+  {n:'김순자 어르신', c:'행복방문요양센터', e:'happy_center@naver.com'},
+  {n:'박영수 어르신', c:'사랑방문요양센터', e:'love_center@naver.com'}
+];
+let cur = 0, rec = null, isRec = false, savedTxt = '';
+
+function selS(i){
+  cur = i;
+  document.getElementById('c0').className = i===0 ? 'chip on' : 'chip';
+  document.getElementById('c1').className = i===1 ? 'chip on' : 'chip';
+  document.getElementById('emIn').value = list[i].e;
+  document.getElementById('d2_sn').innerText = list[i].n + ' / ' + list[i].c;
+}
+
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+if(SR){
+  rec = new SR();
+  rec.lang = 'ko-KR';
+  rec.continuous = true;
+  rec.interimResults = true;
+  rec.onstart = function(){
+    isRec = true;
+    const b = document.getElementById('mBtn');
+    b.className = 'btn-mic rec';
+    b.innerText = '⏹️ 다 말했으면 눌러서 멈추기';
+    document.getElementById('msg').innerText = '🔴 듣고 있습니다... 편하게 말씀하세요.';
+  };
+  rec.onresult = function(e){
+    let tmp = '';
+    for(let i=e.resultIndex; i<e.results.length; i++){
+      if(e.results[i].isFinal) savedTxt += e.results[i][0].transcript + ' ';
+      else tmp += e.results[i][0].transcript;
+    }
+    document.getElementById('txt').value = (savedTxt + tmp).trim();
+  };
+  rec.onerror = function(e){
+    isRec = false;
+    stopUI();
+    if(e.error==='not-allowed') alert('마이크 권한을 허용해 주세요.');
+  };
+  rec.onend = function(){
