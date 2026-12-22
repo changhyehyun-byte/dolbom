@@ -96,16 +96,35 @@
       cook: false, clean: false, wash: false, out: false
     };
 
+    function el(tag, attrs, children) {
+      var node = document.createElement(tag);
+      if (attrs) {
+        for (var k in attrs) {
+          if (k === 'className') node.className = attrs[k];
+          else if (k === 'onclick') node.onclick = attrs[k];
+          else if (k === 'oninput') node.oninput = attrs[k];
+          else if (k === 'value') node.value = attrs[k];
+          else if (k === 'checked') node.checked = attrs[k];
+          else node.setAttribute(k, attrs[k]);
+        }
+      }
+      if (children !== undefined && children !== null) {
+        if (typeof children === 'string' || typeof children === 'number') {
+          node.innerHTML = String(children);
+        } else if (Array.isArray(children)) {
+          for (var i = 0; i < children.length; i++) {
+            if (children[i]) node.appendChild(children[i]);
+          }
+        } else {
+          node.appendChild(children);
+        }
+      }
+      return node;
+    }
+
     function buildLayout() {
-      var h = '';
-      h += '<div class="top-bar no-print"><div class="top-title">🎙️ 말로하는 돌봄노트</div><span class="top-badge">현장 실사용 앱</span></div>';
-      h += '<div class="senior-box no-print"><div class="senior-guide"><span>① 방문하신 어르신 동그라미를 누르세요</span><button type="button" class="btn-add-senior" onclick="addSenior()">+ 어르신 추가</button></div><div id="seniorList" class="senior-list"></div></div>';
-      h += '<div class="no-print">';
-      h += '<div class="step-label">② 돌봄 내용을 편하게 말씀하세요</div>';
-      h += '<button type="button" id="micBtn" class="btn-mic" onclick="toggleRecording()">🎙️ 눌러서 말하기 시작</button>';
-      h += '<div id="statusText" class="status-msg">버튼을 누르시면 사투리도 자동으로 알아듣습니다.</div>';
-      h += '<div class="text-guide">▼ 말씀하신 내용이 글자로 적혔습니다 (마음에 안 드시면 고치셔도 되고, 그대로 아래 변환 버튼을 누르세요)</div>';
-      h += '<textarea id="spokenText" placeholder="예: 아침 9시부터 12시까지 죽 반 그릇 드시게 하고 허리 찜질해 드렸어요. 말벗 30분 하고 소변 실수 1번 있었어요."></textarea>';
-      h += '<div class="helper-row">';
-      h += '<button type="button" class="btn-helper" onclick="fillExample(1)">예시① 죽·허리찜질</button>';
-      h += '<button type="button" class="btn-helper" onclick="fillExample(2)">예시② 약국동행·사투리</button>';
+      var root = document.getElementById('rootApp');
+      root.innerHTML = '';
+
+      root.appendChild(el('div', { className: 'top-bar no-print' }, [
+        el('div', { className: 'top-title' }, '🎙️ 말로하는 돌봄노트'),
