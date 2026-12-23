@@ -132,48 +132,67 @@ th{background:#f1f5f9}.lf{text-align:left;line-height:1.55}
       <button type="button" class="b2" onclick="clr()">지우기</button>
     </div>
 <div id="printArea">
-  <div class="st">📋 [서식 1] 장기요양급여 제공기록지(방문요양)</div>
-  <div style="border:2px solid #000;padding:8px;background:#fff;overflow-x:auto">
-    <table style="min-width:560px">
-      <tr><th>수급자 성명</th><td id="f_name">김순자 (3등급)</td><th>생년월일</th><td>1942.05.14</td><th>인정번호</th><td>L2104081234</td></tr>
-      <tr><th>장기요양기관명</th><td>행복재가복지센터</td><th>기관기호</th><td>2-11260-00123</td><th>급여종류</th><td>☑ 방문요양</td></tr>
-      <tr><th colspan="2">서비스 제공 내용</th><th class="fl">1일차(오늘)</th><th>2일차</th><th>3일차</th><th>4일차</th></tr>
-      <tr><th rowspan="4">일정</th><th>월/일</th><td id="w_dt" class="fl">-</td><td>/</td><td>/</td><td>/</td></tr>
-      <tr><th>총 시간(분)</th><td id="w_tm" class="fl">-</td><td>분</td><td>분</td><td>분</td></tr>
-      <tr><th>시작 시간</th><td class="fl">09:00</td><td>:</td><td>:</td><td>:</td></tr>
-      <tr><th>종료 시간</th><td class="fl">12:00</td><td>:</td><td>:</td><td>:</td></tr>
-      <tr><th rowspan="5">신체<br>활동</th><th>개인위생·몸단장</th><td id="w_c1" class="fl">□</td><td>□</td><td>□</td><td>□</td></tr>
-      <tr><th>식사 도움</th><td id="w_c2" class="fl">□</td><td>□</td><td>□</td><td>□</td></tr>
-      <tr><th>이동·화장실 이용</th><td id="w_c3" class="fl">□</td><td>□</td><td>□</td><td>□</td></tr>
-      <tr><th>제공시간(분)</th><td id="w_bd" class="fl">0분</td><td>분</td><td>분</td><td>분</td></tr>
-      <tr><th>인지·정서(분)</th><td class="fl">인지 <span id="w_cg">0분</span> / 정서 <span id="w_em">0분</span></td><td>분</td><td>분</td><td>분</td></tr>
-      <tr><th rowspan="2">가사<br>일상</th><th>식사준비·청소·외출</th><td id="w_c6" class="fl">□</td><td>□</td><td>□</td><td>□</td></tr>
-      <tr><th>제공시간(분)</th><td id="w_hs" class="fl">0분</td><td>분</td><td>분</td><td>분</td></tr>
-      <tr><th rowspan="3">변화<br>상태</th><th>신체/식사/인지</th><td id="w_st" class="fl">① [√②] ③</td><td>①②③</td><td>①②③</td><td>①②③</td></tr>
-      <tr><th>대변 실수 횟수</th><td id="w_fc" class="fl">0회</td><td>회</td><td>회</td><td>회</td></tr>
-      <tr><th>소변 실수 횟수</th><td id="w_ur" class="fl">0회</td><td>회</td><td>회</td><td>회</td></tr>
-      <tr><th colspan="2">특이사항</th><td colspan="4" class="lf" id="w_nt" style="background:#fffbeb">말씀하신 내용이 공단 표준 문구로 자동 기재됩니다.</td></tr>
-      <tr><th colspan="2">서명</th><td colspan="2">장기요양요원: 김요양 (인)</td><td colspan="2">수급자(보호자): (인)</td></tr>
+  <div class="st">📋 [서식 1] 장기요양급여 제공기록지(방문요양) · 별지 제12호서식 원본</div>
+  <div style="border:2px solid #000;padding:6px;background:#fff;overflow-x:auto">
+    <table style="min-width:660px;font-size:11px">
+      <tr><th colspan="2">수급자 성명</th><td colspan="2" id="f_name">김순자 (3등급)</td><th colspan="2">생년월일</th><td colspan="3">1942.05.14</td></tr>
+      <tr><th colspan="2">장기요양등급</th><td colspan="2" id="f_grd">3등급</td><th colspan="2">장기요양인정번호</th><td colspan="3">L2104081234</td></tr>
+      <tr><th colspan="2">장기요양기관명</th><td colspan="2">행복재가복지센터</td><th colspan="2">장기요양기관기호</th><td colspan="3">2-11260-00123</td></tr>
+      <tr><th>구분</th><th>서비스 제공 내용</th><th class="fl">1일차(오늘)</th><th>2일차</th><th>3일차</th><th>4일차</th><th>5일차</th><th>6일차</th><th>7일차</th></tr>
+      <tr><th>일정관리</th><th>( &nbsp;년) 월 / 일</th><td id="w_dt" class="fl">-</td><td>/</td><td>/</td><td>/</td><td>/</td><td>/</td><td>/</td></tr>
+      <tr><th rowspan="3">제공시간</th><th>총 시간 (분)</th><td id="w_tm" class="fl">-</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><th>시작 시간</th><td class="fl">09:00</td><td>:</td><td>:</td><td>:</td><td>:</td><td>:</td><td>:</td></tr>
+      <tr><th>종료 시간</th><td class="fl">12:00</td><td>:</td><td>:</td><td>:</td><td>:</td><td>:</td><td>:</td></tr>
+      <tr><th rowspan="7">신체활동<br>지원</th><th class="lf">개인위생 (옷갈아입기·세면·구강청결·몸단장 등)</th><td id="w_s1" class="fl">□</td><td>□</td><td>□</td><td>□</td><td>□</td><td>□</td><td>□</td></tr>
+      <tr><th class="lf">몸 씻기 도움</th><td id="w_s2" class="fl">□</td><td>□</td><td>□</td><td>□</td><td>□</td><td>□</td><td>□</td></tr>
+      <tr><th class="lf">식사 도움 (영양관리 등)</th><td id="w_s3" class="fl">□</td><td>□</td><td>□</td><td>□</td><td>□</td><td>□</td><td>□</td></tr>
+      <tr><th class="lf">체위 변경</th><td id="w_s4" class="fl">□</td><td>□</td><td>□</td><td>□</td><td>□</td><td>□</td><td>□</td></tr>
+      <tr><th class="lf">이동 도움 (보행·보장구 사용 등)</th><td id="w_s5" class="fl">□</td><td>□</td><td>□</td><td>□</td><td>□</td><td>□</td><td>□</td></tr>
+      <tr><th class="lf">화장실 이용하기</th><td id="w_s6" class="fl">□</td><td>□</td><td>□</td><td>□</td><td>□</td><td>□</td><td>□</td></tr>
+      <tr><th class="lf">제공시간 (분)</th><td id="w_bd" class="fl">0분</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+
+            <tr><th rowspan="2">인지활동<br>지원</th><th class="lf">인지자극활동 (분)</th><td id="w_c1" class="fl">0분</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><th class="lf">일상생활 함께하기 (분)</th><td id="w_c2" class="fl">0분</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><th>인지관리<br>지원</th><th class="lf">인지행동변화 관리 등 (분)</th><td id="w_cm" class="fl">0분</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><th>정서지원</th><th class="lf">의사소통 도움·말벗·격려 (분)</th><td id="w_em" class="fl">0분</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><th rowspan="3">가사 및<br>일상생활<br>지원</th><th class="lf">식사 준비·청소 및 주변정돈·세탁 등</th><td id="w_g1" class="fl">□</td><td>□</td><td>□</td><td>□</td><td>□</td><td>□</td><td>□</td></tr>
+      <tr><th class="lf">개인활동 지원 (외출 시 동행 등)</th><td id="w_g2" class="fl">□</td><td>□</td><td>□</td><td>□</td><td>□</td><td>□</td><td>□</td></tr>
+      <tr><th class="lf">제공시간 (분)</th><td id="w_hs" class="fl">0분</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><th rowspan="5">변화상태</th><th class="lf">신체기능 (호전 · 유지 · 악화)</th><td id="w_st1" class="fl">유지</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><th class="lf">식사기능 (호전 · 유지 · 악화)</th><td id="w_st2" class="fl">유지</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><th class="lf">인지기능 (호전 · 유지 · 악화)</th><td id="w_st3" class="fl">유지</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><th class="lf">대변 실수 횟수 (회)</th><td id="w_fc" class="fl">0회</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><th class="lf">소변 실수 횟수 (회)</th><td id="w_ur" class="fl">0회</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><th colspan="2">특이사항</th><td colspan="7" class="lf" id="w_nt" style="background:#fffbeb">말씀하신 내용이 공단 표준 문구로 자동 기재됩니다.</td></tr>
+      <tr><th colspan="2">서명</th><td colspan="3"><b>장기요양요원:</b> 김요양 (서명)</td><td colspan="4"><b>수급자(보호자):</b> (서명)</td></tr>
     </table>
+    <div style="font-size:10.5px;color:#333;margin-top:4px;line-height:1.4">※ 신체활동·가사지원은 제공 시 □에 √표, 인지·정서지원은 제공시간(분)을 기재합니다. ※ 변화상태는 호전·유지·악화 중 √표, 배변변화는 실수(또는 기저귀 교환) 횟수를 적습니다.</div>
   </div>
-  <div class="st">📋 [서식 2] 방문요양 일일 상세 기록지 (별지 보조용 · 항목 자동 체크)</div>
+  <div class="st">📋 [서식 2] 방문요양 일일 상세 기록지 (특이사항이 많은 날 보조용)</div>
   <div style="border:2px solid #000;padding:8px;background:#fff">
-    <table>
-      <tr><th>제공 일자</th><td id="f_date">-</td><th>급여종류</th><td>☑ 방문요양 (3회차)</td></tr>
-      <tr><th>수급자 성명</th><td id="f_name">김순자 (3등급)</td><th>생년월일</th><td>1942.05.14</td></tr>
-      <tr><th>장기요양인정번호</th><td>L2104081234</td><th>장기요양요원</th><td>김요양</td></tr>
-      <tr><th>시작/종료 시간</th><td>09:00 ~ 12:00</td><th>총 제공시간</th><td id="f_tot">180분</td></tr>
-      <tr><th>신체활동 지원</th><td colspan="3" class="lf"><span id="ck1">□</span> 개인위생(세면·구강·몸씻기) &nbsp; <span id="ck2">□</span> 식사 도움 &nbsp; <span id="ck3">□</span> 체위변경·이동·화장실</td></tr>
-      <tr><th>인지·정서 지원</th><td colspan="3" class="lf"><span id="ck4">□</span> 인지자극활동 &nbsp; <span id="ck5">□</span> 의사소통·말벗·격려(최대 30분 자동제한)</td></tr>
-      <tr><th>가사·일상생활</th><td colspan="3" class="lf"><span id="ck6">□</span> 식사준비·청소·세탁 &nbsp; <span id="ck7">□</span> 개인활동지원(외출·약국 동행)</td></tr>
-      <tr><th>변화상태 / 실수</th><td colspan="3" class="lf"><span id="f_st">신체기능: [유지] / 식사기능: [유지]</span> &nbsp;|&nbsp; <span id="f_cnt">대변 0회 / 소변 0회</span></td></tr>
-      <tr><th>특이사항 / 조치</th><td colspan="3" class="lf" id="f_note">-</td></tr>
-      <tr><th>확인 서명</th><td colspan="3"><b>장기요양요원:</b> 김요양 (서명) &nbsp;&nbsp;&nbsp;&nbsp; <b>수급자(보호자):</b> (서명)</td></tr>
+    <div style="text-align:center;font-size:16px;font-weight:bold;margin-bottom:6px">방문요양 일일 상세 기록지</div>
+    <table style="font-size:11.5px">
+      <tr><th>제공 일자</th><td id="f_date">-</td><th>급여종류</th><td>방문요양</td></tr>
+      <tr><th>수급자 성명</th><td id="f_name2">김순자 (3등급)</td><th>생년월일</th><td>1942.05.14</td></tr>
+      <tr><th>장기요양인정번호</th><td>L2104081234</td><th>장기요양등급</th><td id="f_grd2">3등급</td></tr>
+      <tr><th>장기요양요원 성명</th><td>김요양</td><th>방문 회차</th><td>1회차</td></tr>
+      <tr><th>시작 시간</th><td>09:00</td><th>종료 시간</th><td>12:00</td></tr>
+      <tr><th>총 제공시간</th><td id="f_tot">180분</td><th>인지활동 제공시간</th><td id="f_cog">0분</td></tr>
+      <tr><th colspan="4" style="text-align:left;background:#e2e8f0">■ 제공 서비스 (제공한 항목에 √ )</th></tr>
+      <tr><th>신체활동 지원</th><td colspan="3" class="lf"><span id="ck1">□</span> 개인위생(옷갈아입기·세면·구강청결·몸단장) &nbsp;<span id="ck1b">□</span> 몸 씻기 &nbsp;<span id="ck2">□</span> 식사 도움<br><span id="ck3a">□</span> 체위변경 &nbsp;<span id="ck3b">□</span> 이동 도움 &nbsp;<span id="ck3c">□</span> 화장실 이용하기</td></tr>
+      <tr><th>인지활동 지원</th><td colspan="3" class="lf"><span id="ck4a">□</span> 인지자극활동(<span id="f_c1">0</span>분) &nbsp;&nbsp;<span id="ck4b">□</span> 일상생활 함께하기(<span id="f_c2">0</span>분)</td></tr>
+      <tr><th>인지관리·정서</th><td colspan="3" class="lf"><span id="ck4c">□</span> 인지행동변화 관리(<span id="f_cm">0</span>분) &nbsp;&nbsp;<span id="ck5">□</span> 의사소통·말벗·격려(<span id="f_em">0</span>분)</td></tr>
+      <tr><th>가사·일상생활</th><td colspan="3" class="lf"><span id="ck6a">□</span> 식사준비 &nbsp;<span id="ck6b">□</span> 청소·주변정돈 &nbsp;<span id="ck6c">□</span> 세탁 &nbsp;<span id="ck7">□</span> 개인활동지원(외출 동행 등)</td></tr>
+      <tr><th colspan="4" style="text-align:left;background:#e2e8f0">■ 변화상태 (해당란에 √ , 배변은 횟수)</th></tr>
+      <tr><th>신체기능</th><td id="f_st1">□호전 ☑유지 □악화</td><th>식사기능</th><td id="f_st2">□호전 ☑유지 □악화</td></tr>
+      <tr><th>인지기능</th><td id="f_st3">□호전 ☑유지 □악화</td><th>배변 실수</th><td id="f_cnt">대변 0회 / 소변 0회</td></tr>
+      <tr><th colspan="4" style="text-align:left;background:#e2e8f0">■ 특이사항 / 조치내용</th></tr>
+      <tr><td colspan="4" class="lf" id="f_note" style="height:65px;vertical-align:top">-</td></tr>
+      <tr><th>장기요양요원</th><td>김요양 &nbsp;&nbsp;(서명)</td><th>수급자(보호자)</th><td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(서명)</td></tr>
     </table>
   </div>
 </div>
 
-      
     <div class="st">💬 보호자 안심 알림 문자 (자동 생성)</div>
     <div class="gd" id="f_gd">[보호자 안심 알림] 변환 버튼을 누르면 보호자 전송 문구가 생성됩니다.</div>
     <button type="button" class="bpdf" onclick="window.print()">📄 공단 서식 표 그대로 PDF 저장 / 인쇄하기</button>
@@ -277,6 +296,83 @@ function submitAll(){
   .then(function(res){if(res.ok)alert('✅ 소중한 설문과 시제품 체험 응답이 정상 제출되었습니다. 감사합니다!');else alert('전송 중 오류가 발생했습니다. 다시 한 번 눌러주세요.');})
   .catch(function(){alert('네트워크 상태를 확인해 주세요.');});
 }
+<script>
+var cur=0,rec=null,on=false,ft='';
+function sel(i){
+  cur=i;
+  document.getElementById('c0').className=i===0?'c on':'c';
+  document.getElementById('c1').className=i===1?'c on':'c';
+  var nm=i===0?'김순자 (3등급)':'박영수 (4등급)',gd=i===0?'3등급':'4등급';
+  document.getElementById('f_name').innerText=nm;
+  document.getElementById('f_name2').innerText=nm;
+  document.getElementById('f_grd').innerText=gd;
+  document.getElementById('f_grd2').innerText=gd;
+}
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(SR){rec=new SR();rec.lang='ko-KR';rec.continuous=true;rec.interimResults=true;rec.onresult=function(e){var im='';for(var i=e.resultIndex;i<e.results.length;i++){if(e.results[i].isFinal)ft+=e.results[i][0].transcript+' ';else im+=e.results[i][0].transcript;}document.getElementById('tx').value=ft+im;};rec.onend=function(){if(on){try{rec.start();}catch(x){}}};}
+function tog(){if(!rec){alert('크롬 브라우저에서 사용 가능합니다.');return;}var b=document.getElementById('mb');if(!on){on=true;ft=document.getElementById('tx').value;if(ft&&!ft.endsWith(' '))ft+=' ';b.className='rec';b.innerText='⏹️ 다 말했으면 멈추기';try{rec.start();}catch(x){}}else{on=false;b.className='';b.innerText='🎙️ 눌러서 말하기';try{rec.stop();}catch(x){}}}
+function clr(){ft='';document.getElementById('tx').value='';}
+function chk(id,v){var e=document.getElementById(id);if(e){e.innerText=v?'☑':'□';e.className=v?'ck':'';}}
+function wchk(id,v){var e=document.getElementById(id);if(e)e.innerText=v?'√':'□';}
+function conv(){
+  var r=document.getElementById('tx').value.trim();if(!r)return;
+  r=r.replace(/한\s*번|한\s*회|한\s*거|이래|일회/g,'1회').replace(/두\s*번|두\s*회|이회/g,'2회').replace(/세\s*번|세\s*회|삼회/g,'3회').replace(/네\s*번|네\s*회|사회/g,'4회').replace(/한\s*시간/g,'1시간').replace(/두\s*시간/g,'2시간').replace(/세\s*시간/g,'3시간');
+  var d=new Date(),ds=(d.getMonth()+1)+'/'+d.getDate(),df=d.getFullYear()+'년 '+(d.getMonth()+1)+'월 '+d.getDate()+'일';
+  document.getElementById('f_date').innerHTML='<span class="fl">'+df+'</span>';
+  var tot=180,hm=r.match(/(\d+)\s*시간/);if(hm)tot=parseInt(hm.slice(1)[0],10)*60;
+  document.getElementById('f_tot').innerHTML='<span class="fl">'+tot+'분</span>';
+  var noEat=/밥도\s*안|밥\s*안|식사\s*못|거르|입맛\s*없/.test(r);
+  var h1=/세수|양치|구강|옷|갈아입|몸단장/.test(r),h1b=/목욕|씻|샤워/.test(r),h2=(/식사|죽|밥|드시/.test(r)&&!noEat),h3a=/체위|자세/.test(r),h3b=/이동|보행|산책/.test(r),h3c=/화장실|기저귀|배변|대변|소변|오줌|실수/.test(r);
+  var h4a=/인지|퍼즐|치매/.test(r),h4b=/함께/.test(r),h4c=/행동|배회|불안/.test(r),h5=/말벗|대화|정서|얘기|이야기|들어주|격려/.test(r);
+  var h6a=/식사준비|반찬|죽을\s*써|죽을\s*쑤/.test(r),h6b=/청소|정돈/.test(r),h6c=/빨래|세탁/.test(r),h7=/외출|동행|약국|병원|약\s*타|모시고|데리고/.test(r);
+  chk('ck1',h1);chk('ck1b',h1b);chk('ck2',h2);chk('ck3a',h3a);chk('ck3b',h3b);chk('ck3c',h3c);
+  chk('ck4a',h4a);chk('ck4b',h4b);chk('ck4c',h4c);chk('ck5',h5);chk('ck6a',h6a);chk('ck6b',h6b);chk('ck6c',h6c);chk('ck7',h7);
+  wchk('w_s1',h1);wchk('w_s2',h1b);wchk('w_s3',h2);wchk('w_s4',h3a);wchk('w_s5',h3b);wchk('w_s6',h3c);
+  wchk('w_g1',h6a||h6b||h6c);wchk('w_g2',h7);
+  var uc=0,fc=0,um=r.match(/(?:소변|오줌)[^\d]{0,10}(\d+)/);if(um)uc=parseInt(um.slice(1)[0],10);
+  if(uc===0&&/(?:오줌|소변)\s*(?:쌌|실수)/.test(r))uc=1;
+  var fm=r.match(/(?:대변|배변)[^\d]{0,10}(\d+)/);if(fm)fc=parseInt(fm.slice(1)[0],10);
+  if(fc===0&&/(?:대변|배변)\s*(?:봤|실수)/.test(r))fc=1;
+  var pain=/아프|아파|통증|찜질|안마|안\s*좋|누워/.test(r);
+  document.getElementById('f_st1').innerHTML=pain?'□호전 □유지 <b class="fl">☑악화</b>':'□호전 <b class="fl">☑유지</b> □악화';
+  document.getElementById('f_st2').innerHTML=noEat?'□호전 □유지 <b class="fl">☑악화</b>':'□호전 <b class="fl">☑유지</b> □악화';
+  document.getElementById('f_st3').innerHTML='□호전 <b class="fl">☑유지</b> □악화';
+  document.getElementById('f_cnt').innerHTML='<span class="fl">대변 '+fc+'회 / 소변 '+uc+'회</span>';
+  var ln='';if(h1||h1b)ln+='개인위생(세면·목욕·구강·환복) 케어를 시행함. ';if(noEat)ln+='식욕 저하·식사 거부를 관찰하고 유동식 섭취를 유도함. ';else if(h2)ln+='식사 섭취 확인 및 식사 보조를 시행함. ';if(h6a||h6b||h6c)ln+='식사·반찬 준비 및 주거 환경 청결 관리를 지원함. ';if(pain)ln+='통증·컨디션 저하 관찰 및 온찜질·관절 기능 유지 케어를 시행함. ';if(h5)ln+='경청 및 회상 말벗 활동을 통해 정서적 지지를 제공함. ';if(h7)ln+='약국·외출 동행 지원을 안전하게 완료함. ';if(fc>0)ln+='배변(대변) 실수('+fc+'회) 청결·환복 케어를 시행함. ';if(uc>0)ln+='소변 실수('+uc+'회) 위생 케어를 시행함. ';
+  var nt=ln||'일상생활 및 안전 케어 서비스를 정상 제공함.';
+  document.getElementById('f_note').innerHTML='<span class="fl">'+nt+'</span>';
+  var nm=cur===0?'김순자':'박영수',gd='[보호자 안심 알림] 오늘('+ds+') '+nm+' 어르신 방문요양 잘 마쳤습니다. '+nt;
+  document.getElementById('f_gd').innerText=gd;
+  var c1t=h4a?20:0,c2t=h4b?10:0,cmt=h4c?15:0,em=h5?30:0,hs=(h6a||h6b||h6c||h7)?30:0,bd=Math.max(30,tot-(c1t+c2t+cmt+em+hs));
+  document.getElementById('f_cog').innerText=(c1t+c2t)+'분';document.getElementById('f_c1').innerText=c1t;document.getElementById('f_c2').innerText=c2t;document.getElementById('f_cm').innerText=cmt;document.getElementById('f_em').innerText=em;
+  document.getElementById('w_dt').innerText=ds;document.getElementById('w_tm').innerText=tot+'분';document.getElementById('w_bd').innerText=bd+'분';document.getElementById('w_c1').innerText=c1t+'분';document.getElementById('w_c2').innerText=c2t+'분';document.getElementById('w_cm').innerText=cmt+'분';document.getElementById('w_em').innerText=em+'분';document.getElementById('w_hs').innerText=hs+'분';
+  document.getElementById('w_st1').innerText=pain?'악화':'유지';document.getElementById('w_st2').innerText=noEat?'악화':'유지';document.getElementById('w_st3').innerText='유지';
+  document.getElementById('w_fc').innerText=fc+'회';document.getElementById('w_ur').innerText=uc+'회';document.getElementById('w_nt').innerText='['+ds+'] '+nt;
+}
+function gr(n){var e=document.querySelector('input[name="'+n+'"]:checked');return e?e.value:'미선택';}
+function gc(n){var a=[];document.querySelectorAll('input[name="'+n+'"]:checked').forEach(function(e){a.push(e.value);});return a.length?a.join(', '):'미선택';}
+function submitAll(){
+  var data={
+    구분:'현장실증설문_정식공단서식2종완전판',
+    S1_1_연령대:gr('s1_age'),S1_2_경력:gr('s1_exp'),S1_3_주간노동시간:gr('s1_hrs'),
+    S2_1_작성시점:gr('s2_when')+(document.getElementById('s2_when_etc').value?' ('+document.getElementById('s2_when_etc').value+')':''),
+    S2_2_하루작성시간:gr('s2_time'),
+    S2_3_가장힘든일:gc('s2_hard')+(document.getElementById('s2_hard_etc').value?' / 기타: '+document.getElementById('s2_hard_etc').value:''),
+    S3_체험음성원문:document.getElementById('tx').value.trim()||'미입력',
+    서식1_주간배분표:'일자:'+document.getElementById('w_dt').innerText+' / 총:'+document.getElementById('w_tm').innerText+' (신체:'+document.getElementById('w_bd').innerText+', 인지:'+document.getElementById('f_cog').innerText+', 정서:'+document.getElementById('w_em').innerText+', 가사:'+document.getElementById('w_hs').innerText+') / 대변:'+document.getElementById('w_fc').innerText+' / 소변:'+document.getElementById('w_ur').innerText,
+    서식2_공단기록지특이사항:document.getElementById('f_note').innerText,
+    서식3_보호자안심알림:document.getElementById('f_gd').innerText,
+    S4_1_도움될내용:gc('s4_help')+(document.getElementById('s4_help_etc').value?' / 기타: '+document.getElementById('s4_help_etc').value:''),
+    S4_2_시간단축예상:gr('s4_save'),S4_3_실제사용의향:gr('s4_use'),
+    S4_4_자유의견:document.getElementById('s4_free').value.trim()||'없음',
+    상품권추첨_파기동의:document.getElementById('s4_agree').checked?'동의함':'미동의',
+    상품권추첨_연락처:document.getElementById('s4_phone').value.trim()||'미기재'
+  };
+  fetch('https://formspree.io',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
+  .then(function(res){if(res.ok)alert('✅ 소중한 설문과 정식 공단 서식 2종 체험 응답이 정상 제출되었습니다. 감사합니다!');else alert('전송 중 오류가 발생했습니다.');})
+  .catch(function(){alert('네트워크 상태를 확인해 주세요.');});
+}
 </script>
 </body>
 </html>
+
