@@ -248,7 +248,7 @@ function submitAll(){
     S2_1_작성시점:gr('s2_when')+(document.getElementById('s2_when_etc').value?' ('+document.getElementById('s2_when_etc').value+')':''),
     S2_2_하루작성시간:gr('s2_time'),
     S2_3_가장힘든일:gc('s2_hard')+(document.getElementById('s2_hard_etc').value?' / 기타: '+document.getElementById('s2_hard_etc').value:''),
-    서식1_주간배분표: '일자:'+document.getElementById('w_dt').innerText+' / 총:'+document.getElementById('w_tm').innerText+' (신체:'+document.getElementById('w_bd').innerText+', 인지:'+document.getElementById('w_cg').innerText+', 정서:'+document.getElementById('w_em').innerText+', 가사:'+document.getElementById('w_hs').innerText+') / 변화:'+document.getElementById('w_st').innerText+' / 대변:'+document.getElementById('w_fc').innerText+' / 소변:'+document.getElementById('w_ur').innerText,
+    서식1_주간배분표: '일자:'+docu ment.getElementById('w_dt').innerText+' / 총:'+document.getElementById('w_tm').innerText+' (신체:'+document.getElementById('w_bd').innerText+', 인지:'+document.getElementById('w_cg').innerText+', 정서:'+document.getElementById('w_em').innerText+', 가사:'+document.getElementById('w_hs').innerText+') / 변화:'+document.getElementById('w_st').innerText+' / 대변:'+document.getElementById('w_fc').innerText+' / 소변:'+document.getElementById('w_ur').innerText,
 서식2_체크항목: ['개인위생','식사도움','이동·화장실','인지자극','의사소통·말벗','식사준비·청소·세탁','개인활동지원'].filter(function(_,i){return document.getElementById('ck'+(i+1)).innerText==='☑';}).join(', ')||'미체크',
 서식3_보호자안심알림: document.getElementById('f_gd').innerText,
 
