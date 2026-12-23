@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>말로하는 돌봄노트</title>
+<title>말로 쓰는 돌봄노트</title>
 <style>
 *{box-sizing:border-box;font-family:'Malgun Gothic',sans-serif}
 body{margin:0;padding:10px;background:#eef2f6;color:#111}
@@ -38,7 +38,7 @@ th{background:#e9ecef;text-align:center}
 </head>
 <body>
 <div class="w">
-  <div class="top"><b>🎙️ 말로하는 돌봄노트</b><span>현장 완제품</span></div>
+  <div class="top"><b>🎙️ 말로 쓰는 돌봄노트 시제품 체험</b><span>현장 완제품</span></div>
   <div class="cs">
     <button type="button" class="c on" id="c0" onclick="sel(0)">👵 김순자 (행복센터)</button>
     <button type="button" class="c" id="c1" onclick="sel(1)">👴 박영수 (사랑센터)</button>
@@ -113,33 +113,31 @@ function conv(){
   document.getElementById('f_date').innerHTML='<span class="fl">'+df+'</span>';
   var tot=180,hm=r.match(/(\d+)\s*시간/);if(hm)tot=parseInt(hm.slice(1)[0],10)*60;
   document.getElementById('f_tot').innerHTML='<span class="fl">'+tot+'분</span>';
-  var h1=/세수|양치|구강|목욕/.test(r),h2=/식사|죽|밥/.test(r),h3=/이동|화장실|기저귀|산책|배변|대변|소변|실수/.test(r),h4=/인지|퍼즐|치매/.test(r),h5=/말벗|대화|정서|얘기/.test(r),h6=/청소|빨래|식사준비/.test(r),h7=/외출|동행|약국|병원/.test(r);
+  var noEat=/밥도\s*안|밥\s*안|식사\s*못|거르|입맛\s*없/.test(r);
+  var h1=/세수|양치|구강|목욕|씻/.test(r),h2=(/식사|죽|밥|드시/.test(r)&&!noEat),h3=/이동|화장실|기저귀|산책|배변|대변|소변|오줌|실수/.test(r),h4=/인지|퍼즐|치매/.test(r),h5=/말벗|대화|정서|얘기|이야기|들어주/.test(r),h6=/청소|빨래|식사준비|반찬|죽을\s*써|죽을\s*쑤/.test(r),h7=/외출|동행|약국|병원|약\s*타|모시고|데리고/.test(r);
   chk('ck1',h1);chk('ck2',h2);chk('ck3',h3);chk('ck4',h4);chk('ck5',h5);chk('ck6',h6);chk('ck7',h7);
-  var uc=0,fc=0,um=r.match(/소변[^\d]{0,10}(\d+)/);if(um)uc=parseInt(um.slice(1)[0],10);
+  var uc=0,fc=0,um=r.match(/(?:소변|오줌)[^\d]{0,10}(\d+)/);if(um)uc=parseInt(um.slice(1)[0],10);
+  if(uc===0&&/(?:오줌|소변)\s*(?:쌌|실수)/.test(r))uc=1;
   var fm=r.match(/(?:대변|배변)[^\d]{0,10}(\d+)/);if(fm)fc=parseInt(fm.slice(1)[0],10);
-  var pain=/아프|통증|찜질|안\s*좋/.test(r);
-  document.getElementById('f_st').innerHTML='<span class="fl">신체기능: ['+(pain?'악화':'유지')+'] / 식사기능: [유지]</span>';
+  if(fc===0&&/(?:대변|배변)\s*(?:봤|실수)/.test(r))fc=1;
+  var pain=/아프|아파|통증|찜질|안마|안\s*좋|누워/.test(r);
+  document.getElementById('f_st').innerHTML='<span class="fl">신체기능: ['+(pain?'악화':'유지')+'] / 식사기능: ['+(noEat?'부진':'유지')+']</span>';
   document.getElementById('f_cnt').innerHTML='<span class="fl">대변 '+fc+'회 / 소변 '+uc+'회</span>';
-  var ln='';if(h1)ln+='개인위생(세면·구강관리) 케어를 시행함. ';if(h2)ln+='식사 섭취 확인 및 식사 보조를 시행함. ';if(pain)ln+='통증·컨디션 저하 관찰 및 온찜질 케어를 시행함. ';if(h5)ln+='말벗 및 정서적 지지를 제공함. ';if(h7)ln+='약국·외출 동행 지원을 완료함. ';if(fc>0)ln+='배변(대변) 실수('+fc+'회) 청결·환복 케어를 시행함. ';if(uc>0)ln+='소변 실수('+uc+'회) 위생 케어를 시행함. ';
+  var ln='';if(h1)ln+='개인위생(세면·목욕·구강관리) 케어를 시행함. ';if(noEat)ln+='식욕 저하·식사 거부를 관찰하고 유동식 섭취를 유도함. ';else if(h2)ln+='식사 섭취 확인 및 식사 보조를 시행함. ';if(h6)ln+='반찬 조리·죽 준비 및 주거 환경 청결 관리를 지원함. ';if(pain)ln+='통증·컨디션 저하 관찰 및 온찜질·관절 기능 유지 케어를 시행함. ';if(h5)ln+='경청 및 회상 말벗 활동을 통해 정서적 지지를 제공함. ';if(h7)ln+='약국·외출 동행 지원을 안전하게 완료함. ';if(fc>0)ln+='배변(대변) 실수('+fc+'회) 청결·환복 케어를 시행함. ';if(uc>0)ln+='소변 실수('+uc+'회) 위생 케어를 시행함. ';
   var nt=ln||'일상생활 및 안전 케어 서비스를 정상 제공함.';
   document.getElementById('f_note').innerHTML='<span class="fl">'+nt+'</span>';
   var nm=cur===0?'김순자':'박영수',gd='[보호자 안심 알림] 오늘('+ds+') '+nm+' 어르신 방문요양 잘 마쳤습니다. '+nt;
   document.getElementById('f_gd').innerText=gd;
   var em=h5?30:0,cg=h4?30:0,hs=(h6||h7)?30:0,bd=Math.max(30,tot-(em+cg+hs));
-  document.getElementById('w_dt').innerText=ds;document.getElementById('w_tm').innerText=tot+'분';document.getElementById('w_bd').innerText=bd+'분';document.getElementById('w_cg').innerText=cg+'분';document.getElementById('w_em').innerText=em+'분';document.getElementById('w_hs').innerText=hs+'분';document.getElementById('w_st').innerText=pain?'① ② [√③]':'① [√②] ③';document.getElementById('w_fc').innerText=fc+'회';document.getElementById('w_ur').innerText=uc+'회';document.getElementById('w_nt').innerText='['+ds+'] '+nt;
+  document.getElementById('w_dt').innerText=ds;document.getElementById('w_tm').innerText=tot+'분';document.getElementById('w_bd').innerText=bd+'분';document.getElementById('w_cg').innerText=cg+'분';document.getElementById('w_em').innerText=em+'분';document.getElementById('w_hs').innerText=hs+'분';document.getElementById('w_st').innerText=(pain||noEat)?'① ② [√③]':'① [√②] ③';document.getElementById('w_fc').innerText=fc+'회';document.getElementById('w_ur').innerText=uc+'회';document.getElementById('w_nt').innerText='['+ds+'] '+nt;
 }
 function mail(){
   var em=document.getElementById('ei').value.trim();if(!em){alert('이메일을 입력하세요.');return;}
   var nm=document.getElementById('f_name').innerText,dt=document.getElementById('f_date').innerText,nt=document.getElementById('f_note').innerText,gd=document.getElementById('f_gd').innerText;
-  var txt='[말로하는 돌봄노트 서식 2종 + 보호자 알림]\n수신: '+em+'\n수급자: '+nm+'\n일자: '+dt+'\n\n'+nt+'\n\n'+gd;
-  if(navigator.clipboard)navigator.clipboard.writeText(txt);
-  if(navigator.share){navigator.share({title:'[돌봄노트] '+nm,text:txt}).catch(function(){});}
-  else{alert('기록지와 보호자 알림이 복사되었습니다! 메일·카톡에 붙여넣어 전송하세요.');}
+  fetch('https://formspree.io/f/mqpbgbre',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({수신센터:em,수급자:nm,일자:dt,공단기록지:nt,보호자알림:gd})})
+  .then(function(res){if(res.ok)alert('✅ 선생님 메일함으로 서식 2종과 보호자 알림이 즉시 자동 발송되었습니다!');else alert('전송 중 오류가 발생했습니다.');})
+  .catch(function(){alert('네트워크 상태를 확인해 주세요.');});
 }
 </script>
 </body>
 </html>
-
- 
-
-
