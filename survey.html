@@ -131,37 +131,49 @@ th{background:#f1f5f9}.lf{text-align:left;line-height:1.55}
       <button type="button" class="b1" onclick="conv()">⚡ 공단 서식 자동 변환</button>
       <button type="button" class="b2" onclick="clr()">지우기</button>
     </div>
-       <div id="printArea">
-      <div class="st">📄 [서식 1] 장기요양급여제공기록지 (주간 법정서식 · 옆으로 밀어보기)</div>
-      <div style="overflow-x:auto;border:1px solid #475569;border-radius:8px;margin-bottom:12px">
-        <table style="min-width:480px">
-          <tr><th colspan="2" style="background:#e8eef7;min-width:110px">구분 / 항목</th><th style="background:#fef08a;min-width:115px">1일차(오늘)</th><th style="min-width:85px">2일차</th><th style="min-width:85px">3일차</th><th style="min-width:85px">4일차</th></tr>
-          <tr><th rowspan="2">일정</th><th>월/일</th><td id="w_dt" style="background:#fffbeb;font-weight:bold">-</td><td>/</td><td>/</td><td>/</td></tr>
-          <tr><th>시간</th><td id="w_tm" style="background:#fffbeb;font-weight:bold">-</td><td>분</td><td>분</td><td>분</td></tr>
-          <tr><th rowspan="4">제공<br>(분)</th><th>신체활동지원</th><td id="w_bd" style="background:#fffbeb;font-weight:bold">0분</td><td>분</td><td>분</td><td>분</td></tr>
-          <tr><th>인지활동지원</th><td id="w_cg" style="background:#fffbeb;font-weight:bold">0분</td><td>분</td><td>분</td><td>분</td></tr>
-          <tr><th>정서지원</th><td id="w_em" style="background:#fffbeb;font-weight:bold">0분</td><td>분</td><td>분</td><td>분</td></tr>
-          <tr><th>가사·일상생활</th><td id="w_hs" style="background:#fffbeb;font-weight:bold">0분</td><td>분</td><td>분</td><td>분</td></tr>
-          <tr><th rowspan="3">변화</th><th>신체/식사상태</th><td id="w_st" style="background:#fffbeb;font-weight:bold">① [√②] ③</td><td>① ② ③</td><td>① ② ③</td><td>① ② ③</td></tr>
-          <tr><th>대변 실수</th><td id="w_fc" style="background:#fffbeb;font-weight:bold">0회</td><td>회</td><td>회</td><td>회</td></tr>
-          <tr><th>소변 실수</th><td id="w_ur" style="background:#fffbeb;font-weight:bold">0회</td><td>회</td><td>회</td><td>회</td></tr>
-          <tr><th colspan="2">특이사항</th><td colspan="4" class="lf" id="w_nt" style="background:#fffbeb">말씀하신 내용이 공단 표준 문구로 자동 기재됩니다.</td></tr>
-        </table>
-      </div>
+<div id="printArea">
+  <div class="st">📋 [서식 1] 장기요양급여 제공기록지(방문요양)</div>
+  <div style="border:2px solid #000;padding:8px;background:#fff;overflow-x:auto">
+    <table style="min-width:560px">
+      <tr><th>수급자 성명</th><td id="f_name">김순자 (3등급)</td><th>생년월일</th><td>1942.05.14</td><th>인정번호</th><td>L2104081234</td></tr>
+      <tr><th>장기요양기관명</th><td>행복재가복지센터</td><th>기관기호</th><td>2-11260-00123</td><th>급여종류</th><td>☑ 방문요양</td></tr>
+      <tr><th colspan="2">서비스 제공 내용</th><th class="fl">1일차(오늘)</th><th>2일차</th><th>3일차</th><th>4일차</th></tr>
+      <tr><th rowspan="4">일정</th><th>월/일</th><td id="w_dt" class="fl">-</td><td>/</td><td>/</td><td>/</td></tr>
+      <tr><th>총 시간(분)</th><td id="w_tm" class="fl">-</td><td>분</td><td>분</td><td>분</td></tr>
+      <tr><th>시작 시간</th><td class="fl">09:00</td><td>:</td><td>:</td><td>:</td></tr>
+      <tr><th>종료 시간</th><td class="fl">12:00</td><td>:</td><td>:</td><td>:</td></tr>
+      <tr><th rowspan="5">신체<br>활동</th><th>개인위생·몸단장</th><td id="w_c1" class="fl">□</td><td>□</td><td>□</td><td>□</td></tr>
+      <tr><th>식사 도움</th><td id="w_c2" class="fl">□</td><td>□</td><td>□</td><td>□</td></tr>
+      <tr><th>이동·화장실 이용</th><td id="w_c3" class="fl">□</td><td>□</td><td>□</td><td>□</td></tr>
+      <tr><th>제공시간(분)</th><td id="w_bd" class="fl">0분</td><td>분</td><td>분</td><td>분</td></tr>
+      <tr><th>인지·정서(분)</th><td class="fl">인지 <span id="w_cg">0분</span> / 정서 <span id="w_em">0분</span></td><td>분</td><td>분</td><td>분</td></tr>
+      <tr><th rowspan="2">가사<br>일상</th><th>식사준비·청소·외출</th><td id="w_c6" class="fl">□</td><td>□</td><td>□</td><td>□</td></tr>
+      <tr><th>제공시간(분)</th><td id="w_hs" class="fl">0분</td><td>분</td><td>분</td><td>분</td></tr>
+      <tr><th rowspan="3">변화<br>상태</th><th>신체/식사/인지</th><td id="w_st" class="fl">① [√②] ③</td><td>①②③</td><td>①②③</td><td>①②③</td></tr>
+      <tr><th>대변 실수 횟수</th><td id="w_fc" class="fl">0회</td><td>회</td><td>회</td><td>회</td></tr>
+      <tr><th>소변 실수 횟수</th><td id="w_ur" class="fl">0회</td><td>회</td><td>회</td><td>회</td></tr>
+      <tr><th colspan="2">특이사항</th><td colspan="4" class="lf" id="w_nt" style="background:#fffbeb">말씀하신 내용이 공단 표준 문구로 자동 기재됩니다.</td></tr>
+      <tr><th colspan="2">서명</th><td colspan="2">장기요양요원: 김요양 (인)</td><td colspan="2">수급자(보호자): (인)</td></tr>
+    </table>
+  </div>
+  <div class="st">📋 [서식 2] 방문요양 일일 상세 기록지 (별지 보조용 · 항목 자동 체크)</div>
+  <div style="border:2px solid #000;padding:8px;background:#fff">
+    <table>
+      <tr><th>제공 일자</th><td id="f_date">-</td><th>급여종류</th><td>☑ 방문요양 (3회차)</td></tr>
+      <tr><th>수급자 성명</th><td id="f_name">김순자 (3등급)</td><th>생년월일</th><td>1942.05.14</td></tr>
+      <tr><th>장기요양인정번호</th><td>L2104081234</td><th>장기요양요원</th><td>김요양</td></tr>
+      <tr><th>시작/종료 시간</th><td>09:00 ~ 12:00</td><th>총 제공시간</th><td id="f_tot">180분</td></tr>
+      <tr><th>신체활동 지원</th><td colspan="3" class="lf"><span id="ck1">□</span> 개인위생(세면·구강·몸씻기) &nbsp; <span id="ck2">□</span> 식사 도움 &nbsp; <span id="ck3">□</span> 체위변경·이동·화장실</td></tr>
+      <tr><th>인지·정서 지원</th><td colspan="3" class="lf"><span id="ck4">□</span> 인지자극활동 &nbsp; <span id="ck5">□</span> 의사소통·말벗·격려(최대 30분 자동제한)</td></tr>
+      <tr><th>가사·일상생활</th><td colspan="3" class="lf"><span id="ck6">□</span> 식사준비·청소·세탁 &nbsp; <span id="ck7">□</span> 개인활동지원(외출·약국 동행)</td></tr>
+      <tr><th>변화상태 / 실수</th><td colspan="3" class="lf"><span id="f_st">신체기능: [유지] / 식사기능: [유지]</span> &nbsp;|&nbsp; <span id="f_cnt">대변 0회 / 소변 0회</span></td></tr>
+      <tr><th>특이사항 / 조치</th><td colspan="3" class="lf" id="f_note">-</td></tr>
+      <tr><th>확인 서명</th><td colspan="3"><b>장기요양요원:</b> 김요양 (서명) &nbsp;&nbsp;&nbsp;&nbsp; <b>수급자(보호자):</b> (서명)</td></tr>
+    </table>
+  </div>
+</div>
 
-      <div class="st">📋 [서식 2] 방문요양 일일 상세 기록지 (항목 자동 체크)</div>
-      <table>
-        <tr><th style="width:24%">제공일자</th><td id="f_date" style="width:26%">-</td><th style="width:22%">수급자</th><td id="f_name" style="width:28%">김순자 (3등급)</td></tr>
-        <tr><th>시작/종료</th><td>09:00 ~ 12:00</td><th>총 제공시간</th><td id="f_tot">180분</td></tr>
-        <tr><th>신체활동</th><td colspan="3" class="lf"><span id="ck1">□</span> 개인위생(세면·목욕·구강) &nbsp; <span id="ck2">□</span> 식사 도움<br><span id="ck3">□</span> 이동·화장실</td></tr>
-        <tr><th>인지·정서</th><td colspan="3" class="lf"><span id="ck4">□</span> 인지자극활동 &nbsp; <span id="ck5">□</span> 의사소통·말벗(최대 30분 자동제한)</td></tr>
-        <tr><th>가사·일상</th><td colspan="3" class="lf"><span id="ck6">□</span> 식사준비·반찬·청소·세탁<br><span id="ck7">□</span> 개인활동지원(약국·외출 동행)</td></tr>
-        <tr><th>변화상태</th><td colspan="3" class="lf" id="f_st">신체기능: [유지] / 식사기능: [유지]</td></tr>
-        <tr><th>배변실수</th><td colspan="3" class="lf" id="f_cnt">대변 0회 / 소변 0회</td></tr>
-        <tr><th>특이사항</th><td colspan="3" class="lf" id="f_note">-</td></tr>
-      </table>
-    </div>
-
+      
     <div class="st">💬 보호자 안심 알림 문자 (자동 생성)</div>
     <div class="gd" id="f_gd">[보호자 안심 알림] 변환 버튼을 누르면 보호자 전송 문구가 생성됩니다.</div>
     <button type="button" class="bpdf" onclick="window.print()">📄 공단 서식 표 그대로 PDF 저장 / 인쇄하기</button>
