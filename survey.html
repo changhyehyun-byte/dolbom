@@ -235,67 +235,7 @@ th{background:#f1f5f9}.lf{text-align:left;line-height:1.55}
   <div class="ft">※ 특허출원 중(출원번호: 10-2026-0262432) | 무단 복제·배포 금지</div>
 </div>
 
-<script>
-var cur=0,rec=null,on=false,ft='';
-function sel(i){cur=i;document.getElementById('c0').className=i===0?'c on':'c';document.getElementById('c1').className=i===1?'c on':'c';document.getElementById('f_name').innerText=i===0?'김순자 (3등급)':'박영수 (4등급)';}
-var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-if(SR){rec=new SR();rec.lang='ko-KR';rec.continuous=true;rec.interimResults=true;rec.onresult=function(e){var im='';for(var i=e.resultIndex;i<e.results.length;i++){if(e.results[i].isFinal)ft+=e.results[i][0].transcript+' ';else im+=e.results[i][0].transcript;}document.getElementById('tx').value=ft+im;};rec.onend=function(){if(on){try{rec.start();}catch(x){}}};}
-function tog(){if(!rec){alert('크롬 브라우저에서 사용 가능합니다.');return;}var b=document.getElementById('mb');if(!on){on=true;ft=document.getElementById('tx').value;if(ft&&!ft.endsWith(' '))ft+=' ';b.className='rec';b.innerText='⏹️ 다 말했으면 누르기';try{rec.start();}catch(x){}}else{on=false;b.className='';b.innerText='🎤 눌러서 말하기';try{rec.stop();}catch(x){}}}
-function clr(){ft='';document.getElementById('tx').value='';}
-function chk(id,v){var e=document.getElementById(id);e.innerText=v?'☑':'□';e.className=v?'ck':'';}
-function conv(){
-  var r=document.getElementById('tx').value.trim();if(!r)return;
-  r=r.replace(/한\s*번|한\s*회|한\s*거|이래|일회/g,'1회').replace(/두\s*번|두\s*회|이회/g,'2회').replace(/세\s*번|세\s*회|삼회/g,'3회').replace(/네\s*번|네\s*회|사회/g,'4회').replace(/한\s*시간/g,'1시간').replace(/두\s*시간/g,'2시간').replace(/세\s*시간/g,'3시간');
-  var d=new Date(),ds=(d.getMonth()+1)+'/'+d.getDate(),df=d.getFullYear()+'년 '+(d.getMonth()+1)+'월 '+d.getDate()+'일';
-  document.getElementById('f_date').innerHTML='<span class="fl">'+df+'</span>';
-  var tot=180,hm=r.match(/(\d+)\s*시간/);if(hm)tot=parseInt(hm.slice(1)[0],10)*60;
-  document.getElementById('f_tot').innerHTML='<span class="fl">'+tot+'분</span>';
-  var noEat=/밥도\s*안|밥\s*안|식사\s*못|거르|입맛\s*없/.test(r);
-  var h1=/세수|양치|구강|목욕|씻/.test(r),h2=(/식사|죽|밥|드시/.test(r)&&!noEat),h3=/이동|화장실|기저귀|산책|배변|대변|소변|오줌|실수/.test(r),h4=/인지|퍼즐|치매/.test(r),h5=/말벗|대화|정서|얘기|이야기|들어주/.test(r),h6=/청소|빨래|식사준비|반찬|죽을\s*써|죽을\s*쑤/.test(r),h7=/외출|동행|약국|병원|약\s*타|모시고|데리고/.test(r);
-  chk('ck1',h1);chk('ck2',h2);chk('ck3',h3);chk('ck4',h4);chk('ck5',h5);chk('ck6',h6);chk('ck7',h7);
-  var uc=0,fc=0,um=r.match(/(?:소변|오줌)[^\d]{0,10}(\d+)/);if(um)uc=parseInt(um.slice(1)[0],10);
-  if(uc===0&&/(?:오줌|소변)\s*(?:쌌|실수)/.test(r))uc=1;
-  var fm=r.match(/(?:대변|배변)[^\d]{0,10}(\d+)/);if(fm)fc=parseInt(fm.slice(1)[0],10);
-  if(fc===0&&/(?:대변|배변)\s*(?:봤|실수)/.test(r))fc=1;
-  var pain=/아프|아파|통증|찜질|안마|안\s*좋|누워/.test(r);
-  document.getElementById('f_st').innerHTML='<span class="fl">신체기능: ['+(pain?'악화':'유지')+'] / 식사기능: ['+(noEat?'부진':'유지')+']</span>';
-  document.getElementById('f_cnt').innerHTML='<span class="fl">대변 '+fc+'회 / 소변 '+uc+'회</span>';
-  var ln='';if(h1)ln+='개인위생(세면·목욕·구강관리) 케어를 시행함. ';if(noEat)ln+='식욕 저하·식사 거부를 관찰하고 유동식 섭취를 유도함. ';else if(h2)ln+='식사 섭취 확인 및 식사 보조를 시행함. ';if(h6)ln+='반찬 조리·죽 준비 및 주거 환경 청결 관리를 지원함. ';if(pain)ln+='통증·컨디션 저하 관찰 및 온찜질·관절 기능 유지 케어를 시행함. ';if(h5)ln+='경청 및 회상 말벗 활동을 통해 정서적 지지를 제공함. ';if(h7)ln+='약국·외출 동행 지원을 안전하게 완료함. ';if(fc>0)ln+='배변(대변) 실수('+fc+'회) 청결·환복 케어를 시행함. ';if(uc>0)ln+='소변 실수('+uc+'회) 위생 케어를 시행함. ';
-  var nt=ln||'일상생활 및 안전 케어 서비스를 정상 제공함.';
-  document.getElementById('f_note').innerHTML='<span class="fl">'+nt+'</span>';
-  var nm=cur===0?'김순자':'박영수',gd='[보호자 안심 알림] 오늘('+ds+') '+nm+' 어르신 방문요양 잘 마쳤습니다. '+nt;
-  document.getElementById('f_gd').innerText=gd;
-  var em=h5?30:0,cg=h4?30:0,hs=(h6||h7)?30:0,bd=Math.max(30,tot-(em+cg+hs));
-  document.getElementById('w_dt').innerText=ds;document.getElementById('w_tm').innerText=tot+'분';document.getElementById('w_bd').innerText=bd+'분';document.getElementById('w_cg').innerText=cg+'분';document.getElementById('w_em').innerText=em+'분';document.getElementById('w_hs').innerText=hs+'분';document.getElementById('w_st').innerText=(pain||noEat)?'① ② [√③]':'① [√②] ③';document.getElementById('w_fc').innerText=fc+'회';document.getElementById('w_ur').innerText=uc+'회';document.getElementById('w_nt').innerText='['+ds+'] '+nt;
-}
-function gr(n){var e=document.querySelector('input[name="'+n+'"]:checked');return e?e.value:'미선택';}
-function gc(n){var a=[];document.querySelectorAll('input[name="'+n+'"]:checked').forEach(function(e){a.push(e.value);});return a.length?a.join(', '):'미선택';}
-function submitAll(){
-  var data={
-    구분:'현장실증설문_1~4단계통합',
-    S1_1_연령대:gr('s1_age'),
-    S1_2_경력:gr('s1_exp'),
-    S1_3_주간노동시간:gr('s1_hrs'),
-    S2_1_작성시점:gr('s2_when')+(document.getElementById('s2_when_etc').value?' ('+document.getElementById('s2_when_etc').value+')':''),
-    S2_2_하루작성시간:gr('s2_time'),
-    S2_3_가장힘든일:gc('s2_hard')+(document.getElementById('s2_hard_etc').value?' / 기타: '+document.getElementById('s2_hard_etc').value:''),
-    서식1_주간배분표: '일자:'+docu ment.getElementById('w_dt').innerText+' / 총:'+document.getElementById('w_tm').innerText+' (신체:'+document.getElementById('w_bd').innerText+', 인지:'+document.getElementById('w_cg').innerText+', 정서:'+document.getElementById('w_em').innerText+', 가사:'+document.getElementById('w_hs').innerText+') / 변화:'+document.getElementById('w_st').innerText+' / 대변:'+document.getElementById('w_fc').innerText+' / 소변:'+document.getElementById('w_ur').innerText,
-서식2_체크항목: ['개인위생','식사도움','이동·화장실','인지자극','의사소통·말벗','식사준비·청소·세탁','개인활동지원'].filter(function(_,i){return document.getElementById('ck'+(i+1)).innerText==='☑';}).join(', ')||'미체크',
-서식3_보호자안심알림: document.getElementById('f_gd').innerText,
 
-    S3_체험음성원문:document.getElementById('tx').value.trim()||'미입력',
-    S3_생성된공단기록지:document.getElementById('f_note').innerText,
-    S4_1_도움될내용:gc('s4_help')+(document.getElementById('s4_help_etc').value?' / 기타: '+document.getElementById('s4_help_etc').value:''),
-    S4_2_시간단축예상:gr('s4_save'),
-    S4_3_실제사용의향:gr('s4_use'),
-    S4_4_자유의견:document.getElementById('s4_free').value.trim()||'없음',
-    상품권추첨_파기동의:document.getElementById('s4_agree').checked?'동의함':'미동의',
-    상품권추첨_연락처:document.getElementById('s4_phone').value.trim()||'미기재'
-  };
-  fetch('https://formspree.io/f/mqpbgbre',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
-  .then(function(res){if(res.ok)alert('✅ 소중한 설문과 시제품 체험 응답이 정상 제출되었습니다. 감사합니다!');else alert('전송 중 오류가 발생했습니다. 다시 한 번 눌러주세요.');})
-  .catch(function(){alert('네트워크 상태를 확인해 주세요.');});
-}
 
 <script>
 var cur=0,rec=null,on=false,ft='';
