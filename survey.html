@@ -391,6 +391,12 @@ function submitAll(){
   .then(function(res){if(res.ok){alert('✅ 소중한 설문과 정식 공단 서식 2종 체험 응답이 정상 제출되었습니다. 감사합니다!');}else{alert('전송 중 오류가 발생했습니다.');}})
   .catch(function(){alert('네트워크 상태를 확인해 주세요.');});
 }
+document.getElementById('printArea').addEventListener('click',function(e){
+  var t=e.target;
+  if(t.innerText==='□'||t.innerText==='☑'||t.innerText==='√'){t.innerText=(t.innerText==='□')?'☑':'□';t.className=(t.innerText==='☑')?'ck':'';}
+  else if(t.tagName==='TD'||t.tagName==='SPAN'){t.contentEditable='true';t.focus();}
+});
+
 </script>
 </body>
 </html>
