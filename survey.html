@@ -296,15 +296,7 @@ function submitAll(){
   .then(function(res){if(res.ok)alert('✅ 소중한 설문과 시제품 체험 응답이 정상 제출되었습니다. 감사합니다!');else alert('전송 중 오류가 발생했습니다. 다시 한 번 눌러주세요.');})
   .catch(function(){alert('네트워크 상태를 확인해 주세요.');});
 }
-<script>
-var cur=0,rec=null,on=false,ft='';
-function sel(i){
-  cur=i;
-  document.getElementById('c0').className=i===0?'c on':'c';
-  document.getElementById('c1').className=i===1?'c on':'c';
-  var nm=i===0?'김순자 (3등급)':'박영수 (4등급)',gd=i===0?'3등급':'4등급';
-  document.getElementById('f_name').innerText=nm;
-  document.getElementById('f_name2').innerText=nm;
+
 <script>
 var cur=0,rec=null,on=false,ft='';
 function sel(i){
