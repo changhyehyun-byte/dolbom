@@ -327,12 +327,11 @@ async function conv(){
     if(btn){btn.innerText=oldTxt;btn.disabled=false;}
   }
 }
-
 function gr(n){var e=document.querySelector('input[name="'+n+'"]:checked');return e?e.value:'미선택';}
 function gc(n){var a=[];document.querySelectorAll('input[name="'+n+'"]:checked').forEach(function(e){a.push(e.value);});return a.length?a.join(', '):'미선택';}
 function submitAll(){
   var data={
-    구분:'현장실증설문_정식공단서식2종완전판',
+    구분:'현장실증설문_생성형AI연동완전판',
     S1_1_연령대:gr('s1_age'),S1_2_경력:gr('s1_exp'),S1_3_주간노동시간:gr('s1_hrs'),
     S2_1_작성시점:gr('s2_when')+(document.getElementById('s2_when_etc').value?' ('+document.getElementById('s2_when_etc').value+')':''),
     S2_2_하루작성시간:gr('s2_time'),
@@ -347,8 +346,8 @@ function submitAll(){
     상품권추첨_파기동의:document.getElementById('s4_agree').checked?'동의함':'미동의',
     상품권추첨_연락처:document.getElementById('s4_phone').value.trim()||'미기재'
   };
-  fetch('https://formspree.io/f/mqpbgbre',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
-  .then(function(res){if(res.ok){alert('✅ 소중한 설문과 정식 공단 서식 2종 체험 응답이 정상 제출되었습니다. 감사합니다!');}else{alert('전송 중 오류가 발생했습니다.');}})
+  fetch('https://formspree.io',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
+  .then(function(res){if(res.ok){alert('✅ 소중한 설문과 생성형 AI 공단 서식 2종 체험 응답이 정상 제출되었습니다. 감사합니다!');}else{alert('전송 중 오류가 발생했습니다.');}})
   .catch(function(){alert('네트워크 상태를 확인해 주세요.');});
 }
 document.getElementById('printArea').addEventListener('click',function(e){
@@ -356,7 +355,6 @@ document.getElementById('printArea').addEventListener('click',function(e){
   if(t.innerText==='□'||t.innerText==='☑'||t.innerText==='√'){t.innerText=(t.innerText==='□')?'☑':'□';t.className=(t.innerText==='☑')?'ck':'';}
   else if(t.tagName==='TD'||t.tagName==='SPAN'){t.contentEditable='true';t.focus();}
 });
-
 </script>
 </body>
 </html>
