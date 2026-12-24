@@ -347,9 +347,12 @@ function submitAll(){
     상품권추첨_파기동의:document.getElementById('s4_agree').checked?'동의함':'미동의',
     상품권추첨_연락처:document.getElementById('s4_phone').value.trim()||'미기재'
   };
-  fetch('https://formspree.io/f/mqpbgbre',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
-  .then(function(res){if(res.ok){alert('✅ 소중한 설문과 생성형 AI 공단 서식 2종 체험 응답이 정상 제출되었습니다. 감사합니다!');}else{alert('전송 중 오류가 발생했습니다.');}})
+   var svUrl='https://script.google.com/macros/s/AKfycbyHsJbWs0HryB56FO_AhSDzpTtSP6tzjIBRWNLN4AfHfJTQUsCMhGzvfd7NzuFAbmfTGg/exec';
+  fetch(svUrl,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({mode:'survey',data:data})})
+  .then(function(res){return res.json();})
+  .then(function(j){if(j.ok){alert('✅ 소중한 설문과 생성형 AI 공단 서식 2종 체험 응답이 정상 제출되었습니다. 감사합니다!');}else{alert('전송 오류: '+(j.error||'다시 시도해 주세요.'));}})
   .catch(function(){alert('네트워크 상태를 확인해 주세요.');});
+
 }
 document.getElementById('printArea').addEventListener('click',function(e){
   var t=e.target;
