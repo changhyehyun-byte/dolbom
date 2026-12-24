@@ -295,43 +295,7 @@ async function conv(){
   }
 }
 
-  if(h1||h1b){ln+='개인위생(세면·목욕·구강·환복) 케어를 시행함. ';}
-  if(noEat){ln+='식욕 저하·식사 거부를 관찰하고 유동식 섭취를 유도함. ';}
-  else if(h2){ln+='식사 섭취 확인 및 식사 보조를 시행함. ';}
-  if(h6a||h6b||h6c){ln+='식사·반찬 준비 및 주거 환경 청결 관리를 지원함. ';}
-  if(pain){ln+='통증·컨디션 저하 관찰 및 온찜질·관절 기능 유지 케어를 시행함. ';}
-  if(h5){ln+='경청 및 회상 말벗 활동을 통해 정서적 지지를 제공함. ';}
-  if(h7){ln+='약국·외출 동행 지원을 안전하게 완료함. ';}
-  if(fc>0){ln+='배변(대변) 실수('+fc+'회) 청결·환복 케어를 시행함. ';}
-  if(uc>0){ln+='소변 실수('+uc+'회) 위생 케어를 시행함. ';}
-  var nt=ln||'일상생활 및 안전 케어 서비스를 정상 제공함.';
-  document.getElementById('f_note').innerHTML='<span class="fl">'+nt+'</span>';
-  var nm=(cur===0)?'김순자':'박영수';
-  var gd='[보호자 안심 알림] 오늘('+ds+') '+nm+' 어르신 방문요양 잘 마쳤습니다. '+nt;
-  document.getElementById('f_gd').innerText=gd;
-  var c1t=h4a?20:0,c2t=h4b?10:0,cmt=h4c?15:0,em=h5?30:0;
-  var hs=(h6a||h6b||h6c||h7)?30:0;
-  var bd=Math.max(30,tot-(c1t+c2t+cmt+em+hs));
-  document.getElementById('f_cog').innerText=(c1t+c2t)+'분';
-  document.getElementById('f_c1').innerText=c1t;
-  document.getElementById('f_c2').innerText=c2t;
-  document.getElementById('f_cm').innerText=cmt;
-  document.getElementById('f_em').innerText=em;
-  document.getElementById('w_dt').innerText=ds;
-  document.getElementById('w_tm').innerText=tot+'분';
-  document.getElementById('w_bd').innerText=bd+'분';
-  document.getElementById('w_c1').innerText=c1t+'분';
-  document.getElementById('w_c2').innerText=c2t+'분';
-  document.getElementById('w_cm').innerText=cmt+'분';
-  document.getElementById('w_em').innerText=em+'분';
-  document.getElementById('w_hs').innerText=hs+'분';
-  document.getElementById('w_st1').innerText=pain?'악화':'유지';
-  document.getElementById('w_st2').innerText=noEat?'악화':'유지';
-  document.getElementById('w_st3').innerText='유지';
-  document.getElementById('w_fc').innerText=fc+'회';
-  document.getElementById('w_ur').innerText=uc+'회';
-  document.getElementById('w_nt').innerText='['+ds+'] '+nt;
-}
+
 function gr(n){var e=document.querySelector('input[name="'+n+'"]:checked');return e?e.value:'미선택';}
 function gc(n){var a=[];document.querySelectorAll('input[name="'+n+'"]:checked').forEach(function(e){a.push(e.value);});return a.length?a.join(', '):'미선택';}
 function submitAll(){
