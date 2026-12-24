@@ -253,8 +253,7 @@ var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 if(SR){
   rec=new SR();
   rec.lang='ko-KR';
-  rec.continuous=true;
-async function conv(){
+ async function conv(){
   var r=document.getElementById('tx').value.trim();
   if(!r){alert('먼저 음성으로 말씀하시거나 내용을 입력해 주세요.');return;}
   var btn=document.querySelector('button[onclick="conv()"]');
@@ -269,7 +268,7 @@ async function conv(){
     var aiUrl='https://'+'dolbom-ai.changhyehyun.workers.dev';
     var res=await fetch(aiUrl,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:r,name:nm,totalMin:tot})});
     var j=await res.json();
-    if(j.error)throw new Error(j.error);
+    if(j.error){throw new Error(j.error);}
     document.getElementById('f_tot').innerHTML='<span class="fl">'+(j.tot||tot)+'분</span>';
     chk('ck1',j.s1);chk('ck1b',j.s2);chk('ck2',j.s3);chk('ck3a',j.s4);chk('ck3b',j.s5);chk('ck3c',j.s6);
     chk('ck4a',j.c4a);chk('ck4b',j.c4b);chk('ck4c',j.c4c);chk('ck5',j.c5);chk('ck6a',j.g1);chk('ck6b',j.g2);chk('ck6c',j.g3);chk('ck7',j.g4);
@@ -293,6 +292,8 @@ async function conv(){
   }finally{
     if(btn){btn.innerText=oldTxt;btn.disabled=false;}
   }
+}
+
 }
 
 
