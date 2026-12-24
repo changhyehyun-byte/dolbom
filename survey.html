@@ -299,8 +299,9 @@ async function conv(){
   if(hm){tot=parseInt(hm.slice(1)[0],10)*60;}
   var nm=(cur===0)?'김순자':'박영수';
   try{
-    var aiUrl='https://'+'dolbom-ai.changhyehyun.workers.dev';
-    var res=await fetch(aiUrl,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:r,name:nm,totalMin:tot})});
+       var aiUrl='https://script.google.com/macros/s/AKfycbyHsJbWs0HryB56FO_AhSDzpTtSP6tzjIBRWNLN4AfHfJTQUsCMhGzvfd7NzuFAbmfTGg/exec';
+    var res=await fetch(aiUrl,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({text:r,name:nm,totalMin:tot})});
+
     var j=await res.json();
     if(j.error){throw new Error(j.error);}
     document.getElementById('f_tot').innerHTML='<span class="fl">'+(j.tot||tot)+'분</span>';
