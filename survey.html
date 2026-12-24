@@ -254,83 +254,47 @@ if(SR){
   rec=new SR();
   rec.lang='ko-KR';
   rec.continuous=true;
-  rec.interimResults=true;
-  rec.onresult=function(e){
-    var im='';
-    var k=e.resultIndex;
-    while(k<e.results.length){
-      if(e.results[k].isFinal){ft+=e.results[k][0].transcript+' ';}
-      else{im+=e.results[k][0].transcript;}
-      k++;
-    }
-    document.getElementById('tx').value=ft+im;
-  };
-  rec.onend=function(){if(on){try{rec.start();}catch(x){}}};
-}
-function tog(){
-  if(!rec){alert('크롬 브라우저에서 사용해 주세요.');return;}
-  var b=document.getElementById('mb');
-  if(!on){
-    on=true;
-    ft=document.getElementById('tx').value;
-    if(ft&&ft.slice(-1)!==' '){ft+=' ';}
-    b.className='rec';
-    b.innerText='⏹️ 다 말했으면 멈추기';
-    try{rec.start();}catch(x){}
-  }else{
-    on=false;
-    b.className='';
-    b.innerText='🎙️ 눌러서 말하기';
-    try{rec.stop();}catch(x){}
+async function conv(){
+  var r=document.getElementById('tx').value.trim();
+  if(!r){alert('먼저 음성으로 말씀하시거나 내용을 입력해 주세요.');return;}
+  var btn=document.querySelector('button[onclick="conv()"]');
+  var oldTxt=btn?btn.innerText:'⚡ 공단 서식 자동 변환';
+  if(btn){btn.innerText='⏳ 생성형 AI가 공단 서식 분석 중...';btn.disabled=true;}
+  var d=new Date(),ds=(d.getMonth()+1)+'/'+d.getDate(),df=d.getFullYear()+'년 '+(d.getMonth()+1)+'월 '+d.getDate()+'일';
+  document.getElementById('f_date').innerHTML='<span class="fl">'+df+'</span>';
+  var tot=180,hm=r.match(/(\d+)\s*시간/);
+  if(hm){tot=parseInt(hm.slice(1)[0],10)*60;}
+  var nm=(cur===0)?'김순자':'박영수';
+  try{
+    var aiUrl='https://'+'dolbom-ai.changhyehyun.workers.dev';
+    var res=await fetch(aiUrl,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:r,name:nm,totalMin:tot})});
+    var j=await res.json();
+    if(j.error)throw new Error(j.error);
+    document.getElementById('f_tot').innerHTML='<span class="fl">'+(j.tot||tot)+'분</span>';
+    chk('ck1',j.s1);chk('ck1b',j.s2);chk('ck2',j.s3);chk('ck3a',j.s4);chk('ck3b',j.s5);chk('ck3c',j.s6);
+    chk('ck4a',j.c4a);chk('ck4b',j.c4b);chk('ck4c',j.c4c);chk('ck5',j.c5);chk('ck6a',j.g1);chk('ck6b',j.g2);chk('ck6c',j.g3);chk('ck7',j.g4);
+    wchk('w_s1',j.s1);wchk('w_s2',j.s2);wchk('w_s3',j.s3);wchk('w_s4',j.s4);wchk('w_s5',j.s5);wchk('w_s6',j.s6);
+    wchk('w_g1',j.g1||j.g2||j.g3);wchk('w_g2',j.g4);
+    var fc=j.fc||0,uc=j.uc||0;
+    document.getElementById('f_st1').innerHTML=j.st1==='악화'?'□호전 □유지 <b class="fl">☑악화</b>':(j.st1==='호전'?'<b class="fl">☑호전</b> □유지 □악화':'□호전 <b class="fl">☑유지</b> □악화');
+    document.getElementById('f_st2').innerHTML=j.st2==='악화'?'□호전 □유지 <b class="fl">☑악화</b>':(j.st2==='호전'?'<b class="fl">☑호전</b> □유지 □악화':'□호전 <b class="fl">☑유지</b> □악화');
+    document.getElementById('f_st3').innerHTML=j.st3==='악화'?'□호전 □유지 <b class="fl">☑악화</b>':(j.st3==='호전'?'<b class="fl">☑호전</b> □유지 □악화':'□호전 <b class="fl">☑유지</b> □악화');
+    document.getElementById('f_cnt').innerHTML='<span class="fl">대변 '+fc+'회 / 소변 '+uc+'회</span>';
+    var nt=j.note||'일상생활 및 안전 케어 서비스를 정상 제공함.';
+    document.getElementById('f_note').innerHTML='<span class="fl">'+nt+'</span>';
+    document.getElementById('f_gd').innerText='[보호자 안심 알림] 오늘('+ds+') '+nm+' 어르신 방문요양 잘 마쳤습니다. '+nt;
+    var c1t=j.c1||0,c2t=j.c2||0,cmt=j.cm||0,em=j.em||0,hs=j.hs||0,bd=j.bd||120;
+    document.getElementById('f_cog').innerText=(c1t+c2t)+'분';document.getElementById('f_c1').innerText=c1t;document.getElementById('f_c2').innerText=c2t;document.getElementById('f_cm').innerText=cmt;document.getElementById('f_em').innerText=em;
+    document.getElementById('w_dt').innerText=ds;document.getElementById('w_tm').innerText=(j.tot||tot)+'분';document.getElementById('w_bd').innerText=bd+'분';document.getElementById('w_c1').innerText=c1t+'분';document.getElementById('w_c2').innerText=c2t+'분';document.getElementById('w_cm').innerText=cmt+'분';document.getElementById('w_em').innerText=em+'분';document.getElementById('w_hs').innerText=hs+'분';
+    document.getElementById('w_st1').innerText=j.st1||'유지';document.getElementById('w_st2').innerText=j.st2||'유지';document.getElementById('w_st3').innerText=j.st3||'유지';
+    document.getElementById('w_fc').innerText=fc+'회';document.getElementById('w_ur').innerText=uc+'회';document.getElementById('w_nt').innerText='['+ds+'] '+nt;
+  }catch(e){
+    alert('AI 연결 중 잠시 오류가 발생했습니다. 다시 한 번 눌러주세요: '+e.message);
+  }finally{
+    if(btn){btn.innerText=oldTxt;btn.disabled=false;}
   }
 }
-function clr(){ft='';document.getElementById('tx').value='';}
-function chk(id,v){var e=document.getElementById(id);if(e){e.innerText=v?'☑':'□';e.className=v?'ck':'';}}
-function wchk(id,v){var e=document.getElementById(id);if(e){e.innerText=v?'√':'□';}}
-function conv(){
-  var r=document.getElementById('tx').value.trim();
-  if(!r){return;}
-  r=r.replace(/한\s*번|한\s*회/g,'1회').replace(/두\s*번|두\s*회/g,'2회').replace(/세\s*번|세\s*회/g,'3회').replace(/네\s*번|네\s*회/g,'4회').replace(/한\s*시간/g,'1시간').replace(/두\s*시간/g,'2시간').replace(/세\s*시간/g,'3시간');
-  var d=new Date();
-  var ds=(d.getMonth()+1)+'/'+d.getDate();
-  var df=d.getFullYear()+'년 '+(d.getMonth()+1)+'월 '+d.getDate()+'일';
-  document.getElementById('f_date').innerHTML='<span class="fl">'+df+'</span>';
-  var tot=180;
-  var hm=r.match(/(\d+)\s*시간/);
-  if(hm){tot=parseInt(hm.slice(1)[0],10)*60;}
-  document.getElementById('f_tot').innerHTML='<span class="fl">'+tot+'분</span>';
-  var noEat=/밥도\s*안|밥\s*안|식사\s*못|거르|입맛\s*없/.test(r);
-  var h1=/세수|양치|구강|옷|갈아입|몸단장/.test(r);
-  var h1b=/목욕|씻|샤워/.test(r);
-  var h2=(/식사|죽|밥|드시/.test(r)&&!noEat);
-  var h3a=/체위|자세/.test(r);
-  var h3b=/이동|보행|산책/.test(r);
-  var h3c=/화장실|기저귀|배변|대변|소변|오줌|실수/.test(r);
-  var h4a=/인지|퍼즐|치매/.test(r);
-  var h4b=/함께/.test(r);
-  var h4c=/행동|배회|불안/.test(r);
-  var h5=/말벗|대화|정서|얘기|이야기|들어주|격려/.test(r);
-  var h6a=/식사준비|반찬|죽을\s*써|죽을\s*쑤/.test(r);
-  var h6b=/청소|정돈/.test(r);
-  var h6c=/빨래|세탁/.test(r);
-  var h7=/외출|동행|약국|병원|약\s*타|모시고|데리고/.test(r);
-  chk('ck1',h1);chk('ck1b',h1b);chk('ck2',h2);chk('ck3a',h3a);chk('ck3b',h3b);chk('ck3c',h3c);
-  chk('ck4a',h4a);chk('ck4b',h4b);chk('ck4c',h4c);chk('ck5',h5);chk('ck6a',h6a);chk('ck6b',h6b);chk('ck6c',h6c);chk('ck7',h7);
-  wchk('w_s1',h1);wchk('w_s2',h1b);wchk('w_s3',h2);wchk('w_s4',h3a);wchk('w_s5',h3b);wchk('w_s6',h3c);
-  wchk('w_g1',h6a||h6b||h6c);wchk('w_g2',h7);
-  var uc=0,fc=0;
-  var um=r.match(/(?:소변|오줌)[^\d]{0,10}(\d+)/);
-  if(um){uc=parseInt(um.slice(1)[0],10);}
-  if(uc===0&&/(?:오줌|소변)\s*(?:쌌|실수)/.test(r)){uc=1;}
-  var fm=r.match(/(?:대변|배변)[^\d]{0,10}(\d+)/);
-  if(fm){fc=parseInt(fm.slice(1)[0],10);}
-  if(fc===0&&/(?:대변|배변)\s*(?:봤|실수)/.test(r)){fc=1;}
-  var pain=/아프|아파|통증|찜질|안마|안\s*좋|누워/.test(r);
-  document.getElementById('f_st1').innerHTML=pain?'□호전 □유지 <b class="fl">☑악화</b>':'□호전 <b class="fl">☑유지</b> □악화';
-  document.getElementById('f_st2').innerHTML=noEat?'□호전 □유지 <b class="fl">☑악화</b>':'□호전 <b class="fl">☑유지</b> □악화';
-  document.getElementById('f_st3').innerHTML='□호전 <b class="fl">☑유지</b> □악화';
-  document.getElementById('f_cnt').innerHTML='<span class="fl">대변 '+fc+'회 / 소변 '+uc+'회</span>';
-  var ln='';
+
   if(h1||h1b){ln+='개인위생(세면·목욕·구강·환복) 케어를 시행함. ';}
   if(noEat){ln+='식욕 저하·식사 거부를 관찰하고 유동식 섭취를 유도함. ';}
   else if(h2){ln+='식사 섭취 확인 및 식사 보조를 시행함. ';}
