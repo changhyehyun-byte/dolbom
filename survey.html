@@ -253,7 +253,41 @@ var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 if(SR){
   rec=new SR();
   rec.lang='ko-KR';
- async function conv(){
+  rec.continuous=true;
+  rec.interimResults=true;
+  rec.onresult=function(e){
+    var im='';
+    var k=e.resultIndex;
+    while(k<e.results.length){
+      if(e.results[k].isFinal){ft+=e.results[k][0].transcript+' ';}
+      else{im+=e.results[k][0].transcript;}
+      k++;
+    }
+    document.getElementById('tx').value=ft+im;
+  };
+  rec.onend=function(){if(on){try{rec.start();}catch(x){}}};
+}
+function tog(){
+  if(!rec){alert('크롬 브라우저에서 사용해 주세요.');return;}
+  var b=document.getElementById('mb');
+  if(!on){
+    on=true;
+    ft=document.getElementById('tx').value;
+    if(ft&&ft.slice(-1)!==' '){ft+=' ';}
+    b.className='rec';
+    b.innerText='⏹️ 다 말했으면 멈추기';
+    try{rec.start();}catch(x){}
+  }else{
+    on=false;
+    b.className='';
+    b.innerText='🎙️ 눌러서 말하기';
+    try{rec.stop();}catch(x){}
+  }
+}
+function clr(){ft='';document.getElementById('tx').value='';}
+function chk(id,v){var e=document.getElementById(id);if(e){e.innerText=v?'☑':'□';e.className=v?'ck':'';}}
+function wchk(id,v){var e=document.getElementById(id);if(e)e.innerText=v?'√':'□';}
+async function conv(){
   var r=document.getElementById('tx').value.trim();
   if(!r){alert('먼저 음성으로 말씀하시거나 내용을 입력해 주세요.');return;}
   var btn=document.querySelector('button[onclick="conv()"]');
@@ -293,9 +327,6 @@ if(SR){
     if(btn){btn.innerText=oldTxt;btn.disabled=false;}
   }
 }
-
-}
-
 
 function gr(n){var e=document.querySelector('input[name="'+n+'"]:checked');return e?e.value:'미선택';}
 function gc(n){var a=[];document.querySelectorAll('input[name="'+n+'"]:checked').forEach(function(e){a.push(e.value);});return a.length?a.join(', '):'미선택';}
