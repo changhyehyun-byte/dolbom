@@ -1,6 +1,10 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>말로 쓰는 돌봄노트 시제품 체험 및 현장 실증 설문</title>
@@ -295,7 +299,8 @@ async function conv(){
   if(btn){btn.innerText='⏳ 생성형 AI가 공단 서식 분석 중...';btn.disabled=true;}
   var d=new Date(),ds=(d.getMonth()+1)+'/'+d.getDate(),df=d.getFullYear()+'년 '+(d.getMonth()+1)+'월 '+d.getDate()+'일';
   document.getElementById('f_date').innerHTML='<span class="fl">'+df+'</span>';
-  var tot=180,hm=r.match(/(\d+)\s*시간/);
+ var tot=180,hm=r.match(/총\s*(\d+)\s*시간/);
+
   if(hm){tot=parseInt(hm.slice(1)[0],10)*60;}
   var nm=(cur===0)?'김순자':'박영수';
   try{
