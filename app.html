@@ -6,56 +6,77 @@
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>말로 쓰는 돌봄노트 (방문요양 급여제공기록지 자동작성)</title>
-<script src="https://cloudflare.com"></script>
+<title>말로 쓰는 돌봄노트 - 장기요양급여 제공기록지</title>
 <style>
 *{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Malgun Gothic",sans-serif}
-body{margin:0;background:#f1f5f9;color:#1e293b;padding:14px}
-.w{max-width:540px;margin:0 auto}
-.hero{background:linear-gradient(135deg,#1e40af,#2563eb);color:#fff;padding:22px 20px;border-radius:18px;margin-bottom:16px;box-shadow:0 4px 14px rgba(37,99,235,0.2)}
-.hero h1{margin:0 0 6px;font-size:22px;font-weight:800;letter-spacing:-0.5px}
-.hero p{margin:0;font-size:14px;opacity:.92;line-height:1.45}
-.card{background:#fff;border-radius:18px;padding:18px;box-shadow:0 2px 10px rgba(15,23,42,0.05);margin-bottom:16px}
-.lbl{font-size:13.5px;font-weight:700;color:#475569;margin-bottom:8px;display:block}
-.cs{display:flex;gap:8px;margin-bottom:16px}
-.c{flex:1;padding:12px;border:2px solid #cbd5e1;border-radius:12px;background:#fff;font-weight:800;font-size:14.5px;color:#475569;cursor:pointer;transition:all 0.2s}
-.c.on{border-color:#2563eb;background:#eff6ff;color:#1d4ed8}
-.mic-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px 0 12px}
+body{margin:0;background:#f1f5f9;color:#1e293b;padding:12px}
+.w{max-width:600px;margin:0 auto}
+
+.hero{background:linear-gradient(135deg,#1e3a8a,#2563eb);color:#fff;padding:20px;border-radius:18px;margin-bottom:14px;box-shadow:0 4px 14px rgba(37,99,235,0.2)}
+.hero h1{margin:0 0 6px;font-size:21px;font-weight:800;letter-spacing:-0.5px}
+.hero p{margin:0;font-size:13.5px;opacity:.92;line-height:1.45}
+
+.card{background:#fff;border-radius:18px;padding:16px;box-shadow:0 2px 10px rgba(15,23,42,0.05);margin-bottom:14px}
+.lbl{font-size:14px;font-weight:800;color:#1e3a8a;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+
+/* 수급자 선택 및 무제한 등록 */
+.sel-row{display:flex;gap:6px;align-items:center}
+#elderSelect{flex:1;padding:12px 10px;border:2px solid #2563eb;border-radius:12px;font-size:14.5px;font-weight:800;color:#1e3a8a;background:#eff6ff;cursor:pointer;min-width:0}
+.btn-add{padding:12px;border:none;border-radius:12px;background:#1d4ed8;color:#fff;font-size:13.5px;font-weight:800;cursor:pointer;white-space:nowrap}
+.btn-del{padding:12px 10px;border:1.5px solid #cbd5e1;border-radius:12px;background:#fff;color:#64748b;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
+
+#addBox{display:none;margin-top:12px;padding:14px;background:#f8fafc;border:1.5px solid #93c5fd;border-radius:14px}
+.add-title{font-size:13.5px;font-weight:800;color:#1e3a8a;margin-bottom:10px}
+.add-row{display:flex;gap:8px;margin-bottom:8px}
+.add-col{flex:1}
+.add-col label{display:block;font-size:11.5px;font-weight:700;color:#475569;margin-bottom:4px}
+.add-inp,.add-grd{width:100%;padding:10px;border:1.5px solid #cbd5e1;border-radius:10px;font-size:14px;background:#fff}
+.add-grd{font-weight:700}
+.add-btns{display:flex;gap:8px;margin-top:10px}
+.add-save{flex:2;padding:12px;border:none;border-radius:10px;background:#16a34a;color:#fff;font-weight:800;font-size:14.5px;cursor:pointer}
+.add-cancel{flex:1;padding:12px;border:none;border-radius:10px;background:#e2e8f0;color:#475569;font-weight:700;font-size:14.5px;cursor:pointer}
+
+/* 중앙 원형 마이크 버튼 */
+.mic-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px 0 8px}
 #mb{
   width:120px;height:120px;border-radius:50%;border:none;cursor:pointer;
   background:radial-gradient(circle at 30% 30%,#3b82f6,#1d4ed8);
   color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;
   box-shadow:0 10px 25px rgba(29,78,216,0.35);transition:transform 0.15s,background 0.3s;
-  position:relative;
 }
 #mb:active{transform:scale(0.95)}
 #mb svg{width:42px;height:42px;fill:#fff;margin-bottom:4px}
-#mb span{font-size:13px;font-weight:800;letter-spacing:-0.3px}
-#mb.rec{
-  background:radial-gradient(circle at 30% 30%,#ef4444,#b91c1c);
-  box-shadow:0 0 0 0 rgba(239,68,68,0.6);
-  animation:pulse 1.5s infinite;
-}
+#mb span{font-size:14px;font-weight:800}
+#mb.rec{background:radial-gradient(circle at 30% 30%,#ef4444,#b91c1c);animation:pulse 1.5s infinite}
 @keyframes pulse{
   0%{box-shadow:0 0 0 0 rgba(239,68,68,0.65)}
   70%{box-shadow:0 0 0 22px rgba(239,68,68,0)}
   100%{box-shadow:0 0 0 0 rgba(239,68,68,0)}
 }
-.mic-guide{margin-top:12px;font-size:13.5px;font-weight:700;color:#1e40af;text-align:center}
+.mic-guide{margin-top:10px;font-size:13.5px;font-weight:700;color:#1e40af;text-align:center}
 .mic-guide.rec{color:#dc2626}
-#tx{width:100%;height:96px;padding:13px;border:1.5px solid #cbd5e1;border-radius:12px;font-size:15px;line-height:1.5;resize:none;margin-top:10px;background:#f8fafc}
+
+#tx{width:100%;height:96px;padding:12px;border:1.5px solid #cbd5e1;border-radius:12px;font-size:15px;line-height:1.5;resize:none;margin-top:10px;background:#f8fafc}
 #tx:focus{outline:none;border-color:#2563eb;background:#fff}
 .bs{display:flex;gap:8px;margin-top:10px}
 .b1{flex:2.2;padding:15px;border:none;border-radius:12px;background:#1d4ed8;color:#fff;font-size:16px;font-weight:800;cursor:pointer;box-shadow:0 4px 12px rgba(29,78,216,0.25)}
 .b1:disabled{background:#94a3b8;box-shadow:none}
 .b2{flex:1;padding:15px;border:none;border-radius:12px;background:#e2e8f0;color:#334155;font-size:15px;font-weight:700;cursor:pointer}
-.st{font-size:14px;font-weight:800;color:#1e3a8a;margin:16px 0 8px;display:flex;align-items:center;gap:6px}
-table{width:100%;border-collapse:collapse;font-size:12px;background:#fff;margin-bottom:10px}
-th,td{border:1px solid #475569;padding:6px 5px;text-align:center}
+
+/* 공단 서식 1 & 서식 2 표 스타일 */
+.st{font-size:14.5px;font-weight:800;color:#1e3a8a;margin:18px 0 8px;display:flex;justify-content:space-between;align-items:center}
+table{width:100%;border-collapse:collapse;font-size:11.5px;background:#fff;margin-bottom:10px}
+th,td{border:1px solid #475569;padding:5px 4px;text-align:center}
 th{background:#f1f5f9;font-weight:700}
-.lf{text-align:left;line-height:1.6;padding-left:8px}
-.ck{color:#dc2626;font-weight:900;font-size:14px}
+.lf{text-align:left;line-height:1.55;padding-left:6px}
+.ck{color:#dc2626;font-weight:900;font-size:13.5px}
 .fl{color:#b91c1c;font-weight:800}
+.wk-table th,.wk-table td{padding:4px 2px;font-size:11px}
+.wk-cat{background:#f8fafc;font-weight:700;width:14%}
+.wk-item{text-align:left;padding-left:5px;width:30%}
+.wk-day{width:8%}
+.btn-wk-clr{padding:4px 9px;font-size:11.5px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;color:#475569;cursor:pointer;font-weight:700}
+
 .gd{background:#fef9c3;border:1.5px solid #eab308;padding:13px;border-radius:12px;font-size:13.5px;line-height:1.55;color:#713f12}
 .mail-box{background:#eff6ff;border:2px solid #2563eb;border-radius:16px;padding:16px;margin-top:14px;text-align:center}
 .mail-title{font-weight:800;color:#1e3a8a;margin-bottom:8px;font-size:14.5px}
@@ -63,6 +84,7 @@ th{background:#f1f5f9;font-weight:700}
 .bmail{width:100%;padding:15px;background:#1d4ed8;color:#fff;border:none;border-radius:12px;font-size:16px;font-weight:800;cursor:pointer}
 .bprint{width:100%;padding:13px;margin-top:8px;background:#0f766e;color:#fff;border:none;border-radius:12px;font-size:14.5px;font-weight:700;cursor:pointer}
 .ft{text-align:center;font-size:11.5px;color:#64748b;line-height:1.5;padding:12px 0 24px}
+
 @media print{
   body *{visibility:hidden}
   #printArea,#printArea *{visibility:visible}
@@ -74,14 +96,54 @@ th{background:#f1f5f9;font-weight:700}
 <div class="w">
   <div class="hero">
     <h1>🎙️ 말로 쓰는 돌봄노트</h1>
-    <p>어르신께 제공한 돌봄 내용을 말씀하시면 공단 급여제공기록지와 보호자 알림이 자동으로 완성됩니다.</p>
+    <p>어르신 선택 후 동그란 마이크 버튼을 눌러 말씀하시면 <b>1일 급여제공기록지</b>와 <b>일주일(7일) 주간 제공기록지</b>가 동시에 완성됩니다.</p>
   </div>
 
   <div class="card">
-    <span class="lbl">1. 수급자 어르신 선택</span>
-    <div class="cs">
-      <button type="button" id="c0" class="c on" onclick="sel(0)">김순자 어르신 (3등급)</button>
-      <button type="button" id="c1" class="c" onclick="sel(1)">박영수 어르신 (4등급)</button>
+    <div class="lbl">
+      <span>1. 담당 수급자 어르신 선택</span>
+      <span id="elderCount" style="font-size:12px;color:#64748b;font-weight:600"></span>
+    </div>
+
+    <div class="sel-row">
+      <select id="elderSelect" onchange="onSelectElder()"></select>
+      <button type="button" class="btn-add" onclick="toggleAddBox(true)">+ 어르신 등록</button>
+      <button type="button" class="btn-del" onclick="deleteCurrentElder()">삭제</button>
+    </div>
+
+    <div id="addBox">
+      <div class="add-title">📋 새 수급자 인적사항 등록 (무제한 추가 가능)</div>
+      <div class="add-row">
+        <div class="add-col">
+          <label>수급자 성함 *</label>
+          <input type="text" id="newElderName" class="add-inp" placeholder="예: 김순자">
+        </div>
+        <div class="add-col">
+          <label>생년월일 *</label>
+          <input type="text" id="newElderBirth" class="add-inp" placeholder="예: 1938.05.12">
+        </div>
+      </div>
+      <div class="add-row">
+        <div class="add-col">
+          <label>장기요양등급 *</label>
+          <select id="newElderGrade" class="add-grd">
+            <option value="1등급">1등급</option>
+            <option value="2등급">2등급</option>
+            <option value="3등급" selected>3등급</option>
+            <option value="4등급">4등급</option>
+            <option value="5등급">5등급</option>
+            <option value="인지지원등급">인지지원등급</option>
+          </select>
+        </div>
+        <div class="add-col">
+          <label>장기요양인정번호 *</label>
+          <input type="text" id="newElderNo" class="add-inp" placeholder="예: L1234567890">
+        </div>
+      </div>
+      <div class="add-btns">
+        <button type="button" class="add-save" onclick="addNewElder()">어르신 정보 저장</button>
+        <button type="button" class="add-cancel" onclick="toggleAddBox(false)">취소</button>
+      </div>
     </div>
 
     <div class="mic-wrap">
@@ -92,22 +154,28 @@ th{background:#f1f5f9;font-weight:700}
       <div id="mguide" class="mic-guide">동그란 마이크 버튼을 눌러 말씀하세요</div>
     </div>
 
-    <textarea id="tx" placeholder="음성으로 말씀하시거나 직접 입력해 주세요. (예: 오전 9시부터 12시까지 김순자 어르신 대변 실수하셔서 목욕시켜 드리고 세수랑 양치질 도와드린 후 점심 식사 챙겨드렸습니다.)"></textarea>
+    <textarea id="tx" placeholder="말씀하신 내용이 이곳에 글자로 나타납니다. 직접 타이핑하거나 수정하실 수도 있습니다."></textarea>
 
     <div class="bs">
-      <button type="button" id="convBtn" class="b1" onclick="conv()">⚡ 공단 서식 자동 변환</button>
+      <button type="button" id="convBtn" class="b1" onclick="conv()">⚡ 공단 서식 2종 동시 자동 변환</button>
       <button type="button" class="b2" onclick="clr()">지우기</button>
     </div>
   </div>
-
   <div id="printArea" class="card">
-    <div class="st">📋 [서식 1] 장기요양급여 제공기록지 (별지 제12호서식)</div>
+    <!-- 서식 1: 하루치 세부 서비스 제공 내용 -->
+    <div class="st">📋 [서식 1] 1일 장기요양급여 제공기록지 (별지 제12호서식)</div>
     <table>
       <tr>
-        <th style="width:28%">수급자 성명</th>
-        <td id="f_name" style="width:22%;font-weight:bold">김순자 (3등급)</td>
-        <th style="width:25%">장기요양등급</th>
-        <td id="f_grd" style="width:25%">3등급</td>
+        <th style="width:24%">수급자 성명</th>
+        <td id="f_name" style="width:26%;font-weight:bold">-</td>
+        <th style="width:24%">생년월일</th>
+        <td id="f_birth" style="width:26%">-</td>
+      </tr>
+      <tr>
+        <th>장기요양등급</th>
+        <td id="f_grd" style="font-weight:bold">-</td>
+        <th>장기요양인정번호</th>
+        <td id="f_no">-</td>
       </tr>
       <tr>
         <th>제공 일자</th>
@@ -120,7 +188,7 @@ th{background:#f1f5f9;font-weight:700}
     <table>
       <tr>
         <th style="width:22%">구분</th>
-        <th>세부 서비스 제공 내용 (터치하여 수정 가능)</th>
+        <th>세부 서비스 제공 내용 (터치하여 수동 수정 가능)</th>
       </tr>
       <tr>
         <th>신체활동<br>지원</th>
@@ -173,43 +241,84 @@ th{background:#f1f5f9;font-weight:700}
       </tr>
     </table>
 
-    <div class="st">📊 [서식 2] 주간 급여제공 시간 배분표</div>
-    <table>
+    <!-- 서식 2: 일주일치(월~일 7일) 주간 급여제공기록지 -->
+    <div class="st">
+      <span>📅 [서식 2] 주간(일주일치) 급여제공기록지</span>
+      <button type="button" class="btn-wk-clr" onclick="clearWeeklyData()">이번 주 초기화</button>
+    </div>
+    <table class="wk-table">
       <tr>
-        <th>일자</th>
-        <th>총시간</th>
-        <th>신체</th>
-        <th>인지</th>
-        <th>정서</th>
-        <th>가사</th>
-        <th>대/소변</th>
+        <th colspan="2">구분 / 세부항목</th>
+        <th class="wk-day">월<br><span id="wd_1" style="font-weight:normal;font-size:10px"></span></th>
+        <th class="wk-day">화<br><span id="wd_2" style="font-weight:normal;font-size:10px"></span></th>
+        <th class="wk-day">수<br><span id="wd_3" style="font-weight:normal;font-size:10px"></span></th>
+        <th class="wk-day">목<br><span id="wd_4" style="font-weight:normal;font-size:10px"></span></th>
+        <th class="wk-day">금<br><span id="wd_5" style="font-weight:normal;font-size:10px"></span></th>
+        <th class="wk-day">토<br><span id="wd_6" style="font-weight:normal;font-size:10px"></span></th>
+        <th class="wk-day">일<br><span id="wd_0" style="font-weight:normal;font-size:10px"></span></th>
       </tr>
       <tr>
-        <td id="w_dt">-</td>
-        <td id="w_tm">-</td>
-        <td id="w_bd">-</td>
-        <td id="f_cog">-</td>
-        <td id="w_em">-</td>
-        <td id="w_hs">-</td>
-        <td><span id="w_fc">0회</span>/<span id="w_ur">0회</span></td>
+        <th colspan="2">총 제공시간(분)</th>
+        <td id="wt_1">-</td><td id="wt_2">-</td><td id="wt_3">-</td><td id="wt_4">-</td><td id="wt_5">-</td><td id="wt_6">-</td><td id="wt_0">-</td>
+      </tr>
+      <tr>
+        <th rowspan="6" class="wk-cat">신체<br>활동</th>
+        <td class="wk-item">개인위생(세면·양치·환복)</td>
+        <td id="ws1_1">□</td><td id="ws1_2">□</td><td id="ws1_3">□</td><td id="ws1_4">□</td><td id="ws1_5">□</td><td id="ws1_6">□</td><td id="ws1_0">□</td>
+      </tr>
+      <tr>
+        <td class="wk-item">몸 씻기 도움(목욕·샤워)</td>
+        <td id="ws2_1">□</td><td id="ws2_2">□</td><td id="ws2_3">□</td><td id="ws2_4">□</td><td id="ws2_5">□</td><td id="ws2_6">□</td><td id="ws2_0">□</td>
+      </tr>
+      <tr>
+        <td class="wk-item">식사 도움(영양관리)</td>
+        <td id="ws3_1">□</td><td id="ws3_2">□</td><td id="ws3_3">□</td><td id="ws3_4">□</td><td id="ws3_5">□</td><td id="ws3_6">□</td><td id="ws3_0">□</td>
+      </tr>
+      <tr>
+        <td class="wk-item">체위 변경</td>
+        <td id="ws4_1">□</td><td id="ws4_2">□</td><td id="ws4_3">□</td><td id="ws4_4">□</td><td id="ws4_5">□</td><td id="ws4_6">□</td><td id="ws4_0">□</td>
+      </tr>
+      <tr>
+        <td class="wk-item">이동 도움</td>
+        <td id="ws5_1">□</td><td id="ws5_2">□</td><td id="ws5_3">□</td><td id="ws5_4">□</td><td id="ws5_5">□</td><td id="ws5_6">□</td><td id="ws5_0">□</td>
+      </tr>
+      <tr>
+        <td class="wk-item">화장실 이용하기</td>
+        <td id="ws6_1">□</td><td id="ws6_2">□</td><td id="ws6_3">□</td><td id="ws6_4">□</td><td id="ws6_5">□</td><td id="ws6_6">□</td><td id="ws6_0">□</td>
+      </tr>
+      <tr>
+        <th rowspan="2" class="wk-cat">인지<br>정서</th>
+        <td class="wk-item">인지자극·잔존기능훈련</td>
+        <td id="wc1_1">□</td><td id="wc1_2">□</td><td id="wc1_3">□</td><td id="wc1_4">□</td><td id="wc1_5">□</td><td id="wc1_6">□</td><td id="wc1_0">□</td>
+      </tr>
+      <tr>
+        <td class="wk-item">정서지원(말벗·격려)</td>
+        <td id="wc2_1">□</td><td id="wc2_2">□</td><td id="wc2_3">□</td><td id="wc2_4">□</td><td id="wc2_5">□</td><td id="wc2_6">□</td><td id="wc2_0">□</td>
+      </tr>
+      <tr>
+        <th rowspan="2" class="wk-cat">가사<br>일상</th>
+        <td class="wk-item">취사·청소·세탁</td>
+        <td id="wg1_1">□</td><td id="wg1_2">□</td><td id="wg1_3">□</td><td id="wg1_4">□</td><td id="wg1_5">□</td><td id="wg1_6">□</td><td id="wg1_0">□</td>
+      </tr>
+      <tr>
+        <td class="wk-item">개인활동지원(외출·대행)</td>
+        <td id="wg2_1">□</td><td id="wg2_2">□</td><td id="wg2_3">□</td><td id="wg2_4">□</td><td id="wg2_5">□</td><td id="wg2_6">□</td><td id="wg2_0">□</td>
+      </tr>
+      <tr>
+        <th colspan="2">대변 / 소변 횟수</th>
+        <td id="wb_1">-</td><td id="wb_2">-</td><td id="wb_3">-</td><td id="wb_4">-</td><td id="wb_5">-</td><td id="wb_6">-</td><td id="wb_0">-</td>
+      </tr>
+      <tr>
+        <th colspan="2">주간 상태변화<br>및 특이사항</th>
+        <td colspan="7" id="w_nt" class="lf" style="min-height:42px">매일 변환할 때마다 해당 요일 칸에 자동 누적 기록됩니다.</td>
       </tr>
     </table>
-    <div style="display:none">
-      <span id="f_name2"></span><span id="f_grd2"></span>
-      <span id="w_s1"></span><span id="w_s2"></span><span id="w_s3"></span><span id="w_s4"></span><span id="w_s5"></span><span id="w_s6"></span>
-      <span id="w_g1"></span><span id="w_g2"></span>
-      <span id="f_c1"></span><span id="f_c2"></span><span id="f_cm"></span>
-      <span id="w_c1"></span><span id="w_c2"></span><span id="w_cm"></span>
-      <span id="w_st1"></span><span id="w_st2"></span><span id="w_st3"></span>
-      <span id="w_nt"></span>
-    </div>
 
     <div class="st">💌 [서식 3] 보호자 안심 알림 문자</div>
     <div id="f_gd" class="gd">[보호자 안심 알림] 오늘 방문요양 서비스를 안전하게 마쳤습니다.</div>
   </div>
-
   <div class="mail-box">
-    <div class="mail-title">📧 센터장님 이메일로 급여제공기록지 PDF 즉시 전송</div>
+    <div class="mail-title">📧 센터장님 이메일로 급여제공기록지(1일+주간) PDF 즉시 전송</div>
     <input type="email" id="centerMailInput" class="mail-inp" placeholder="센터장님 이메일 주소 입력 (예: center@naver.com)">
     <button type="button" id="sendPdfMailBtn" class="bmail" onclick="sendPdfMail()">📨 센터장님 메일로 PDF 바로 보내기</button>
     <button type="button" class="bprint" onclick="window.print()">🖨️ 인쇄 / 스마트폰 PDF 저장</button>
@@ -223,192 +332,374 @@ th{background:#f1f5f9;font-weight:700}
 
 <script>
 var GAS_ID = 'AKfycbyHsJbWs0HryB56FO_AhSDzpTtSP6tzjIBRWNLN4AfHfJTQUsCMhGzvfd7NzuFAbmfTGg';
-var GAS_URL = 'https://' + 'https://google.com' + GAS_ID + '/exec';
-var cur=0,rec=null,on=false,ft='';
+var GAS_URL = ['https:/', '/https://google.com', GAS_ID, '/exec'].join('');
 
-(function(){
-  var saved=localStorage.getItem('center_email')||'terese7@naver.com';
-  var inp=document.getElementById('centerMailInput');
-  if(inp)inp.value=saved;
-})();
-
-function sel(i){
-  cur=i;
-  document.getElementById('c0').className=(i===0)?'c on':'c';
-  document.getElementById('c1').className=(i===1)?'c on':'c';
-  var nm=(i===0)?'김순자 (3등급)':'박영수 (4등급)';
-  var gd=(i===0)?'3등급':'4등급';
-  document.getElementById('f_name').innerText=nm;
-  document.getElementById('f_name2').innerText=nm;
-  document.getElementById('f_grd').innerText=gd;
-  document.getElementById('f_grd2').innerText=gd;
+var elders = [];
+function loadElders() {
+  try {
+    var saved = localStorage.getItem('dolbom_elders_v2');
+    if (saved) { elders = JSON.parse(saved); }
+  } catch (e) {}
+  if (!Array.isArray(elders) || elders.length === 0) {
+    elders = [{ id: 1, name: '김순자', birth: '1938.05.12', grade: '3등급', no: 'L1234567890' }];
+    saveElders();
+  }
+  renderElders();
 }
 
-var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-if(SR){
-  rec=new SR();
-  rec.lang='ko-KR';
-  rec.continuous=true;
-  rec.interimResults=true;
-  rec.onresult=function(e){
-    var im='';
-    var k=e.resultIndex;
-    while(k<e.results.length){
-      if(e.results[k].isFinal){ft+=e.results[k][0].transcript+' ';}
-      else{im+=e.results[k][0].transcript;}
-      k++;
-    }
-    document.getElementById('tx').value=ft+im;
-  };
-  rec.onend=function(){if(on){try{rec.start();}catch(x){}}};
+function saveElders() {
+  try { localStorage.setItem('dolbom_elders_v2', JSON.stringify(elders)); } catch (e) {}
 }
 
-function tog(){
-  if(!rec){alert('크롬(Chrome) 브라우저에서 사용해 주세요.');return;}
-  var b=document.getElementById('mb');
-  var bt=document.getElementById('mb_txt');
-  var mg=document.getElementById('mguide');
-  if(!on){
-    on=true;
-    ft=document.getElementById('tx').value;
-    if(ft&&ft.slice(-1)!==' '){ft+=' ';}
-    b.className='rec';
-    bt.innerText='멈추기';
-    mg.className='mic-guide rec';
-    mg.innerText='🔴 녹음 중입니다... 다 말씀하시면 버튼을 누르세요';
-    try{rec.start();}catch(x){}
-  }else{
-    on=false;
-    b.className='';
-    bt.innerText='말하기';
-    mg.className='mic-guide';
-    mg.innerText='동그란 마이크 버튼을 눌러 말씀하세요';
-    try{rec.stop();}catch(x){}
+function renderElders(selectId) {
+  var sel = document.getElementById('elderSelect');
+  sel.innerHTML = '';
+  elders.forEach(function(item) {
+    var opt = document.createElement('option');
+    opt.value = item.id;
+    opt.text = item.name + ' (' + item.grade + ' / ' + (item.no || '') + ')';
+    sel.appendChild(opt);
+  });
+  if (selectId) { sel.value = selectId; }
+  document.getElementById('elderCount').innerText = '등록 인원: ' + elders.length + '명';
+  onSelectElder();
+}
+
+function getCurrentElder() {
+  var sel = document.getElementById('elderSelect');
+  var id = Number(sel.value);
+  for (var i = 0; i < elders.length; i++) {
+    if (elders[i].id === id) return elders[i];
+  }
+  return elders[0] || { id: 1, name: '수급자', birth: '-', grade: '3등급', no: '-' };
+}
+
+function onSelectElder() {
+  var cur = getCurrentElder();
+  document.getElementById('f_name').innerText = cur.name || '-';
+  document.getElementById('f_birth').innerText = cur.birth || '-';
+  document.getElementById('f_grd').innerText = cur.grade || '-';
+  document.getElementById('f_no').innerText = cur.no || '-';
+  renderWeeklyTable();
+}
+
+function toggleAddBox(show) {
+  var box = document.getElementById('addBox');
+  box.style.display = show ? 'block' : 'none';
+  if (show) {
+    document.getElementById('newElderName').value = '';
+    document.getElementById('newElderBirth').value = '';
+    document.getElementById('newElderNo').value = '';
+    document.getElementById('newElderName').focus();
   }
 }
 
-function clr(){
-  ft='';
-  document.getElementById('tx').value='';
+function addNewElder() {
+  var nameInp = document.getElementById('newElderName').value.trim().replace(/\s*어르신\s*$/, '');
+  var birthInp = document.getElementById('newElderBirth').value.trim();
+  var gradeVal = document.getElementById('newElderGrade').value;
+  var noInp = document.getElementById('newElderNo').value.trim().toUpperCase();
+
+  if (!nameInp) { alert('어르신 성함을 입력해 주세요.'); return; }
+  if (!birthInp) { alert('생년월일을 입력해 주세요. (예: 1940.03.15)'); return; }
+  if (!noInp) { alert('장기요양인정번호를 입력해 주세요. (예: L1234567890)'); return; }
+
+  var newId = Date.now();
+  elders.push({ id: newId, name: nameInp, birth: birthInp, grade: gradeVal, no: noInp });
+  saveElders();
+  renderElders(newId);
+  toggleAddBox(false);
+  alert('✅ ' + nameInp + ' 어르신 정보가 등록되었습니다.');
 }
 
-function chk(id,v){
-  var e=document.getElementById(id);
-  if(e){e.innerText=v?'☑':'□';e.className=v?'ck':'';}
+function deleteCurrentElder() {
+  if (elders.length <= 1) {
+    alert('최소 1명의 수급자 정보는 남아 있어야 합니다. 새 어르신을 먼저 등록한 후 삭제해 주세요.');
+    return;
+  }
+  var cur = getCurrentElder();
+  if (confirm('[' + cur.name + ' 어르신 (' + cur.no + ')] 정보를 삭제할까요?')) {
+    elders = elders.filter(function(item) { return item.id !== cur.id; });
+    saveElders();
+    renderElders();
+  }
 }
-function wchk(id,v){
-  var e=document.getElementById(id);
-  if(e)e.innerText=v?'√':'□';
+
+/* 일주일치(월~일) 데이터 저장 및 표시 */
+function getWeeklyKey() {
+  return 'dolbom_weekly_' + getCurrentElder().id;
 }
-
-async function conv(){
-  if(on){tog();}
-  var r=document.getElementById('tx').value.trim();
-  if(!r){alert('먼저 동그란 마이크 버튼을 눌러 말씀하시거나 내용을 입력해 주세요.');return;}
-  var btn=document.getElementById('convBtn');
-  btn.innerText='⏳ 공단 서식 분석 중...';
-  btn.disabled=true;
-
-  var d=new Date(),ds=(d.getMonth()+1)+'/'+d.getDate(),df=d.getFullYear()+'년 '+(d.getMonth()+1)+'월 '+d.getDate()+'일';
-  document.getElementById('f_date').innerHTML='<span class="fl">'+df+'</span>';
-  var tot=180,hm=r.match(/총\s*(\d+)\s*시간/);
-  if(hm){tot=parseInt(hm[1],10)*60;}
-  var nm=(cur===0)?'김순자':'박영수';
-
-  try{
-    var res=await fetch(GAS_URL,{
-      method:'POST',
-      headers:{'Content-Type':'text/plain'},
-      body:JSON.stringify({text:r,name:nm,totalMin:tot})
+function loadWeeklyData() {
+  try {
+    var raw = localStorage.getItem(getWeeklyKey());
+    if (raw) return JSON.parse(raw);
+  } catch (e) {}
+  return { days: {}, notes: [] };
+}
+function saveWeeklyData(data) {
+  try { localStorage.setItem(getWeeklyKey(), JSON.stringify(data)); } catch (e) {}
+}
+function clearWeeklyData() {
+  if (confirm('현재 선택된 어르신의 이번 주(월~일) 기록을 초기화할까요?')) {
+    saveWeeklyData({ days: {}, notes: [] });
+    renderWeeklyTable();
+  }
+}
+function renderWeeklyTable() {
+  var data = loadWeeklyData();
+  var dayKeys = ['1', '2', '3', '4', '5', '6', '0'];
+  var itemIds = ['s1', 's2', 's3', 's4', 's5', 's6', 'c1', 'c2', 'g1', 'g2'];
+  dayKeys.forEach(function(dk) {
+    var dObj = data.days[dk];
+    var wdEl = document.getElementById('wd_' + dk);
+    var wtEl = document.getElementById('wt_' + dk);
+    var wbEl = document.getElementById('wb_' + dk);
+    if (wdEl) wdEl.innerText = dObj ? dObj.ds : '';
+    if (wtEl) wtEl.innerText = dObj ? dObj.tot + '분' : '-';
+    if (wbEl) wbEl.innerText = dObj ? (dObj.fc + '/' + dObj.uc) : '-';
+    itemIds.forEach(function(iid) {
+      var cell = document.getElementById('w' + iid + '_' + dk);
+      if (cell) {
+        var checked = dObj && dObj.items && dObj.items[iid];
+        cell.innerText = checked ? '√' : '□';
+        cell.className = checked ? 'ck' : '';
+      }
     });
-    var j=await res.json();
-    if(j.error){throw new Error(j.error);}
-
-    var hasPersonalHygiene=/세수|세면|얼굴\s*닦|양치|구강|틀니|옷|환복|단장|몸단장|면도|손톱|발톱|머리\s*빗/.test(r);
-    var hasBodyWash=/목욕|샤워|몸\s*씻|머리\s*감|물수건/.test(r);
-    var hasToilet=/화장실|대변|소변|실수|기저귀|배변|배뇨/.test(r);
-
-    var s1Val=Boolean(j.s1||hasPersonalHygiene);
-    var s2Val=Boolean(j.s2||hasBodyWash);
-    var s6Val=Boolean(j.s6||hasToilet);
-
-    document.getElementById('f_tot').innerHTML='<span class="fl">'+(j.tot||tot)+'분</span>';
-    chk('ck1',s1Val);chk('ck1b',s2Val);chk('ck2',j.s3);chk('ck3a',j.s4);chk('ck3b',j.s5);chk('ck3c',s6Val);
-    chk('ck4a',j.c4a);chk('ck4b',j.c4b);chk('ck4c',j.c4c);chk('ck5',j.c5);chk('ck6a',j.g1);chk('ck6b',j.g2);chk('ck6c',j.g3);chk('ck7',j.g4);
-    wchk('w_s1',s1Val);wchk('w_s2',s2Val);wchk('w_s3',j.s3);wchk('w_s4',j.s4);wchk('w_s5',j.s5);wchk('w_s6',s6Val);
-    wchk('w_g1',j.g1||j.g2||j.g3);wchk('w_g2',j.g4);
-
-    var fc=j.fc||0,uc=j.uc||0;
-    document.getElementById('f_st1').innerHTML=j.st1==='악화'?'□호전 □유지 <b class="fl">☑악화</b>':(j.st1==='호전'?'<b class="fl">☑호전</b> □유지 □악화':'□호전 <b class="fl">☑유지</b> □악화');
-    document.getElementById('f_st2').innerHTML=j.st2==='악화'?'□호전 □유지 <b class="fl">☑악화</b>':(j.st2==='호전'?'<b class="fl">☑호전</b> □유지 □악화':'□호전 <b class="fl">☑유지</b> □악화');
-    document.getElementById('f_st3').innerHTML=j.st3==='악화'?'□호전 □유지 <b class="fl">☑악화</b>':(j.st3==='호전'?'<b class="fl">☑호전</b> □유지 □악화':'□호전 <b class="fl">☑유지</b> □악화');
-    document.getElementById('f_cnt').innerHTML='<span class="fl">대변 '+fc+'회 / 소변 '+uc+'회</span>';
-
-    var nt=j.note||'일상생활 및 안전 케어 서비스를 정상 제공함.';
-    document.getElementById('f_note').innerHTML='<span class="fl">'+nt+'</span>';
-    document.getElementById('f_gd').innerText='[보호자 안심 알림] 오늘('+ds+') '+nm+' 어르신 방문요양 잘 마쳤습니다. '+nt;
-
-    var c1t=j.c1||0,c2t=j.c2||0,em=j.em||0,hs=j.hs||0,bd=j.bd||120;
-    document.getElementById('f_cog').innerText=(c1t+c2t)+'분';
-    document.getElementById('w_dt').innerText=ds;
-    document.getElementById('w_tm').innerText=(j.tot||tot)+'분';
-    document.getElementById('w_bd').innerText=bd+'분';
-    document.getElementById('w_em').innerText=em+'분';
-    document.getElementById('w_hs').innerText=hs+'분';
-    document.getElementById('w_fc').innerText=fc+'회';
-    document.getElementById('w_ur').innerText=uc+'회';
-  }catch(e){
-    alert('AI 연결 중 잠시 오류가 발생했습니다. 다시 한 번 눌러주세요: '+e.message);
-  }finally{
-    btn.innerText='⚡ 공단 서식 자동 변환';
-    btn.disabled=false;
+  });
+  var ntEl = document.getElementById('w_nt');
+  if (ntEl) {
+    ntEl.innerHTML = (data.notes && data.notes.length > 0)
+      ? data.notes.join('<br>')
+      : '매일 변환할 때마다 해당 요일 칸에 자동 누적 기록됩니다.';
   }
 }
 
-async function sendPdfMail(){
-  var email=document.getElementById('centerMailInput').value.trim();
-  if(!email||!email.includes('@')){alert('센터장님 이메일 주소를 정확히 입력해 주세요.');return;}
-  localStorage.setItem('center_email',email);
-  var btn=document.getElementById('sendPdfMailBtn');
-  btn.disabled=true;
-  btn.innerText='⏳ PDF 생성 및 메일 전송 중...';
-  try{
-    if(typeof html2pdf==='undefined'){
-      await new Promise(function(ok,err){
-        var s=document.createElement('script');
-        s.src='https://' + 'https://cloudflare.com';
-        s.onload=ok;s.onerror=err;document.head.appendChild(s);
+/* 음성 인식 (말하기 버튼) */
+var rec = null, on = false, ft = '';
+var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+if (SR) {
+  rec = new SR();
+  rec.lang = 'ko-KR';
+  rec.continuous = true;
+  rec.interimResults = true;
+
+  rec.onstart = function() {
+    on = true;
+    document.getElementById('mb').className = 'rec';
+    document.getElementById('mb_txt').innerText = '멈추기';
+    var mg = document.getElementById('mguide');
+    mg.className = 'mic-guide rec';
+    mg.innerText = '🔴 듣고 있습니다... 다 말씀하시면 버튼을 누르세요';
+  };
+
+  rec.onresult = function(e) {
+    var im = '';
+    for (var k = e.resultIndex; k < e.results.length; k++) {
+      if (e.results[k].isFinal) { ft += e.results[k].transcript + ' '; }
+      else { im += e.results[k].transcript; }
+    }
+    document.getElementById('tx').value = ft + im;
+  };
+
+  rec.onerror = function(e) {
+    if (e.error === 'not-allowed') {
+      alert('마이크 권한이 차단되어 있습니다. 주소창 왼쪽 자물쇠 아이콘에서 마이크를 [허용]으로 바꿔주세요.');
+      stopMicUI();
+    } else if (e.error !== 'no-speech') {
+      alert('음성인식 안내: ' + e.error + '\n(크롬 또는 삼성 인터넷 브라우저 사용을 권장합니다.)');
+      stopMicUI();
+    }
+  };
+
+  rec.onend = function() {
+    if (on) { try { rec.start(); } catch (x) { stopMicUI(); } }
+    else { stopMicUI(); }
+  };
+}
+
+function stopMicUI() {
+  on = false;
+  var b = document.getElementById('mb');
+  var bt = document.getElementById('mb_txt');
+  var mg = document.getElementById('mguide');
+  if (b) b.className = '';
+  if (bt) bt.innerText = '말하기';
+  if (mg) {
+    mg.className = 'mic-guide';
+    mg.innerText = '동그란 마이크 버튼을 눌러 말씀하세요';
+  }
+}
+
+function tog() {
+  if (!rec) {
+    alert('현재 앱(카카오톡 등) 내부 화면에서는 마이크가 제한됩니다.\n오른쪽 점 세 개(⋮)를 눌러 [다른 브라우저(크롬/삼성인터넷)로 열기]를 눌러주세요.');
+    return;
+  }
+  if (!on) {
+    ft = document.getElementById('tx').value;
+    if (ft && ft.slice(-1) !== ' ') { ft += ' '; }
+    try { rec.start(); } catch (e) { stopMicUI(); }
+  } else {
+    on = false;
+    try { rec.stop(); } catch (e) {}
+    stopMicUI();
+  }
+}
+
+function clr() {
+  ft = '';
+  document.getElementById('tx').value = '';
+}
+
+function chk(id, v) {
+  var e = document.getElementById(id);
+  if (e) { e.innerText = v ? '☑' : '□'; e.className = v ? 'ck' : ''; }
+}
+
+/* 공단 서식 2종(1일 + 일주일치) 동시 변환 */
+async function conv() {
+  if (on) { tog(); }
+  var r = document.getElementById('tx').value.trim();
+  if (!r) { alert('먼저 동그란 마이크 버튼을 눌러 말씀하시거나 내용을 입력해 주세요.'); return; }
+  var btn = document.getElementById('convBtn');
+  btn.innerText = '⏳ 공단 서식 2종 분석 중...';
+  btn.disabled = true;
+
+  var d = new Date();
+  var dayIdx = String(d.getDay());
+  var ds = (d.getMonth() + 1) + '/' + d.getDate();
+  var df = d.getFullYear() + '년 ' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일';
+  document.getElementById('f_date').innerHTML = '<span class="fl">' + df + '</span>';
+
+  var tot = 180;
+  var hm = r.match(/총\s*(\d+)\s*시간/);
+  if (hm) { tot = parseInt(hm[1], 10) * 60; }
+
+  var curElder = getCurrentElder();
+  var nm = curElder.name;
+
+  try {
+    var res = await fetch(GAS_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain' },
+      body: JSON.stringify({ text: r, name: nm, totalMin: tot })
+    });
+    var j = await res.json();
+    if (j.error) { throw new Error(j.error); }
+
+    var hasPersonalHygiene = /세수|세면|얼굴\s*닦|양치|구강|틀니|옷|환복|단장|몸단장|면도|손톱|발톱|머리\s*빗/.test(r);
+    var hasBodyWash = /목욕|샤워|몸\s*씻|머리\s*감|물수건/.test(r);
+    var hasToilet = /화장실|대변|소변|실수|기저귀|배변|배뇨/.test(r);
+
+    var s1Val = Boolean(j.s1 || hasPersonalHygiene);
+    var s2Val = Boolean(j.s2 || hasBodyWash);
+    var s3Val = Boolean(j.s3);
+    var s4Val = Boolean(j.s4);
+    var s5Val = Boolean(j.s5);
+    var s6Val = Boolean(j.s6 || hasToilet);
+    var c1Val = Boolean(j.c4a || j.c4b || j.c4c);
+    var c2Val = Boolean(j.c5);
+    var g1Val = Boolean(j.g1 || j.g2 || j.g3);
+    var g2Val = Boolean(j.g4);
+
+    var finalTot = j.tot || tot;
+    document.getElementById('f_tot').innerHTML = '<span class="fl">' + finalTot + '분</span>';
+    chk('ck1', s1Val); chk('ck1b', s2Val); chk('ck2', s3Val);
+    chk('ck3a', s4Val); chk('ck3b', s5Val); chk('ck3c', s6Val);
+    chk('ck4a', j.c4a); chk('ck4b', j.c4b); chk('ck4c', j.c4c); chk('ck5', s5Val ? j.c5 : j.c5);
+    chk('ck6a', j.g1); chk('ck6b', j.g2); chk('ck6c', j.g3); chk('ck7', g2Val);
+
+    var fc = j.fc || 0, uc = j.uc || 0;
+    document.getElementById('f_st1').innerHTML = j.st1 === '악화' ? '□호전 □유지 <b class="fl">☑악화</b>' : (j.st1 === '호전' ? '<b class="fl">☑호전</b> □유지 □악화' : '□호전 <b class="fl">☑유지</b> □악화');
+    document.getElementById('f_st1').innerHTML = j.st1 === '악화' ? '□호전 □유지 <b class="fl">☑악화</b>' : (j.st1 === '호전' ? '<b class="fl">☑호전</b> □유지 □악화' : '□호전 <b class="fl">☑유지</b> □악화');
+    document.getElementById('f_st2').innerHTML = j.st2 === '악화' ? '□호전 □유지 <b class="fl">☑악화</b>' : (j.st2 === '호전' ? '<b class="fl">☑호전</b> □유지 □악화' : '□호전 <b class="fl">☑유지</b> □악화');
+    document.getElementById('f_st3').innerHTML = j.st3 === '악화' ? '□호전 □유지 <b class="fl">☑악화</b>' : (j.st3 === '호전' ? '<b class="fl">☑호전</b> □유지 □악화' : '□호전 <b class="fl">☑유지</b> □악화');
+    document.getElementById('f_cnt').innerHTML = '<span class="fl">대변 ' + fc + '회 / 소변 ' + uc + '회</span>';
+
+    var nt = j.note || '일상생활 및 안전 케어 서비스를 정상 제공함.';
+    document.getElementById('f_note').innerHTML = '<span class="fl">' + nt + '</span>';
+    document.getElementById('f_gd').innerText = '[보호자 안심 알림] 오늘(' + ds + ') ' + nm + ' 어르신 방문요양 잘 마쳤습니다. ' + nt;
+
+    var wData = loadWeeklyData();
+    wData.days[dayIdx] = {
+      ds: ds,
+      tot: finalTot,
+      fc: fc,
+      uc: uc,
+      items: { s1: s1Val, s2: s2Val, s3: s3Val, s4: s4Val, s5: s5Val, s6: s6Val, c1: c1Val, c2: c2Val, g1: g1Val, g2: g2Val }
+    };
+    var noteLine = '• [' + ds + '] ' + nt;
+    wData.notes = (wData.notes || []).filter(function(line) { return line.indexOf('[' + ds + ']') === -1; });
+    wData.notes.push(noteLine);
+    saveWeeklyData(wData);
+    renderWeeklyTable();
+  } catch (e) {
+    alert('AI 서버 연결 중 일시적인 오류가 발생했습니다. 다시 한 번 눌러주세요:\n' + e.message);
+  } finally {
+    btn.innerText = '⚡ 공단 서식 2종 동시 자동 변환';
+    btn.disabled = false;
+  }
+}
+
+async function sendPdfMail() {
+  var email = document.getElementById('centerMailInput').value.trim();
+  if (!email || !email.includes('@')) { alert('센터장님 이메일 주소를 정확히 입력해 주세요.'); return; }
+  localStorage.setItem('center_email', email);
+  var btn = document.getElementById('sendPdfMailBtn');
+  btn.disabled = true;
+  btn.innerText = '⏳ PDF 생성 및 메일 전송 중...';
+
+  try {
+    if (typeof html2pdf === 'undefined') {
+      await new Promise(function(ok, err) {
+        var s = document.createElement('script');
+        s.src = 'https:' + 'https://cloudflare.com';
+        s.onload = ok; s.onerror = err;
+        document.head.appendChild(s);
       });
     }
-    var pa=document.getElementById('printArea');
-    var pdfDataUri=await html2pdf().from(pa).toPdf().outputPdf('datauristring');
-    var sName=document.getElementById('f_name').innerText||'수급자';
-    var res=await fetch(GAS_URL,{
-      method:'POST',
-      headers:{'Content-Type':'text/plain'},
-      body:JSON.stringify({mode:'pdf',email:email,name:sName,pdfBase64:pdfDataUri})
+    var pa = document.getElementById('printArea');
+    var pdfDataUri = await html2pdf().from(pa).toPdf().outputPdf('datauristring');
+    var curElder = getCurrentElder();
+    var sName = curElder.name + '_' + curElder.grade + '_' + curElder.no;
+
+    var res = await fetch(GAS_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain' },
+      body: JSON.stringify({ mode: 'pdf', email: email, name: sName, pdfBase64: pdfDataUri })
     });
-    var j=await res.json();
-    if(j.ok){alert('✅ '+email+' 메일로 급여제공기록지 PDF가 정상 전송되었습니다!');}
-    else{alert('전송 오류: '+(j.error||'다시 시도해 주세요.'));}
-  }catch(e){
-    alert('전송 중 오류: '+e.message);
-  }finally{
-    btn.disabled=false;
-    btn.innerText='📨 센터장님 메일로 PDF 바로 보내기';
+    var j = await res.json();
+    if (j.ok) {
+      alert('✅ ' + email + ' 메일로 [' + curElder.name + ' 어르신] 1일+주간 급여제공기록지 PDF가 정상 전송되었습니다!');
+    } else {
+      alert('전송 오류: ' + (j.error || '다시 시도해 주세요.'));
+    }
+  } catch (e) {
+    alert('PDF 생성 및 전송 중 오류: ' + e.message);
+  } finally {
+    btn.disabled = false;
+    btn.innerText = '📨 센터장님 메일로 PDF 바로 보내기';
   }
 }
 
-document.getElementById('printArea').addEventListener('click',function(e){
-  var t=e.target;
-  if(t.innerText==='□'||t.innerText==='☑'||t.innerText==='√'){
-    t.innerText=(t.innerText==='□')?'☑':'□';
-    t.className=(t.innerText==='☑')?'ck':'';
-  }else if(t.tagName==='TD'||t.tagName==='SPAN'){
-    t.contentEditable='true';
+document.getElementById('printArea').addEventListener('click', function(e) {
+  var t = e.target;
+  if (t.innerText === '□' || t.innerText === '☑' || t.innerText === '√') {
+    var isWeekly = t.id && t.id.indexOf('w') === 0;
+    t.innerText = (t.innerText === '□') ? (isWeekly ? '√' : '☑') : '□';
+    t.className = (t.innerText !== '□') ? 'ck' : '';
+  } else if (t.tagName === 'TD' || t.tagName === 'SPAN') {
+    t.contentEditable = 'true';
     t.focus();
   }
 });
+
+(function init() {
+  loadElders();
+  var savedMail = localStorage.getItem('center_email') || 'terese7@naver.com';
+  document.getElementById('centerMailInput').value = savedMail;
+})();
 </script>
 </body>
 </html>
