@@ -498,6 +498,19 @@ var c1t = j.c1 || 0, c2t = j.c2 || 0, cmt = j.cm || 0, em = j.em || 0, hs = j.hs
     document.getElementById('w_ur').innerText=uc+'회';
     document.getElementById('w_nt').innerText='['+ds+'] '+nt;
  var bd = j.bd || 120, c1 = j.c1 || 0, c2 = j.c2 || 0, cm = j.cm || 0, em = j.em || 30, hs = j.hs || 30;
+var fTimeMap = { f_bd: bd, f_cog: (Number(c1)||0)+(Number(c2)||0), f_c1: c1, f_c2: c2, f_cm: cm, f_em: em, f_hs: hs };
+Object.keys(fTimeMap).forEach(function(k) {
+  var el = document.getElementById(k);
+  if (el) el.innerText = fTimeMap[k];
+});
+var fNoteEl = document.getElementById('f_nt') || document.getElementById('f_note');
+if (fNoteEl) fNoteEl.innerText = nt;
+['f_st1','f_st2','f_st3'].forEach(function(k, idx) {
+  var el = document.getElementById(k);
+  if (el) el.innerText = j['st'+(idx+1)] || '유지';
+});
+if (document.getElementById('f_fc')) document.getElementById('f_fc').innerText = fc;
+if (document.getElementById('f_ur')) document.getElementById('f_ur').innerText = uc;
 
     var chkMap = {
   ck1a: s1Val, ck1b: s2Val, ck2: j.s3, ck3a: j.s4, ck3b: j.s5, ck3c: s6Val,
