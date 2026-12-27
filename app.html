@@ -158,7 +158,16 @@ function run(){
   d_st.innerText='신체: '+stTxt+' / 식사: '+stTxt+' / 인지: 유지';
   d_bs.innerText='대변 '+big+'회 / 소변 '+sml+'회';
   d_nt.value=fullTxt;
-  gTxt.value='[말로 쓰는 돌봄노트 안심 알림] 보호자님, 오늘 '+S[cur].n.split(' ')[0]+' 어르신('+tr+') 방문요양 잘 마쳤습니다. '+fullTxt.replace(/함\./g,'했습니다.')+' 편안한 하루 보내세요!';
+  var niceTxt = fullTxt
+    .replace(/시행함\./g, '정성껏 도와드렸습니다.')
+    .replace(/보조함\./g, '세심하게 챙겨드렸습니다.')
+    .replace(/지원함\./g, '함께하며 도와드렸습니다.')
+    .replace(/완료함\./g, '깔끔하게 마무리했습니다.');
+  gTxt.value = '[말로 쓰는 돌봄노트 안심 알림]\n'
+    + '보호자님, 안녕하세요. 오늘 ' + S[cur].n.split(' ')[0] + ' 어르신(' + tr + ') 방문요양 돌봄을 잘 마쳤습니다.\n\n'
+    + '▶ 오늘의 주요 돌봄 내용:\n' + niceTxt + '\n\n'
+    + '어르신께서 편안하고 안전하게 지내실 수 있도록 세심히 살폈습니다. 보호자님께서도 오늘 하루 평안하고 건강하게 보내세요!';
+
   drwCk();
 }
 function cpG(){gTxt.select();try{navigator.clipboard.writeText(gTxt.value)}catch(e){document.execCommand('copy')}alert('보호자 안부 글이 복사되었습니다!')}
