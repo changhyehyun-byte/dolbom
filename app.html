@@ -380,12 +380,19 @@ document.getElementById('printArea').addEventListener('click',function(e){
 <script>
 document.querySelectorAll('input[type="radio"], input[type="checkbox"]').forEach(el => {
   const box = el.closest('div[style], .sec, .card, .box, section, div');
-  if (box && !box.closest('#printArea') && !box.querySelector('textarea')) box.remove();
+  if (box && !box.closest('#printArea') && !box.querySelector('textarea') && !box.querySelector('button')) box.remove();
 });
 document.querySelectorAll('div, p, h1, h2, h3').forEach(el => {
   if (el.innerText && el.innerText.includes('질문드립니다') && el.innerText.length < 150) el.style.display = 'none';
 });
+document.querySelectorAll('button').forEach(b => {
+  if (b.innerText && (b.innerText.includes('PDF') || b.innerText.includes('저장') || b.innerText.includes('전송'))) {
+    b.style.display = 'block';
+    if (b.parentElement) b.parentElement.style.display = 'block';
+  }
+});
 </script>
+
 
 </body>
 </html>
