@@ -312,20 +312,30 @@ async function conv(){
   if(btn){btn.innerText='⏳ 생성형 AI가 공단 서식 분석 중...';btn.disabled=true;}
   var d=new Date(),ds=(d.getMonth()+1)+'/'+d.getDate(),df=d.getFullYear()+'년 '+(d.getMonth()+1)+'월 '+d.getDate()+'일';
   document.getElementById('f_date').innerHTML='<span class="fl">'+df+'</span>';
- var tot=180,hm=r.match(/총\s*(\d+)\s*시간/);
+  var tot=180,hm=r.match(/총\s*(\d+)\s*시간/);
 
   if(hm){tot=parseInt(hm.slice(1)[0],10)*60;}
   var nm=(cur===0)?'김순자':'박영수';
   try{
-       var aiUrl='https://script.google.com/macros/s/AKfycbyHsJbWs0HryB56FO_AhSDzpTtSP6tzjIBRWNLN4AfHfJTQUsCMhGzvfd7NzuFAbmfTGg/exec';
+    var aiUrl='https://script.google.com/macros/s/AKfycbyHsJbWs0HryB56FO_AhSDzpTtSP6tzjIBRWNLN4AfHfJTQUsCMhGzvfd7NzuFAbmfTGg/exec';
     var res=await fetch(aiUrl,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({text:r,name:nm,totalMin:tot})});
 
     var j=await res.json();
     if(j.error){throw new Error(j.error);}
+
+    // [보완 로직] 목욕(몸 씻기)과 함께 세수·양치·옷 단장 등이 언급되면 개인위생(s1)과 몸 씻기(s2) 모두 동시 체크
+    var hasPersonalHygiene=/세수|세면|얼굴\s*닦|양치|구강|틀니|옷|환복|단장|몸단장|면도|손톱|발톱|머리\s*빗/.test(r);
+    var hasBodyWash=/목욕|샤워|몸\s*씻|머리\s*감|물수건/.test(r);
+    var hasToilet=/화장실|대변|소변|실수|기저귀|배변|배뇨/.test(r);
+
+    var s1Val = Boolean(j.s1 || hasPersonalHygiene);
+    var s2Val = Boolean(j.s2 || hasBodyWash);
+    var s6Val = Boolean(j.s6 || hasToilet);
+
     document.getElementById('f_tot').innerHTML='<span class="fl">'+(j.tot||tot)+'분</span>';
-    chk('ck1',j.s1);chk('ck1b',j.s2);chk('ck2',j.s3);chk('ck3a',j.s4);chk('ck3b',j.s5);chk('ck3c',j.s6);
+    chk('ck1',s1Val);chk('ck1b',s2Val);chk('ck2',j.s3);chk('ck3a',j.s4);chk('ck3b',j.s5);chk('ck3c',s6Val);
     chk('ck4a',j.c4a);chk('ck4b',j.c4b);chk('ck4c',j.c4c);chk('ck5',j.c5);chk('ck6a',j.g1);chk('ck6b',j.g2);chk('ck6c',j.g3);chk('ck7',j.g4);
-    wchk('w_s1',j.s1);wchk('w_s2',j.s2);wchk('w_s3',j.s3);wchk('w_s4',j.s4);wchk('w_s5',j.s5);wchk('w_s6',j.s6);
+    wchk('w_s1',s1Val);wchk('w_s2',s2Val);wchk('w_s3',j.s3);wchk('w_s4',j.s4);wchk('w_s5',j.s5);wchk('w_s6',s6Val);
     wchk('w_g1',j.g1||j.g2||j.g3);wchk('w_g2',j.g4);
     var fc=j.fc||0,uc=j.uc||0;
     document.getElementById('f_st1').innerHTML=j.st1==='악화'?'□호전 □유지 <b class="fl">☑악화</b>':(j.st1==='호전'?'<b class="fl">☑호전</b> □유지 □악화':'□호전 <b class="fl">☑유지</b> □악화');
@@ -365,12 +375,11 @@ function submitAll(){
     상품권추첨_파기동의:document.getElementById('s4_agree').checked?'동의함':'미동의',
     상품권추첨_연락처:document.getElementById('s4_phone').value.trim()||'미기재'
   };
-   var svUrl='https://script.google.com/macros/s/AKfycbyHsJbWs0HryB56FO_AhSDzpTtSP6tzjIBRWNLN4AfHfJTQUsCMhGzvfd7NzuFAbmfTGg/exec';
+  var svUrl='https://script.google.com/macros/s/AKfycbyHsJbWs0HryB56FO_AhSDzpTtSP6tzjIBRWNLN4AfHfJTQUsCMhGzvfd7NzuFAbmfTGg/exec';
   fetch(svUrl,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({mode:'survey',data:data})})
   .then(function(res){return res.json();})
   .then(function(j){if(j.ok){alert('✅ 소중한 설문과 생성형 AI 공단 서식 2종 체험 응답이 정상 제출되었습니다. 감사합니다!');}else{alert('전송 오류: '+(j.error||'다시 시도해 주세요.'));}})
   .catch(function(){alert('네트워크 상태를 확인해 주세요.');});
-
 }
 document.getElementById('printArea').addEventListener('click',function(e){
   var t=e.target;
@@ -405,32 +414,4 @@ document.querySelectorAll('button').forEach(b => {
   `;
   pa.parentNode.insertBefore(box, pa.nextSibling);
   document.getElementById('sendPdfMailBtn').onclick = async function() {
-    const email = document.getElementById('centerMailInput').value.trim();
-    if (!email || !email.includes('@')) return alert('센터장님 이메일 주소를 정확히 입력해 주세요.');
-    localStorage.setItem('center_email', email);
-    const btn = this;
-    btn.disabled = true; btn.innerText = '⏳ PDF 생성 및 메일 전송 중...';
-    try {
-      const pdfDataUri = await html2pdf().from(pa).toPdf().outputPdf('datauristring');
-      const sName = (document.querySelector('#printArea td') || {}).innerText || '수급자';
-      const res = await fetch(svUrl, {
-        method: 'POST',
-        body: JSON.stringify({ mode: 'pdf', email: email, name: sName, pdfBase64: pdfDataUri })
-      });
-      const j = await res.json();
-      if (j.ok) alert('✅ ' + email + ' 메일로 급여제공기록지 PDF가 정상 전송되었습니다!');
-      else alert('전송 오류: ' + (j.error || '다시 시도해 주세요.'));
-    } catch (e) {
-      alert('전송 중 오류: ' + e.message);
-    } finally {
-      btn.disabled = false; btn.innerText = '📨 센터장님 메일로 PDF 바로 보내기';
-    }
-  };
-})();
 
-
-</script>
-
-
-</body>
-</html>
