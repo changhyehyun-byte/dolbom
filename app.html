@@ -534,31 +534,7 @@ if (document.getElementById('f_fc')) document.getElementById('f_fc').innerText =
 if (document.getElementById('f_ur')) document.getElementById('f_ur').innerText = (j.uc || 0) + '회';
 if (document.getElementById('f_nt')) document.getElementById('f_nt').innerText = j.note || '일상생활 및 안전 케어 서비스를 정상 제공함.';
 
-  ck1a: s1Val, ck1b: s2Val, ck2: j.s3, ck3a: j.s4, ck3b: j.s5, ck3c: s6Val,
-  ck4a: j.c4a, ck4b: j.c4b, ck4c: j.c4c, ck5: j.c5,
-  ck6a: j.g1, ck6b: j.g2, ck6c: j.g3, ck7: j.g4
-};
-Object.keys(chkMap).forEach(function(k) {
-  var el = document.getElementById(k);
-  if (el) el.innerText = chkMap[k] ? '√' : '□';
-});
-var wMap = {
-  w_s1: s1Val ? '√' : '', w_s2: s2Val ? '√' : '', w_s3: j.s3 ? '√' : '',
-  w_s4: j.s4 ? '√' : '', w_s5: j.s5 ? '√' : '', w_s6: s6Val ? '√' : '',
-  w_c4a: j.c4a ? '√' : '', w_c4b: j.c4b ? '√' : '', w_c4c: j.c4c ? '√' : '',
-  w_c5: j.c5 ? '√' : '', w_g1: j.g1 ? '√' : '', w_g2: j.g2 ? '√' : '',
-  w_g3: j.g3 ? '√' : '', w_g4: j.g4 ? '√' : '',
-  w_bd: bd, w_c1: c1, w_c2: c2, w_cm: cm, w_em: em, w_hs: hs
-};
-Object.keys(wMap).forEach(function(k) {
-  var el = document.getElementById(k);
-  if (el) el.innerText = wMap[k];
-});
-if (document.getElementById('f_cog')) document.getElementById('f_cog').innerText = (Number(c1)||0) + (Number(c2)||0);
-if (document.getElementById('f_c1')) document.getElementById('f_c1').innerText = c1;
-if (document.getElementById('f_c2')) document.getElementById('f_c2').innerText = c2;
-if (document.getElementById('f_cm')) document.getElementById('f_cm').innerText = cm;
-if (document.getElementById('f_em')) document.getElementById('f_em').innerText = em;
+
  
   }catch(e){alert('AI 연결 중 오류가 발생했습니다: '+e.message);}
   finally{btn.innerText='⚡ 공단 서식 자동 변환';btn.disabled=false;}
