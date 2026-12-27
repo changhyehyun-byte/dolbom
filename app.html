@@ -12,22 +12,14 @@
 *{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Malgun Gothic",sans-serif}
 body{margin:0;background:#f1f5f9;color:#1e293b;padding:14px}
 .w{max-width:540px;margin:0 auto}
-
-/* 상단 헤더 */
 .hero{background:linear-gradient(135deg,#1e40af,#2563eb);color:#fff;padding:22px 20px;border-radius:18px;margin-bottom:16px;box-shadow:0 4px 14px rgba(37,99,235,0.2)}
 .hero h1{margin:0 0 6px;font-size:22px;font-weight:800;letter-spacing:-0.5px}
 .hero p{margin:0;font-size:14px;opacity:.92;line-height:1.45}
-
-/* 카드 공통 */
 .card{background:#fff;border-radius:18px;padding:18px;box-shadow:0 2px 10px rgba(15,23,42,0.05);margin-bottom:16px}
 .lbl{font-size:13.5px;font-weight:700;color:#475569;margin-bottom:8px;display:block}
-
-/* 수급자 선택 버튼 */
 .cs{display:flex;gap:8px;margin-bottom:16px}
 .c{flex:1;padding:12px;border:2px solid #cbd5e1;border-radius:12px;background:#fff;font-weight:800;font-size:14.5px;color:#475569;cursor:pointer;transition:all 0.2s}
 .c.on{border-color:#2563eb;background:#eff6ff;color:#1d4ed8}
-
-/* 중앙 원형 마이크 영역 */
 .mic-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px 0 12px}
 #mb{
   width:120px;height:120px;border-radius:50%;border:none;cursor:pointer;
@@ -39,8 +31,6 @@ body{margin:0;background:#f1f5f9;color:#1e293b;padding:14px}
 #mb:active{transform:scale(0.95)}
 #mb svg{width:42px;height:42px;fill:#fff;margin-bottom:4px}
 #mb span{font-size:13px;font-weight:800;letter-spacing:-0.3px}
-
-/* 녹음 중 붉은색 + 물결 애니메이션 */
 #mb.rec{
   background:radial-gradient(circle at 30% 30%,#ef4444,#b91c1c);
   box-shadow:0 0 0 0 rgba(239,68,68,0.6);
@@ -53,16 +43,12 @@ body{margin:0;background:#f1f5f9;color:#1e293b;padding:14px}
 }
 .mic-guide{margin-top:12px;font-size:13.5px;font-weight:700;color:#1e40af;text-align:center}
 .mic-guide.rec{color:#dc2626}
-
-/* 텍스트 입력창 및 하단 액션 버튼 */
 #tx{width:100%;height:96px;padding:13px;border:1.5px solid #cbd5e1;border-radius:12px;font-size:15px;line-height:1.5;resize:none;margin-top:10px;background:#f8fafc}
 #tx:focus{outline:none;border-color:#2563eb;background:#fff}
 .bs{display:flex;gap:8px;margin-top:10px}
 .b1{flex:2.2;padding:15px;border:none;border-radius:12px;background:#1d4ed8;color:#fff;font-size:16px;font-weight:800;cursor:pointer;box-shadow:0 4px 12px rgba(29,78,216,0.25)}
 .b1:disabled{background:#94a3b8;box-shadow:none}
 .b2{flex:1;padding:15px;border:none;border-radius:12px;background:#e2e8f0;color:#334155;font-size:15px;font-weight:700;cursor:pointer}
-
-/* 서식 표 디자인 */
 .st{font-size:14px;font-weight:800;color:#1e3a8a;margin:16px 0 8px;display:flex;align-items:center;gap:6px}
 table{width:100%;border-collapse:collapse;font-size:12px;background:#fff;margin-bottom:10px}
 th,td{border:1px solid #475569;padding:6px 5px;text-align:center}
@@ -70,8 +56,6 @@ th{background:#f1f5f9;font-weight:700}
 .lf{text-align:left;line-height:1.6;padding-left:8px}
 .ck{color:#dc2626;font-weight:900;font-size:14px}
 .fl{color:#b91c1c;font-weight:800}
-
-/* 보호자 알림 및 이메일 전송 */
 .gd{background:#fef9c3;border:1.5px solid #eab308;padding:13px;border-radius:12px;font-size:13.5px;line-height:1.55;color:#713f12}
 .mail-box{background:#eff6ff;border:2px solid #2563eb;border-radius:16px;padding:16px;margin-top:14px;text-align:center}
 .mail-title{font-weight:800;color:#1e3a8a;margin-bottom:8px;font-size:14.5px}
@@ -79,7 +63,6 @@ th{background:#f1f5f9;font-weight:700}
 .bmail{width:100%;padding:15px;background:#1d4ed8;color:#fff;border:none;border-radius:12px;font-size:16px;font-weight:800;cursor:pointer}
 .bprint{width:100%;padding:13px;margin-top:8px;background:#0f766e;color:#fff;border:none;border-radius:12px;font-size:14.5px;font-weight:700;cursor:pointer}
 .ft{text-align:center;font-size:11.5px;color:#64748b;line-height:1.5;padding:12px 0 24px}
-
 @media print{
   body *{visibility:hidden}
   #printArea,#printArea *{visibility:visible}
@@ -117,7 +100,6 @@ th{background:#f1f5f9;font-weight:700}
     </div>
   </div>
 
-  <!-- 출력 및 PDF 변환 영역 -->
   <div id="printArea" class="card">
     <div class="st">📋 [서식 1] 장기요양급여 제공기록지 (별지 제12호서식)</div>
     <table>
@@ -226,7 +208,6 @@ th{background:#f1f5f9;font-weight:700}
     <div id="f_gd" class="gd">[보호자 안심 알림] 오늘 방문요양 서비스를 안전하게 마쳤습니다.</div>
   </div>
 
-  <!-- 센터장님 메일 즉시 전송 박스 -->
   <div class="mail-box">
     <div class="mail-title">📧 센터장님 이메일로 급여제공기록지 PDF 즉시 전송</div>
     <input type="email" id="centerMailInput" class="mail-inp" placeholder="센터장님 이메일 주소 입력 (예: center@naver.com)">
@@ -235,3 +216,10 @@ th{background:#f1f5f9;font-weight:700}
   </div>
 
   <div class="ft">
+    특허출원 제10-2026-0262432호 권리 보호 대상<br>
+    무단 복제·배포 및 상업적 이용을 금합니다.
+  </div>
+</div>
+
+<script>
+var GAS_URL='https://google.com';
