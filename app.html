@@ -377,5 +377,11 @@ document.getElementById('printArea').addEventListener('click',function(e){
   else if(t.tagName==='TD'||t.tagName==='SPAN'){t.contentEditable='true';t.focus();}
 });
 </script>
+<script>
+document.querySelectorAll('.card').forEach(c => {
+  if (c.querySelector('input[type="radio"]') || c.innerText.includes('선생님의') || c.innerText.includes('설문')) c.remove();
+});
+</script>
+
 </body>
 </html>
