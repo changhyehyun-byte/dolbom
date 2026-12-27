@@ -485,6 +485,26 @@ async function conv() {
 var fc = j.fc || 0, uc = j.uc || 0;
     var nt = j.note || '일상생활 및 안전 케어 서비스를 정상 제공함.';
 var c1t = j.c1 || 0, c2t = j.c2 || 0, cmt = j.cm || 0, em = j.em || 0, hs = j.hs || 0, bd = j.bd || 120;
+var chkMap = {
+  ck1a: s1Val, ck1b: s2Val, ck2: j.s3, ck3a: j.s4, ck3b: j.s5, ck3c: s6Val,
+  ck4a: j.c4a, ck4b: j.c4b, ck4c: j.c4c, ck5: j.c5,
+  ck6a: j.g1, ck6b: j.g2, ck6c: j.g3, ck7: j.g4
+};
+Object.keys(chkMap).forEach(function(k) {
+  var el = document.getElementById(k);
+  if (el) el.innerText = chkMap[k] ? '√' : '□';
+});
+var fTimeMap = { f_cog: (Number(c1t)||0)+(Number(c2t)||0), f_c1: c1t, f_c2: c2t, f_cm: cmt, f_em: em };
+Object.keys(fTimeMap).forEach(function(k) {
+  var el = document.getElementById(k);
+  if (el) el.innerText = fTimeMap[k];
+});
+if (document.getElementById('f_st1')) document.getElementById('f_st1').innerText = j.st1 || '유지';
+if (document.getElementById('f_st2')) document.getElementById('f_st2').innerText = j.st2 || '유지';
+if (document.getElementById('f_st3')) document.getElementById('f_st3').innerText = j.st3 || '유지';
+if (document.getElementById('f_fc')) document.getElementById('f_fc').innerText = fc + '회';
+if (document.getElementById('f_ur')) document.getElementById('f_ur').innerText = uc + '회';
+if (document.getElementById('f_nt')) document.getElementById('f_nt').innerText = nt;
 
     document.getElementById('f_tot').innerHTML = '<span class="fl">' + finalTot + '분</span>';
     document.getElementById('f_st').innerHTML = '<span class="fl">' + tInfo.st + '</span>';
