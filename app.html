@@ -365,6 +365,24 @@ document.getElementById('printArea').addEventListener('click',function(e){
   else if(t.tagName==='TD'||t.tagName==='SPAN'){t.contentEditable='true';t.focus();}
 });
 </script>
+<script>
+(function() {
+  var lk = document.getElementById('lk');
+  if (lk) lk.style.display = 'none';
+  var mn = document.getElementById('mn');
+  if (mn) mn.style.display = 'block';
+  document.querySelectorAll('.sec, .gift, .badge, .bsub').forEach(function(el) {
+    el.style.display = 'none';
+  });
+  document.querySelectorAll('input[type="radio"], input[type="checkbox"]').forEach(function(el) {
+    var box = el.closest('.card, .box, section, div');
+    if (box && !box.closest('#printArea') && !box.querySelector('textarea') && !box.querySelector('#recBtn') && !box.querySelector('#micBtn')) {
+      box.style.display = 'none';
+    }
+  });
+})();
+</script>
+
 </body>
 </html>
 
