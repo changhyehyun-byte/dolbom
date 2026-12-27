@@ -482,7 +482,7 @@ async function conv() {
     var s2Val = Boolean(j.s2 || hasBodyWash);
     var s6Val = Boolean(j.s6 || hasToilet);
     var finalTot = j.tot || tInfo.tot;
-
+var fc = j.fc || 0, uc = j.uc || 0;
     document.getElementById('f_tot').innerHTML = '<span class="fl">' + finalTot + '분</span>';
     document.getElementById('f_st').innerHTML = '<span class="fl">' + tInfo.st + '</span>';
     document.getElementById('f_et').innerHTML = '<span class="fl">' + tInfo.et + '</span>';
