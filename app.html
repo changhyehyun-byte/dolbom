@@ -497,22 +497,43 @@ var c1t = j.c1 || 0, c2t = j.c2 || 0, cmt = j.cm || 0, em = j.em || 0, hs = j.hs
     document.getElementById('w_fc').innerText=fc+'회';
     document.getElementById('w_ur').innerText=uc+'회';
     document.getElementById('w_nt').innerText='['+ds+'] '+nt;
- var bd = j.bd || 120, c1 = j.c1 || 0, c2 = j.c2 || 0, cm = j.cm || 0, em = j.em || 30, hs = j.hs || 30;
-var fTimeMap = { f_bd: bd, f_cog: (Number(c1)||0)+(Number(c2)||0), f_c1: c1, f_c2: c2, f_cm: cm, f_em: em, f_hs: hs };
+var bd = j.bd || 120, c1 = j.c1 || 0, c2 = j.c2 || 0, cm = j.cm || 0, em = j.em || 30, hs = j.hs || 30;
+var p1 = Boolean(j.s1 || /세수|세면|양치|구강|환복|옷|몸단장|머리|손씻/.test(r));
+var p2 = Boolean(j.s2 || /목욕|샤워|몸씻|머리감|물수건/.test(r));
+var p6 = Boolean(j.s6 || /화장실|대변|소변|실수|기저귀|배변/.test(r));
+var chkMap = {
+  ck1a: p1, ck1b: p2, ck2: j.s3, ck3a: j.s4, ck3b: j.s5, ck3c: p6,
+  ck4a: j.c4a, ck4b: j.c4b, ck4c: j.c4c, ck5: j.c5,
+  ck6a: j.g1, ck6b: j.g2, ck6c: j.g3, ck7: j.g4
+};
+Object.keys(chkMap).forEach(function(k) {
+  var el = document.getElementById(k);
+  if (el) el.innerText = chkMap[k] ? '√' : '□';
+});
+var wMap = {
+  w_s1: p1 ? '√' : '', w_s2: p2 ? '√' : '', w_s3: j.s3 ? '√' : '',
+  w_s4: j.s4 ? '√' : '', w_s5: j.s5 ? '√' : '', w_s6: p6 ? '√' : '',
+  w_c4a: j.c4a ? '√' : '', w_c4b: j.c4b ? '√' : '', w_c4c: j.c4c ? '√' : '',
+  w_c5: j.c5 ? '√' : '', w_g1: j.g1 ? '√' : '', w_g2: j.g2 ? '√' : '',
+  w_g3: j.g3 ? '√' : '', w_g4: j.g4 ? '√' : '',
+  w_bd: bd, w_c1: c1, w_c2: c2, w_cm: cm, w_em: em, w_hs: hs
+};
+Object.keys(wMap).forEach(function(k) {
+  var el = document.getElementById(k);
+  if (el) el.innerText = wMap[k];
+});
+var fTimeMap = { f_cog: (Number(c1)||0)+(Number(c2)||0), f_c1: c1, f_c2: c2, f_cm: cm, f_em: em };
 Object.keys(fTimeMap).forEach(function(k) {
   var el = document.getElementById(k);
   if (el) el.innerText = fTimeMap[k];
 });
-var fNoteEl = document.getElementById('f_nt') || document.getElementById('f_note');
-if (fNoteEl) fNoteEl.innerText = nt;
-['f_st1','f_st2','f_st3'].forEach(function(k, idx) {
-  var el = document.getElementById(k);
-  if (el) el.innerText = j['st'+(idx+1)] || '유지';
-});
-if (document.getElementById('f_fc')) document.getElementById('f_fc').innerText = fc;
-if (document.getElementById('f_ur')) document.getElementById('f_ur').innerText = uc;
+if (document.getElementById('f_st1')) document.getElementById('f_st1').innerText = j.st1 || '유지';
+if (document.getElementById('f_st2')) document.getElementById('f_st2').innerText = j.st2 || '유지';
+if (document.getElementById('f_st3')) document.getElementById('f_st3').innerText = j.st3 || '유지';
+if (document.getElementById('f_fc')) document.getElementById('f_fc').innerText = (j.fc || 0) + '회';
+if (document.getElementById('f_ur')) document.getElementById('f_ur').innerText = (j.uc || 0) + '회';
+if (document.getElementById('f_nt')) document.getElementById('f_nt').innerText = j.note || '일상생활 및 안전 케어 서비스를 정상 제공함.';
 
-    var chkMap = {
   ck1a: s1Val, ck1b: s2Val, ck2: j.s3, ck3a: j.s4, ck3b: j.s5, ck3c: s6Val,
   ck4a: j.c4a, ck4b: j.c4b, ck4c: j.c4c, ck5: j.c5,
   ck6a: j.g1, ck6b: j.g2, ck6c: j.g3, ck7: j.g4
