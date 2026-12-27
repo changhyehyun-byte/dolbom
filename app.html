@@ -505,10 +505,11 @@ if (document.getElementById('f_st3')) document.getElementById('f_st3').innerText
 if (document.getElementById('f_fc')) document.getElementById('f_fc').innerText = fc + '회';
 if (document.getElementById('f_ur')) document.getElementById('f_ur').innerText = uc + '회';
 if (document.getElementById('f_nt')) document.getElementById('f_nt').innerText = nt;
+if (document.getElementById('f_tot')) document.getElementById('f_tot').innerHTML = '<span class="fl">' + finalTot + '분</span>';
+if (document.getElementById('f_st')) document.getElementById('f_st').innerHTML = '<span class="fl">' + tInfo.st + '</span>';
+if (document.getElementById('f_et')) document.getElementById('f_et').innerHTML = '<span class="fl">' + tInfo.et + '</span>';
 
-    document.getElementById('f_tot').innerHTML = '<span class="fl">' + finalTot + '분</span>';
-    document.getElementById('f_st').innerHTML = '<span class="fl">' + tInfo.st + '</span>';
-    document.getElementById('f_et').innerHTML = '<span class="fl">' + tInfo.et + '</span>';
+    
     document.getElementById('w_st').innerText = tInfo.st;
     document.getElementById('w_et').innerText = tInfo.et;
     document.getElementById('w_st1').innerText=j.st1||'유지';
