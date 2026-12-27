@@ -497,13 +497,18 @@ if (SR) {
   };
 
   rec.onresult = function(e) {
+     rec.onresult = function(e) {
     var im = '';
     for (var k = e.resultIndex; k < e.results.length; k++) {
-      if (e.results[k].isFinal) { ft += e.results[k].transcript + ' '; }
-      else { im += e.results[k].transcript; }
+      var resItem = e.results.item(k);
+      var alt = resItem ? resItem.item(0) : null;
+      var txt = alt ? alt.transcript : '';
+      if (resItem && resItem.isFinal) { ft += txt + ' '; }
+      else { im += txt; }
     }
     document.getElementById('tx').value = ft + im;
   };
+
 
   rec.onerror = function(e) {
     if (e.error === 'not-allowed') {
