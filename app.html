@@ -378,8 +378,12 @@ document.getElementById('printArea').addEventListener('click',function(e){
 });
 </script>
 <script>
-document.querySelectorAll('.card').forEach(c => {
-  if (c.querySelector('input[type="radio"]') || c.innerText.includes('선생님의') || c.innerText.includes('설문')) c.remove();
+document.querySelectorAll('input[type="radio"], input[type="checkbox"]').forEach(el => {
+  const box = el.closest('div[style], .sec, .card, .box, section, div');
+  if (box && !box.closest('#printArea') && !box.querySelector('textarea')) box.remove();
+});
+document.querySelectorAll('div, p, h1, h2, h3').forEach(el => {
+  if (el.innerText && el.innerText.includes('질문드립니다') && el.innerText.length < 150) el.style.display = 'none';
 });
 </script>
 
