@@ -391,6 +391,43 @@ document.querySelectorAll('button').forEach(b => {
     if (b.parentElement) b.parentElement.style.display = 'block';
   }
 });
+(function() {
+  const pa = document.getElementById('printArea');
+  if (!pa) return;
+  const box = document.createElement('div');
+  box.style.cssText = 'background:#eff6ff;border:2px solid #1d4ed8;border-radius:14px;padding:16px;margin-top:16px;text-align:center;';
+  const savedMail = localStorage.getItem('center_email') || 'terese7@naver.com';
+  box.innerHTML = `
+    <div style="font-weight:800;color:#1e3a8a;margin-bottom:8px;font-size:0.95rem;">📧 센터장님 이메일로 급여제공기록지 PDF 즉시 전송</div>
+    <input type="email" id="centerMailInput" value="${savedMail}" placeholder="센터장님 이메일 입력 (예: center@naver.com)" style="width:100%;padding:11px;border:1.5px solid #93c5fd;border-radius:10px;font-size:0.95rem;margin-bottom:10px;box-sizing:border-box;">
+    <button type="button" id="sendPdfMailBtn" style="width:100%;padding:14px;background:#1d4ed8;color:#fff;border:none;border-radius:10px;font-size:1.02rem;font-weight:800;cursor:pointer;">📨 센터장님 메일로 PDF 바로 보내기</button>
+  `;
+  pa.parentNode.insertBefore(box, pa.nextSibling);
+  document.getElementById('sendPdfMailBtn').onclick = async function() {
+    const email = document.getElementById('centerMailInput').value.trim();
+    if (!email || !email.includes('@')) return alert('센터장님 이메일 주소를 정확히 입력해 주세요.');
+    localStorage.setItem('center_email', email);
+    const btn = this;
+    btn.disabled = true; btn.innerText = '⏳ PDF 생성 및 메일 전송 중...';
+    try {
+      const pdfDataUri = await html2pdf().from(pa).toPdf().outputPdf('datauristring');
+      const sName = (document.querySelector('#printArea td') || {}).innerText || '수급자';
+      const res = await fetch(svUrl, {
+        method: 'POST',
+        body: JSON.stringify({ mode: 'pdf', email: email, name: sName, pdfBase64: pdfDataUri })
+      });
+      const j = await res.json();
+      if (j.ok) alert('✅ ' + email + ' 메일로 급여제공기록지 PDF가 정상 전송되었습니다!');
+      else alert('전송 오류: ' + (j.error || '다시 시도해 주세요.'));
+    } catch (e) {
+      alert('전송 중 오류: ' + e.message);
+    } finally {
+      btn.disabled = false; btn.innerText = '📨 센터장님 메일로 PDF 바로 보내기';
+    }
+  };
+})();
+
+
 </script>
 
 
