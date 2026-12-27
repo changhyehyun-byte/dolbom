@@ -1,143 +1,292 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>말로 쓰는 돌봄노트</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>말로 쓰는 돌봄노트 · 공단 현지조사 안심 AI 급여제공기록지</title>
+<script src="https://cloudflare.com"></script>
 <style>
-*{box-sizing:border-box;font-family:'Malgun Gothic',sans-serif}
-body{margin:0;padding:10px;background:#eef2f6;color:#111}
-.w{max-width:720px;margin:0 auto;background:#fff;border-radius:14px;padding:15px}
-.top{display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #2b8a3e;padding-bottom:8px;margin-bottom:10px}
-.top b{font-size:20px;color:#1b5e20}
-.top span{font-size:12px;background:#e8f5e9;color:#1b5e20;padding:3px 8px;border-radius:10px;font-weight:bold}
-.cs{display:flex;gap:6px;margin-bottom:10px}
-.c{flex:1;padding:11px;font-size:15px;font-weight:bold;border:2px solid #aaa;background:#f8f9fa;border-radius:10px;cursor:pointer}
-.c.on{background:#1b64da;color:#fff;border-color:#1b64da}
-.bm{width:100%;padding:16px;font-size:19px;font-weight:bold;border:none;border-radius:12px;background:#d93025;color:#fff;cursor:pointer}
-.bm.rec{background:#2b8a3e}
-.mg{text-align:center;font-size:13.5px;font-weight:bold;color:#333;margin:7px 0}
-textarea{width:100%;height:80px;padding:10px;font-size:16px;border:2px solid #444;border-radius:10px}
-.bs{display:flex;gap:6px;margin:8px 0 12px}
-.b1{flex:1;padding:10px;font-size:13.5px;font-weight:bold;border:1.5px solid #444;background:#fff;border-radius:8px;cursor:pointer}
-.b2{width:100%;padding:14px;font-size:17px;font-weight:bold;border:none;border-radius:10px;background:#1a73e8;color:#fff;cursor:pointer;margin-bottom:14px}
-.st{font-size:15.5px;font-weight:bold;background:#f1f3f5;padding:8px 10px;border-left:5px solid #1a73e8;margin:14px 0 6px}
-.pp{border:2px solid #000;padding:10px;background:#fff;overflow-x:auto}
-.pt{text-align:center;font-size:18px;font-weight:bold;margin-bottom:8px;text-decoration:underline}
-table{width:100%;border-collapse:collapse;font-size:13.5px}
-th,td{border:1px solid #111;padding:6px;line-height:1.4}
-th{background:#e9ecef;text-align:center}
-.td{background:#fff9db;font-weight:bold;color:#c92a2a;border:2px solid #f59f00!important;text-align:center}
-.ck{color:#d93025;font-weight:bold;background:#fff9db}
-.fl{color:#c92a2a;font-weight:bold;background:#fff9db}
-.gd{background:#fff3bf;border:2px solid #f59f00;border-radius:10px;padding:12px;margin-top:12px;font-size:14.5px;line-height:1.5}
-.mb{background:#f1f8f5;border:2px solid #0ca678;border-radius:10px;padding:12px;margin-top:12px}
-.mb input{width:100%;padding:10px;font-size:15px;border:1px solid #444;border-radius:8px;margin:6px 0}
-.bml{width:100%;padding:14px;font-size:16.5px;font-weight:bold;border:none;border-radius:9px;background:#0ca678;color:#fff;cursor:pointer}
+  :root { --primary: #1a56db; --bg: #f1f5f9; --card: #ffffff; --text: #0f172a; --muted: #64748b; }
+  * { box-sizing: border-box; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif; }
+  body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 50px; }
+  header { background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%); color: #fff; padding: 20px 16px; text-align: center; box-shadow: 0 4px 12px rgba(15,23,42,0.15); }
+  header h1 { margin: 0; font-size: 1.35rem; letter-spacing: -0.5px; }
+  header p { margin: 6px 0 0; font-size: 0.85rem; color: #cbd5e1; }
+  .badge-bar { display: flex; justify-content: center; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
+  .badge { background: rgba(255,255,255,0.15); padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: bold; }
+  .container { max-width: 780px; margin: 16px auto; padding: 0 12px; }
+  .card { background: var(--card); border-radius: 16px; padding: 18px; margin-bottom: 16px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); border: 1px solid #e2e8f0; }
+  .card-title { font-size: 1.05rem; font-weight: 800; color: #1e3a8a; margin: 0 0 12px; display: flex; justify-content: space-between; align-items: center; }
+  .senior-list { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; }
+  .senior-chip { flex: 0 0 auto; border: 2px solid #cbd5e1; border-radius: 12px; padding: 10px 14px; background: #f8fafc; cursor: pointer; transition: 0.2s; min-width: 145px; position: relative; }
+  .senior-chip.active { border-color: var(--primary); background: #eff6ff; box-shadow: 0 2px 8px rgba(26,86,219,0.2); }
+  .senior-chip .name { font-weight: 800; font-size: 0.98rem; color: #0f172a; }
+  .senior-chip .meta { font-size: 0.78rem; color: #475569; margin-top: 3px; }
+  .senior-chip .grade-tag { display: inline-block; padding: 2px 6px; border-radius: 6px; font-size: 0.72rem; font-weight: bold; margin-top: 4px; }
+  .grade-normal { background: #dcfce7; color: #166534; }
+  .grade-5 { background: #fef3c7; color: #92400e; }
+  .btn-del { position: absolute; top: 6px; right: 6px; background: #e2e8f0; border: none; border-radius: 50%; width: 20px; height: 20px; font-size: 0.7rem; cursor: pointer; color: #475569; }
+  .btn-add-senior { background: #eff6ff; color: var(--primary); border: 1.5px dashed var(--primary); border-radius: 10px; padding: 6px 12px; font-size: 0.85rem; font-weight: bold; cursor: pointer; }
+  .add-form { display: none; background: #f8fafc; padding: 12px; border-radius: 12px; margin-top: 10px; border: 1px solid #cbd5e1; }
+  .add-form input, .add-form select { width: 100%; padding: 9px; margin-bottom: 8px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.92rem; }
+  .time-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 10px; }
+  .time-btn { flex: 1; min-width: 85px; padding: 10px; border: 1.5px solid #cbd5e1; border-radius: 10px; background: #fff; font-weight: bold; cursor: pointer; font-size: 0.9rem; }
+  .time-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .time-btn:disabled { background: #f1f5f9; color: #94a3b8; border-color: #e2e8f0; cursor: not-allowed; text-decoration: line-through; }
+  .law-notice { background: #fffbeb; border-left: 4px solid #f59e0b; padding: 10px 12px; border-radius: 8px; font-size: 0.83rem; color: #78350f; margin-top: 10px; line-height: 1.45; }
+  .mic-zone { text-align: center; padding: 14px 0 8px; }
+  .mic-circle { width: 112px; height: 112px; border-radius: 50%; border: none; background: radial-gradient(circle at 30% 30%, #3b82f6, #1d4ed8); color: #fff; box-shadow: 0 10px 25px rgba(29,78,216,0.38), inset 0 2px 4px rgba(255,255,255,0.4); cursor: pointer; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; transition: transform 0.15s, box-shadow 0.2s; }
+  .mic-circle:active { transform: scale(0.95); }
+  .mic-circle.recording { background: radial-gradient(circle at 30% 30%, #f87171, #dc2626); animation: pulse 1.4s infinite; }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(220,38,38,0.45); } 70% { box-shadow: 0 0 0 18px rgba(220,38,38,0); } 100% { box-shadow: 0 0 0 0 rgba(220,38,38,0); } }
+  .mic-icon { font-size: 2.2rem; line-height: 1; }
+  .mic-label { font-size: 0.82rem; font-weight: 800; margin-top: 5px; }
+  .mic-status { font-size: 0.85rem; color: var(--muted); margin-top: 10px; font-weight: bold; }
+  textarea { width: 100%; min-height: 92px; border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 12px; font-size: 0.98rem; line-height: 1.5; margin-top: 10px; resize: vertical; }
+  .action-row { display: flex; gap: 8px; margin-top: 10px; }
+  .btn-convert { flex: 2; background: linear-gradient(135deg, #1d4ed8, #1e40af); color: #fff; border: none; border-radius: 12px; padding: 14px; font-size: 1.02rem; font-weight: 800; cursor: pointer; }
+  .btn-clear { flex: 1; background: #e2e8f0; color: #334155; border: none; border-radius: 12px; padding: 14px; font-size: 0.95rem; font-weight: bold; cursor: pointer; }
+  .form-box { border: 2px solid #1e293b; background: #fff; padding: 12px; border-radius: 6px; margin-top: 10px; font-size: 0.82rem; }
+  .form-header { text-align: center; font-weight: 900; font-size: 1.05rem; border-bottom: 2px solid #1e293b; padding-bottom: 8px; margin-bottom: 8px; }
+  table.gov-table { width: 100%; border-collapse: collapse; margin-bottom: 10px; }
+  table.gov-table th, table.gov-table td { border: 1px solid #475569; padding: 5px 6px; text-align: center; }
+  table.gov-table th { background: #f1f5f9; font-weight: 800; }
+  table.gov-table td.left { text-align: left; }
+  .num-input { width: 46px; text-align: center; border: 1px solid #94a3b8; border-radius: 4px; padding: 2px; font-weight: bold; color: #1d4ed8; }
+  .chk-box { cursor: pointer; font-weight: bold; color: #1d4ed8; }
+  .sig-wrap { border: 1.5px dashed #94a3b8; border-radius: 10px; background: #f8fafc; text-align: center; padding: 8px; margin-top: 8px; }
+  canvas#sigPad { background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; touch-action: none; width: 100%; max-width: 340px; height: 110px; }
+  .send-row { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+  .btn-pdf { flex: 1; background: #0f766e; color: #fff; border: none; border-radius: 10px; padding: 12px; font-weight: bold; cursor: pointer; }
+  .btn-sms { flex: 1; background: #0369a1; color: #fff; border: none; border-radius: 10px; padding: 12px; font-weight: bold; cursor: pointer; }
 </style>
 </head>
 <body>
-<div class="w">
-  <div class="top"><b>🎙️ 말로 쓰는 돌봄노트 시제품 체험</b><span>현장 완제품</span></div>
-  <div class="cs">
-    <button type="button" class="c on" id="c0" onclick="sel(0)">👵 김순자 (행복센터)</button>
-    <button type="button" class="c" id="c1" onclick="sel(1)">👴 박영수 (사랑센터)</button>
+<header>
+  <h1>🎙️ 말로 쓰는 돌봄노트</h1>
+  <p>국민건강보험공단 방문요양 급여제공기록지 AI 자동 생성기</p>
+  <div class="badge-bar">
+    <span class="badge">✅ 현지조사 환수 예방</span>
+    <span class="badge">✅ 5등급 법정시간 자동잠금</span>
+    <span class="badge">✅ 전자서명·PDF 즉시발송</span>
   </div>
-  <button type="button" id="mb" class="bm" onclick="mic()">🎙️ 눌러서 말하기 시작</button>
-  <div id="mg" class="mg">사투리·연속 말하기 모두 자동 인식됩니다.</div>
-  <textarea id="tx" placeholder="예: 아침 9시부터 12시까지 죽 반 그릇 드시게 하고 허리 찜질해 드렸어요. 배변 실수 두 번 하셨어요."></textarea>
-  <div class="bs">
-    <button type="button" class="b1" onclick="ex1()">예시① 죽·대소변실수</button>
-    <button type="button" class="b1" onclick="ex2()">예시② 약국·사투리</button>
-    <button type="button" class="b1" onclick="location.reload()">지우기</button>
-  </div>
-  <button type="button" class="b2" onclick="conv()">✨ ③ 공단 서식 2종 + 보호자 알림 완성</button>
+</header>
 
-  <div class="st">📋 서식 1. 장기요양급여 제공기록지 (주간 법정서식)</div>
-  <div class="pp">
-    <div class="pt">장기요양급여 제공기록지(방문요양)</div>
-    <table style="min-width:460px">
-      <tr><th colspan="2">구분 / 항목</th><th class="td">1일차(오늘)</th><th>2일차</th><th>3일차</th><th>4일차</th><th>5일차</th></tr>
-      <tr><th rowspan="2">일정</th><th>월/일</th><td id="w_dt" class="td">-</td><td>/</td><td>/</td><td>/</td><td>/</td></tr>
-      <tr><th>시간</th><td id="w_tm" class="td">-</td><td>분</td><td>분</td><td>분</td><td>분</td></tr>
-      <tr><th rowspan="4">제공<br>(분)</th><td>신체활동지원</td><td id="w_bd" class="td">0분</td><td>분</td><td>분</td><td>분</td><td>분</td></tr>
-      <tr><td>인지활동지원</td><td id="w_cg" class="td">0분</td><td>분</td><td>분</td><td>분</td><td>분</td></tr>
-      <tr><td>정서지원</td><td id="w_em" class="td">0분</td><td>분</td><td>분</td><td>분</td><td>분</td></tr>
-      <tr><td>가사·일상생활</td><td id="w_hs" class="td">0분</td><td>분</td><td>분</td><td>분</td><td>분</td></tr>
-      <tr><th rowspan="3">변화</th><td>신체/식사상태</td><td id="w_st" class="td">① ② ③</td><td>①②③</td><td>①②③</td><td>①②③</td><td>①②③</td></tr>
-      <tr><td>대변 실수</td><td id="w_fc" class="td">0회</td><td>회</td><td>회</td><td>회</td><td>회</td></tr>
-      <tr><td>소변 실수</td><td id="w_ur" class="td">0회</td><td>회</td><td>회</td><td>회</td><td>회</td></tr>
-      <tr><th>특이사항</th><td colspan="6" id="w_nt" class="td" style="text-align:left;font-weight:normal;color:#111">-</td></tr>
-    </table>
-  </div>
-
-  <div class="st">📝 서식 2. 방문요양 일일 상세 기록지</div>
-  <div class="pp">
-    <div class="pt" style="text-decoration:none">방문요양 일일 상세 기록지</div>
-    <table>
-      <tr><th width="22%">제공 일자</th><td width="28%" id="f_date">년 월 일</td><th width="22%">수급자</th><td width="28%" id="f_name">김순자 (3등급)</td></tr>
-      <tr><th>시작/종료</th><td id="f_time">09:00 ~ 12:00</td><th>총 제공시간</th><td id="f_tot">분</td></tr>
-      <tr><th>신체활동</th><td colspan="3"><span id="ck1">□</span> 개인위생(세면·구강) &nbsp; <span id="ck2">□</span> 식사 도움 &nbsp; <span id="ck3">□</span> 이동·화장실</td></tr>
-      <tr><th>인지·정서</th><td colspan="3"><span id="ck4">□</span> 인지자극활동 &nbsp; <span id="ck5">□</span> 의사소통·말벗·격려</td></tr>
-      <tr><th>가사·일상</th><td colspan="3"><span id="ck6">□</span> 식사준비·청소·세탁 &nbsp; <span id="ck7">□</span> 개인활동지원(외출·약국 동행)</td></tr>
-      <tr><th>변화상태</th><td colspan="3" id="f_st">신체기능: [유지] / 식사기능: [유지]</td></tr>
-      <tr><th>배변 실수</th><td colspan="3" id="f_cnt">대변 0회 / 소변 0회</td></tr>
-      <tr><th>특이사항</th><td colspan="3" id="f_note" style="height:70px">말씀하시면 공단 평가 표준문체로 자동 기록됩니다.</td></tr>
-    </table>
+<div class="container">
+  <div class="card">
+    <div class="card-title">
+      <span>1️⃣ 돌봄 어르신 선택 (무제한 등록 가능)</span>
+      <button class="btn-add-senior" onclick="toggleAddForm()">+ 새 어르신 추가</button>
+    </div>
+    <div class="add-form" id="addForm">
+      <input type="text" id="newName" placeholder="어르신 성함 (예: 이순자)">
+      <select id="newGrade">
+        <option value="일반">장기요양 1~4등급 (일반 방문요양)</option>
+        <option value="5등급">장기요양 5등급 (치매 · 인지활동형)</option>
+      </select>
+      <input type="text" id="newNo" placeholder="장기요양인정번호 (예: L2409123456)">
+      <input type="tel" id="newPhone" placeholder="보호자 휴대폰 번호 (예: 010-1234-5678)">
+      <button class="btn-convert" style="width:100%;padding:10px;" onclick="addSenior()">어르신 명단에 저장</button>
+    </div>
+    <div class="senior-list" id="seniorList"></div>
+    <div class="time-row">
+      <span style="font-weight:bold;font-size:0.9rem;">⏱️ 방문 시간:</span>
+      <button class="time-btn" id="t120" onclick="setTotalMin(120)">120분 (2시간)</button>
+      <button class="time-btn active" id="t180" onclick="setTotalMin(180)">180분 (3시간)</button>
+      <button class="time-btn" id="t240" onclick="setTotalMin(240)">240분 (4시간)</button>
+    </div>
+    <div class="law-notice" id="lawNotice">🛡️ <b>일반 1~4등급 안전 모드:</b> 기본 황금비율(신체 120분 · 정서 30분 · 가사 30분)이 자동 적용됩니다.</div>
   </div>
 
-  <div class="gd">
-    <b>💌 보호자 안심 알림 문자 (자동 완성)</b>
-    <div id="f_gd" style="margin-top:5px">말씀하시면 보호자님께 보낼 안부 문자가 자동으로 작성됩니다.</div>
+  <div class="card">
+    <div class="card-title"><span>2️⃣ 오늘 돌봄 내용 말하기</span></div>
+    <div class="mic-zone">
+      <button class="mic-circle" id="micBtn" onclick="toggleSpeech()">
+        <span class="mic-icon">🎙️</span>
+        <span class="mic-label" id="micLabel">눌러서 말하기</span>
+      </button>
+      <div class="mic-status" id="micStatus">파란 마이크 버튼을 누르고 편하게 말씀하세요</div>
+    </div>
+    <textarea id="speechText" placeholder="예: 아침에 세수랑 양치 도와드리고 죽 끓여서 식사 챙겨드렸어요. 아파트 놀이터 운동기구에서 스트레칭도 하시고 말벗도 해드렸습니다."></textarea>
+    <div class="action-row">
+      <button class="btn-convert" id="convertBtn" onclick="convertToForm()">⚡ 공단 서식 자동 변환</button>
+      <button class="btn-clear" onclick="clearText()">지우기</button>
+    </div>
   </div>
 
-  <div class="mb">
-    <b>📧 수신 센터장 이메일</b>
-    <input type="email" id="ei" value="happy_center@naver.com">
-    <button type="button" class="bml" onclick="mail()">📨 센터장 메일 + 보호자 알림 즉시 전송</button>
+  <div class="card" id="pdfArea">
+    <div class="card-title">
+      <span>3️⃣ 공단 급여제공기록지 (별지 제12호서식)</span>
+      <span style="font-size:0.78rem;color:#64748b;">숫자·체크 직접 수정 가능</span>
+    </div>
+    <div class="form-box">
+      <div class="form-header">장기요양급여 제공기록지 (방문요양)</div>
+      <div id="govTables"></div>
+      <div class="sig-wrap">
+        <div style="font-size:0.82rem;font-weight:bold;margin-bottom:5px;">✍️ 수급자(또는 보호자) · 요양보호사 확인 서명</div>
+        <canvas id="sigPad" width="340" height="110"></canvas><br>
+
+                <input type="button" value="서명 지우기" onclick="clearSig()" style="margin-top:5px;padding:4px 10px;border:1px solid #94a3b8;border-radius:6px;background:#fff;cursor:pointer;font-size:0.78rem;">
+      </div>
+    </div>
+    <div class="send-row">
+      <input type="button" class="btn-pdf" value="📄 PDF 저장 및 센터 제출" onclick="savePDF()">
+      <input type="button" class="btn-sms" value="💬 보호자 안심 문자 발송" onclick="sendGuardianSMS()">
+    </div>
   </div>
 </div>
+
 <script>
-var cur=0,rec=null,keep=false,sv='';
-function sel(i){cur=i;document.getElementById('c0').className=i===0?'c on':'c';document.getElementById('c1').className=i===1?'c on':'c';document.getElementById('ei').value=i===0?'happy_center@naver.com':'love_center@naver.com';document.getElementById('f_name').innerText=i===0?'김순자 (3등급)':'박영수 (4등급)';}
-function mic(){var SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){alert('키보드 마이크를 사용해 주세요.');return;}if(keep){keep=false;try{rec.stop();}catch(e){}ui();if(document.getElementById('tx').value.trim())conv();return;}keep=true;sv=document.getElementById('tx').value.trim();go();}
-function go(){if(!keep)return;var SR=window.SpeechRecognition||window.webkitSpeechRecognition;rec=new SR();rec.lang='ko-KR';rec.continuous=true;rec.interimResults=true;rec.onstart=function(){var b=document.getElementById('mb');b.className='bm rec';b.innerText='⏹️ 다 말했으면 멈추기';document.getElementById('mg').innerText='🔴 계속 듣고 있습니다... 다 말하면 초록 버튼을 누르세요.';};rec.onresult=function(e){var f='',t='';for(var i=e.resultIndex;i<e.results.length;i++){var r=e.results.item(i);if(r.isFinal)f+=r.item(0).transcript+' ';else t+=r.item(0).transcript;}if(f)sv=(sv+' '+f).trim();document.getElementById('tx').value=(sv+' '+t).trim();};rec.onerror=function(e){if(e.error==='no-speech'||e.error==='aborted')return;keep=false;ui();};rec.onend=function(){if(keep){try{rec.start();}catch(x){keep=false;ui();if(document.getElementById('tx').value.trim())conv();}}else{ui();if(document.getElementById('tx').value.trim())conv();}};try{rec.start();}catch(x){keep=false;ui();}}
-function ui(){var b=document.getElementById('mb');b.className='bm';b.innerText='🎙️ 눌러서 말하기 시작';document.getElementById('mg').innerText='사투리·연속 말하기 모두 자동 인식됩니다.';}
-function ex1(){sv='아침 9시부터 12시까지 3시간 케어했어요. 죽 반 그릇 드시게 하고 허리 찜질해 드렸어요. 배변 실수 두 번, 소변 실수 한 번 하셨어요.';document.getElementById('tx').value=sv;conv();}
-function ex2(){sv='어르신 컨디션 안 좋으셔서 세수랑 양치 도와드리고 30분 동안 말벗 해드렸어요. 약국도 같이 다녀왔어요.';document.getElementById('tx').value=sv;conv();}
-function chk(id,f){var e=document.getElementById(id);if(e){e.innerText=f?'☑':'□';e.className=f?'ck':'';}}
-function conv(){
-  var r=document.getElementById('tx').value.trim();if(!r)return;
-  r=r.replace(/한\s*번|한\s*회|한\s*거|이래|일회/g,'1회').replace(/두\s*번|두\s*회|이회/g,'2회').replace(/세\s*번|세\s*회|삼회/g,'3회').replace(/네\s*번|네\s*회|사회/g,'4회').replace(/한\s*시간/g,'1시간').replace(/두\s*시간/g,'2시간').replace(/세\s*시간/g,'3시간');
-  var d=new Date(),ds=(d.getMonth()+1)+'/'+d.getDate(),df=d.getFullYear()+'년 '+(d.getMonth()+1)+'월 '+d.getDate()+'일';
-  document.getElementById('f_date').innerHTML='<span class="fl">'+df+'</span>';
-  var tot=180,hm=r.match(/(\d+)\s*시간/);if(hm)tot=parseInt(hm.slice(1)[0],10)*60;
-  document.getElementById('f_tot').innerHTML='<span class="fl">'+tot+'분</span>';
-  var noEat=/밥도\s*안|밥\s*안|식사\s*못|거르|입맛\s*없/.test(r);
-  var h1=/세수|양치|구강|목욕|씻/.test(r),h2=(/식사|죽|밥|드시/.test(r)&&!noEat),h3=/이동|화장실|기저귀|산책|배변|대변|소변|오줌|실수/.test(r),h4=/인지|퍼즐|치매/.test(r),h5=/말벗|대화|정서|얘기|이야기|들어주/.test(r),h6=/청소|빨래|식사준비|반찬|죽을\s*써|죽을\s*쑤/.test(r),h7=/외출|동행|약국|병원|약\s*타|모시고|데리고/.test(r);
-  chk('ck1',h1);chk('ck2',h2);chk('ck3',h3);chk('ck4',h4);chk('ck5',h5);chk('ck6',h6);chk('ck7',h7);
-  var uc=0,fc=0,um=r.match(/(?:소변|오줌)[^\d]{0,10}(\d+)/);if(um)uc=parseInt(um.slice(1)[0],10);
-  if(uc===0&&/(?:오줌|소변)\s*(?:쌌|실수)/.test(r))uc=1;
-  var fm=r.match(/(?:대변|배변)[^\d]{0,10}(\d+)/);if(fm)fc=parseInt(fm.slice(1)[0],10);
-  if(fc===0&&/(?:대변|배변)\s*(?:봤|실수)/.test(r))fc=1;
-  var pain=/아프|아파|통증|찜질|안마|안\s*좋|누워/.test(r);
-  document.getElementById('f_st').innerHTML='<span class="fl">신체기능: ['+(pain?'악화':'유지')+'] / 식사기능: ['+(noEat?'부진':'유지')+']</span>';
-  document.getElementById('f_cnt').innerHTML='<span class="fl">대변 '+fc+'회 / 소변 '+uc+'회</span>';
-  var ln='';if(h1)ln+='개인위생(세면·목욕·구강관리) 케어를 시행함. ';if(noEat)ln+='식욕 저하·식사 거부를 관찰하고 유동식 섭취를 유도함. ';else if(h2)ln+='식사 섭취 확인 및 식사 보조를 시행함. ';if(h6)ln+='반찬 조리·죽 준비 및 주거 환경 청결 관리를 지원함. ';if(pain)ln+='통증·컨디션 저하 관찰 및 온찜질·관절 기능 유지 케어를 시행함. ';if(h5)ln+='경청 및 회상 말벗 활동을 통해 정서적 지지를 제공함. ';if(h7)ln+='약국·외출 동행 지원을 안전하게 완료함. ';if(fc>0)ln+='배변(대변) 실수('+fc+'회) 청결·환복 케어를 시행함. ';if(uc>0)ln+='소변 실수('+uc+'회) 위생 케어를 시행함. ';
-  var nt=ln||'일상생활 및 안전 케어 서비스를 정상 제공함.';
-  document.getElementById('f_note').innerHTML='<span class="fl">'+nt+'</span>';
-  var nm=cur===0?'김순자':'박영수',gd='[보호자 안심 알림] 오늘('+ds+') '+nm+' 어르신 방문요양 잘 마쳤습니다. '+nt;
-  document.getElementById('f_gd').innerText=gd;
-  var em=h5?30:0,cg=h4?30:0,hs=(h6||h7)?30:0,bd=Math.max(30,tot-(em+cg+hs));
-  document.getElementById('w_dt').innerText=ds;document.getElementById('w_tm').innerText=tot+'분';document.getElementById('w_bd').innerText=bd+'분';document.getElementById('w_cg').innerText=cg+'분';document.getElementById('w_em').innerText=em+'분';document.getElementById('w_hs').innerText=hs+'분';document.getElementById('w_st').innerText=(pain||noEat)?'① ② [√③]':'① [√②] ③';document.getElementById('w_fc').innerText=fc+'회';document.getElementById('w_ur').innerText=uc+'회';document.getElementById('w_nt').innerText='['+ds+'] '+nt;
+const GAS_URL = 'https://script.google.com/macros/library/d/1qZ0ILypkX7j8VaN3XYT7whprGd37F7LktPqVf8HZZeoNMs9qFGhZcJJl/17';
+
+const rows1 = [
+  ['수급자 성명','<span id="fName">김순자</span>','등급','<span id="fGrade">일반(1~4등급)</span>','인정번호','<span id="fNo">L2408112233</span>'],
+  ['제공일자','<span id="fDate"></span>','제공시간','<span id="fTimeRange">09:00 ~ 12:00</span>','총 시간(분)','<input class="num-input" id="mTot" value="180" readonly> 분']
+];
+const rows2 = [
+  ['신체활동 지원','<span class="chk-box" onclick="tog(this)" id="s1">[ ] 개인위생</span> &nbsp;<span class="chk-box" onclick="tog(this)" id="s2">[ ] 몸씻기</span> &nbsp;<span class="chk-box" onclick="tog(this)" id="s3">[ ] 식사도움</span><br><span class="chk-box" onclick="tog(this)" id="s4">[ ] 체위변경·운동</span> &nbsp;<span class="chk-box" onclick="tog(this)" id="s5">[ ] 이동도움</span> &nbsp;<span class="chk-box" onclick="tog(this)" id="s6">[ ] 화장실 이용</span>','<input class="num-input" id="mBd" value="120" onchange="recalc()"> 분'],
+  ['인지활동 지원<br><span style="font-size:0.7rem;color:#92400e;">(5등급·치매전용)</span>','<span class="chk-box" onclick="tog(this)" id="c4a">[ ] 인지자극활동</span>: <input class="num-input" id="mC1" value="0" onchange="recalc()"> 분<br><span class="chk-box" onclick="tog(this)" id="c4b">[ ] 일상생활 함께하기</span>: <input class="num-input" id="mC2" value="0" onchange="recalc()"> 분','합계 <span id="mCogSum">0</span> 분'],
+  ['인지관리 지원','<span class="chk-box" onclick="tog(this)" id="c4c">[ ] 인지행동변화 관리</span>','<input class="num-input" id="mCm" value="0" onchange="recalc()"> 분'],
+  ['정서 지원','<span class="chk-box" onclick="tog(this)" id="c5">[√] 의사소통 도움·말벗·격려</span>','<input class="num-input" id="mEm" value="30" onchange="recalc()"> 분'],
+  ['가사 및 일상생활','<span class="chk-box" onclick="tog(this)" id="g1">[ ] 식사준비</span> &nbsp;<span class="chk-box" onclick="tog(this)" id="g2">[ ] 청소·설거지</span> &nbsp;<span class="chk-box" onclick="tog(this)" id="g3">[ ] 세탁</span> &nbsp;<span class="chk-box" onclick="tog(this)" id="g4">[ ] 외출동행</span>','<input class="num-input" id="mHs" value="30" onchange="recalc()"> 분']
+];
+let h1 = '<table class="gov-table">' + rows1.map(r => `<tr><th>${r[0]}</th><td>${r[1]}</td><th>${r[2]}</th><td>${r[3]}</td><th>${r[4]}</th><td>${r[5]}</td></tr>`).join('') + '</table>';
+let h2 = '<table class="gov-table"><tr><th style="width:22%;">급여 구분</th><th>세부 제공 내용 (터치하여 체크 변경)</th><th style="width:22%;">제공시간</th></tr>';
+h2 += rows2.map(r => `<tr><th>${r[0]}</th><td class="left">${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+h2 += '<tr><th>변화상태 및 배설</th><td class="left" colspan="2">신체기능: <b id="st1">유지</b> &nbsp;|&nbsp; 식사기능: <b id="st2">유지</b> &nbsp;|&nbsp; 인지기능: <b id="st3">유지</b> &nbsp;|&nbsp; 대변실수: <b id="fc">0</b>회 / 소변실수: <b id="uc">0</b>회</td></tr>';
+h2 += '<tr><th>특이사항<br>(공단 표준문체)</th><td class="left" colspan="2"><textarea id="fNote" style="min-height:60px;margin-top:0;font-size:0.84rem;" placeholder="AI가 공단 평가 표준문체(~함)로 자동 작성합니다."></textarea></td></tr></table>';
+document.getElementById('govTables').innerHTML = h1 + h2;
+
+let seniors = JSON.parse(localStorage.getItem('dolbom_seniors') || 'null') || [
+  { id: 1, name: '김순자', grade: '일반', no: 'L2408112233', phone: '010-1234-5678' },
+  { id: 2, name: '박영수', grade: '5등급', no: 'L2409556677', phone: '010-9876-5432' }
+];
+let currentId = seniors[0].id;
+let totalMin = 180;
+
+function initDate() {
+  const d = new Date();
+  document.getElementById('fDate').innerText = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 }
-function mail(){
-  var em=document.getElementById('ei').value.trim();if(!em){alert('이메일을 입력하세요.');return;}
-  var nm=document.getElementById('f_name').innerText,dt=document.getElementById('f_date').innerText,nt=document.getElementById('f_note').innerText,gd=document.getElementById('f_gd').innerText;
-  fetch('https://formspree.io/f/mqpbgbre',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({수신센터:em,수급자:nm,일자:dt,공단기록지:nt,보호자알림:gd})})
-  .then(function(res){if(res.ok)alert('✅ 선생님 메일함으로 서식 2종과 보호자 알림이 즉시 자동 발송되었습니다!');else alert('전송 중 오류가 발생했습니다.');})
-  .catch(function(){alert('네트워크 상태를 확인해 주세요.');});
+function renderSeniors() {
+  const box = document.getElementById('seniorList');
+  box.innerHTML = '';
+  seniors.forEach(s => {
+    const div = document.createElement('div');
+    div.className = 'senior-chip' + (s.id === currentId ? ' active' : '');
+    div.onclick = (e) => { if (!e.target.classList.contains('btn-del')) selectSenior(s.id); };
+    div.innerHTML = `${seniors.length > 1 ? `<button class="btn-del" onclick="delSenior(${s.id})">✕</button>` : ''}<div class="name">${s.name} 어르신</div><div class="meta">${s.no || '인정번호 미입력'}</div><span class="grade-tag ${s.grade === '5등급' ? 'grade-5' : 'grade-normal'}">${s.grade === '5등급' ? '5등급 · 치매인지' : '일반 · 1~4등급'}</span>`;
+    box.appendChild(div);
+  });
+  applyGradeRules();
 }
+function selectSenior(id) { currentId = id; renderSeniors(); }
+function toggleAddForm() { const f = document.getElementById('addForm'); f.style.display = f.style.display === 'block' ? 'none' : 'block'; }
+function addSenior() {
+  const name = document.getElementById('newName').value.trim();
+  if (!name) return alert('어르신 성함을 입력해 주세요.');
+  const grade = document.getElementById('newGrade').value;
+  const no = document.getElementById('newNo').value.trim();
+  const phone = document.getElementById('newPhone').value.trim();
+  const item = { id: Date.now(), name, grade, no, phone };
+  seniors.push(item);
+  localStorage.setItem('dolbom_seniors', JSON.stringify(seniors));
+  currentId = item.id;
+  document.getElementById('newName').value = '';
+  document.getElementById('newNo').value = '';
+  document.getElementById('newPhone').value = '';
+  toggleAddForm();
+  renderSeniors();
+}
+function delSenior(id) {
+  if (!confirm('이 어르신을 명단에서 삭제할까요?')) return;
+  seniors = seniors.filter(s => s.id !== id);
+  localStorage.setItem('dolbom_seniors', JSON.stringify(seniors));
+  if (currentId === id) currentId = seniors[0].id;
+  renderSeniors();
+}
+function applyGradeRules() {
+  const s = seniors.find(x => x.id === currentId) || seniors[0];
+  document.getElementById('fName').innerText = s.name;
+  document.getElementById('fGrade').innerText = s.grade === '5등급' ? '5등급(인지활동형)' : '일반(1~4등급)';
+  document.getElementById('fNo').innerText = s.no || '-';
+  const btn240 = document.getElementById('t240');
+  const notice = document.getElementById('lawNotice');
+  if (s.grade === '5등급') {
+    btn240.disabled = true;
+    if (totalMin === 240) setTotalMin(180);
+    notice.innerHTML = '⚠️ <b>5등급(치매 인지활동형) 법정 보호 모드 작동 중:</b> 고시 제17조에 따라 240분은 자동 잠금되며, <b>인지자극활동 60분 + 일상생활 함께하기</b> 기준으로 자동 배분됩니다.';
+    document.getElementById('mBd').value = 0; document.getElementById('mC1').value = 60; document.getElementById('mC2').value = totalMin - 60; document.getElementById('mEm').value = 0; document.getElementById('mHs').value = 0;
+  } else {
+    btn240.disabled = false;
+    notice.innerHTML = '🛡️ <b>일반 1~4등급 안전 모드:</b> 기본 황금비율(신체 120분 · 정서 30분 · 가사 30분)이 자동 적용됩니다.';
+    if (totalMin === 180) { document.getElementById('mBd').value = 120; document.getElementById('mC1').value = 0; document.getElementById('mC2').value = 0; document.getElementById('mEm').value = 30; document.getElementById('mHs').value = 30; }
+  }
+  recalc();
+}
+function setTotalMin(min) {
+  const s = seniors.find(x => x.id === currentId) || seniors[0];
+  if (s.grade === '5등급' && min === 240) return;
+  totalMin = min;
+  [120, 180, 240].forEach(m => document.getElementById('t' + m).classList.toggle('active', m === min));
+  document.getElementById('mTot').value = min;
+  const endH = 9 + Math.floor(min / 60);
+  document.getElementById('fTimeRange').innerText = `09:00 ~ ${String(endH).padStart(2,'0')}:00`;
+  applyGradeRules();
+}
+function tog(el) { el.innerText = el.innerText.startsWith('[√]') ? el.innerText.replace('[√]', '[ ]') : el.innerText.replace('[ ]', '[√]'); }
+function setChk(id, val) { const el = document.getElementById(id); if (el) el.innerText = val ? el.innerText.replace('[ ]', '[√]') : el.innerText.replace('[√]', '[ ]'); }
+function recalc() {
+  const bd = Number(document.getElementById('mBd').value) || 0, c1 = Number(document.getElementById('mC1').value) || 0, c2 = Number(document.getElementById('mC2').value) || 0, cm = Number(document.getElementById('mCm').value) || 0, em = Number(document.getElementById('mEm').value) || 0, hs = Number(document.getElementById('mHs').value) || 0;
+  document.getElementById('mCogSum').innerText = c1 + c2;
+  document.getElementById('mTot').value = bd + c1 + c2 + cm + em + hs;
+}
+let recognition = null, isRec = false;
+function toggleSpeech() {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) return alert('크롬 브라우저를 이용해 주세요.');
+  if (isRec) { recognition.stop(); return; }
+  recognition = new SR(); recognition.lang = 'ko-KR'; recognition.continuous = true; recognition.interimResults = false;
+  recognition.onstart = () => { isRec = true; document.getElementById('micBtn').classList.add('recording'); document.getElementById('micLabel').innerText = '말씀 중... (중지)'; document.getElementById('micStatus').innerText = '🔴 듣고 있습니다. 다 말씀하시면 버튼을 한 번 더 누르세요.'; };
+  recognition.onresult = (e) => { let added = ''; for (let i = e.resultIndex; i < e.results.length; i++) added += e.results[i][0].transcript + ' '; const box = document.getElementById('speechText'); box.value = (box.value + ' ' + added).trim(); };
+  recognition.onend = () => { isRec = false; document.getElementById('micBtn').classList.remove('recording'); document.getElementById('micLabel').innerText = '눌러서 말하기'; document.getElementById('micStatus').innerText = '✅ 음성 입력 완료! 아래 [공단 서식 자동 변환]을 누르세요.'; };
+  recognition.start();
+}
+function clearText() { document.getElementById('speechText').value = ''; }
+async function convertToForm() {
+  const txt = document.getElementById('speechText').value.trim();
+  if (!txt) return alert('먼저 마이크를 눌러 말씀하시거나 내용을 입력해 주세요.');
+  const s = seniors.find(x => x.id === currentId) || seniors[0];
+  const btn = document.getElementById('convertBtn');
+  btn.disabled = true; btn.innerText = '⏳ AI가 공단 서식 분석 중...';
+  try {
+    const res = await fetch(GAS_URL, { method: 'POST', body: JSON.stringify({ text: `[수급자등급:${s.grade}] ${txt}`, name: s.name, totalMin: totalMin }) });
+    const d = await res.json();
+    if (d.error) throw new Error(d.error);
+    document.getElementById('mBd').value = d.bd ?? 0; document.getElementById('mC1').value = d.c1 ?? 0; document.getElementById('mC2').value = d.c2 ?? 0; document.getElementById('mCm').value = d.cm ?? 0; document.getElementById('mEm').value = d.em ?? 0; document.getElementById('mHs').value = d.hs ?? 0;
+    ['s1','s2','s3','s4','s5','s6','c4a','c4b','c4c','c5','g1','g2','g3','g4'].forEach(k => setChk(k, !!d[k]));
+    if (d.st1) document.getElementById('st1').innerText = d.st1; if (d.st2) document.getElementById('st2').innerText = d.st2; if (d.st3) document.getElementById('st3').innerText = d.st3;
+    document.getElementById('fc').innerText = d.fc ?? 0; document.getElementById('uc').innerText = d.uc ?? 0;
+    if (d.note) document.getElementById('fNote').value = d.note;
+    recalc();
+  } catch (err) { alert('변환 오류: ' + err.message); } finally { btn.disabled = false; btn.innerText = '⚡ 공단 서식 자동 변환'; }
+}
+const canvas = document.getElementById('sigPad'), ctx = canvas.getContext('2d');
+let drawing = false; ctx.lineWidth = 2.5; ctx.lineCap = 'round'; ctx.strokeStyle = '#0f172a';
+function getPos(e) { const rect = canvas.getBoundingClientRect(), t = e.touches ? e.touches[0] : e; return { x: (t.clientX - rect.left) * (canvas.width / rect.width), y: (t.clientY - rect.top) * (canvas.height / rect.height) }; }
+canvas.addEventListener('mousedown', e => { drawing = true; const p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); });
+canvas.addEventListener('mousemove', e => { if (!drawing) return; const p = getPos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); });
+window.addEventListener('mouseup', () => drawing = false);
+canvas.addEventListener('touchstart', e => { e.preventDefault(); drawing = true; const p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); }, { passive: false });
+canvas.addEventListener('touchmove', e => { e.preventDefault(); if (!drawing) return; const p = getPos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); }, { passive: false });
+canvas.addEventListener('touchend', () => drawing = false);
+function clearSig() { ctx.clearRect(0, 0, canvas.width, canvas.height); }
+function savePDF() { const s = seniors.find(x => x.id === currentId) || seniors[0], date = document.getElementById('fDate').innerText; html2pdf().from(document.getElementById('pdfArea')).save(`급여제공기록지_${s.name}_${date}.pdf`); }
+function sendGuardianSMS() { const s = seniors.find(x => x.id === currentId) || seniors[0], note = document.getElementById('fNote').value, msg = `[말로 쓰는 돌봄노트] ${s.name} 어르신 오늘 방문요양 돌봄을 안전하게 마쳤습니다.\n내용: ${note}`; location.href = `sms:${s.phone || ''}?body=${encodeURIComponent(msg)}`; }
+initDate(); renderSeniors();
 </script>
 </body>
 </html>
