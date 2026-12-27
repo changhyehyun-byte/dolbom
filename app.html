@@ -7,7 +7,7 @@
   <style>
     *{box-sizing:border-box;font-family:'Malgun Gothic',sans-serif}
     body{margin:0;padding:10px;background:#eef2f6;color:#111}
-    .w{max-width:720px;margin:0 auto;background:#fff;border-radius:12px;padding:14px}
+    .w{max-width:780px;margin:0 auto;background:#fff;border-radius:12px;padding:14px}
     .top{display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #1b64da;padding-bottom:8px;margin-bottom:10px}
     .top b{font-size:19px;color:#1b64da}
     .sbox{background:#f8f9fa;border:2px solid #1b64da;border-radius:10px;padding:10px;margin-bottom:10px}
@@ -16,82 +16,119 @@
     .c.on{background:#1b64da;color:#fff;border-color:#1b64da}
     .bm{width:100%;padding:15px;font-size:18px;font-weight:bold;border:none;border-radius:12px;background:#f59f00;color:#fff;cursor:pointer}
     .bm.rec{background:#d93025}
-    textarea{width:100%;height:78px;padding:9px;font-size:15.5px;border:2px solid #444;border-radius:10px;margin-top:6px}
-    .hs{display:flex;gap:6px;margin:8px 0 12px}
+    textarea.in{width:100%;height:76px;padding:9px;font-size:15.5px;border:2px solid #444;border-radius:10px;margin-top:6px}
+    .hs{display:flex;gap:6px;margin:8px 0 14px}
     .hb{flex:1;padding:11px 4px;font-size:13.5px;font-weight:bold;border:1.5px solid #bbb;background:#fff;border-radius:10px;cursor:pointer}
     .bc{flex:1.6;padding:11px 4px;font-size:15.5px;font-weight:bold;border:none;border-radius:10px;background:#1b64da;color:#fff;cursor:pointer}
-    .doc{border:2px solid #222;border-radius:10px;padding:10px;margin-bottom:14px;background:#fff;overflow-x:auto}
-    .dt{font-size:16px;font-weight:bold;color:#1b64da;margin-bottom:8px;border-bottom:2px solid #eee;padding-bottom:6px}
-    table{width:100%;border-collapse:collapse;font-size:13px;min-width:560px}
-    .d2 table{min-width:100%}
-    th,td{border:1px solid #333;padding:6px 4px;text-align:center}
-    th{background:#f1f3f5}
-    .yd{background:#fff3bf!important;color:#d9480f;font-weight:bold}
-    .yv{background:#fff9db!important;color:#d9480f;font-weight:bold}
+    .paper{border:2px solid #000;padding:10px;margin-bottom:18px;background:#fff;overflow-x:auto}
+    .ptitle{background:#222;color:#fff;text-align:center;font-size:17px;font-weight:bold;padding:8px;letter-spacing:1px}
+    .psub{text-align:right;font-size:11px;color:#444;padding:3px 2px;border-bottom:1px solid #000}
+    table{width:100%;border-collapse:collapse;font-size:12.5px;min-width:640px}
+    .p2 table{min-width:100%}
+    th,td{border:1px solid #222;padding:5px 4px;text-align:center}
+    th{background:#f1f3f5;font-weight:bold}
+    .subbar{background:#333;color:#fff;text-align:left;padding:5px 8px;font-weight:bold;font-size:13px}
     .la{text-align:left;padding-left:6px}
-    .nt{width:100%;height:62px;background:#fff9db;padding:6px;border:1px solid #f59f00;border-radius:6px;font-size:13.5px;margin:0}
+    .hl{background:#fff9db;color:#d9480f;font-weight:bold}
+    .ck{cursor:pointer;display:inline-block;margin-right:8px}
+    .ntbox{width:100%;height:68px;border:none;background:#fff9db;font-size:13px;padding:4px;resize:vertical}
+    .min{width:38px;text-align:center;border:1px solid #aaa;background:#fff9db;font-weight:bold;color:#d9480f;font-size:12px}
     .gbox{background:#f0fdf4;border:2px solid #2b8a3e;border-radius:12px;padding:12px;margin-bottom:14px}
     .mbox{background:#f1f8f5;border:2px solid #0ca678;border-radius:12px;padding:12px}
     .sbtn{width:100%;padding:14px;font-size:17px;font-weight:bold;border:none;border-radius:10px;background:#0ca678;color:#fff;cursor:pointer;margin-top:8px}
-    .ck{display:inline-block;margin:2px 6px 2px 0;cursor:pointer;font-size:13.5px}
-    .m-in{width:46px;text-align:center;font-weight:bold;color:#d9480f;border:1px solid #f59f00;background:#fff9db;border-radius:4px;padding:2px}
+    @media print{.np{display:none!important}.paper{page-break-after:always;border:1px solid #000}table{min-width:100%;font-size:11px}}
   </style>
 </head>
 <body>
 <div class="w">
-  <div class="top"><b>🎙️ 말로 쓰는 돌봄노트</b><span style="font-size:11.5px;color:#555">특허출원 10-2026-0262432</span></div>
-  <div class="sbox">
+  <div class="top np"><b>🎙️ 말로 쓰는 돌봄노트</b><span style="font-size:11.5px;color:#555">특허출원 10-2026-0262432</span></div>
+  <div class="sbox np">
     <div style="display:flex;justify-content:space-between;align-items:center">
       <b style="color:#1b64da;font-size:14.5px">① 어르신 선택 (무제한 추가 가능)</b>
       <button type="button" onclick="addS()" style="padding:4px 10px;border:1.5px solid #1b64da;background:#fff;color:#1b64da;border-radius:8px;font-weight:bold;cursor:pointer">+ 어르신 추가</button>
     </div>
     <div id="sList" class="cs"></div>
   </div>
-  <button type="button" id="mBtn" class="bm" onclick="togRec()">🎙️ 눌러서 말하기 시작</button>
-  <textarea id="txt" placeholder="예: 아침 9시부터 12시까지 세수시켜 드리고 죽 쑤어 드시게 했어요. 관절 운동하고 말벗 30분 해드렸어요. 소변 실수 1번 하셨어요."></textarea>
-  <div class="hs">
-    <button type="button" class="hb" onclick="ex()">💡 예시 넣기</button>
-    <button type="button" class="hb" onclick="clr()">🗑️ 지우기</button>
-    <button type="button" class="bc" onclick="run()">✨ 서식 2종 동시 완성</button>
+  <div class="np">
+    <button type="button" id="mBtn" class="bm" onclick="togRec()">🎙️ 눌러서 말하기 시작</button>
+    <textarea id="txt" class="in" placeholder="예: 아침 9시부터 12시까지 세수시켜 드리고 죽 쑤어 드시게 했어요. 관절 운동하고 말벗 30분 해드렸어요. 오전에 소변 실수 1번, 퇴근 전에 소변 실수 1번 하셨어요."></textarea>
+    <div class="hs">
+      <button type="button" class="hb" onclick="ex()">💡 예시 넣기</button>
+      <button type="button" class="hb" onclick="clr()">🗑️ 지우기</button>
+      <button type="button" class="bc" onclick="run()">✨ 공단 원본 서식 2종 완성</button>
+    </div>
   </div>
-  <div class="doc">
-    <div class="dt">📋 서식 1. 장기요양급여 제공기록지(주간 법정서식)</div>
+  <div class="paper">
+    <div class="ptitle">장기요양급여 제공기록지 (방문요양)</div>
+    <div class="psub">노인장기요양보험법 시행규칙 [별지 제12호서식] 기준</div>
     <table>
-      <tr><th colspan="2">구분 / 항목</th><th class="yd">1일차(오늘)</th><th>2일차</th><th>3일차</th></tr>
-      <tr><th rowspan="2">일정</th><th>월/일</th><td class="yv" id="w_dt">-</td><td>/</td><td>/</td></tr>
-      <tr><th>총시간(분)</th><td class="yv"><input id="w_tm" class="m-in" value="0">분</td><td>분</td><td>분</td></tr>
-      <tr><th rowspan="4">제공<br>(분)</th><th>신체활동지원</th><td class="yv"><input id="w_b" class="m-in" value="0">분</td><td>분</td><td>분</td></tr>
-      <tr><th>인지활동지원</th><td class="yv"><input id="w_c" class="m-in" value="0">분</td><td>분</td><td>분</td></tr>
-      <tr><th>정서지원</th><td class="yv"><input id="w_e" class="m-in" value="0">분</td><td>분</td><td>분</td></tr>
-      <tr><th>가사·일상생활</th><td class="yv"><input id="w_h" class="m-in" value="0">분</td><td>분</td><td>분</td></tr>
-      <tr><th rowspan="3">변화</th><th>신체/식사</th><td class="yv" id="w_st">① ② ③</td><td>① ② ③</td><td>① ② ③</td></tr>
-      <tr><th>대변 실수</th><td class="yv" id="w_big">0회</td><td>회</td><td>회</td></tr>
-      <tr><th>소변 실수</th><td class="yv" id="w_sml">0회</td><td>회</td><td>회</td></tr>
-      <tr><th colspan="2">특이사항</th><td colspan="3"><textarea id="w_nt" class="nt" oninput="d_nt.value=this.value" placeholder="말씀하시면 공단 서류 문체로 자동 작성됩니다."></textarea></td></tr>
+      <tr><th>수급자 성명</th><td id="w_nm">김순자</td><th>생년월일</th><td id="w_bd">1942.05.14</td></tr>
+      <tr><th>장기요양등급</th><td id="w_gr">3등급</td><th>장기요양인정번호</th><td id="w_no">L2104081234</td></tr>
+      <tr><th>장기요양기관명</th><td>행복재가복지센터</td><th>장기요양기관기호</th><td>2-11260-00123</td></tr>
+    </table>
+    <table style="margin-top:-1px">
+      <tr><th colspan="2">구분 / 서비스 제공 내용</th><th class="hl">1일차(오늘)</th><th>2일차</th><th>3일차</th><th>4일차</th><th>5일차</th><th>6일차</th><th>7일차</th></tr>
+      <tr><th rowspan="2">일정관리</th><th>(2026년) 월 / 일</th><td class="hl" id="w_dt">-</td><td>/</td><td>/</td><td>/</td><td>/</td><td>/</td><td>/</td></tr>
+      <tr><th>총 시간 (분)</th><td class="hl"><input id="w_tm" class="min" value="0">분</td><td>분</td><td>분</td><td>분</td><td>분</td><td>분</td><td>분</td></tr>
+      <tr><th rowspan="2">제공시간</th><th>시작 시간</th><td class="hl" id="w_s">09:00</td><td>:</td><td>:</td><td>:</td><td>:</td><td>:</td><td>:</td></tr>
+      <tr><th>종료 시간</th><td class="hl" id="w_e">12:00</td><td>:</td><td>:</td><td>:</td><td>:</td><td>:</td><td>:</td></tr>
+      <tr><th rowspan="7">신체활동<br>지원</th><th class="la">개인위생(옷갈아입기·세면·구강청결·몸단장 등)</th><td id="c_h">□</td><td>□</td><td>□</td><td>□</td><td>□</td><td>□</td><td>□</td></tr>
+      <tr><th class="la">몸 씻기 도움</th><td id="c_bath">□</td><td>□</td><td>□</td><td>□</td><td>□</td><td>□</td><td>□</td></tr>
+      <tr><th class="la">식사 도움 (영양관리 등)</th><td id="c_m">□</td><td>□</td><td>□</td><td>□</td><td>□</td><td>□</td><td>□</td></tr>
+      <tr><th class="la">체위 변경</th><td id="c_pos">□</td><td>□</td><td>□</td><td>□</td><td>□</td><td>□</td><td>□</td></tr>
+      <tr><th class="la">이동 도움 (보행·보장구 사용 등)</th><td id="c_mv">□</td><td>□</td><td>□</td><td>□</td><td>□</td><td>□</td><td>□</td></tr>
+      <tr><th class="la">화장실 이용하기</th><td id="c_t">□</td><td>□</td><td>□</td><td>□</td><td>□</td><td>□</td><td>□</td></tr>
+      <tr><th class="la">제공시간 (분)</th><td class="hl"><input id="w_bm" class="min" value="0">분</td><td>분</td><td>분</td><td>분</td><td>분</td><td>분</td><td>분</td></tr>
+      <tr><th rowspan="2">인지활동<br>지원</th><th class="la">인지자극활동 (분)</th><td class="hl"><input id="w_cm" class="min" value="0">분</td><td>분</td><td>분</td><td>분</td><td>분</td><td>분</td><td>분</td></tr>
+      <tr><th class="la">일상생활 함께하기 (분)</th><td class="hl"><input id="w_co" class="min" value="0">분</td><td>분</td><td>분</td><td>분</td><td>분</td><td>분</td><td>분</td></tr>
+      <tr><th>인지관리</th><th class="la">인지행동변화 관리 등 (분)</th><td class="hl"><input id="w_cb" class="min" value="0">분</td><td>분</td><td>분</td><td>분</td><td>분</td><td>분</td><td>분</td></tr>
+      <tr><th>정서지원</th><th class="la">의사소통 도움·말벗·격려 (분)</th><td class="hl"><input id="w_em" class="min" value="0">분</td><td>분</td><td>분</td><td>분</td><td>분</td><td>분</td><td>분</td></tr>
+      <tr><th rowspan="3">가사 및<br>일상생활</th><th class="la">식사 준비·청소 및 주변정돈·세탁 등</th><td id="c_cl">□</td><td>□</td><td>□</td><td>□</td><td>□</td><td>□</td><td>□</td></tr>
+      <tr><th class="la">개인활동 지원 (외출 시 동행 등)</th><td id="c_o">□</td><td>□</td><td>□</td><td>□</td><td>□</td><td>□</td><td>□</td></tr>
+      <tr><th class="la">제공시간 (분)</th><td class="hl"><input id="w_hm" class="min" value="0">분</td><td>분</td><td>분</td><td>분</td><td>분</td><td>분</td><td>분</td></tr>
+      <tr><th rowspan="5">변화상태</th><th class="la">신체기능 (호전 · 유지 · 악화)</th><td class="hl" id="w_sb">유지</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><th class="la">식사기능 (호전 · 유지 · 악화)</th><td class="hl" id="w_sm">유지</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><th class="la">인지기능 (호전 · 유지 · 악화)</th><td class="hl" id="w_sc">유지</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><th class="la">대변 실수 횟수 (회)</th><td class="hl" id="w_big">0회</td><td>회</td><td>회</td><td>회</td><td>회</td><td>회</td><td>회</td></tr>
+      <tr><th class="la">소변 실수 횟수 (회)</th><td class="hl" id="w_sml">0회</td><td>회</td><td>회</td><td>회</td><td>회</td><td>회</td><td>회</td></tr>
+      <tr><th colspan="2">특이사항</th><td colspan="7" class="la"><textarea id="w_nt" class="ntbox" oninput="d_nt.value=this.value" placeholder="말씀하시면 공단 서류 문체로 자동 기재됩니다."></textarea></td></tr>
+      <tr><th>서명</th><th>장기요양요원</th><td colspan="3">김요양 (서명)</td><th>수급자(보호자)</th><td colspan="3">(서명)</td></tr>
+    </table>
+    <div style="font-size:11px;color:#333;margin-top:4px">※ 신체활동·가사지원은 제공 시 □에 √표, 인지·정서지원은 제공시간(분)을 기재합니다. 변화상태는 호전·유지·악화 중 표기, 배변변화는 실수 횟수를 적습니다.</div>
+  </div>
+
+  <div class="paper p2">
+    <div class="ptitle">방문요양 일일 상세 기록지</div>
+    <div class="psub">특이사항이 많은 날 보조용</div>
+    <table>
+      <tr><th>제공 일자</th><td class="hl" id="d_dt">년 월 일 (요일)</td><th>급여종류</th><td>방문요양</td></tr>
+      <tr><th>수급자 성명</th><td id="d_nm">김순자</td><th>생년월일</th><td id="d_bd">1942.05.14</td></tr>
+      <tr><th>장기요양인정번호</th><td id="d_no">L2104081234</td><th>장기요양등급</th><td id="d_gr">3등급</td></tr>
+      <tr><th>장기요양요원 성명</th><td>김요양</td><th>방문 회차</th><td>1회차</td></tr>
+      <tr><th>시작 시간</th><td id="d_s">09:00</td><th>종료 시간</th><td id="d_e">12:00</td></tr>
+      <tr><th>총 제공시간</th><td class="hl" id="d_tm">0분</td><th>인지활동 제공시간</th><td id="d_cm">0분</td></tr>
+      <tr><td colspan="4" class="subbar">■ 제공 서비스 (제공한 항목에 √ )</td></tr>
+      <tr><th>신체활동 지원</th><td colspan="3" class="la" id="d_b"></td></tr>
+      <tr><th>인지활동 지원</th><td colspan="3" class="la" id="d_c"></td></tr>
+      <tr><th>인지관리·정서</th><td colspan="3" class="la" id="d_ce"></td></tr>
+      <tr><th>가사·일상생활</th><td colspan="3" class="la" id="d_h"></td></tr>
+      <tr><td colspan="4" class="subbar">■ 변화상태 (해당란에 √ , 배변은 횟수)</td></tr>
+      <tr><th>신체기능</th><td id="d_sb">□호전 ☑유지 □악화</td><th>식사기능</th><td id="d_sm">□호전 ☑유지 □악화</td></tr>
+      <tr><th>인지기능</th><td id="d_sc">□호전 ☑유지 □악화</td><th>배변 실수</th><td class="hl" id="d_bs">대변 0회 / 소변 0회</td></tr>
+      <tr><td colspan="4" class="subbar">■ 특이사항 / 조치내용</td></tr>
+      <tr><td colspan="4" class="la"><textarea id="d_nt" class="ntbox" oninput="w_nt.value=this.value" placeholder="-"></textarea></td></tr>
+      <tr><th>장기요양요원</th><td>김요양 (서명)</td><th>수급자(보호자)</th><td>(서명)</td></tr>
     </table>
   </div>
 
-  <div class="doc d2">
-    <div class="dt">📝 서식 2. 방문요양 일일 상세 기록지 (자동 연동)</div>
-    <table>
-      <tr><th>제공 일자</th><td class="yv" id="d_dt">-</td><th>수급자</th><td id="d_nm">김순자 (3등급)</td></tr>
-      <tr><th>시작/종료</th><td id="d_tr">09:00 ~ 12:00</td><th>총 제공시간</th><td class="yv" id="d_tm">0분</td></tr>
-      <tr><th>신체활동</th><td colspan="3" class="la" id="d_b"></td></tr>
-      <tr><th>인지·정서</th><td colspan="3" class="la" id="d_ce"></td></tr>
-      <tr><th>가사·일상</th><td colspan="3" class="la" id="d_h"></td></tr>
-      <tr><th>변화상태</th><td colspan="3" class="la" id="d_st">신체: 유지 / 식사: 유지 / 인지: 유지</td></tr>
-      <tr><th>배변 실수</th><td colspan="3" class="la" id="d_bs">대변 0회 / 소변 0회</td></tr>
-      <tr><th>특이사항</th><td colspan="3"><textarea id="d_nt" class="nt" oninput="w_nt.value=this.value" placeholder="-"></textarea></td></tr>
-    </table>
-  </div>
-
-  <div class="gbox">
+  <div class="gbox np">
     <div style="font-weight:bold;color:#1b5e20;margin-bottom:4px">💌 보호자(자녀분) 안심 알림톡 문구</div>
-    <textarea id="gTxt" style="height:68px;border-color:#2b8a3e" placeholder="변환 버튼을 누르면 보호자 안부 문구가 자동 완성됩니다."></textarea>
+    <textarea id="gTxt" class="in" style="height:85px;border-color:#2b8a3e" placeholder="변환 버튼을 누르면 보호자 안부 편지가 자동 완성됩니다."></textarea>
     <button type="button" class="sbtn" style="background:#2b8a3e" onclick="cpG()">💬 보호자 카톡용 안부 글 복사하기</button>
   </div>
 
-  <div class="mbox">
+  <div class="mbox np">
+    <button type="button" class="sbtn" style="background:#343a40;margin-bottom:8px" onclick="window.print()">📄 공단 원본 서식 2종 PDF 저장 / 인쇄하기</button>
     <div style="font-weight:bold;color:#087f5b;margin-bottom:4px">📧 수신 센터장 이메일</div>
     <input type="email" id="mail" value="terese7@naver.com" style="width:100%;padding:11px;font-size:15.5px;border:1.5px solid #aaa;border-radius:8px">
     <button type="button" class="sbtn" onclick="snd()">📧 센터장 메일로 서식 2종 전송</button>
@@ -100,86 +137,33 @@
 </div>
 <iframe name="hf" style="display:none"></iframe>
 <script>
-var S=[{n:'김순자 (3등급)',c:'행복센터'},{n:'박영수 (2등급)',c:'사랑센터'}],cur=0,CK={};
+var S=[{n:'김순자',bd:'1942.05.14',gr:'3등급',no:'L2104081234'},{n:'박영수',bd:'1939.08.21',gr:'4등급',no:'L2104085678'}],cur=0,CK={};
 function rS(){
   var h='';
-  for(var i=0;i<S.length;i++) h+='<button type="button" class="c '+(i===cur?'on':'')+'" onclick="cur='+i+';rS();d_nm.innerText=S['+i+'].n">'+(i===cur?'🟡 ':'⚪ ')+S[i].n+'</button>';
+  for(var i=0;i<S.length;i++) h+='<button type="button" class="c '+(i===cur?'on':'')+'" onclick="selS('+i+')">'+(i===cur?'🟡 ':'⚪ ')+S[i].n+' ('+S[i].gr+')</button>';
   sList.innerHTML=h;
 }
-function addS(){var n=prompt('추가할 어르신 성함과 등급 (예: 이순희 4등급)');if(n){S.push({n:n,c:'센터'});cur=S.length-1;rS();d_nm.innerText=n}}
+function selS(i){cur=i;rS();w_nm.innerText=d_nm.innerText=S[i].n;w_bd.innerText=d_bd.innerText=S[i].bd;w_gr.innerText=d_gr.innerText=S[i].gr;w_no.innerText=d_no.innerText=S[i].no}
+function addS(){var n=prompt('어르신 성함 (예: 이순희)');if(!n)return;var g=prompt('장기요양등급 (예: 3등급)')||'3등급';S.push({n:n,bd:'1943.01.01',gr:g,no:'L2104089999'});selS(S.length-1)}
 var rec=null,isR=false,sv='',SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 if(SR){rec=new SR();rec.lang='ko-KR';rec.interimResults=true;rec.onstart=function(){isR=true;mBtn.classList.add('rec');mBtn.innerText='⏹️ 다 말했으면 멈추기'};rec.onresult=function(e){var it='';for(var i=e.resultIndex;i<e.results.length;i++){var t=e.results[i][0].transcript;if(e.results[i].isFinal)sv=(sv+' '+t).trim();else it+=t}txt.value=(sv+' '+it).trim()};rec.onend=function(){if(isR)try{rec.start()}catch(e){}else{mBtn.classList.remove('rec');mBtn.innerText='🎙️ 눌러서 말하기 시작'}}}
 function togRec(){if(!rec)return alert('크롬/삼성인터넷 사용');if(!isR){sv=txt.value.trim();isR=true;rec.start()}else{isR=false;rec.stop()}}
 function ex(){sv='아침 9시부터 12시까지 세수시켜 드리고 죽 쑤어 드시게 했어요. 관절 운동하고 말벗 30분 해드렸어요. 오전에 소변 실수 1번, 퇴근 전에 소변 실수 1번 하셨어요.';txt.value=sv}
 function clr(){sv='';txt.value=''}
-function drwCk(){
-  var f=function(k,l){return '<span class="ck" onclick="CK[\''+k+'\']=!CK[\''+k+'\'];drwCk()">'+(CK[k]?'☑️':'⬜')+' '+l+'</span>'};
-  d_b.innerHTML=f('h','개인위생(세면·구강·옷갈아입기)')+f('bath','몸 씻기(목욕·샤워)')+f('m','식사 도움')+f('mv','이동·운동 도움')+f('t','화장실·배변 도움');
-  d_ce.innerHTML=f('c','인지자극활동')+f('e','의사소통·말벗·격려');
-  d_h.innerHTML=f('cl','식사준비·청소·세탁')+f('o','개인활동지원(외출·약국 동행)');
+function drwD2(){
+  var f=function(k,l){return '<span class="ck" onclick="CK[\''+k+'\']=!CK[\''+k+'\'];syncCk()">'+(CK[k]?'☑':'□')+l+'</span>'};
+  d_b.innerHTML=f('h','개인위생(옷갈아입기·세면·구강청결·몸단장)')+f('bath','몸 씻기')+f('m','식사 도움')+'<br>'+f('pos','체위변경')+f('mv','이동 도움')+f('t','화장실 이용하기');
+  d_c.innerHTML=f('c','인지자극활동('+w_cm.value+'분)')+f('co','일상생활 함께하기('+w_co.value+'분)');
+  d_ce.innerHTML=f('cb','인지행동변화 관리('+w_cb.value+'분)')+f('e','의사소통·말벗·격려('+w_em.value+'분)');
+  d_h.innerHTML=f('cl','식사준비')+f('cl2','청소·주변정돈')+f('cl3','세탁')+f('o','개인활동지원(외출 동행 등)');
+}
+function syncCk(){
+  c_h.innerText=CK.h?'☑':'□';c_bath.innerText=CK.bath?'☑':'□';c_m.innerText=CK.m?'☑':'□';
+  c_pos.innerText=CK.pos?'☑':'□';c_mv.innerText=CK.mv?'☑':'□';c_t.innerText=CK.t?'☑':'□';
+  c_cl.innerText=(CK.cl||CK.cl2||CK.cl3)?'☑':'□';c_o.innerText=CK.o?'☑':'□';
+  drwD2();
 }
 function run(){
   var r=txt.value.trim().replace(/야\s*후께/g,'약국에').replace(/쪼매/g,'조금');
   if(!r)return alert('먼저 말씀해 주세요');
-  var tr='09:00 ~ 12:00',tm=180,ms=r.match(/(\d{1,2})\s*시/g);
-  if(ms&&ms.length>=2){var s=parseInt(ms[0],10),e=parseInt(ms[ms.length-1],10);if(e<=s&&e<=6)e+=12;if(e>s){tm=(e-s)*60;tr=String(s).padStart(2,'0')+':00 ~ '+String(e).padStart(2,'0')+':00'}}
-  CK={
-    h:/세수|세면|양치|구강|옷|환복/.test(r),
-    bath:/목욕|샤워|몸\s*씻|몸을\s*씻|닦아/.test(r),
-    m:/죽|밥|식사|반찬/.test(r),
-    mv:/운동|스트레칭|산책|걷기|이동|보행/.test(r),
-    t:/화장실|기저귀|대변|소변|대소변|실수/.test(r),
-    c:/인지|퍼즐|치매|기억|그림/.test(r),
-    e:/말벗|대화|얘기|이야기/.test(r),
-    cl:/청소|정리|세탁|빨래|죽\s*쑤/.test(r),
-    o:/외출|약국|병원|동행/.test(r)
-  };
-  var big=0,sml=0,re=/(대소변|대변|소변|실수)[^\d한두세네일삼사]{0,8}(\d+|한|두|세|네|일|이|삼|사)?/g,mt;
-  var toN=function(w){return !w?1:/\d+/.test(w)?parseInt(w.match(/\d+/)[0],10):/두|이/.test(w)?2:/세|삼/.test(w)?3:/네|사/.test(w)?4:1};
-  while((mt=re.exec(r))!==null){var v=toN(mt[2]);if(mt[1]==='대소변'){big+=v;sml+=v}else if(mt[1]==='대변')big+=v;else sml+=v}
-  var em=CK.e?30:0,cm=CK.c?30:0,hm=(CK.cl||CK.o)?30:0,bm2=Math.max(30,tm-em-cm-hm);
-  var sn=[];
-  if(CK.h)sn.push('부분 개인위생(세면·구강·환복)을 보조함.');
-  if(CK.bath)sn.push('전신 신체 청결(몸 씻기·목욕) 케어를 시행함.');
-  if(CK.m)sn.push(/죽/.test(r)?'유동식(죽) 섭취 확인 및 식사 보조를 시행함.':'균형 잡힌 식사 섭취를 보조함.');
-  if(CK.mv)sn.push('관절 운동 및 안전한 이동·보행 보조를 시행함.');
-  if(/허리|다리|무릎/.test(r)&&/아프|통증|찜질|안마/.test(r))sn.push('통증 부위 온찜질 및 근육 이완 케어를 시행함.');
-  if(CK.e)sn.push('경청 및 말벗 활동을 통해 정서적 안정을 지원함.');
-  if(CK.o)sn.push('외출(약국·병원 동행) 지원을 완료함.');
-  if(big>0||sml>0)sn.push('배변 실수(대변 '+big+'회, 소변 '+sml+'회)가 발생하여 청결 케어 및 환복을 완료함.');
-  if(!sn.length)sn.push('수급자 건강 상태를 확인하고 맞춤형 방문요양 급여를 제공함.');
-  var nw=new Date(),dt=(nw.getMonth()+1)+'/'+nw.getDate(),fullTxt=sn.join(' ');
-  w_dt.innerText=dt;w_tm.value=tm;w_b.value=bm2;w_c.value=cm;w_e.value=em;w_h.value=hm;
-  var stTxt=/반\s*그릇|없|아프/.test(r)?'악화':'유지';
-  w_st.innerText=stTxt==='악화'?'① ② ❸':'① ❷ ③';
-  w_big.innerText=big+'회';w_sml.innerText=sml+'회';w_nt.value='['+dt+'] '+fullTxt;
-  d_dt.innerText=nw.getFullYear()+'년 '+(nw.getMonth()+1)+'월 '+nw.getDate()+'일';
-  d_tr.innerText=tr;d_tm.innerText=tm+'분';
-  d_st.innerText='신체: '+stTxt+' / 식사: '+stTxt+' / 인지: 유지';
-  d_bs.innerText='대변 '+big+'회 / 소변 '+sml+'회';
-  d_nt.value=fullTxt;
-  var niceTxt = fullTxt
-    .replace(/시행함\./g, '정성껏 도와드렸습니다.')
-    .replace(/보조함\./g, '세심하게 챙겨드렸습니다.')
-    .replace(/지원함\./g, '함께하며 도와드렸습니다.')
-    .replace(/완료함\./g, '깔끔하게 마무리했습니다.');
-  gTxt.value = '[말로 쓰는 돌봄노트 안심 알림]\n'
-    + '보호자님, 안녕하세요. 오늘 ' + S[cur].n.split(' ')[0] + ' 어르신(' + tr + ') 방문요양 돌봄을 잘 마쳤습니다.\n\n'
-    + '▶ 오늘의 주요 돌봄 내용:\n' + niceTxt + '\n\n'
-    + '어르신께서 편안하고 안전하게 지내실 수 있도록 세심히 살폈습니다. 보호자님께서도 오늘 하루 평안하고 건강하게 보내세요!';
-
-  drwCk();
-}
-function cpG(){gTxt.select();try{navigator.clipboard.writeText(gTxt.value)}catch(e){document.execCommand('copy')}alert('보호자 안부 글이 복사되었습니다!')}
-function snd(){
-  var em=mail.value.trim();if(!em)return alert('이메일 입력');
-  var f=document.createElement('form');f.method='POST';f.target='hf';f.action='https://'+'formsubmit.co/'+encodeURIComponent(em);
-  var d={_subject:'[말로 쓰는 돌봄노트] '+S[cur].n+' 공단 서식 2종 기록',_captcha:'false','수급자':S[cur].n,'제공시간':d_tr.innerText+' ('+w_tm.value+'분)','배변실수':d_bs.innerText,'서식1_주간특이사항':w_nt.value,'서식2_일일상세':d_nt.value,'보호자알림':gTxt.value};
-  for(var k in d){var i=document.createElement('input');i.type='hidden';i.name=k;i.value=d[k];f.appendChild(i)}
-  document.body.appendChild(f);f.submit();document.body.removeChild(f);
-  mSt.innerText='✅ 메일 전송 완료! (첫 발송 시 메일함의 Activate Form 버튼을 한 번 눌러주세요)';
-}
-rS();drwCk();
-</script>
-</body>
-</html>
+  var sT='09:00',eT='12:00',tm=180,ms=r.match(/(\d{1,2})\s*시/g);
