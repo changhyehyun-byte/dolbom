@@ -421,21 +421,21 @@ document.getElementById('printArea').addEventListener('click',function(e){
     btn.disabled = true; btn.innerText = '⏳ PDF 생성 및 메일 전송 중...';
     try {
       if (typeof html2pdf === 'undefined') throw new Error('PDF 변환기 로딩 중입니다. 3초 뒤 다시 눌러주세요.');
- var clone = pa.cloneNode(true);
-clone.style.cssText = 'position:fixed; left:0; top:0; width:750px; background:#ffffff; color:#000000; z-index:999999; padding:16px;';
-clone.querySelectorAll('*').forEach(function(el) {
-  el.style.overflow = 'visible';
-  el.style.color = '#000000';
-});
-document.body.appendChild(clone);
+window.scrollTo(0, 0);
+var titles = pa.querySelectorAll('.st');
+if (titles.length > 1) {
+  titles[1].classList.add('pdf-page2');
+  titles[1].style.marginTop = '0';
+}
 var opt = {
-  margin: 5,
+  margin: 6,
+  pagebreak: { mode: ['css', 'legacy'], before: '.pdf-page2' },
   image: { type: 'jpeg', quality: 0.95 },
-  html2canvas: { scale: 1.5, backgroundColor: '#ffffff', scrollX: 0, scrollY: 0 },
+  html2canvas: { scale: 1.5, backgroundColor: '#ffffff', scrollX: 0, scrollY: 0, windowWidth: 850 },
   jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
 };
-var pdfDataUri = await html2pdf().set(opt).from(clone).outputPdf('datauristring');
-document.body.removeChild(clone);
+var pdfDataUri = await html2pdf().set(opt).from(pa).outputPdf('datauristring');
+
 
 
 
