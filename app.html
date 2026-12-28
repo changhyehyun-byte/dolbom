@@ -421,7 +421,7 @@ document.getElementById('printArea').addEventListener('click',function(e){
     try {
       if (typeof html2pdf === 'undefined') throw new Error('PDF 변환기 로딩 중입니다. 3초 뒤 다시 눌러주세요.');
       var pdfDataUri = await html2pdf().from(pa).toPdf().outputPdf('datauristring');
-      var targetUrl = aiUrl;
+     var targetUrl='https://script.google.com/macros/s/AKfycbyHsJbWs0HryB56FO_AhSDzpTtSP6tzjIBRWNLN4AfHfJTQUsCMhGzvfd7NzuFAbmfTGg/exec';
       var sName = (document.querySelector('#printArea td') || {}).innerText || '수급자';
       await fetch(targetUrl, {
         method: 'POST',
