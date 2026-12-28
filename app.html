@@ -421,20 +421,12 @@ document.getElementById('printArea').addEventListener('click',function(e){
     btn.disabled = true; btn.innerText = '⏳ PDF 생성 및 메일 전송 중...';
     try {
       if (typeof html2pdf === 'undefined') throw new Error('PDF 변환기 로딩 중입니다. 3초 뒤 다시 눌러주세요.');
-window.scrollTo(0, 0);
 var titles = pa.querySelectorAll('.st');
 if (titles.length > 1) {
-  titles[1].classList.add('pdf-page2');
-  titles[1].style.marginTop = '0';
+  titles[1].style.pageBreakBefore = 'always';
 }
-var opt = {
-  margin: 6,
-  pagebreak: { mode: ['css', 'legacy'], before: '.pdf-page2' },
-  image: { type: 'jpeg', quality: 0.95 },
-  html2canvas: { scale: 1.5, backgroundColor: '#ffffff', scrollX: 0, scrollY: 0, windowWidth: 850 },
-  jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
-};
-var pdfDataUri = await html2pdf().set(opt).from(pa).outputPdf('datauristring');
+var pdfDataUri = await html2pdf().set({ margin: 5 }).from(pa).outputPdf('datauristring');
+
 
 
 
