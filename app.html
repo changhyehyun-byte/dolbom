@@ -420,13 +420,19 @@ document.getElementById('printArea').addEventListener('click',function(e){
     btn.disabled = true; btn.innerText = '⏳ PDF 생성 및 메일 전송 중...';
     try {
       if (typeof html2pdf === 'undefined') throw new Error('PDF 변환기 로딩 중입니다. 3초 뒤 다시 눌러주세요.');
-     var opt = {
-  margin: 4,
-  image: { type: 'jpeg', quality: 0.9 },
-  html2canvas: { scale: 1.5, scrollX: 0, scrollY: 0, windowWidth: 900 },
+   window.scrollTo(0, 0);
+var oldW = pa.style.width;
+pa.style.width = '720px';
+pa.querySelectorAll('div').forEach(function(d) { d.style.overflow = 'visible'; });
+var opt = {
+  margin: 5,
+  image: { type: 'jpeg', quality: 0.92 },
+  html2canvas: { scale: 1.5, useCORS: true, logging: false },
   jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
 };
 var pdfDataUri = await html2pdf().set(opt).from(pa).outputPdf('datauristring');
+pa.style.width = oldW;
+
 
      var targetUrl='https://script.google.com/macros/s/AKfycbyHsJbWs0HryB56FO_AhSDzpTtSP6tzjIBRWNLN4AfHfJTQUsCMhGzvfd7NzuFAbmfTGg/exec';
       var sName = (document.querySelector('#printArea td') || {}).innerText || '수급자';
