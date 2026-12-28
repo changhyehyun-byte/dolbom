@@ -421,21 +421,13 @@ document.getElementById('printArea').addEventListener('click',function(e){
     btn.disabled = true; btn.innerText = '⏳ PDF 생성 및 메일 전송 중...';
     try {
       if (typeof html2pdf === 'undefined') throw new Error('PDF 변환기 로딩 중입니다. 3초 뒤 다시 눌러주세요.');
-var oldStyle = pa.getAttribute('style') || '';
-pa.style.width = '740px';
-pa.style.maxWidth = '740px';
 pa.querySelectorAll('div').forEach(function(d) { d.style.overflowX = 'visible'; });
-pa.querySelectorAll('table').forEach(function(t) { t.style.minWidth = '0'; t.style.width = '100%'; t.style.fontSize = '10px'; });
+pa.querySelectorAll('table').forEach(function(t) { t.style.minWidth = '0'; t.style.width = '100%'; t.style.fontSize = '8.5px'; });
+pa.querySelectorAll('th, td').forEach(function(c) { c.style.padding = '2px'; });
 var titles = pa.querySelectorAll('.st');
 if (titles.length > 1) { titles[1].style.pageBreakBefore = 'always'; titles[1].style.marginTop = '0'; }
-var opt = {
-  margin: 5,
-  image: { type: 'jpeg', quality: 0.95 },
-  html2canvas: { scale: 1.5, windowWidth: 780 },
-  jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
-};
-var pdfDataUri = await html2pdf().set(opt).from(pa).outputPdf('datauristring');
-pa.setAttribute('style', oldStyle);
+var pdfDataUri = await html2pdf().set({ margin: 4 }).from(pa).outputPdf('datauristring');
+
 
 
 
