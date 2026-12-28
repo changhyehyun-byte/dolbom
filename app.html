@@ -420,14 +420,7 @@ document.getElementById('printArea').addEventListener('click',function(e){
     var btn = this;
     btn.disabled = true; btn.innerText = '⏳ PDF 생성 및 메일 전송 중...';
     try {
-      if (typeof html2pdf === 'undefined') throw new Error('PDF 변환기 로딩 중입니다. 3초 뒤 다시 눌러주세요.');
-
-pa.querySelectorAll('div').forEach(function(d) { d.style.overflowX = 'visible'; d.style.margin = '0'; });
-pa.querySelectorAll('table').forEach(function(t) { t.style.minWidth = '0'; t.style.width = '100%'; t.style.fontSize = '6.5px'; t.style.marginBottom = '1px'; });
-pa.querySelectorAll('th, td').forEach(function(c) { c.style.padding = '0.5px 2px'; c.style.lineHeight = '1.0'; });
-var titles = pa.querySelectorAll('.st');
-if (titles.length > 1) { titles[1].style.pageBreakBefore = 'always'; titles[1].style.marginTop = '0'; }
-var pdfDataUri = await html2pdf().set({ margin: 2, jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' } }).from(pa).outputPdf('datauristring');
+      
 
 
 
@@ -440,7 +433,8 @@ var pdfDataUri = await html2pdf().set({ margin: 2, jsPDF: { unit: 'mm', format: 
       await fetch(targetUrl, {
         method: 'POST',
         mode: 'no-cors',
-        body: JSON.stringify({ mode: 'pdf', email: email, name: sName, pdfBase64: pdfDataUri })
+       body: JSON.stringify({ mode: 'htmlpdf', email: email, name: sName, html: pa.innerHTML })
+
       });
       alert('✅ ' + email + ' 메일로 급여제공기록지 PDF 전송 요청을 완료했습니다! (약 10초 뒤 메일함을 확인해 주세요)');
     } catch (e) {
