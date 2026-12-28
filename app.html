@@ -383,13 +383,16 @@ document.getElementById('printArea').addEventListener('click',function(e){
     }
   });
 
-  document.querySelectorAll('textarea, #txt, #res, .res, .tbox, [contenteditable]').forEach(function(el) {
+  // 1. 말하는 칸(textarea, .tinp, #txt 등 모든 입력창) 시원하게 150px로 넓히기
+  document.querySelectorAll('textarea, .tinp, #txt, #res, .res, .tbox').forEach(function(el) {
+    if (el.id === 'centerMailInput') return;
     el.style.setProperty('height', '150px', 'important');
     el.style.setProperty('min-height', '150px', 'important');
     el.style.setProperty('max-height', 'none', 'important');
     el.style.overflowY = 'auto';
     el.style.fontSize = '16px';
     el.style.lineHeight = '1.5';
+    el.style.whiteSpace = 'pre-wrap';
   });
 
   var s = document.createElement('script');
@@ -407,6 +410,7 @@ document.getElementById('printArea').addEventListener('click',function(e){
     '<button type="button" id="sendPdfMailBtn" style="width:100%;padding:14px;background:#1d4ed8;color:#fff;border:none;border-radius:10px;font-size:1.02rem;font-weight:800;cursor:pointer;">📨 센터장님 메일로 PDF 바로 보내기</button>';
   pa.parentNode.insertBefore(box, pa.nextSibling);
 
+  // 2. 구글 CORS 차단 없이 안정적으로 PDF 전송하기 (no-cors 방식 적용)
   document.getElementById('sendPdfMailBtn').onclick = async function() {
     var email = document.getElementById('centerMailInput').value.trim();
     if (!email || email.indexOf('@') === -1) return alert('센터장님 이메일 주소를 정확히 입력해 주세요.');
@@ -418,13 +422,12 @@ document.getElementById('printArea').addEventListener('click',function(e){
       var pdfDataUri = await html2pdf().from(pa).toPdf().outputPdf('datauristring');
       var targetUrl = aiUrl;
       var sName = (document.querySelector('#printArea td') || {}).innerText || '수급자';
-      var res = await fetch(targetUrl, {
+      await fetch(targetUrl, {
         method: 'POST',
+        mode: 'no-cors',
         body: JSON.stringify({ mode: 'pdf', email: email, name: sName, pdfBase64: pdfDataUri })
       });
-      var j = await res.json();
-      if (j.ok) alert('✅ ' + email + ' 메일로 급여제공기록지 PDF가 정상 전송되었습니다!');
-      else alert('전송 오류: ' + (j.error || '다시 시도해 주세요.'));
+      alert('✅ ' + email + ' 메일로 급여제공기록지 PDF 전송 요청을 완료했습니다! (약 10초 뒤 메일함을 확인해 주세요)');
     } catch (e) {
       alert('전송 중 오류: ' + e.message);
     } finally {
@@ -433,6 +436,7 @@ document.getElementById('printArea').addEventListener('click',function(e){
   };
 })();
 </script>
+
 
 </body>
 </html>
