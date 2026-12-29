@@ -703,22 +703,29 @@ if (txEl) {
         alert('✅ [' + dateStr + ' ' + sName + '] 기록이 보관함에 안전하게 저장되었습니다.');
       };
 
-      hSel.onchange = function() {
+            hSel.onchange = function() {
         if (hSel.value === '') return;
         var list = [];
         try { list = JSON.parse(localStorage.getItem('dolbom_history_v1') || '[]'); } catch(e) {}
         var item = list[Number(hSel.value)];
         if (!item) return;
         if (!confirm('[' + item.date + ' | ' + item.senior + '] 기록을 불러올까요?')) { hSel.value = ''; return; }
-        if (tx) tx.value = item.tx || '';
-        var pa = document.getElementById('printArea');
-        if (pa && item.html) pa.innerHTML = item.html;
-                var sel = document.getElementById('seniorSelect');
+        var sel = document.getElementById('seniorSelect');
         if (sel && item.senior) {
           for (var k = 0; k < sel.options.length; k++) {
             if (sel.options[k].textContent === item.senior) { sel.selectedIndex = k; break; }
           }
         }
+        if (tx) tx.value = item.tx || '';
+        var pa = document.getElementById('printArea');
+        if (pa && item.html) {
+          pa.innerHTML = item.html;
+          try {
+            localStorage.setItem('dolbom_autosave_v1', JSON.stringify({ tx: tx ? tx.value : '', html: pa.innerHTML }));
+          } catch(e) {}
+        }
+      };
+
 
       };
 
