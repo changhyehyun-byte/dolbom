@@ -450,85 +450,14 @@ if (txEl) {
 }
 (function() {
   function initDolbomAddons() {
-    // 1. 남아 있는 설문지 안내 문구 자동 제거
-    document.querySelectorAll('div, p, h1, h2, h3, span').forEach(function(el) {
-      if (el.children.length === 0 && el.textContent && el.textContent.indexOf('말로 하면 글씨가 되는 기록지에 대해서') !== -1) {
-        el.style.display = 'none';
-      }
-    });
-
-    // 2. 어르신 무제한 추가 및 등급(1~5등급) 전환 바 생성
-    var defaultList = [
-      { name: '김순자', grade: '3등급' },
-      { name: '박영희', grade: '5등급' }
-    ];
-    var seniors = [];
-    try { seniors = JSON.parse(localStorage.getItem('dolbom_seniors') || '[]'); } catch(e) {}
-    if (!seniors || !seniors.length) {
-      seniors = defaultList;
-      localStorage.setItem('dolbom_seniors', JSON.stringify(seniors));
-    }
-
-    var tx = document.getElementById('tx');
-    if (tx && !document.getElementById('seniorBar')) {
-      var bar = document.createElement('div');
-      bar.id = 'seniorBar';
-      bar.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0;padding:8px;background:#f0f4f8;border:1px solid #cbd5e1;border-radius:8px;';
-      bar.innerHTML = '<span style="font-weight:bold;font-size:13px;">👤 수급자 선택:</span>' +
-        '<select id="seniorSelect" style="padding:6px 8px;font-size:14px;font-weight:bold;border-radius:6px;border:1px solid #94a3b8;"></select>' +
-        '<button type="button" id="addSeniorBtn" style="padding:6px 10px;background:#2563eb;color:#fff;border:none;border-radius:6px;font-weight:bold;font-size:13px;cursor:pointer;">+ 어르신 추가</button>';
-      tx.parentNode.insertBefore(bar, tx);
-
-      var sel = document.getElementById('seniorSelect');
-      function renderSeniors(selectedIdx) {
-        sel.innerHTML = '';
-        seniors.forEach(function(s, idx) {
-          var opt = document.createElement('option');
-          opt.value = idx;
-          opt.textContent = s.name + ' (' + s.grade + ')';
-          sel.appendChild(opt);
-        });
-        if (typeof selectedIdx === 'number') sel.value = selectedIdx;
-        applySeniorToForm();
-      }
-
-      function applySeniorToForm() {
-        var cur = seniors[Number(sel.value) || 0] || seniors[0];
-        var label = cur.name + ' (' + cur.grade + ')';
-        var td1 = document.querySelector('#printArea td');
-        if (td1 && td1.textContent.indexOf('등급') !== -1) td1.textContent = label;
-        document.querySelectorAll('#printArea td, #printArea span, #printArea div').forEach(function(el) {
-          if (el.children.length === 0 && /김순자\s*\(\d등급\)|[가-힣]{2,4}\s*\(\d등급\)/.test(el.textContent.trim())) {
-            el.textContent = label;
-          }
-        });
-        // 5등급일 때 신체활동 120분 고정 자동 해제(0분)
-        if (cur.grade === '5등급') {
-          var fBd = document.getElementById('f_bd');
-          if (fBd && fBd.textContent.indexOf('120') !== -1) fBd.innerHTML = '<span class="fl"><b>0</b></span>';
+    // 1. 설문지 영역 및 안내 문구 즉시 숨기기 (기록지 앱 전용)
+    document.querySelectorAll('div, p, h1, h2, h3, span, section, form').forEach(function(el) {
+      if (el.id === 'printArea' || el.closest('#printArea') || el.id === 'tx' || el.contains(document.getElementById('tx'))) return;
+      var t = el.textContent || '';
+      if (t.indexOf('말로 하면 글씨가 되는 기록지에 대해서') !== -1 || t.indexOf('실증 설문') !== -1 || t.indexOf('설문 제출') !== -1) {
+        if (el.children.length === 0 || el.tagName === 'FORM' || el.className.indexOf('survey') !== -1) {
+          el.style.display = 'none';
         }
-      }
-
-      sel.onchange = applySeniorToForm;
-      document.getElementById('addSeniorBtn').onclick = function() {
-        var nm = prompt('추가할 어르신 성함을 입력하세요 (예: 이순신):');
-        if (!nm || !nm.trim()) return;
-        var gr = prompt('어르신 등급을 숫자로 입력하세요 (1, 2, 3, 4, 5 중 입력):', '5');
-        if (!gr) return;
-        gr = gr.replace(/[^1-5]/g, '') || '3';
-        seniors.push({ name: nm.trim(), grade: gr + '등급' });
-        localStorage.setItem('dolbom_seniors', JSON.stringify(seniors));
-        renderSeniors(seniors.length - 1);
-      };
-      renderSeniors(0);
-    } }
-
-    // 3. 5등급 120분 자동 해제 + 보호자 안심 알림 경어체 변환 + 1·2페이지 체크 동기화 감시
-        function initDolbomAddons() {
-    // 1. 남아 있는 설문지 안내 문구 자동 제거
-    document.querySelectorAll('div, p, h1, h2, h3, span').forEach(function(el) {
-      if (el.children.length === 0 && el.textContent && el.textContent.indexOf('말로 하면 글씨가 되는 기록지에 대해서') !== -1) {
-        el.style.display = 'none';
       }
     });
 
@@ -577,16 +506,6 @@ if (txEl) {
           if (/^L\d{8,12}$/.test(t) && cur.certNo) el.textContent = cur.certNo;
           if (/^(19|20)\d{2}[.\-/]\d{2}[.\-/]\d{2}$/.test(t) && cur.birth) el.textContent = cur.birth;
         });
-        // ID 기반 인적사항 칸이 있을 경우 함께 동기화
-        var elNm = document.getElementById('s_name') || document.getElementById('f_name');
-        var elGr = document.getElementById('s_grade') || document.getElementById('f_grade');
-        var elNo = document.getElementById('s_cert') || document.getElementById('f_cert') || document.getElementById('s_no');
-        var elBd = document.getElementById('s_birth') || document.getElementById('f_birth');
-        if (elNm) elNm.textContent = cur.name;
-        if (elGr) elGr.textContent = cur.grade;
-        if (elNo && cur.certNo) elNo.textContent = cur.certNo;
-        if (elBd && cur.birth) elBd.textContent = cur.birth;
-
         if (cur.grade === '5등급') {
           var fBd = document.getElementById('f_bd');
           if (fBd && fBd.textContent.indexOf('120') !== -1) fBd.innerHTML = '<span class="fl"><b>0</b></span>';
@@ -613,10 +532,12 @@ if (txEl) {
     }
 
     // 3. 5등급 120분 자동 해제 + 보호자 안심 알림 끝문장까지 100% 경어체 변환
-       function toPoliteKorean(txt) {
+    function toPoliteKorean(txt) {
       if (!txt) return txt;
       return txt
+        .replace(/안심시켜\s*드림\s*\.?/g, '안심시켜 드렸습니다.')
         .replace(/되찾으심\s*\.?/g, '되찾으셨습니다.')
+        .replace(/([가-힣])드림\s*\.?/g, '$1드렸습니다.')
         .replace(/([가-힣])하심\s*\.?/g, '$1하셨습니다.')
         .replace(/([가-힣])으심\s*\.?/g, '$1으셨습니다.')
         .replace(/([가-힣])심\s*\.?/g, '$1셨습니다.')
@@ -663,7 +584,7 @@ if (txEl) {
         var isGuardianBox = (el.id && el.id.toLowerCase().indexOf('guard') !== -1) || (box && box.textContent && (box.textContent.indexOf('보호자') !== -1 || box.textContent.indexOf('안심') !== -1));
         if (!isGuardianBox) return;
         var v = (el.tagName === 'TEXTAREA') ? el.value : (el.children.length === 0 ? el.textContent : '');
-        if (v && (v.indexOf('함') !== -1 || v.indexOf('음') !== -1 || v.indexOf('됨') !== -1 || v.indexOf('임') !== -1 || v.indexOf('심') !== -1)) {
+        if (v && (v.indexOf('함') !== -1 || v.indexOf('음') !== -1 || v.indexOf('됨') !== -1 || v.indexOf('임') !== -1 || v.indexOf('심') !== -1 || v.indexOf('드림') !== -1)) {
           var polite = toPoliteKorean(v);
           if (polite !== v) {
             if (el.tagName === 'TEXTAREA') el.value = polite;
@@ -673,8 +594,6 @@ if (txEl) {
       });
     }, 800);
 
-
-
     // 4. 하단 (서명) 칸 터치 시 확대 전자 서명패드 팝업 및 PDF 반영
     var pa = document.getElementById('printArea');
     if (pa) {
@@ -682,7 +601,7 @@ if (txEl) {
         var target = e.target;
         if (!target) return;
         var txt = target.textContent || '';
-        if (txt.indexOf('(서명)') !== -1 || txt.indexOf('서명') !== -1 && target.tagName === 'TD') {
+        if (txt.indexOf('(서명)') !== -1 || (txt.indexOf('서명') !== -1 && target.tagName === 'TD')) {
           openSignPad(target);
         }
       });
@@ -715,21 +634,6 @@ if (txEl) {
         return { x: (t.clientX - r.left) * (cvs.width / r.width), y: (t.clientY - r.top) * (cvs.height / r.height) };
       }
       cvs.addEventListener('pointerdown', function(ev) { drawing = true; var p = getPos(ev); ctx.beginPath(); ctx.moveTo(p.x, p.y); });
-      cvs.addEventListener('pointermove', function(ev) { if (!drawing) return; var p = getPos(ev); ctx.lineTo(p.x, p.y); ctx.stroke(); });
-      cvs.addEventListener('pointerup', function() { drawing = false; });
-
-      document.getElementById('signClear').onclick = function() { ctx.clearRect(0, 0, cvs.width, cvs.height); };
-      document.getElementById('signCancel').onclick = function() { modal.remove(); };
-      document.getElementById('signDone').onclick = function() {
-        var dataUrl = cvs.toDataURL('image/png');
-        cell.innerHTML = '<img src="' + dataUrl + '" style="height:26px;vertical-align:middle;" /> (서명완료)';
-        modal.remove();
-      };
-    }
-  }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initDolbomAddons);
-  else initDolbomAddons();
-})();
 
 </script>
 
