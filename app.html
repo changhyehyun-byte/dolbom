@@ -448,7 +448,7 @@ var txEl = document.getElementById('tx');
 if (txEl) {
   txEl.style.cssText = 'display:block !important; width:100% !important; height:150px !important; min-height:150px !important; padding:12px !important; line-height:1.5 !important; font-size:16px !important; text-align:left !important; vertical-align:top !important; white-space:pre-wrap !important; overflow-y:auto !important; box-sizing:border-box !important; border:1.5px solid #93c5fd !important; border-radius:12px !important;';
 }
-(function() {
+  (function() {
   function initDolbomAddons() {
     document.querySelectorAll('div, p, h1, h2, h3, span, section, form').forEach(function(el) {
       if (el.id === 'printArea' || el.closest('#printArea') || el.id === 'tx' || el.contains(document.getElementById('tx'))) return;
