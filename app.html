@@ -1032,12 +1032,13 @@ window.addEventListener('load', function() {
     if (el.id !== 'lk') el.style.display = 'block';
   });
   // 2. 설문지 상자만 정확히 숨김
-  document.querySelectorAll('#mn > div').forEach(function(d) {
+   document.querySelectorAll('#mn > div').forEach(function(d) {
     var txt = d.textContent || '';
-    if ((txt.indexOf('근무 현황') !== -1 || txt.indexOf('설문') !== -1) && !d.querySelector('#tx') && !d.querySelector('#printArea')) {
+    if (txt.indexOf('3단계') === -1 && !d.querySelector('#tx') && !d.querySelector('#printArea') && !d.querySelector('#seniorSelect')) {
       d.style.display = 'none';
     }
   });
+
 
  
 
