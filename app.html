@@ -631,6 +631,35 @@ if (txEl) {
       var cvs = document.getElementById('signCanvas');
       var ctx = cvs.getContext('2d');
       ctx.lineWidth = 3;
+      ctx.lineCap = 'round';
+      ctx.strokeStyle = '#000';
+      var drawing = false;
+      function getPos(ev) {
+        var r = cvs.getBoundingClientRect();
+        var t = ev.touches ? ev.touches[0] : ev;
+        return { x: (t.clientX - r.left) * (cvs.width / r.width), y: (t.clientY - r.top) * (cvs.height / r.height) };
+      }
+      cvs.addEventListener('pointerdown', function(ev) { drawing = true; var p = getPos(ev); ctx.beginPath(); ctx.moveTo(p.x, p.y); });
+      cvs.addEventListener('pointermove', function(ev) { if (!drawing) return; var p = getPos(ev); ctx.lineTo(p.x, p.y); ctx.stroke(); });
+      cvs.addEventListener('pointerup', function() { drawing = false; });
+
+      document.getElementById('signClear').onclick = function() { ctx.clearRect(0, 0, cvs.width, cvs.height); };
+      document.getElementById('signCancel').onclick = function() { modal.remove(); };
+      document.getElementById('signDone').onclick = function() {
+        var dataUrl = cvs.toDataURL('image/png');
+        var img = document.createElement('img');
+        img.src = dataUrl;
+        img.style.cssText = 'height:26px;vertical-align:middle;';
+        cell.innerHTML = '';
+        cell.appendChild(img);
+        cell.appendChild(document.createTextNode(' (서명완료)'));
+        modal.remove();
+      };
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initDolbomAddons);
+  else initDolbomAddons();
+})();
 
 </script>
 
