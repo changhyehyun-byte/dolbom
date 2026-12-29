@@ -613,33 +613,33 @@ if (txEl) {
     }
 
     // 3. 5등급 120분 자동 해제 + 보호자 안심 알림 끝문장까지 100% 경어체 변환
-    function toPoliteKorean(txt) {
+       function toPoliteKorean(txt) {
       if (!txt) return txt;
       return txt
-        .replace(/되찾으심\.?/g, '되찾으셨습니다.')
-        .replace(/([가-힣])하심\.?/g, '$1하셨습니다.')
-        .replace(/([가-힣])으심\.?/g, '$1으셨습니다.')
-        .replace(/([가-힣])심\.?/g, '$1셨습니다.')
-        .replace(/진행함\.?/g, '진행했습니다.')
-        .replace(/회복함\.?/g, '회복하셨습니다.')
-        .replace(/유도함\.?/g, '유도했습니다.')
-        .replace(/보조함\.?/g, '보조해 드렸습니다.')
-        .replace(/제공함\.?/g, '제공해 드렸습니다.')
-        .replace(/실시함\.?/g, '실시했습니다.')
-        .replace(/격려함\.?/g, '격려해 드렸습니다.')
-        .replace(/확인함\.?/g, '확인했습니다.')
-        .replace(/정돈함\.?/g, '정돈했습니다.')
-        .replace(/안정됨\.?/g, '안정을 되찾으셨습니다.')
-        .replace(/함께\s*함\.?/g, '함께 했습니다.')
-        .replace(/([가-힣])했음\.?/g, '$1했습니다.')
-        .replace(/([가-힣])드렸음\.?/g, '$1드렸습니다.')
-        .replace(/([가-힣])하셨음\.?/g, '$1하셨습니다.')
-        .replace(/([가-힣])되었음\.?/g, '$1되었습니다.')
-        .replace(/([가-힣])됨\.?/g, '$1되었습니다.')
-        .replace(/([가-힣])보임\.?/g, '$1보이셨습니다.')
-        .replace(/([가-힣])있음\.?/g, '$1있었습니다.')
-        .replace(/([가-힣])없음\.?/g, '$1없었습니다.')
-        .replace(/([가-힣])함\.?/g, '$1했습니다.');
+        .replace(/되찾으심\s*\.?/g, '되찾으셨습니다.')
+        .replace(/([가-힣])하심\s*\.?/g, '$1하셨습니다.')
+        .replace(/([가-힣])으심\s*\.?/g, '$1으셨습니다.')
+        .replace(/([가-힣])심\s*\.?/g, '$1셨습니다.')
+        .replace(/진행함\s*\.?/g, '진행했습니다.')
+        .replace(/회복함\s*\.?/g, '회복하셨습니다.')
+        .replace(/유도함\s*\.?/g, '유도했습니다.')
+        .replace(/보조함\s*\.?/g, '보조해 드렸습니다.')
+        .replace(/제공함\s*\.?/g, '제공해 드렸습니다.')
+        .replace(/실시함\s*\.?/g, '실시했습니다.')
+        .replace(/격려함\s*\.?/g, '격려해 드렸습니다.')
+        .replace(/확인함\s*\.?/g, '확인했습니다.')
+        .replace(/정돈함\s*\.?/g, '정돈했습니다.')
+        .replace(/안정됨\s*\.?/g, '안정을 되찾으셨습니다.')
+        .replace(/함께\s*함\s*\.?/g, '함께 했습니다.')
+        .replace(/([가-힣])했음\s*\.?/g, '$1했습니다.')
+        .replace(/([가-힣])드렸음\s*\.?/g, '$1드렸습니다.')
+        .replace(/([가-힣])하셨음\s*\.?/g, '$1하셨습니다.')
+        .replace(/([가-힣])되었음\s*\.?/g, '$1되었습니다.')
+        .replace(/([가-힣])됨\s*\.?/g, '$1되었습니다.')
+        .replace(/([가-힣])보임\s*\.?/g, '$1보이셨습니다.')
+        .replace(/([가-힣])있음\s*\.?/g, '$1있었습니다.')
+        .replace(/([가-힣])없음\s*\.?/g, '$1없었습니다.')
+        .replace(/([가-힣])함\s*\.?/g, '$1했습니다.');
     }
 
     setInterval(function() {
@@ -657,15 +657,18 @@ if (txEl) {
           }
         });
       }
-      document.querySelectorAll('div, pre, p, span').forEach(function(el) {
-        if (el.tagName === 'TEXTAREA' || el.closest('#printArea') || (el.id && el.id.indexOf('note') !== -1) || (el.className && String(el.className).indexOf('note') !== -1)) return;
+      document.querySelectorAll('div, pre, p, span, textarea').forEach(function(el) {
+        if (el.closest('#printArea') || el.id === 'tx' || el.id === 'nt' || (el.id && el.id.indexOf('note') !== -1) || (el.className && String(el.className).indexOf('note') !== -1)) return;
         var box = el.parentElement;
         var isGuardianBox = (el.id && el.id.toLowerCase().indexOf('guard') !== -1) || (box && box.textContent && (box.textContent.indexOf('보호자') !== -1 || box.textContent.indexOf('안심') !== -1));
         if (!isGuardianBox) return;
-        var v = (el.children.length === 0) ? el.textContent : '';
+        var v = (el.tagName === 'TEXTAREA') ? el.value : (el.children.length === 0 ? el.textContent : '');
         if (v && (v.indexOf('함') !== -1 || v.indexOf('음') !== -1 || v.indexOf('됨') !== -1 || v.indexOf('임') !== -1 || v.indexOf('심') !== -1)) {
           var polite = toPoliteKorean(v);
-          if (polite !== v) el.textContent = polite;
+          if (polite !== v) {
+            if (el.tagName === 'TEXTAREA') el.value = polite;
+            else el.textContent = polite;
+          }
         }
       });
     }, 800);
