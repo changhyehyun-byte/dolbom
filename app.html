@@ -1185,17 +1185,52 @@ setTimeout(function() {
     });
   }
 
-  document.getElementById('addSeniorBtn').onclick = function() {
-    var nm = prompt('추가할 어르신 성함과 등급을 입력해 주세요.\n예: 홍길동 (3등급) 또는 이영희 (5등급)');
-    if (!nm || !nm.trim()) return;
+   function applySeniorToTable() {
     var list = [];
     try { list = JSON.parse(localStorage.getItem('dolbom_seniors_v1') || '[]'); } catch(e) {}
-    var gr = nm.indexOf('5등급') !== -1 ? '5등급' : (nm.match(/[1-4]등급/) ? nm.match(/[1-4]등급/)[0] : '3등급');
-    list.push({ name: nm.trim(), grade: gr });
+    var item = list[sSel.selectedIndex];
+    if (!item) return;
+    var pureName = (item.name || '').split('(')[0].trim();
+    var gradeVal = item.grade || ((item.name || '').match(/[1-5]등급/) ? (item.name || '').match(/[1-5]등급/)[0] : '3등급');
+    var certNo = item.cert || '';
+    var birthVal = item.birth || '';
+
+    document.querySelectorAll('#printArea th, #printArea td').forEach(function(cell) {
+      var t = (cell.textContent || '').replace(/\s+/g, '');
+      var next = cell.nextElementSibling;
+      if (!next) return;
+      if (t === '수급자성명' || t === '성명') {
+        next.textContent = birthVal ? (pureName + ' (' + birthVal + ')') : pureName;
+      } else if (t === '장기요양등급' || t === '등급') {
+        next.textContent = gradeVal;
+      } else if ((t.indexOf('인정번호') !== -1 || t.indexOf('요양번호') !== -1) && certNo) {
+        next.textContent = certNo;
+      } else if (t.indexOf('생년월일') !== -1 && birthVal) {
+        next.textContent = birthVal;
+      }
+    });
+  }
+
+  sSel.onchange = function() { applySeniorToTable(); };
+
+  document.getElementById('addSeniorBtn').onclick = function() {
+    var nm = prompt('1단계: 추가할 어르신 성함을 입력해 주세요.\n(예: 홍길동)');
+    if (!nm || !nm.trim()) return;
+    var cert = prompt('2단계: 장기요양인정번호(시리얼 넘버)를 입력해 주세요.\n(예: L1234567890 / 없으면 그냥 확인)', '') || '';
+    var birth = prompt('3단계: 생년월일을 입력해 주세요.\n(예: 1942.05.12 / 없으면 그냥 확인)', '') || '';
+    var grInput = prompt('4단계: 장기요양등급을 입력해 주세요.\n(예: 3등급 또는 5등급)', '3등급') || '3등급';
+    var gr = grInput.indexOf('5') !== -1 ? '5등급' : (grInput.match(/[1-4]/) ? grInput.match(/[1-4]/)[0] + '등급' : '3등급');
+
+    var list = [];
+    try { list = JSON.parse(localStorage.getItem('dolbom_seniors_v1') || '[]'); } catch(e) {}
+    var label = nm.trim() + ' (' + gr + (birth.trim() ? ' / ' + birth.trim() : '') + ')';
+    list.push({ name: label, pureName: nm.trim(), cert: cert.trim(), birth: birth.trim(), grade: gr });
     localStorage.setItem('dolbom_seniors_v1', JSON.stringify(list));
     loadSeniors();
     sSel.selectedIndex = list.length - 1;
+    applySeniorToTable();
   };
+
 
   document.getElementById('delSeniorBtn').onclick = function() {
     var list = [];
