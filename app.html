@@ -658,6 +658,119 @@ if (txEl) {
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initDolbomAddons);
   else initDolbomAddons();
+      function initStorageAndSync() {
+    var tx = document.getElementById('tx');
+    var bar = document.getElementById('seniorBar');
+    if (bar && !document.getElementById('saveRecordBtn')) {
+      var histWrap = document.createElement('div');
+      histWrap.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px;align-items:center;width:100%;margin-top:6px;padding-top:6px;border-top:1px dashed #cbd5e1;';
+      histWrap.innerHTML =
+        '<button type="button" id="saveRecordBtn" style="padding:6px 10px;background:#059669;color:#fff;border:none;border-radius:6px;font-weight:bold;font-size:13px;cursor:pointer;">💾 오늘 기록 보관</button>' +
+        '<select id="historySelect" style="padding:6px 8px;font-size:13px;border-radius:6px;border:1px solid #94a3b8;max-width:210px;"><option value="">📂 지난 기록 불러오기 (날짜별)</option></select>' +
+        '<button type="button" id="clearDraftBtn" style="padding:6px 8px;background:#64748b;color:#fff;border:none;border-radius:6px;font-size:12px;cursor:pointer;">새로쓰기</button>';
+      bar.appendChild(histWrap);
+
+      var hSel = document.getElementById('historySelect');
+      function refreshHistoryList() {
+        var list = [];
+        try { list = JSON.parse(localStorage.getItem('dolbom_history_v1') || '[]'); } catch(e) {}
+        hSel.innerHTML = '<option value="">📂 지난 기록 불러오기 (' + list.length + '건)</option>';
+        list.forEach(function(item, idx) {
+          var opt = document.createElement('option');
+          opt.value = idx;
+          opt.textContent = item.date + ' | ' + item.senior;
+          hSel.appendChild(opt);
+        });
+      }
+
+      document.getElementById('saveRecordBtn').onclick = function() {
+        var list = [];
+        try { list = JSON.parse(localStorage.getItem('dolbom_history_v1') || '[]'); } catch(e) {}
+        var d = new Date();
+        var dateStr = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+        var sel = document.getElementById('seniorSelect');
+        var sName = (sel && sel.options[sel.selectedIndex]) ? sel.options[sel.selectedIndex].textContent : '수급자';
+        var pa = document.getElementById('printArea');
+        list.unshift({
+          date: dateStr,
+          senior: sName,
+          tx: tx ? tx.value : '',
+          html: pa ? pa.innerHTML : ''
+        });
+        if (list.length > 60) list.pop();
+        localStorage.setItem('dolbom_history_v1', JSON.stringify(list));
+        refreshHistoryList();
+        alert('✅ [' + dateStr + ' ' + sName + '] 기록이 보관함에 안전하게 저장되었습니다.');
+      };
+
+      hSel.onchange = function() {
+        if (hSel.value === '') return;
+        var list = [];
+        try { list = JSON.parse(localStorage.getItem('dolbom_history_v1') || '[]'); } catch(e) {}
+        var item = list[Number(hSel.value)];
+        if (!item) return;
+        if (!confirm('[' + item.date + ' | ' + item.senior + '] 기록을 불러올까요?')) { hSel.value = ''; return; }
+        if (tx) tx.value = item.tx || '';
+        var pa = document.getElementById('printArea');
+        if (pa && item.html) pa.innerHTML = item.html;
+      };
+
+      document.getElementById('clearDraftBtn').onclick = function() {
+        if (!confirm('화면을 비우고 새 기록을 작성할까요? (보관함에 저장된 기록은 유지됩니다)')) return;
+        localStorage.removeItem('dolbom_autosave_v1');
+        location.reload();
+      };
+
+      refreshHistoryList();
+    }
+
+    try {
+      var draft = JSON.parse(localStorage.getItem('dolbom_autosave_v1') || 'null');
+      if (draft && draft.html) {
+        if (tx && draft.tx) tx.value = draft.tx;
+        var pa = document.getElementById('printArea');
+        if (pa) pa.innerHTML = draft.html;
+      }
+    } catch(e) {}
+
+    setInterval(function() {
+      var sel = document.getElementById('seniorSelect');
+      var curText = (sel && sel.options[sel.selectedIndex]) ? sel.options[sel.selectedIndex].textContent : '';
+      var gMatch = curText.match(/(\d등급)/);
+      var curGrade = gMatch ? gMatch[1] : '';
+
+      document.querySelectorAll('#printArea tr').forEach(function(tr) {
+        var cells = tr.querySelectorAll('td, th');
+        for (var i = 0; i < cells.length - 1; i++) {
+          var key = cells[i].textContent.replace(/\s+/g, '');
+          if (curGrade && key.indexOf('장기요양등급') !== -1) {
+            cells[i + 1].textContent = curGrade;
+          }
+        }
+      });
+
+      if (curGrade === '5등급') {
+        document.querySelectorAll('#printArea td, #printArea span, #printArea b, #printArea div').forEach(function(cell) {
+          if (cell.children.length > 0) return;
+          var noSpace = cell.textContent.trim().replace(/\s+/g, '');
+          if (noSpace === '120') cell.textContent = '0';
+          if (noSpace === '120분') cell.textContent = '0분';
+        });
+      }
+
+      var pa = document.getElementById('printArea');
+      if (pa) {
+        try {
+          localStorage.setItem('dolbom_autosave_v1', JSON.stringify({
+            tx: tx ? tx.value : '',
+            html: pa.innerHTML
+          }));
+        } catch(e) {}
+      }
+    }, 1000);
+  }
+  setTimeout(initStorageAndSync, 500);
+
 })();
 
 </script>
