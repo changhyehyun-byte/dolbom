@@ -669,7 +669,10 @@ if (txEl) {
         '<select id="historySelect" style="padding:6px 8px;font-size:13px;border-radius:6px;border:1px solid #94a3b8;max-width:190px;"><option value="">📂 지난 기록 불러오기 (날짜별)</option></select>' +
         '<button type="button" id="delHistoryBtn" style="padding:6px 8px;background:#dc2626;color:#fff;border:none;border-radius:6px;font-weight:bold;font-size:12px;cursor:pointer;">기록삭제</button>' +
         '<button type="button" id="clearDraftBtn" style="padding:6px 8px;background:#64748b;color:#fff;border:none;border-radius:6px;font-size:12px;cursor:pointer;">새로쓰기</button>';
-      bar.appendChild(histWrap);
+            var paTarget = document.getElementById('printArea');
+      if (paTarget) paTarget.parentNode.insertBefore(histWrap, paTarget);
+      else bar.appendChild(histWrap);
+
 
       var hSel = document.getElementById('historySelect');
       function refreshHistoryList() {
