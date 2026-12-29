@@ -1043,7 +1043,7 @@ window.addEventListener('load', function() {
  
 
   // 1. 숨겨진 카드/기록지 앱 영역 전부 다시 표시
-  document.querySelectorAll('.card, #mn, #tx, #printArea, #seniorBar').forEach(function(el) {
+  document.querySelectorAll('#mn, #tx, #printArea, #seniorBar').forEach(function(el) {
     if (el) el.style.display = '';
   });
   var mnBox = document.getElementById('mn');
