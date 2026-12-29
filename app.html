@@ -549,17 +549,18 @@ if (txEl) {
         if (fBd && fBd.textContent.indexOf('120') !== -1) fBd.innerHTML = '<span class="fl"><b>0</b></span>';
       }
       // 보호자 안심 알림 문자 영역만 경어체로 부드럽게 변환
-      document.querySelectorAll('textarea, div, pre').forEach(function(el) {
-        if (el.id === 'nt' || el.closest('#printArea')) return;
-        var v = (el.tagName === 'TEXTAREA') ? el.value : (el.children.length === 0 ? el.textContent : '');
-        if (v && v.indexOf('방문요양') !== -1 && (v.indexOf('함.') !== -1 || v.indexOf('유도함') !== -1 || v.indexOf('회복함') !== -1)) {
+            document.querySelectorAll('div, pre, p, span').forEach(function(el) {
+        if (el.tagName === 'TEXTAREA' || el.closest('#printArea') || (el.id && el.id.indexOf('note') !== -1) || (el.className && String(el.className).indexOf('note') !== -1)) return;
+        var box = el.parentElement;
+        var isGuardianBox = (el.id && el.id.toLowerCase().indexOf('guard') !== -1) || (box && box.textContent && (box.textContent.indexOf('보호자') !== -1 || box.textContent.indexOf('안심') !== -1));
+        if (!isGuardianBox) return;
+        var v = (el.children.length === 0) ? el.textContent : '';
+        if (v && (v.indexOf('함.') !== -1 || v.indexOf('유도함') !== -1 || v.indexOf('회복함') !== -1 || v.indexOf('진행함') !== -1)) {
           var polite = toPoliteKorean(v);
-          if (polite !== v) {
-            if (el.tagName === 'TEXTAREA') el.value = polite;
-            else el.textContent = polite;
-          }
+          if (polite !== v) el.textContent = polite;
         }
       });
+
     }, 800);
 
     // 4. 하단 (서명) 칸 터치 시 확대 전자 서명패드 팝업 및 PDF 반영
