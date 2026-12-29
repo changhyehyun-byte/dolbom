@@ -1024,108 +1024,102 @@ if (txEl) {
 </script>
 <script>
 window.addEventListener('load', function() {
-    document.body.classList.add('app-mode');
-  document.querySelectorAll('.survey-only, #surveySection, #surveyWrap, #step1, #step2, .card').forEach(function(el) {
-    if (!el.querySelector('#tx') && !el.querySelector('#printArea') && !el.querySelector('#seniorSelect')) el.style.display = 'none';
+  // 1. 숨겨진 카드/기록지 앱 영역 전부 다시 표시
+  document.querySelectorAll('.card, #mn, #tx, #printArea, #seniorBar').forEach(function(el) {
+    if (el) el.style.display = '';
+  });
+  var mnBox = document.getElementById('mn');
+  if (mnBox) mnBox.style.display = 'block';
+
+  // 2. 설문지 상자(#sv 및 hero 설문 안내)만 정확히 숨김
+  var svBox = document.getElementById('sv');
+  if (svBox) svBox.style.display = 'none';
+  document.querySelectorAll('.hero').forEach(function(el) {
+    if ((el.textContent || '').indexOf('설문') !== -1) el.style.display = 'none';
   });
 
-  // 1. 설문지 영역 강제 숨김 및 앱 화면 복구
-  document.querySelectorAll('div, section, form').forEach(function(el) {
-    var t = el.textContent || '';
-    if (t.indexOf('현장 실증 설문') !== -1 && !el.querySelector('#printArea') && !el.querySelector('#tx')) {
-      el.style.display = 'none';
-    }
-  });
+  // 3. 기록 폴더(보관함) 바 복구
   var paTarget = document.getElementById('printArea');
-  if (paTarget) paTarget.style.display = 'block';
+  if (paTarget && !document.getElementById('historySelect')) {
+    var histWrap = document.createElement('div');
+    histWrap.id = 'historyWrapBox';
+    histWrap.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px;align-items:center;width:100%;margin:10px 0;padding:8px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;';
+    histWrap.innerHTML =
+      '<button type="button" id="saveRecordBtn" style="padding:7px 11px;background:#059669;color:#fff;border:none;border-radius:6px;font-weight:bold;font-size:13px;cursor:pointer;">💾 오늘 기록 보관</button>' +
+      '<select id="historySelect" style="padding:7px 8px;font-size:13px;border-radius:6px;border:1px solid #94a3b8;max-width:200px;"><option value="">📂 지난 기록 불러오기</option></select>' +
+      '<button type="button" id="delHistoryBtn" style="padding:7px 9px;background:#dc2626;color:#fff;border:none;border-radius:6px;font-weight:bold;font-size:12px;cursor:pointer;">기록삭제</button>' +
+      '<button type="button" id="clearDraftBtn" style="padding:7px 9px;background:#64748b;color:#fff;border:none;border-radius:6px;font-size:12px;cursor:pointer;">새로쓰기</button>';
+    paTarget.parentNode.insertBefore(histWrap, paTarget);
 
-  // 2. 기록 폴더(보관함) 바 독립 복구
-  if (!document.getElementById('historySelect')) {
-    var bar = document.getElementById('seniorBar');
-    var anchor = paTarget || bar;
-    if (anchor) {
-      var histWrap = document.createElement('div');
-      histWrap.id = 'historyWrapBox';
-      histWrap.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px;align-items:center;width:100%;margin:10px 0;padding:8px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;';
-      histWrap.innerHTML =
-        '<button type="button" id="saveRecordBtn" style="padding:7px 11px;background:#059669;color:#fff;border:none;border-radius:6px;font-weight:bold;font-size:13px;cursor:pointer;">💾 오늘 기록 보관</button>' +
-        '<select id="historySelect" style="padding:7px 8px;font-size:13px;border-radius:6px;border:1px solid #94a3b8;max-width:200px;"><option value="">📂 지난 기록 불러오기</option></select>' +
-        '<button type="button" id="delHistoryBtn" style="padding:7px 9px;background:#dc2626;color:#fff;border:none;border-radius:6px;font-weight:bold;font-size:12px;cursor:pointer;">기록삭제</button>' +
-        '<button type="button" id="clearDraftBtn" style="padding:7px 9px;background:#64748b;color:#fff;border:none;border-radius:6px;font-size:12px;cursor:pointer;">새로쓰기</button>';
-      if (paTarget) paTarget.parentNode.insertBefore(histWrap, paTarget);
-      else bar.appendChild(histWrap);
-
-      var tx = document.getElementById('tx');
-      var hSel = document.getElementById('historySelect');
-      function refreshHistoryList() {
-        var list = [];
-        try { list = JSON.parse(localStorage.getItem('dolbom_history_v1') || '[]'); } catch(e) {}
-        hSel.innerHTML = '<option value="">📂 지난 기록 불러오기 (' + list.length + '건)</option>';
-        list.forEach(function(item, idx) {
-          var opt = document.createElement('option');
-          opt.value = idx;
-          opt.textContent = item.date + ' | ' + item.senior;
-          hSel.appendChild(opt);
-        });
-      }
-
-      document.getElementById('saveRecordBtn').onclick = function() {
-        var list = [];
-        try { list = JSON.parse(localStorage.getItem('dolbom_history_v1') || '[]'); } catch(e) {}
-        var d = new Date();
-        var dateStr = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
-        var sel = document.getElementById('seniorSelect');
-        var sName = (sel && sel.options[sel.selectedIndex]) ? sel.options[sel.selectedIndex].textContent : '수급자';
-        var newItem = { date: dateStr, senior: sName, tx: tx ? tx.value : '', html: paTarget ? paTarget.innerHTML : '' };
-        var existIdx = list.findIndex(function(x) { return x.date === dateStr && x.senior === sName; });
-        if (existIdx !== -1) list[existIdx] = newItem;
-        else list.unshift(newItem);
-        localStorage.setItem('dolbom_history_v1', JSON.stringify(list));
-        refreshHistoryList();
-        alert('✅ [' + dateStr + ' ' + sName + '] 기록이 보관함에 저장되었습니다.');
-      };
-
-      document.getElementById('delHistoryBtn').onclick = function() {
-        if (hSel.value === '') { alert('삭제할 지난 기록을 목록에서 먼저 선택해 주세요.'); return; }
-        var list = [];
-        try { list = JSON.parse(localStorage.getItem('dolbom_history_v1') || '[]'); } catch(e) {}
-        var idx = Number(hSel.value);
-        if (!list[idx]) return;
-        if (!confirm('[' + list[idx].date + ' | ' + list[idx].senior + '] 기록을 삭제할까요?')) return;
-        list.splice(idx, 1);
-        localStorage.setItem('dolbom_history_v1', JSON.stringify(list));
-        refreshHistoryList();
-      };
-
-      hSel.onchange = function() {
-        if (hSel.value === '') return;
-        var list = [];
-        try { list = JSON.parse(localStorage.getItem('dolbom_history_v1') || '[]'); } catch(e) {}
-        var item = list[Number(hSel.value)];
-        if (!item) return;
-        if (!confirm('[' + item.date + ' | ' + item.senior + '] 기록을 불러올까요?')) { hSel.value = ''; return; }
-        var sel = document.getElementById('seniorSelect');
-        if (sel && item.senior) {
-          for (var k = 0; k < sel.options.length; k++) {
-            if (sel.options[k].textContent === item.senior) { sel.selectedIndex = k; break; }
-          }
-        }
-        if (tx) tx.value = item.tx || '';
-        if (paTarget && item.html) paTarget.innerHTML = item.html;
-      };
-
-      document.getElementById('clearDraftBtn').onclick = function() {
-        if (!confirm('화면을 비우고 새 기록을 작성할까요?')) return;
-        localStorage.removeItem('dolbom_autosave_v1');
-        location.reload();
-      };
-
-      refreshHistoryList();
+    var tx = document.getElementById('tx');
+    var hSel = document.getElementById('historySelect');
+    function refreshHistoryList() {
+      var list = [];
+      try { list = JSON.parse(localStorage.getItem('dolbom_history_v1') || '[]'); } catch(e) {}
+      hSel.innerHTML = '<option value="">📂 지난 기록 불러오기 (' + list.length + '건)</option>';
+      list.forEach(function(item, idx) {
+        var opt = document.createElement('option');
+        opt.value = idx;
+        opt.textContent = item.date + ' | ' + item.senior;
+        hSel.appendChild(opt);
+      });
     }
+
+    document.getElementById('saveRecordBtn').onclick = function() {
+      var list = [];
+      try { list = JSON.parse(localStorage.getItem('dolbom_history_v1') || '[]'); } catch(e) {}
+      var d = new Date();
+      var dateStr = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      var sel = document.getElementById('seniorSelect');
+      var sName = (sel && sel.options[sel.selectedIndex]) ? sel.options[sel.selectedIndex].textContent : '수급자';
+      var newItem = { date: dateStr, senior: sName, tx: tx ? tx.value : '', html: paTarget ? paTarget.innerHTML : '' };
+      var existIdx = list.findIndex(function(x) { return x.date === dateStr && x.senior === sName; });
+      if (existIdx !== -1) list[existIdx] = newItem;
+      else list.unshift(newItem);
+      localStorage.setItem('dolbom_history_v1', JSON.stringify(list));
+      refreshHistoryList();
+      alert('✅ [' + dateStr + ' ' + sName + '] 기록이 보관함에 저장되었습니다.');
+    };
+
+    document.getElementById('delHistoryBtn').onclick = function() {
+      if (hSel.value === '') { alert('삭제할 지난 기록을 목록에서 먼저 선택해 주세요.'); return; }
+      var list = [];
+      try { list = JSON.parse(localStorage.getItem('dolbom_history_v1') || '[]'); } catch(e) {}
+      var idx = Number(hSel.value);
+      if (!list[idx]) return;
+      if (!confirm('[' + list[idx].date + ' | ' + list[idx].senior + '] 기록을 삭제할까요?')) return;
+      list.splice(idx, 1);
+      localStorage.setItem('dolbom_history_v1', JSON.stringify(list));
+      refreshHistoryList();
+    };
+
+    hSel.onchange = function() {
+      if (hSel.value === '') return;
+      var list = [];
+      try { list = JSON.parse(localStorage.getItem('dolbom_history_v1') || '[]'); } catch(e) {}
+      var item = list[Number(hSel.value)];
+      if (!item) return;
+      if (!confirm('[' + item.date + ' | ' + item.senior + '] 기록을 불러올까요?')) { hSel.value = ''; return; }
+      var sel = document.getElementById('seniorSelect');
+      if (sel && item.senior) {
+        for (var k = 0; k < sel.options.length; k++) {
+          if (sel.options[k].textContent === item.senior) { sel.selectedIndex = k; break; }
+        }
+      }
+      if (tx) tx.value = item.tx || '';
+      if (paTarget && item.html) paTarget.innerHTML = item.html;
+    };
+
+    document.getElementById('clearDraftBtn').onclick = function() {
+      if (!confirm('화면을 비우고 새 기록을 작성할까요?')) return;
+      localStorage.removeItem('dolbom_autosave_v1');
+      location.reload();
+    };
+
+    refreshHistoryList();
   }
 });
 </script>
-
 
 </body>
 </html>
