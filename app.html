@@ -1024,6 +1024,13 @@ if (txEl) {
 </script>
 <script>
 window.addEventListener('load', function() {
+    var lk = document.getElementById('lk'); if (lk) lk.style.display = 'none';
+  var mn = document.getElementById('mn'); if (mn) mn.style.display = 'block';
+  var am = document.getElementById('am'); if (am) am.style.display = 'block';
+  document.querySelectorAll('#mn > div').forEach(function(d) {
+    if (d.id !== 'am') d.style.display = 'none';
+  });
+
   // 1. 숨겨진 카드/기록지 앱 영역 전부 다시 표시
   document.querySelectorAll('.card, #mn, #tx, #printArea, #seniorBar').forEach(function(el) {
     if (el) el.style.display = '';
