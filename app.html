@@ -1245,6 +1245,32 @@ setTimeout(function() {
     localStorage.setItem('dolbom_seniors_v1', JSON.stringify(list));
     loadSeniors();
   };
+  // 1. 어르신 바에 [📋 인적사항 확인] 버튼 추가 (저장된 인정번호·생년월일 즉시 조회)
+  if (!document.getElementById('infoSeniorBtn')) {
+    var infoBtn = document.createElement('button');
+    infoBtn.type = 'button';
+    infoBtn.id = 'infoSeniorBtn';
+    infoBtn.textContent = '📋 인적사항';
+    infoBtn.style.cssText = 'padding:7px 9px;background:#0284c7;color:#fff;border:none;border-radius:6px;font-weight:bold;font-size:12px;cursor:pointer;';
+    infoBtn.onclick = function() {
+      var list = [];
+      try { list = JSON.parse(localStorage.getItem('dolbom_seniors_v1') || '[]'); } catch(e) {}
+      var item = list[sSel.selectedIndex];
+      if (!item) return;
+      alert(
+        '👤 수급자 인적사항 상세\n\n' +
+        '• 성함: ' + (item.pureName || (item.name || '').split('(')[0].trim()) + '\n' +
+        '• 장기요양등급: ' + (item.grade || '-') + '\n' +
+        '• 치매 여부: ' + (item.dementia || '-') + '\n' +
+        '• 장기요양인정번호: ' + (item.cert || '(미입력)') + '\n' +
+        '• 생년월일: ' + (item.birth || '(미입력)')
+      );
+    };
+    sBar.insertBefore(infoBtn, document.getElementById('delSeniorBtn'));
+  }
+
+  // 2. 변환 버튼 클릭 후에도 공단 서식 표에 성함·생년월일·인정번호·등급 끝까지 유지
+  setInterval(applySeniorToTable, 1200);
 
   loadSeniors();
 }, 400);
