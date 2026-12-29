@@ -450,19 +450,16 @@ if (txEl) {
 }
 (function() {
   function initDolbomAddons() {
-    // 1. 설문지 영역 및 안내 문구 즉시 숨기기 (기록지 앱 전용)
     document.querySelectorAll('div, p, h1, h2, h3, span, section, form').forEach(function(el) {
       if (el.id === 'printArea' || el.closest('#printArea') || el.id === 'tx' || el.contains(document.getElementById('tx'))) return;
       var t = el.textContent || '';
       if (t.indexOf('말로 하면 글씨가 되는 기록지에 대해서') !== -1 || t.indexOf('실증 설문') !== -1 || t.indexOf('설문 제출') !== -1) {
-        if (el.children.length === 0 || el.tagName === 'FORM' || el.className.indexOf('survey') !== -1) {
+        if (el.children.length === 0 || el.tagName === 'FORM' || (el.className && String(el.className).indexOf('survey') !== -1)) {
           el.style.display = 'none';
         }
       }
     });
 
-    // 2. 어르신 전체 인적사항(성함·등급·인정번호·생년월일) 무제한 추가 및 전환
-    var defaultList = [];
     var seniors = [];
     try { seniors = JSON.parse(localStorage.getItem('dolbom_seniors_v2') || '[]'); } catch(e) {}
 
@@ -541,7 +538,6 @@ if (txEl) {
       renderSeniors(0);
     }
 
-    // 3. 5등급 120분 자동 해제 + 보호자 안심 알림 끝문장까지 100% 경어체 변환
     function toPoliteKorean(txt) {
       if (!txt) return txt;
       return txt
@@ -574,7 +570,6 @@ if (txEl) {
         .replace(/\.+/g, '.');
     }
 
-
     setInterval(function() {
       var sel = document.getElementById('seniorSelect');
       var cur = sel ? (seniors[Number(sel.value) || 0] || seniors[0]) : null;
@@ -606,7 +601,6 @@ if (txEl) {
       });
     }, 800);
 
-    // 4. 하단 (서명) 칸 터치 시 확대 전자 서명패드 팝업 및 PDF 반영
     var pa = document.getElementById('printArea');
     if (pa) {
       pa.addEventListener('click', function(e) {
@@ -637,15 +631,6 @@ if (txEl) {
       var cvs = document.getElementById('signCanvas');
       var ctx = cvs.getContext('2d');
       ctx.lineWidth = 3;
-      ctx.lineCap = 'round';
-      ctx.strokeStyle = '#000';
-      var drawing = false;
-      function getPos(ev) {
-        var r = cvs.getBoundingClientRect();
-        var t = ev.touches ? ev.touches[0] : ev;
-        return { x: (t.clientX - r.left) * (cvs.width / r.width), y: (t.clientY - r.top) * (cvs.height / r.height) };
-      }
-      cvs.addEventListener('pointerdown', function(ev) { drawing = true; var p = getPos(ev); ctx.beginPath(); ctx.moveTo(p.x, p.y); });
 
 </script>
 
