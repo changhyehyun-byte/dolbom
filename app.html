@@ -1024,6 +1024,11 @@ if (txEl) {
 </script>
 <script>
 window.addEventListener('load', function() {
+    document.body.classList.add('app-mode');
+  document.querySelectorAll('.survey-only, #surveySection, #surveyWrap, #step1, #step2, .card').forEach(function(el) {
+    if (!el.querySelector('#tx') && !el.querySelector('#printArea') && !el.querySelector('#seniorSelect')) el.style.display = 'none';
+  });
+
   // 1. 설문지 영역 강제 숨김 및 앱 화면 복구
   document.querySelectorAll('div, section, form').forEach(function(el) {
     var t = el.textContent || '';
