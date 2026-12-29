@@ -1137,11 +1137,17 @@ window.addEventListener('load', function() {
     refreshHistoryList();
   }
 });
-  document.querySelectorAll('.card').forEach(function(c) {
-  if (!c.querySelector('#tx') && !c.querySelector('#printArea') && !c.querySelector('#seniorSelect')) {
+ document.querySelectorAll('.card').forEach(function(c) {
+  if (!c.querySelector('#tx') && !c.querySelector('#printArea') && !c.querySelector('#seniorSelect') && !c.querySelector('#seniorBar')) {
     c.style.setProperty('display', 'none', 'important');
   }
 });
+var sb = document.getElementById('seniorBar');
+if (sb) {
+  sb.style.setProperty('display', 'flex', 'important');
+  if (sb.parentElement) sb.parentElement.style.setProperty('display', 'block', 'important');
+}
+
 
 </script>
 
