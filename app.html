@@ -1137,6 +1137,12 @@ window.addEventListener('load', function() {
     refreshHistoryList();
   }
 });
+  document.querySelectorAll('.card').forEach(function(c) {
+  if (!c.querySelector('#tx') && !c.querySelector('#printArea') && !c.querySelector('#seniorSelect')) {
+    c.style.setProperty('display', 'none', 'important');
+  }
+});
+
 </script>
 
 </body>
