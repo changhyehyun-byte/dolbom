@@ -828,9 +828,12 @@ if (txEl) {
           if (t.indexOf('체위변경') !== -1) {
             setItemCheck(el, hasPosture);
           }
-          if (t.indexOf('이동도움') !== -1 || t.indexOf('보행장구') !== -1) {
+                   if ((t.indexOf('이동도움') !== -1 || t.indexOf('보행') !== -1 || t.indexOf('장구') !== -1) && t.indexOf('이동변기') === -1) {
             setItemCheck(el, hasWalkAid);
+            if (el.nextElementSibling) setItemCheck(el.nextElementSibling, hasWalkAid);
+            if (el.previousElementSibling) setItemCheck(el.previousElementSibling, hasWalkAid);
           }
+
           if (t.indexOf('기능회복') !== -1 || t.indexOf('신체기능의유지') !== -1) {
             if (hasExercise) setItemCheck(el, true);
           }
