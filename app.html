@@ -814,8 +814,122 @@ if (txEl) {
       }
     }, 1000);
   }
-  setTimeout(initStorageAndSync, 500);
   document.addEventListener('click', function(e) {
+    var btn = e.target && e.target.closest('button');
+    if (!btn || (btn.textContent || '').indexOf('변환') === -1) return;
+
+    // 변환 전 같은 어르신의 이전 날짜 기록(주간 누적용) 확인
+    var selBefore = document.getElementById('seniorSelect');
+    var sNameBefore = (selBefore && selBefore.options[selBefore.selectedIndex]) ? selBefore.options[selBefore.selectedIndex].textContent : '';
+    var dNow = new Date();
+    var todayStr = dNow.getFullYear() + '-' + String(dNow.getMonth() + 1).padStart(2, '0') + '-' + String(dNow.getDate()).padStart(2, '0');
+    var prevList = [];
+    try { prevList = JSON.parse(localStorage.getItem('dolbom_history_v1') || '[]'); } catch(err) {}
+    var prevRecord = prevList.find(function(x) { return x.senior === sNameBefore && x.date !== todayStr && x.html; });
+
+    [2500, 4500].forEach(function(ms) {
+      setTimeout(function() {
+        var tx = document.getElementById('tx');
+        var v = tx ? tx.value : '';
+        var hasPosture = /체위|눕|엎드|돌아눕|자세변경/.test(v);
+        var hasWalkAid = /휠체어|지팡이|워커|보행기|실버카|목발|부축|이동도움/.test(v);
+        var hasExercise = /운동기구|놀이기구|놀이터|스트레칭|근력|관절|재활|운동/.test(v);
+
+        function setItemCheck(el, isChecked) {
+          var cbs = el.querySelectorAll('input[type="checkbox"]');
+          if (cbs.length) {
+            cbs.forEach(function(cb) { cb.checked = isChecked; });
+          } else {
+            el.innerHTML = isChecked
+              ? el.innerHTML.replace(/□/g, '☑')
+              : el.innerHTML.replace(/☑|✔|■|V/g, '□');
+          }
+        }
+
+        document.querySelectorAll('#printArea td, #printArea tr').forEach(function(el) {
+          if (el.tagName === 'TR' && el.querySelectorAll('td').length > 2) return;
+          var t = (el.textContent || '').replace(/\s+/g, '');
+          if (t.indexOf('체위변경') !== -1) setItemCheck(el, hasPosture);
+          if ((t.indexOf('이동도움') !== -1 || t.indexOf('보행') !== -1 || t.indexOf('장구') !== -1) && t.indexOf('이동변기') === -1) {
+            [el, el.nextElementSibling, el.previousElementSibling].forEach(function(box) {
+              if (!box) return;
+              box.querySelectorAll('input[type="checkbox"]').forEach(function(cb) { cb.checked = hasWalkAid; });
+              if (box.children.length === 0) {
+                box.innerHTML = hasWalkAid ? box.innerHTML.replace(/□/g, '☑') : box.innerHTML.replace(/☑|✔|■|V/g, '□');
+              }
+            });
+          }
+          if (t.indexOf('기능회복') !== -1 || t.indexOf('신체기능의유지') !== -1) {
+            if (hasExercise) setItemCheck(el, true);
+          }
+        });
+
+        if (/부드러워|강해|좋아지|호전|개선/.test(v) && !/실수|설사|낙상|악화/.test(v)) {
+          document.querySelectorAll('#printArea td, #printArea span, #printArea select').forEach(function(el) {
+            if (el.tagName === 'SELECT') el.value = '호전';
+            else if (el.children.length === 0 && el.textContent.trim() === '악화') el.textContent = '호전';
+          });
+        }
+
+        // 같은 어르신의 이전 날짜 기록이 있으면 1일차(이전 날짜) 옆 칸(2일차~7일차)에 오늘 기록 자동 누적
+        if (ms === 4500 && prevRecord) {
+          var temp = document.createElement('div');
+          temp.innerHTML = prevRecord.html;
+          var oldRows = temp.querySelectorAll('table:first-of-type tr');
+          var newRows = document.querySelectorAll('#printArea table:first-of-type tr');
+          var targetCol = -1;
+
+          oldRows.forEach(function(tr) {
+            if (tr.textContent.replace(/\s+/g, '').indexOf('월/일') !== -1) {
+              var tds = tr.querySelectorAll('td');
+              for (var c = 1; c < tds.length; c++) {
+                var cellTxt = tds[c].textContent.trim();
+                if (cellTxt === '/' || cellTxt === '' || cellTxt === '-') { targetCol = c; break; }
+              }
+            }
+          });
+
+          if (targetCol > 1) {
+            for (var r = 0; r < oldRows.length && r < newRows.length; r++) {
+              var oTds = oldRows[r].querySelectorAll('td');
+              var nTds = newRows[r].querySelectorAll('td');
+              if (oTds.length > targetCol && nTds.length > 1) {
+                oTds[targetCol].innerHTML = nTds[1].innerHTML;
+                nTds[1].innerHTML = oTds[1].innerHTML;
+                for (var prevC = 2; prevC < targetCol; prevC++) {
+                  if (oTds[prevC] && nTds[prevC]) nTds[prevC].innerHTML = oTds[prevC].innerHTML;
+                }
+              }
+            }
+          }
+        }
+
+        if (ms === 4500) {
+          var list = [];
+          try { list = JSON.parse(localStorage.getItem('dolbom_history_v1') || '[]'); } catch(err) {}
+          var sel = document.getElementById('seniorSelect');
+          var sName = (sel && sel.options[sel.selectedIndex]) ? sel.options[sel.selectedIndex].textContent : '수급자';
+          var pa = document.getElementById('printArea');
+          var newItem = { date: todayStr, senior: sName, tx: v, html: pa ? pa.innerHTML : '' };
+          var existIdx = list.findIndex(function(x) { return x.date === todayStr && x.senior === sName; });
+          if (existIdx !== -1) list[existIdx] = newItem;
+          else list.unshift(newItem);
+          localStorage.setItem('dolbom_history_v1', JSON.stringify(list));
+          var hSel = document.getElementById('historySelect');
+          if (hSel) {
+            hSel.innerHTML = '<option value="">📂 지난 기록 불러오기 (' + list.length + '건)</option>';
+            list.forEach(function(it, i) {
+              var opt = document.createElement('option');
+              opt.value = i;
+              opt.textContent = it.date + ' | ' + it.senior;
+              hSel.appendChild(opt);
+            });
+          }
+        }
+      }, ms);
+    });
+  });
+
     var btn = e.target && e.target.closest('button');
     if (!btn || (btn.textContent || '').indexOf('변환') === -1) return;
     [2500, 4500].forEach(function(ms) {
