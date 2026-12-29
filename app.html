@@ -524,9 +524,102 @@ if (txEl) {
     }
 
     // 3. 5등급 120분 자동 해제 + 보호자 안심 알림 경어체 변환 + 1·2페이지 체크 동기화 감시
-       function toPoliteKorean(txt) {
+        function initDolbomAddons() {
+    // 1. 남아 있는 설문지 안내 문구 자동 제거
+    document.querySelectorAll('div, p, h1, h2, h3, span').forEach(function(el) {
+      if (el.children.length === 0 && el.textContent && el.textContent.indexOf('말로 하면 글씨가 되는 기록지에 대해서') !== -1) {
+        el.style.display = 'none';
+      }
+    });
+
+    // 2. 어르신 전체 인적사항(성함·등급·인정번호·생년월일) 무제한 추가 및 전환
+    var defaultList = [
+      { name: '김순자', grade: '3등급', certNo: 'L1234567890', birth: '1938.04.15' },
+      { name: '박영희', grade: '5등급', certNo: 'L9876543210', birth: '1941.09.20' }
+    ];
+    var seniors = [];
+    try { seniors = JSON.parse(localStorage.getItem('dolbom_seniors_v2') || '[]'); } catch(e) {}
+    if (!seniors || !seniors.length) {
+      seniors = defaultList;
+      localStorage.setItem('dolbom_seniors_v2', JSON.stringify(seniors));
+    }
+
+    var tx = document.getElementById('tx');
+    if (tx && !document.getElementById('seniorBar')) {
+      var bar = document.createElement('div');
+      bar.id = 'seniorBar';
+      bar.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0;padding:8px;background:#f0f4f8;border:1px solid #cbd5e1;border-radius:8px;';
+      bar.innerHTML = '<span style="font-weight:bold;font-size:13px;">👤 수급자 선택:</span>' +
+        '<select id="seniorSelect" style="padding:6px 8px;font-size:13px;font-weight:bold;border-radius:6px;border:1px solid #94a3b8;max-width:240px;"></select>' +
+        '<button type="button" id="addSeniorBtn" style="padding:6px 10px;background:#2563eb;color:#fff;border:none;border-radius:6px;font-weight:bold;font-size:13px;cursor:pointer;">+ 어르신 추가</button>';
+      tx.parentNode.insertBefore(bar, tx);
+
+      var sel = document.getElementById('seniorSelect');
+      function renderSeniors(selectedIdx) {
+        sel.innerHTML = '';
+        seniors.forEach(function(s, idx) {
+          var opt = document.createElement('option');
+          opt.value = idx;
+          opt.textContent = s.name + ' (' + s.grade + ' / ' + (s.certNo || '') + ')';
+          sel.appendChild(opt);
+        });
+        if (typeof selectedIdx === 'number') sel.value = selectedIdx;
+        applySeniorToForm();
+      }
+
+      function applySeniorToForm() {
+        var cur = seniors[Number(sel.value) || 0] || seniors[0];
+        var label = cur.name + ' (' + cur.grade + ')';
+        document.querySelectorAll('#printArea td, #printArea span, #printArea div').forEach(function(el) {
+          if (el.children.length > 0) return;
+          var t = el.textContent.trim();
+          if (/^[가-힣]{2,4}\s*\(\d등급\)$/.test(t)) el.textContent = label;
+          if (/^L\d{8,12}$/.test(t) && cur.certNo) el.textContent = cur.certNo;
+          if (/^(19|20)\d{2}[.\-/]\d{2}[.\-/]\d{2}$/.test(t) && cur.birth) el.textContent = cur.birth;
+        });
+        // ID 기반 인적사항 칸이 있을 경우 함께 동기화
+        var elNm = document.getElementById('s_name') || document.getElementById('f_name');
+        var elGr = document.getElementById('s_grade') || document.getElementById('f_grade');
+        var elNo = document.getElementById('s_cert') || document.getElementById('f_cert') || document.getElementById('s_no');
+        var elBd = document.getElementById('s_birth') || document.getElementById('f_birth');
+        if (elNm) elNm.textContent = cur.name;
+        if (elGr) elGr.textContent = cur.grade;
+        if (elNo && cur.certNo) elNo.textContent = cur.certNo;
+        if (elBd && cur.birth) elBd.textContent = cur.birth;
+
+        if (cur.grade === '5등급') {
+          var fBd = document.getElementById('f_bd');
+          if (fBd && fBd.textContent.indexOf('120') !== -1) fBd.innerHTML = '<span class="fl"><b>0</b></span>';
+        }
+      }
+
+      sel.onchange = applySeniorToForm;
+      document.getElementById('addSeniorBtn').onclick = function() {
+        var nm = prompt('1단계: 어르신 성함을 입력하세요 (예: 이순신):');
+        if (!nm || !nm.trim()) return;
+        var gr = prompt('2단계: 장기요양등급을 숫자로 입력하세요 (1, 2, 3, 4, 5 중 입력):', '5');
+        if (!gr) return;
+        gr = (gr.replace(/[^1-5]/g, '') || '3') + '등급';
+        var cert = prompt('3단계: 장기요양인정번호를 입력하세요 (예: L1234567890):', 'L');
+        if (!cert || !cert.trim()) return;
+        var birth = prompt('4단계: 생년월일을 입력하세요 (예: 1940.05.12):', '1940.01.01');
+        if (!birth || !birth.trim()) return;
+
+        seniors.push({ name: nm.trim(), grade: gr, certNo: cert.trim(), birth: birth.trim() });
+        localStorage.setItem('dolbom_seniors_v2', JSON.stringify(seniors));
+        renderSeniors(seniors.length - 1);
+      };
+      renderSeniors(0);
+    }
+
+    // 3. 5등급 120분 자동 해제 + 보호자 안심 알림 끝문장까지 100% 경어체 변환
+    function toPoliteKorean(txt) {
       if (!txt) return txt;
       return txt
+        .replace(/되찾으심\.?/g, '되찾으셨습니다.')
+        .replace(/([가-힣])하심\.?/g, '$1하셨습니다.')
+        .replace(/([가-힣])으심\.?/g, '$1으셨습니다.')
+        .replace(/([가-힣])심\.?/g, '$1셨습니다.')
         .replace(/진행함\.?/g, '진행했습니다.')
         .replace(/회복함\.?/g, '회복하셨습니다.')
         .replace(/유도함\.?/g, '유도했습니다.')
@@ -570,12 +663,13 @@ if (txEl) {
         var isGuardianBox = (el.id && el.id.toLowerCase().indexOf('guard') !== -1) || (box && box.textContent && (box.textContent.indexOf('보호자') !== -1 || box.textContent.indexOf('안심') !== -1));
         if (!isGuardianBox) return;
         var v = (el.children.length === 0) ? el.textContent : '';
-        if (v && (v.indexOf('함') !== -1 || v.indexOf('음') !== -1 || v.indexOf('됨') !== -1 || v.indexOf('임') !== -1)) {
+        if (v && (v.indexOf('함') !== -1 || v.indexOf('음') !== -1 || v.indexOf('됨') !== -1 || v.indexOf('임') !== -1 || v.indexOf('심') !== -1)) {
           var polite = toPoliteKorean(v);
           if (polite !== v) el.textContent = polite;
         }
       });
     }, 800);
+
 
 
     // 4. 하단 (서명) 칸 터치 시 확대 전자 서명패드 팝업 및 PDF 반영
