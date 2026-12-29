@@ -1218,18 +1218,21 @@ setTimeout(function() {
     if (!nm || !nm.trim()) return;
     var cert = prompt('2단계: 장기요양인정번호(시리얼 넘버)를 입력해 주세요.\n(예: L1234567890 / 없으면 그냥 확인)', '') || '';
     var birth = prompt('3단계: 생년월일을 입력해 주세요.\n(예: 1942.05.12 / 없으면 그냥 확인)', '') || '';
-    var grInput = prompt('4단계: 장기요양등급을 입력해 주세요.\n(예: 3등급 또는 5등급)', '3등급') || '3등급';
+        var grInput = prompt('4단계: 장기요양등급을 입력해 주세요.\n(예: 3등급 또는 5등급)', '3등급') || '3등급';
     var gr = grInput.indexOf('5') !== -1 ? '5등급' : (grInput.match(/[1-4]/) ? grInput.match(/[1-4]/)[0] + '등급' : '3등급');
+    var demInput = prompt('5단계: 치매 여부를 입력해 주세요.\n(예: 치매있음 또는 치매없음)', gr === '5등급' ? '치매있음' : '치매없음') || '치매없음';
+    var dem = (demInput.indexOf('있') !== -1 || demInput.trim() === '유') ? '치매있음' : '치매없음';
 
     var list = [];
     try { list = JSON.parse(localStorage.getItem('dolbom_seniors_v1') || '[]'); } catch(e) {}
-    var label = nm.trim() + ' (' + gr + (birth.trim() ? ' / ' + birth.trim() : '') + ')';
-    list.push({ name: label, pureName: nm.trim(), cert: cert.trim(), birth: birth.trim(), grade: gr });
+    var label = nm.trim() + ' (' + gr + ' / ' + dem + ')';
+    list.push({ name: label, pureName: nm.trim(), cert: cert.trim(), birth: birth.trim(), grade: gr, dementia: dem });
     localStorage.setItem('dolbom_seniors_v1', JSON.stringify(list));
     loadSeniors();
     sSel.selectedIndex = list.length - 1;
     applySeniorToTable();
   };
+
 
 
   document.getElementById('delSeniorBtn').onclick = function() {
