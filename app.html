@@ -1147,6 +1147,69 @@ if (sb) {
   sb.style.setProperty('display', 'flex', 'important');
   if (sb.parentElement) sb.parentElement.style.setProperty('display', 'block', 'important');
 }
+setTimeout(function() {
+  if (document.getElementById('seniorSelect')) return;
+  var tx = document.getElementById('tx');
+  var targetCard = tx ? (tx.closest('.card') || tx.parentElement) : document.getElementById('mn');
+  if (!targetCard) return;
+
+  var sBar = document.createElement('div');
+  sBar.id = 'seniorBar';
+  sBar.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px;align-items:center;width:100%;margin-bottom:12px;padding:10px;background:#eff6ff;border:1.5px solid #93c5fd;border-radius:10px;';
+  sBar.innerHTML =
+    '<strong style="font-size:14px;color:#1e3a8a;">👤 수급자:</strong>' +
+    '<select id="seniorSelect" style="padding:7px 9px;font-size:14px;font-weight:bold;border-radius:6px;border:1px solid #60a5fa;min-width:140px;"></select>' +
+    '<button type="button" id="addSeniorBtn" style="padding:7px 10px;background:#2563eb;color:#fff;border:none;border-radius:6px;font-weight:bold;font-size:13px;cursor:pointer;">+ 어르신 추가</button>' +
+    '<button type="button" id="delSeniorBtn" style="padding:7px 9px;background:#64748b;color:#fff;border:none;border-radius:6px;font-size:12px;cursor:pointer;">삭제</button>';
+
+  targetCard.insertBefore(sBar, targetCard.firstChild);
+
+  var sSel = document.getElementById('seniorSelect');
+  var defList = [
+    { name: '김순자 (3등급 / 치매없음)', grade: '3등급' },
+    { name: '박영수 (5등급 / 치매있음)', grade: '5등급' }
+  ];
+  function loadSeniors() {
+    var list = [];
+    try { list = JSON.parse(localStorage.getItem('dolbom_seniors_v1') || '[]'); } catch(e) {}
+    if (!list.length) {
+      list = defList;
+      localStorage.setItem('dolbom_seniors_v1', JSON.stringify(list));
+    }
+    sSel.innerHTML = '';
+    list.forEach(function(s, i) {
+      var opt = document.createElement('option');
+      opt.value = i;
+      opt.textContent = s.name;
+      sSel.appendChild(opt);
+    });
+  }
+
+  document.getElementById('addSeniorBtn').onclick = function() {
+    var nm = prompt('추가할 어르신 성함과 등급을 입력해 주세요.\n예: 홍길동 (3등급) 또는 이영희 (5등급)');
+    if (!nm || !nm.trim()) return;
+    var list = [];
+    try { list = JSON.parse(localStorage.getItem('dolbom_seniors_v1') || '[]'); } catch(e) {}
+    var gr = nm.indexOf('5등급') !== -1 ? '5등급' : (nm.match(/[1-4]등급/) ? nm.match(/[1-4]등급/)[0] : '3등급');
+    list.push({ name: nm.trim(), grade: gr });
+    localStorage.setItem('dolbom_seniors_v1', JSON.stringify(list));
+    loadSeniors();
+    sSel.selectedIndex = list.length - 1;
+  };
+
+  document.getElementById('delSeniorBtn').onclick = function() {
+    var list = [];
+    try { list = JSON.parse(localStorage.getItem('dolbom_seniors_v1') || '[]'); } catch(e) {}
+    if (list.length <= 1) { alert('최소 1명의 수급자는 남아 있어야 합니다.'); return; }
+    var idx = sSel.selectedIndex;
+    if (!confirm('[' + list[idx].name + '] 어르신을 목록에서 삭제할까요?')) return;
+    list.splice(idx, 1);
+    localStorage.setItem('dolbom_seniors_v1', JSON.stringify(list));
+    loadSeniors();
+  };
+
+  loadSeniors();
+}, 400);
 
 
 </script>
