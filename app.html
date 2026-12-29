@@ -1027,9 +1027,18 @@ window.addEventListener('load', function() {
     var lk = document.getElementById('lk'); if (lk) lk.style.display = 'none';
   var mn = document.getElementById('mn'); if (mn) mn.style.display = 'block';
   var am = document.getElementById('am'); if (am) am.style.display = 'block';
-  document.querySelectorAll('#mn > div').forEach(function(d) {
-    if (!d.querySelector('#tx') && !d.querySelector('#printArea')) d.style.display = 'none';
+    // 1. 숨겨진 모든 영역(display:none)을 강제로 전부 열어 기록지 앱 노출
+  document.querySelectorAll('[style*="display:none"], [style*="display: none"]').forEach(function(el) {
+    if (el.id !== 'lk') el.style.display = 'block';
   });
+  // 2. 설문지 상자만 정확히 숨김
+  document.querySelectorAll('#mn > div').forEach(function(d) {
+    var txt = d.textContent || '';
+    if ((txt.indexOf('근무 현황') !== -1 || txt.indexOf('설문') !== -1) && !d.querySelector('#tx') && !d.querySelector('#printArea')) {
+      d.style.display = 'none';
+    }
+  });
+
  
 
   // 1. 숨겨진 카드/기록지 앱 영역 전부 다시 표시
