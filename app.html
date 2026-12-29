@@ -713,6 +713,13 @@ if (txEl) {
         if (tx) tx.value = item.tx || '';
         var pa = document.getElementById('printArea');
         if (pa && item.html) pa.innerHTML = item.html;
+                var sel = document.getElementById('seniorSelect');
+        if (sel && item.senior) {
+          for (var k = 0; k < sel.options.length; k++) {
+            if (sel.options[k].textContent === item.senior) { sel.selectedIndex = k; break; }
+          }
+        }
+
       };
 
       document.getElementById('clearDraftBtn').onclick = function() {
