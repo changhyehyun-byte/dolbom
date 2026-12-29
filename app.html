@@ -783,12 +783,14 @@ if (txEl) {
       if (txtVal && !/휠체어|지팡이|워커|보행기|실버카|목발|부축|이동도움/.test(txtVal)) {
         document.querySelectorAll('#printArea td, #printArea th, #printArea span, #printArea div').forEach(function(cell) {
           var ct = (cell.textContent || '').replace(/\s+/g, '');
-          if ((ct.indexOf('이동도움') !== -1 || ct.indexOf('보행') !== -1 || ct.indexOf('장구') !== -1) && ct.indexOf('이동변기') === -1) {
-            if (cell.innerHTML.indexOf('☑') !== -1) cell.innerHTML = cell.innerHTML.replace(/☑/g, '□');
-            if (cell.nextElementSibling && cell.nextElementSibling.innerHTML.indexOf('☑') !== -1) {
-              cell.nextElementSibling.innerHTML = cell.nextElementSibling.innerHTML.replace(/☑/g, '□');
-            }
+                    if ((ct.indexOf('이동도움') !== -1 || ct.indexOf('보행') !== -1 || ct.indexOf('장구') !== -1) && ct.indexOf('이동변기') === -1) {
+            [cell, cell.nextElementSibling, cell.previousElementSibling].forEach(function(box) {
+              if (!box) return;
+              box.querySelectorAll('input[type="checkbox"]').forEach(function(cb) { cb.checked = false; });
+              if (box.children.length === 0) box.innerHTML = box.innerHTML.replace(/☑|✔|■|V/g, '□');
+            });
           }
+
         });
       }
 
