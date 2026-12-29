@@ -462,16 +462,9 @@ if (txEl) {
     });
 
     // 2. 어르신 전체 인적사항(성함·등급·인정번호·생년월일) 무제한 추가 및 전환
-    var defaultList = [
-      { name: '김순자', grade: '3등급', certNo: 'L1234567890', birth: '1938.04.15' },
-      { name: '박영희', grade: '5등급', certNo: 'L9876543210', birth: '1941.09.20' }
-    ];
+    var defaultList = [];
     var seniors = [];
     try { seniors = JSON.parse(localStorage.getItem('dolbom_seniors_v2') || '[]'); } catch(e) {}
-    if (!seniors || !seniors.length) {
-      seniors = defaultList;
-      localStorage.setItem('dolbom_seniors_v2', JSON.stringify(seniors));
-    }
 
     var tx = document.getElementById('tx');
     if (tx && !document.getElementById('seniorBar')) {
@@ -479,24 +472,33 @@ if (txEl) {
       bar.id = 'seniorBar';
       bar.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0;padding:8px;background:#f0f4f8;border:1px solid #cbd5e1;border-radius:8px;';
       bar.innerHTML = '<span style="font-weight:bold;font-size:13px;">👤 수급자 선택:</span>' +
-        '<select id="seniorSelect" style="padding:6px 8px;font-size:13px;font-weight:bold;border-radius:6px;border:1px solid #94a3b8;max-width:240px;"></select>' +
-        '<button type="button" id="addSeniorBtn" style="padding:6px 10px;background:#2563eb;color:#fff;border:none;border-radius:6px;font-weight:bold;font-size:13px;cursor:pointer;">+ 어르신 추가</button>';
+        '<select id="seniorSelect" style="padding:6px 8px;font-size:13px;font-weight:bold;border-radius:6px;border:1px solid #94a3b8;max-width:210px;"></select>' +
+        '<button type="button" id="addSeniorBtn" style="padding:6px 10px;background:#2563eb;color:#fff;border:none;border-radius:6px;font-weight:bold;font-size:13px;cursor:pointer;">+ 추가</button>' +
+        '<button type="button" id="delSeniorBtn" style="padding:6px 8px;background:#dc2626;color:#fff;border:none;border-radius:6px;font-weight:bold;font-size:12px;cursor:pointer;">삭제</button>';
       tx.parentNode.insertBefore(bar, tx);
 
       var sel = document.getElementById('seniorSelect');
       function renderSeniors(selectedIdx) {
         sel.innerHTML = '';
+        if (!seniors.length) {
+          var emptyOpt = document.createElement('option');
+          emptyOpt.value = '';
+          emptyOpt.textContent = '어르신을 추가해 주세요';
+          sel.appendChild(emptyOpt);
+          return;
+        }
         seniors.forEach(function(s, idx) {
           var opt = document.createElement('option');
           opt.value = idx;
           opt.textContent = s.name + ' (' + s.grade + ' / ' + (s.certNo || '') + ')';
           sel.appendChild(opt);
         });
-        if (typeof selectedIdx === 'number') sel.value = selectedIdx;
+        if (typeof selectedIdx === 'number' && seniors[selectedIdx]) sel.value = selectedIdx;
         applySeniorToForm();
       }
 
       function applySeniorToForm() {
+        if (!seniors.length) return;
         var cur = seniors[Number(sel.value) || 0] || seniors[0];
         var label = cur.name + ' (' + cur.grade + ')';
         document.querySelectorAll('#printArea td, #printArea span, #printArea div').forEach(function(el) {
@@ -528,6 +530,14 @@ if (txEl) {
         localStorage.setItem('dolbom_seniors_v2', JSON.stringify(seniors));
         renderSeniors(seniors.length - 1);
       };
+      document.getElementById('delSeniorBtn').onclick = function() {
+        if (!seniors.length) return;
+        var idx = Number(sel.value) || 0;
+        if (!confirm(seniors[idx].name + ' 어르신을 목록에서 삭제할까요?')) return;
+        seniors.splice(idx, 1);
+        localStorage.setItem('dolbom_seniors_v2', JSON.stringify(seniors));
+        renderSeniors(0);
+      };
       renderSeniors(0);
     }
 
@@ -535,33 +545,35 @@ if (txEl) {
     function toPoliteKorean(txt) {
       if (!txt) return txt;
       return txt
-        .replace(/안심시켜\s*드림\s*\.?/g, '안심시켜 드렸습니다.')
-        .replace(/되찾으심\s*\.?/g, '되찾으셨습니다.')
-        .replace(/([가-힣])드림\s*\.?/g, '$1드렸습니다.')
-        .replace(/([가-힣])하심\s*\.?/g, '$1하셨습니다.')
-        .replace(/([가-힣])으심\s*\.?/g, '$1으셨습니다.')
-        .replace(/([가-힣])심\s*\.?/g, '$1셨습니다.')
-        .replace(/진행함\s*\.?/g, '진행했습니다.')
-        .replace(/회복함\s*\.?/g, '회복하셨습니다.')
-        .replace(/유도함\s*\.?/g, '유도했습니다.')
-        .replace(/보조함\s*\.?/g, '보조해 드렸습니다.')
-        .replace(/제공함\s*\.?/g, '제공해 드렸습니다.')
-        .replace(/실시함\s*\.?/g, '실시했습니다.')
-        .replace(/격려함\s*\.?/g, '격려해 드렸습니다.')
-        .replace(/확인함\s*\.?/g, '확인했습니다.')
-        .replace(/정돈함\s*\.?/g, '정돈했습니다.')
-        .replace(/안정됨\s*\.?/g, '안정을 되찾으셨습니다.')
-        .replace(/함께\s*함\s*\.?/g, '함께 했습니다.')
-        .replace(/([가-힣])했음\s*\.?/g, '$1했습니다.')
-        .replace(/([가-힣])드렸음\s*\.?/g, '$1드렸습니다.')
-        .replace(/([가-힣])하셨음\s*\.?/g, '$1하셨습니다.')
-        .replace(/([가-힣])되었음\s*\.?/g, '$1되었습니다.')
-        .replace(/([가-힣])됨\s*\.?/g, '$1되었습니다.')
-        .replace(/([가-힣])보임\s*\.?/g, '$1보이셨습니다.')
-        .replace(/([가-힣])있음\s*\.?/g, '$1있었습니다.')
-        .replace(/([가-힣])없음\s*\.?/g, '$1없었습니다.')
-        .replace(/([가-힣])함\s*\.?/g, '$1했습니다.');
+        .replace(/안심시켜\s*드림(?=\s*\.|\s*$)/g, '안심시켜 드렸습니다.')
+        .replace(/되찾으심(?=\s*\.|\s*$)/g, '되찾으셨습니다.')
+        .replace(/([가-힣])드림(?=\s*\.|\s*$)/g, '$1드렸습니다.')
+        .replace(/([가-힣])하심(?=\s*\.|\s*$)/g, '$1하셨습니다.')
+        .replace(/([가-힣])으심(?=\s*\.|\s*$)/g, '$1으셨습니다.')
+        .replace(/진행함(?=\s*\.|\s*$)/g, '진행했습니다.')
+        .replace(/회복함(?=\s*\.|\s*$)/g, '회복하셨습니다.')
+        .replace(/유도함(?=\s*\.|\s*$)/g, '유도했습니다.')
+        .replace(/보조함(?=\s*\.|\s*$)/g, '보조해 드렸습니다.')
+        .replace(/제공함(?=\s*\.|\s*$)/g, '제공해 드렸습니다.')
+        .replace(/실시함(?=\s*\.|\s*$)/g, '실시했습니다.')
+        .replace(/격려함(?=\s*\.|\s*$)/g, '격려해 드렸습니다.')
+        .replace(/확인함(?=\s*\.|\s*$)/g, '확인했습니다.')
+        .replace(/정돈함(?=\s*\.|\s*$)/g, '정돈했습니다.')
+        .replace(/안정됨(?=\s*\.|\s*$)/g, '안정을 되찾으셨습니다.')
+        .replace(/함께\s*함(?=\s*\.|\s*$)/g, '함께 했습니다.')
+        .replace(/([가-힣])왔음(?=\s*\.|\s*$)/g, '$1왔습니다.')
+        .replace(/([가-힣])했음(?=\s*\.|\s*$)/g, '$1했습니다.')
+        .replace(/([가-힣])드렸음(?=\s*\.|\s*$)/g, '$1드렸습니다.')
+        .replace(/([가-힣])하셨음(?=\s*\.|\s*$)/g, '$1하셨습니다.')
+        .replace(/([가-힣])되었음(?=\s*\.|\s*$)/g, '$1되었습니다.')
+        .replace(/([가-힣])됨(?=\s*\.|\s*$)/g, '$1되었습니다.')
+        .replace(/([가-힣])보임(?=\s*\.|\s*$)/g, '$1보이셨습니다.')
+        .replace(/([가-힣])있음(?=\s*\.|\s*$)/g, '$1있었습니다.')
+        .replace(/([가-힣])없음(?=\s*\.|\s*$)/g, '$1없었습니다.')
+        .replace(/([가-힣])함(?=\s*\.|\s*$)/g, '$1했습니다.')
+        .replace(/\.+/g, '.');
     }
+
 
     setInterval(function() {
       var sel = document.getElementById('seniorSelect');
