@@ -1221,6 +1221,33 @@ if (sb) {
 
   function syncAll() {
     applySenior();
+        var curOpt = (sSel && sSel.options[sSel.selectedIndex]) ? sSel.options[sSel.selectedIndex].textContent : '';
+    var realName = curOpt.split('(')[0].trim();
+    function polishGuardianText(str) {
+      var res = str;
+      if (realName && realName !== '김순자') res = res.replace(/김순자/g, realName);
+      return res
+        .replace(/도모함\.?/g, '도모했습니다.')
+        .replace(/유지함\.?/g, '유지하셨습니다.')
+        .replace(/회복함\.?/g, '회복하셨습니다.')
+        .replace(/진행함\.?/g, '진행했습니다.')
+        .replace(/유도함\.?/g, '유도해 드렸습니다.')
+        .replace(/보조함\.?/g, '정성껏 도와드렸습니다.')
+        .replace(/완료함\.?/g, '깔끔히 마쳤습니다.')
+        .replace(/제공함\.?/g, '제공해 드렸습니다.')
+        .replace(/관찰함\.?/g, '세심히 살폈습니다.')
+        .replace(/드림\.?/g, '드렸습니다.')
+        .replace(/([가-힣])함\.?(?=\s|$)/g, '$1했습니다.');
+    }
+    document.querySelectorAll('textarea, div, p').forEach(function(el) {
+      if (el.id === 'tx' || el.closest('#printArea') || el.closest('#seniorBar')) return;
+      if (el.tagName === 'TEXTAREA' && (el.value.indexOf('방문요양') !== -1 || el.value.indexOf('김순자') !== -1 || el.value.indexOf('도모함') !== -1)) {
+        el.value = polishGuardianText(el.value);
+      } else if (el.children.length === 0 && (el.textContent.indexOf('방문요양') !== -1 || el.textContent.indexOf('김순자') !== -1 || el.textContent.indexOf('도모함') !== -1)) {
+        el.textContent = polishGuardianText(el.textContent);
+      }
+    });
+
           // 1. 인지형 방문계약(또는 5등급) 시: 신체활동 '120분' 무조건 '0분'으로 변경 및 총 시간 '180분' 보정
     var isCogMode = (cogChk && cogChk.checked) || window.curGrade === '5등급';
     if (isCogMode) {
