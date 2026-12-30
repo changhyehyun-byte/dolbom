@@ -1492,6 +1492,48 @@ if (sb) {
         else el.textContent = fixed;
       }
     });
+    // [거울 동기화] 위쪽 1주일치 표의 체크(☑) 상태를 그대로 읽어 아래쪽 1일 상세 기록지에 100% 똑같이 복제
+    var tables = document.querySelectorAll('#printArea table');
+    if (tables.length >= 2) {
+      var weekTable = tables[0];
+      var dayTable = tables[tables.length - 1];
+      var weekMap = {};
+
+      weekTable.querySelectorAll('tr').forEach(function(tr) {
+        var rt = (tr.textContent || '').replace(/\s+/g, '');
+        var checked = /[☑✔■]/.test(tr.innerHTML) || Array.from(tr.querySelectorAll('input[type="checkbox"]')).some(function(c) { return c.checked; });
+        ['세면', '구강', '머리감기', '옷갈아입기', '몸씻기', '식사도움', '체위변경', '이동도움', '화장실이용', '인지자극', '일상생활함께', '인지행동변화', '의사소통', '말벗', '식사준비', '청소', '주변정돈'].forEach(function(k) {
+          if (rt.indexOf(k) !== -1) weekMap[k] = checked;
+        });
+      });
+
+      weekMap['개인위생'] = !!(weekMap['세면'] || weekMap['구강'] || weekMap['머리감기'] || weekMap['옷갈아입기']);
+
+      dayTable.querySelectorAll('span, label').forEach(function(el) {
+        if (el.children.length > 0) return;
+        var sym = el.textContent.trim();
+        if (sym !== '□' && sym !== '☑' && sym !== '✔' && sym !== '■') return;
+        var labelTxt = '';
+        var n = el.nextSibling;
+        while (n) {
+          var s = (n.textContent || '').replace(/\s+/g, '');
+          if (s === '□' || s === '☑' || s === '✔' || s === '■') break;
+          if (s) { labelTxt = s; break; }
+          n = n.nextSibling;
+        }
+        if (!labelTxt) return;
+
+        Object.keys(weekMap).forEach(function(k) {
+          if (labelTxt.indexOf(k) !== -1) {
+            var want = weekMap[k] ? '☑' : '□';
+            if (sym !== want) {
+              el.textContent = want;
+              el.style.color = weekMap[k] ? '#ea580c' : '';
+            }
+          }
+        });
+      });
+    }
 
     }
   }
