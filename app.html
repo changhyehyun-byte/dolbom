@@ -1221,6 +1221,32 @@ if (sb) {
 
   function syncAll() {
     applySenior();
+        // 인지형 방문계약(또는 5등급)일 때: 신체활동지원 '120분' 자동 삭제 및 인지활동지원 시간 전환
+    var isCogMode = (cogChk && cogChk.checked) || window.curGrade === '5등급';
+    document.querySelectorAll('#printArea tr').forEach(function(tr) {
+      var rt = (tr.textContent || '').replace(/\s+/g, '');
+      if (rt.indexOf('신체활동지원') !== -1 && rt.indexOf('인지') === -1) {
+        tr.querySelectorAll('td, span, input').forEach(function(el) {
+          if (el.tagName === 'INPUT') {
+            if (isCogMode && el.value.indexOf('120') !== -1) el.value = '';
+          } else if (el.children.length === 0) {
+            var txt = el.textContent.trim();
+            if (isCogMode && (txt === '120' || txt === '120분')) el.textContent = '';
+          }
+        });
+      }
+      if (rt.indexOf('인지활동지원') !== -1 || rt.indexOf('인지자극') !== -1) {
+        tr.querySelectorAll('td, span, input').forEach(function(el) {
+          if (el.tagName === 'INPUT') {
+            if (isCogMode && (el.value === '' || el.value === '0' || el.value === '0분')) el.value = '120';
+          } else if (el.children.length === 0) {
+            var txt = el.textContent.trim();
+            if (isCogMode && (txt === '0' || txt === '0분' || txt === '-')) el.textContent = '120분';
+          }
+        });
+      }
+    });
+
     var v = tx ? tx.value : ''; if (!v.trim()) return;
     var isEx = /운동|놀이터|운동기구|놀이기구|바이크|자전거|러닝머신|스트레칭|근력|재활|체조/.test(v);
     var hasPos = /체위|눕|엎드|돌려눕|뒤집어눕|자세변경|욕창/.test(v) && !isEx;
