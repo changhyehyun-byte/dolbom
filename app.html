@@ -311,7 +311,7 @@ async function conv(){
     document.getElementById('f_tot').innerHTML='<span class="fl">'+(j.tot||tot)+'분</span>';
     chk('ck1',j.s1);chk('ck1b',j.s2);chk('ck2',j.s3);chk('ck3a',j.s4);chk('ck3b',j.s5);chk('ck3c',j.s6);
     chk('ck4a',j.c4a);chk('ck4b',j.c4b);chk('ck4c',j.c4c);chk('ck5',j.c5);chk('ck6a',j.g1);chk('ck6b',j.g2);chk('ck6c',j.g3);chk('ck7',j.g4);
-    if (/바이크|자전거|러닝머신|놀이터|운동기구|허리\s*돌리기|등치기|스트레칭/.test(ir) && !/지팡이|워커|보행기|휠체어|부축/.test(ir)) { j.s5 = false; j.ck5 = false; }
+    if (/바이크|자전거|러닝머신|놀이터|운동기구|허리\s*돌리기|등치기|스트레칭/.test(r) && !/지팡이|워커|보행기|휠체어|부축/.test(r)) { j.s5 = false; j.ck5 = false; }
 
     wchk('w_s1',j.s1);wchk('w_s2',j.s2);wchk('w_s3',j.s3);wchk('w_s4',j.s4);wchk('w_s5',j.s5);wchk('w_s6',j.s6);
     wchk('w_g1',j.g1||j.g2||j.g3);wchk('w_g2',j.g4);
