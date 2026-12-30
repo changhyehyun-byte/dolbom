@@ -315,12 +315,14 @@ async function conv(){
 
     chk('ck4a',j.c4a);chk('ck4b',j.c4b);chk('ck4c',j.c4c);chk('ck5',j.c5);chk('ck6a',j.g1);chk('ck6b',j.g2);chk('ck6c',j.g3);chk('ck7',j.g4);
    if (/바이크|자전거|러닝머신|트레드밀|놀이터|운동기구|놀이기구|허리\s*돌리기|등치기|스트레칭/.test(r) && !/지팡이|워커|보행기|보행차|실버카|휠체어|목발|부축/.test(r)) { j.s5 = false; }
-if (/체위|눕|엎드|돌려눕|뒤집어눕|자세변경|욕창/.test(r) && !/운동|놀이터|운동기구|바이크|자전거|러닝머신|스트레칭|근력|재활|체조/.test(r)) { j.s4 = true; }
+if (/체위|눕|엎드|엎어|돌려눕|뒤집어눕|자세변경|욕창/.test(r) && !/스트레칭|체조|재활운동/.test(r)) { j.s4 = true; }
 if (/소변|대변|실수|기저귀|화장실|배설/.test(r)) { j.s6 = true; }
+if (/산책|외출|바깥|밖에|동행|장보기|병원|은행/.test(r)) { j.g3 = true; }
 chk('ck1',j.s1);chk('ck1b',j.s2);chk('ck2',j.s3);chk('ck3a',j.s4);chk('ck3b',j.s5);chk('ck3c',j.s6);
+chk('ck4a',j.c4a);chk('ck4b',j.c4b);chk('ck4c',j.c4c);chk('ck5',j.c5);chk('ck6a',j.g1);chk('ck6b',j.g2);chk('ck6c',j.g3);
+wchk('w_s1',j.s1);wchk('w_s2',j.s2);wchk('w_s3',j.s3);wchk('w_s4',j.s4);wchk('w_s5',j.s5);wchk('w_s6',j.s6);
+wchk('w_g1',j.g1||j.g2);wchk('w_g2',j.g3||j.g4);
 
-    wchk('w_s1',j.s1);wchk('w_s2',j.s2);wchk('w_s3',j.s3);wchk('w_s4',j.s4);wchk('w_s5',j.s5);wchk('w_s6',j.s6);
-    wchk('w_g1',j.g1||j.g2||j.g3);wchk('w_g2',j.g4);
     var fc=j.fc||0,uc=j.uc||0;
     document.getElementById('f_st1').innerHTML=j.st1==='악화'?'□호전 □유지 <b class="fl">☑악화</b>':(j.st1==='호전'?'<b class="fl">☑호전</b> □유지 □악화':'□호전 <b class="fl">☑유지</b> □악화');
     document.getElementById('f_st2').innerHTML=j.st2==='악화'?'□호전 □유지 <b class="fl">☑악화</b>':(j.st2==='호전'?'<b class="fl">☑호전</b> □유지 □악화':'□호전 <b class="fl">☑유지</b> □악화');
