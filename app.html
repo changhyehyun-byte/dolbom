@@ -1237,38 +1237,8 @@ if (sb) {
       });
     }
 
-    // 2. 세면·구강·머리감기·옷갈아입기·몸씻기 개별 키워드 정밀 분리
-    var vNow = tx ? tx.value : '';
-    if (vNow.trim()) {
-      var hasBath = /목욕|샤워|몸씻기|몸을씻/.test(vNow);
-      var hasWashFace = /세수|세면|얼굴닦/.test(vNow);
-      var hasOral = /양치|칫솔|치아|틀니|구강/.test(vNow);
-      var hasHair = /머리감|샴푸|두발/.test(vNow);
-      var hasCloth = /옷갈아|환복|의복|옷입|옷벗/.test(vNow);
-
-      function setItemChk(el, st) {
-        if (!el) return;
-        el.querySelectorAll('input[type="checkbox"]').forEach(function(c) { c.checked = st; });
-        if (/[☑□✔■]/.test(el.innerHTML)) {
-          el.innerHTML = st ? el.innerHTML.replace(/□/g, '☑') : el.innerHTML.replace(/☑|✔|■/g, '□');
-        }
-      }
-
-      document.querySelectorAll('#printArea td, #printArea label, #printArea span').forEach(function(el) {
-        if (el.children.length > 2) return;
-        var rt = (el.textContent || '').replace(/\s+/g, '');
-        if (rt.indexOf('몸씻기') !== -1) setItemChk(el, hasBath);
-        if (rt.indexOf('세면') !== -1) setItemChk(el, hasWashFace);
-        if (rt.indexOf('구강') !== -1) setItemChk(el, hasOral);
-        if (rt.indexOf('머리감기') !== -1) setItemChk(el, hasHair);
-        if (rt.indexOf('옷갈아입기') !== -1) setItemChk(el, hasCloth);
-      });
-    }
-
-      }
-    });
-
     var v = tx ? tx.value : ''; if (!v.trim()) return;
+
     var isEx = /운동|놀이터|운동기구|놀이기구|바이크|자전거|러닝머신|스트레칭|근력|재활|체조/.test(v);
     var hasPos = /체위|눕|엎드|돌려눕|뒤집어눕|자세변경|욕창/.test(v) && !isEx;
     var hasWalk = /휠체어|지팡이|워커|보행기|보행차|실버카|목발|부축|이동도움/.test(v) && !/운동기구|놀이기구|놀이터|바이크|자전거|러닝머신/.test(v);
