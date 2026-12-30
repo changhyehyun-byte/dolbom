@@ -1399,89 +1399,72 @@ if (sb) {
       savedTxHistory = tx.value;
     }
   }, 300);
-  // [A] 1주일치 표 & 1일 상세 기록지 강제 동기화 + '이동 도움' 오체크 완전 박멸
-  function forceFixAllTables() {
+  // 깜빡임 없이(변경 필요할 때만 1회 수정) [서식 1]·[서식 2] 모든 네모(□/☑) 정확히 교정
+  function smartFixAllCheckboxes() {
+    applySenior();
     var v = tx ? tx.value : '';
     if (!v.trim()) return;
 
+    // 1. 이동 도움: 오직 실제 보행보조기구(휠체어·지팡이·워커·보행기·실버카·목발·부축)가 있을 때만 true (운동기구·바이크·러닝머신·놀이터 100% 제외)
     var hasWalk = /휠체어|지팡이|워커|보행기|보행차|실버카|목발|부축|이동도움/.test(v) && !/운동기구|놀이기구|놀이터|바이크|자전거|러닝머신|트레드밀/.test(v);
     var isEx = /운동|놀이터|운동기구|놀이기구|바이크|자전거|러닝머신|트레드밀|스트레칭|근력|재활|체조/.test(v);
     var hasPos = /체위|눕|엎드|돌려눕|뒤집어눕|자세변경|욕창/.test(v) && !isEx;
     var isCog5 = (cogChk && cogChk.checked) || window.curGrade === '5등급';
 
-    var detailRules = [
+    var rules = [
       { pat: '개인위생', ok: /세수|세면|양치|구강|머리감|옷갈아|환복|개인위생/.test(v) },
       { pat: '몸 씻기', ok: /목욕|샤워|몸씻기|몸을씻/.test(v) },
       { pat: '식사 도움', ok: /식사|밥|죽|반찬|식사도움|섭취/.test(v) },
       { pat: '체위변경', ok: hasPos },
       { pat: '이동 도움', ok: hasWalk },
+      { pat: '보행', ok: hasWalk },
       { pat: '화장실 이용하기', ok: /소변|대변|실수|기저귀|화장실|배설/.test(v) },
       { pat: '일상생활 함께하기', ok: isCog5 && /산책|보행|동행|외출|함께|장보기/.test(v) },
       { pat: '개인활동지원', ok: !isCog5 && /산책|외출|동행|병원|은행|관공서/.test(v) }
     ];
 
-    // 1) 1주일치 표 행 단위 강제 교정 (이동도움·보행장구 오체크 무조건 제거)
-    document.querySelectorAll('#printArea tr').forEach(function(tr) {
-      var rt = (tr.textContent || '').replace(/\s+/g, '');
-      if ((rt.indexOf('이동도움') !== -1 || rt.indexOf('보행장구') !== -1 || rt.indexOf('보행도움') !== -1) && rt.indexOf('체위변경') === -1 && rt.indexOf('이동변기') === -1) {
-        tr.querySelectorAll('input[type="checkbox"]').forEach(function(c) { c.checked = hasWalk; });
-        if (/[☑□✔■]/.test(tr.innerHTML)) {
-          tr.innerHTML = hasWalk ? tr.innerHTML.replace(/□/g, '☑') : tr.innerHTML.replace(/[☑✔■]/g, '□');
+    // 2. 표 안의 모든 개별 네모(<span>□</span>) 바로 뒤 텍스트만 읽어 현재 상태와 다를 때만 1회 변경 (깜빡임 원천 차단)
+    document.querySelectorAll('#printArea span, #printArea label').forEach(function(el) {
+      if (el.children.length > 0) return;
+      var curSym = el.textContent.trim();
+      if (curSym !== '□' && curSym !== '☑' && curSym !== '✔' && curSym !== '■') return;
+
+      var labelTxt = '';
+      var node = el.nextSibling;
+      while (node) {
+        var s = (node.textContent || '').trim();
+        if (s === '□' || s === '☑' || s === '✔' || s === '■') break;
+        if (s) { labelTxt = s; break; }
+        node = node.nextSibling;
+      }
+      if (!labelTxt) return;
+
+      for (var i = 0; i < rules.length; i++) {
+        if (labelTxt.indexOf(rules[i].pat) !== -1) {
+          var want = rules[i].ok ? '☑' : '□';
+          if (curSym !== want) {
+            el.textContent = want;
+            el.style.color = rules[i].ok ? '#ea580c' : '';
+          }
+          break;
         }
       }
     });
 
-    // 2) 1일 상세 기록지(아래쪽 표) 태그 무관 텍스트/체크박스 강제 교정
-    document.querySelectorAll('#printArea td, #printArea div, #printArea label, #printArea p').forEach(function(el) {
-      if (el.querySelector('table')) return;
-      var txt = el.textContent || '';
-      detailRules.forEach(function(r) {
-        if (txt.indexOf(r.pat) === -1) return;
-        var reAny = new RegExp('([□☑✔■])((?:\\s|<[^>]+>)*' + r.pat + ')', 'g');
-        if (reAny.test(el.innerHTML)) {
-          el.innerHTML = el.innerHTML.replace(reAny, (r.ok ? '☑' : '□') + '$2');
-        }
+    // 3. 인지형 방문계약(5등급) 시 신체활동 120분 -> 0분, 300분 -> 180분 (값이 다를 때만 1회 변경)
+    if (isCog5) {
+      document.querySelectorAll('#printArea td, #printArea span, #printArea div').forEach(function(el) {
+        if (el.children.length > 0) return;
+        var t = el.textContent.trim();
+        if (t === '120분' || t === '120 분' || t === '120') el.textContent = t.replace('120', '0');
+        if (t === '300분' || t === '300 분' || t === '300') el.textContent = t.replace('300', '180');
       });
-    });
+    }
   }
-  setInterval(forceFixAllTables, 500);
-
-  // [B] 앱 화면을 나갔다 들어와도 입력 내용·서식 표·어르신 선택 100% 자동 복원
-  setTimeout(function() {
-    try {
-      var saved = JSON.parse(localStorage.getItem('dolbom_autosave_v2') || 'null');
-      if (saved) {
-        if (sSel && typeof saved.seniorIdx === 'number' && sSel.options[saved.seniorIdx]) {
-          sSel.selectedIndex = saved.seniorIdx;
-          applySenior();
-        }
-        if (tx && saved.tx && !tx.value.trim()) {
-          tx.value = saved.tx;
-          savedTxHistory = saved.tx;
-        }
-        if (pa && saved.html && saved.html.length > 200) {
-          pa.innerHTML = saved.html;
-        }
-        var ga = document.getElementById('guardianMsgArea');
-        if (ga && saved.gMsg) ga.value = saved.gMsg;
-      }
-    } catch(e) {}
-
-    setInterval(function() {
-      try {
-        var ga = document.getElementById('guardianMsgArea');
-        localStorage.setItem('dolbom_autosave_v2', JSON.stringify({
-          seniorIdx: sSel ? sSel.selectedIndex : 0,
-          tx: tx ? tx.value : '',
-          html: pa ? pa.innerHTML : '',
-          gMsg: ga ? ga.value : ''
-        }));
-      } catch(e) {}
-    }, 1000);
-  }, 800);
 
   loadSeniors();
-  setInterval(syncAll, 700);
+  setInterval(smartFixAllCheckboxes, 800);
+
 }, 400);
 
 </script>
