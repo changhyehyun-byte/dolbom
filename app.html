@@ -1534,6 +1534,20 @@ if (sb) {
         });
       });
     }
+    // 1일 상세 기록지(아래쪽 표) '체위변경'·'화장실 이용하기' 구술 직접 연동 보강
+    var vDirect = tx ? tx.value : '';
+    var directPos = /체위|눕|엎드|돌려눕|뒤집어눕|자세변경|욕창/.test(vDirect) && !/운동|놀이터|운동기구|바이크|자전거|러닝머신|스트레칭|근력|재활|체조/.test(vDirect);
+    var directToilet = /소변|대변|실수|기저귀|화장실|배설/.test(vDirect);
+    if (tables.length >= 2) {
+      tables[tables.length - 1].querySelectorAll('span, label').forEach(function(el) {
+        if (el.children.length > 0) return;
+        var sym = el.textContent.trim();
+        if (sym !== '□' && sym !== '☑') return;
+        var nt = (el.nextSibling && el.nextSibling.textContent ? el.nextSibling.textContent : '').replace(/\s+/g, '');
+        if (nt.indexOf('체위변경') !== -1 && sym !== (directPos ? '☑' : '□')) { el.textContent = directPos ? '☑' : '□'; el.style.color = directPos ? '#ea580c' : ''; }
+        if (nt.indexOf('화장실이용') !== -1 && sym !== (directToilet ? '☑' : '□')) { el.textContent = directToilet ? '☑' : '□'; el.style.color = directToilet ? '#ea580c' : ''; }
+      });
+    }
 
     }
   }
