@@ -1270,6 +1270,23 @@ if (sb) {
 
     setTimeout(function() {
       syncAll();
+         // 인지형 방문계약(또는 5등급)일 때: 세부항목 체크(☑)는 유지하되, 신체활동 '120분'은 무조건 '0분'으로 잠금
+    var isCogMode = (cogChk && cogChk.checked) || window.curGrade === '5등급';
+    if (isCogMode) {
+      document.querySelectorAll('#printArea td, #printArea span, #printArea div, #printArea input').forEach(function(el) {
+        if (el.tagName === 'INPUT') {
+          if (el.value.trim() === '120' || el.value.trim() === '120분') {
+            el.value = el.value.replace('120', '0');
+          }
+        } else if (el.children.length === 0) {
+          var t = el.textContent.trim();
+          if (t === '120' || t === '120분' || t === '120 분') {
+            el.textContent = t.replace('120', '0');
+          }
+        }
+      });
+    }
+
       if (prev) {
         var tmp = document.createElement('div'); tmp.innerHTML = prev.html;
         var oR = tmp.querySelectorAll('table:first-of-type tr'), nR = document.querySelectorAll('#printArea table:first-of-type tr'), col = -1;
