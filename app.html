@@ -1221,29 +1221,50 @@ if (sb) {
 
   function syncAll() {
     applySenior();
-        // 인지형 방문계약(또는 5등급)일 때: 신체활동지원 '120분' 자동 삭제 및 인지활동지원 시간 전환
+          // 1. 인지형 방문계약(또는 5등급) 시: 신체활동 '120분' 무조건 '0분'으로 변경 및 총 시간 '180분' 보정
     var isCogMode = (cogChk && cogChk.checked) || window.curGrade === '5등급';
-    document.querySelectorAll('#printArea tr').forEach(function(tr) {
-      var rt = (tr.textContent || '').replace(/\s+/g, '');
-      if (rt.indexOf('신체활동지원') !== -1 && rt.indexOf('인지') === -1) {
-        tr.querySelectorAll('td, span, input').forEach(function(el) {
-          if (el.tagName === 'INPUT') {
-            if (isCogMode && el.value.indexOf('120') !== -1) el.value = '';
-          } else if (el.children.length === 0) {
-            var txt = el.textContent.trim();
-            if (isCogMode && (txt === '120' || txt === '120분')) el.textContent = '';
-          }
-        });
+    if (isCogMode) {
+      document.querySelectorAll('#printArea td, #printArea span, #printArea div, #printArea input').forEach(function(el) {
+        if (el.tagName === 'INPUT') {
+          var iv = el.value.trim();
+          if (iv === '120' || iv === '120분') el.value = iv.replace('120', '0');
+          if (iv === '300' || iv === '300분') el.value = iv.replace('300', '180');
+        } else if (el.children.length === 0) {
+          var t = el.textContent.trim();
+          if (t === '120' || t === '120분' || t === '120 분') el.textContent = t.replace('120', '0');
+          if (t === '300' || t === '300분' || t === '300 분') el.textContent = t.replace('300', '180');
+        }
+      });
+    }
+
+    // 2. 세면·구강·머리감기·옷갈아입기·몸씻기 개별 키워드 정밀 분리
+    var vNow = tx ? tx.value : '';
+    if (vNow.trim()) {
+      var hasBath = /목욕|샤워|몸씻기|몸을씻/.test(vNow);
+      var hasWashFace = /세수|세면|얼굴닦/.test(vNow);
+      var hasOral = /양치|칫솔|치아|틀니|구강/.test(vNow);
+      var hasHair = /머리감|샴푸|두발/.test(vNow);
+      var hasCloth = /옷갈아|환복|의복|옷입|옷벗/.test(vNow);
+
+      function setItemChk(el, st) {
+        if (!el) return;
+        el.querySelectorAll('input[type="checkbox"]').forEach(function(c) { c.checked = st; });
+        if (/[☑□✔■]/.test(el.innerHTML)) {
+          el.innerHTML = st ? el.innerHTML.replace(/□/g, '☑') : el.innerHTML.replace(/☑|✔|■/g, '□');
+        }
       }
-      if (rt.indexOf('인지활동지원') !== -1 || rt.indexOf('인지자극') !== -1) {
-        tr.querySelectorAll('td, span, input').forEach(function(el) {
-          if (el.tagName === 'INPUT') {
-            if (isCogMode && (el.value === '' || el.value === '0' || el.value === '0분')) el.value = '120';
-          } else if (el.children.length === 0) {
-            var txt = el.textContent.trim();
-            if (isCogMode && (txt === '0' || txt === '0분' || txt === '-')) el.textContent = '120분';
-          }
-        });
+
+      document.querySelectorAll('#printArea td, #printArea label, #printArea span').forEach(function(el) {
+        if (el.children.length > 2) return;
+        var rt = (el.textContent || '').replace(/\s+/g, '');
+        if (rt.indexOf('몸씻기') !== -1) setItemChk(el, hasBath);
+        if (rt.indexOf('세면') !== -1) setItemChk(el, hasWashFace);
+        if (rt.indexOf('구강') !== -1) setItemChk(el, hasOral);
+        if (rt.indexOf('머리감기') !== -1) setItemChk(el, hasHair);
+        if (rt.indexOf('옷갈아입기') !== -1) setItemChk(el, hasCloth);
+      });
+    }
+
       }
     });
 
