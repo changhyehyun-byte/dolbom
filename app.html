@@ -1148,50 +1148,55 @@ if (sb) {
   if (sb.parentElement) sb.parentElement.style.setProperty('display', 'block', 'important');
 }
 setTimeout(function() {
-  if (document.getElementById('seniorSelect')) return;
   var tx = document.getElementById('tx');
   var targetCard = tx ? (tx.closest('.card') || tx.parentElement) : document.getElementById('mn');
   if (!targetCard) return;
 
-  var sBar = document.createElement('div');
-  sBar.id = 'seniorBar';
-  sBar.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px;align-items:center;width:100%;margin-bottom:12px;padding:10px;background:#eff6ff;border:1.5px solid #93c5fd;border-radius:10px;';
-  sBar.innerHTML =
-    '<strong style="font-size:14px;color:#1e3a8a;">👤 수급자:</strong>' +
-    '<select id="seniorSelect" style="padding:7px 9px;font-size:14px;font-weight:bold;border-radius:6px;border:1px solid #60a5fa;min-width:140px;"></select>' +
-    '<button type="button" id="addSeniorBtn" style="padding:7px 10px;background:#2563eb;color:#fff;border:none;border-radius:6px;font-weight:bold;font-size:13px;cursor:pointer;">+ 어르신 추가</button>' +
-    '<button type="button" id="delSeniorBtn" style="padding:7px 9px;background:#64748b;color:#fff;border:none;border-radius:6px;font-size:12px;cursor:pointer;">삭제</button>';
-
-  targetCard.insertBefore(sBar, targetCard.firstChild);
+  var sBar = document.getElementById('seniorBar');
+  if (!sBar) {
+    sBar = document.createElement('div');
+    sBar.id = 'seniorBar';
+    sBar.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px;align-items:center;width:100%;margin-bottom:12px;padding:10px;background:#eff6ff;border:1.5px solid #93c5fd;border-radius:10px;';
+    sBar.innerHTML =
+      '<strong style="font-size:14px;color:#1e3a8a;">👤 수급자:</strong>' +
+      '<select id="seniorSelect" style="padding:7px 9px;font-size:14px;font-weight:bold;border-radius:6px;border:1px solid #60a5fa;min-width:130px;"></select>' +
+      '<label style="display:inline-flex;align-items:center;gap:4px;padding:6px 9px;background:#fef3c7;border:1px solid #f59e0b;border-radius:6px;font-size:13px;font-weight:bold;color:#92400e;cursor:pointer;">' +
+        '<input type="checkbox" id="cogContractChk" style="width:16px;height:16px;accent-color:#d97706;"> 인지형 방문계약' +
+      '</label>' +
+      '<button type="button" id="addSeniorBtn" style="padding:7px 10px;background:#2563eb;color:#fff;border:none;border-radius:6px;font-weight:bold;font-size:13px;cursor:pointer;">+ 어르신 추가</button>' +
+      '<button type="button" id="infoSeniorBtn" style="padding:7px 9px;background:#0284c7;color:#fff;border:none;border-radius:6px;font-weight:bold;font-size:12px;cursor:pointer;">📋 인적사항</button>' +
+      '<button type="button" id="delSeniorBtn" style="padding:7px 9px;background:#64748b;color:#fff;border:none;border-radius:6px;font-size:12px;cursor:pointer;">삭제</button>';
+    targetCard.insertBefore(sBar, targetCard.firstChild);
+  }
 
   var sSel = document.getElementById('seniorSelect');
+  var cogChk = document.getElementById('cogContractChk');
   var defList = [
-    { name: '김순자 (3등급 / 치매없음)', grade: '3등급' },
-    { name: '박영수 (5등급 / 치매있음)', grade: '5등급' }
+    { name: '김순자 (3등급)', pureName: '김순자', grade: '3등급', cogContract: false },
+    { name: '박영수 (5등급)', pureName: '박영수', grade: '5등급', cogContract: true }
   ];
-  function loadSeniors() {
+
+  function getSeniors() {
     var list = [];
     try { list = JSON.parse(localStorage.getItem('dolbom_seniors_v1') || '[]'); } catch(e) {}
     if (!list.length) {
       list = defList;
       localStorage.setItem('dolbom_seniors_v1', JSON.stringify(list));
     }
-    sSel.innerHTML = '';
-    list.forEach(function(s, i) {
-      var opt = document.createElement('option');
-      opt.value = i;
-      opt.textContent = s.name;
-      sSel.appendChild(opt);
-    });
+    return list;
   }
 
-   function applySeniorToTable() {
-    var list = [];
-    try { list = JSON.parse(localStorage.getItem('dolbom_seniors_v1') || '[]'); } catch(e) {}
+  function applySeniorAndGrade() {
+    var list = getSeniors();
     var item = list[sSel.selectedIndex];
     if (!item) return;
-    var pureName = (item.name || '').split('(')[0].trim();
+
+    var pureName = item.pureName || (item.name || '').split('(')[0].trim();
     var gradeVal = item.grade || ((item.name || '').match(/[1-5]등급/) ? (item.name || '').match(/[1-5]등급/)[0] : '3등급');
+    var isCog = (gradeVal === '5등급') ? true : !!item.cogContract;
+    if (cogChk) cogChk.checked = isCog;
+    window.curGrade = isCog ? '5등급' : gradeVal;
+
     var certNo = item.cert || '';
     var birthVal = item.birth || '';
 
@@ -1202,7 +1207,7 @@ setTimeout(function() {
       if (t === '수급자성명' || t === '성명') {
         next.textContent = birthVal ? (pureName + ' (' + birthVal + ')') : pureName;
       } else if (t === '장기요양등급' || t === '등급') {
-        next.textContent = gradeVal;
+        next.textContent = isCog && gradeVal !== '5등급' ? (gradeVal + ' (인지형)') : gradeVal;
       } else if ((t.indexOf('인정번호') !== -1 || t.indexOf('요양번호') !== -1) && certNo) {
         next.textContent = certNo;
       } else if (t.indexOf('생년월일') !== -1 && birthVal) {
@@ -1211,33 +1216,65 @@ setTimeout(function() {
     });
   }
 
-  sSel.onchange = function() { applySeniorToTable(); };
+  function loadSeniors() {
+    var list = getSeniors();
+    sSel.innerHTML = '';
+    list.forEach(function(s, i) {
+      var pureN = s.pureName || (s.name || '').split('(')[0].trim();
+      var grV = s.grade || ((s.name || '').match(/[1-5]등급/) ? (s.name || '').match(/[1-5]등급/)[0] : '3등급');
+      var opt = document.createElement('option');
+      opt.value = i;
+      opt.textContent = pureN + ' (' + grV + ')';
+      sSel.appendChild(opt);
+    });
+    applySeniorAndGrade();
+  }
+
+  sSel.onchange = function() { applySeniorAndGrade(); };
+  if (cogChk) {
+    cogChk.onchange = function() {
+      var list = getSeniors();
+      var idx = sSel.selectedIndex;
+      if (!list[idx]) return;
+      list[idx].cogContract = cogChk.checked;
+      localStorage.setItem('dolbom_seniors_v1', JSON.stringify(list));
+      applySeniorAndGrade();
+    };
+  }
 
   document.getElementById('addSeniorBtn').onclick = function() {
     var nm = prompt('1단계: 추가할 어르신 성함을 입력해 주세요.\n(예: 홍길동)');
     if (!nm || !nm.trim()) return;
     var cert = prompt('2단계: 장기요양인정번호(시리얼 넘버)를 입력해 주세요.\n(예: L1234567890 / 없으면 그냥 확인)', '') || '';
     var birth = prompt('3단계: 생년월일을 입력해 주세요.\n(예: 1942.05.12 / 없으면 그냥 확인)', '') || '';
-        var grInput = prompt('4단계: 장기요양등급을 입력해 주세요.\n(예: 3등급 또는 5등급)', '3등급') || '3등급';
+    var grInput = prompt('4단계: 장기요양등급을 입력해 주세요.\n(예: 3등급 또는 5등급)', '3등급') || '3등급';
     var gr = grInput.indexOf('5') !== -1 ? '5등급' : (grInput.match(/[1-4]/) ? grInput.match(/[1-4]/)[0] + '등급' : '3등급');
-    var demInput = prompt('5단계: 치매 여부를 입력해 주세요.\n(예: 치매있음 또는 치매없음)', gr === '5등급' ? '치매있음' : '치매없음') || '치매없음';
-    var dem = (demInput.indexOf('있') !== -1 || demInput.trim() === '유') ? '치매있음' : '치매없음';
+    var isCog = (gr === '5등급') ? true : confirm('5단계: [인지활동형 방문요양] 계약을 체결하셨나요?\n(확인 = 인지형 방문계약 / 취소 = 일반 방문요양 계약)');
 
-    var list = [];
-    try { list = JSON.parse(localStorage.getItem('dolbom_seniors_v1') || '[]'); } catch(e) {}
-    var label = nm.trim() + ' (' + gr + ' / ' + dem + ')';
-    list.push({ name: label, pureName: nm.trim(), cert: cert.trim(), birth: birth.trim(), grade: gr, dementia: dem });
+    var list = getSeniors();
+    list.push({ name: nm.trim() + ' (' + gr + ')', pureName: nm.trim(), cert: cert.trim(), birth: birth.trim(), grade: gr, cogContract: isCog });
     localStorage.setItem('dolbom_seniors_v1', JSON.stringify(list));
     loadSeniors();
     sSel.selectedIndex = list.length - 1;
-    applySeniorToTable();
+    applySeniorAndGrade();
   };
 
-
+  document.getElementById('infoSeniorBtn').onclick = function() {
+    var list = getSeniors();
+    var item = list[sSel.selectedIndex];
+    if (!item) return;
+    alert(
+      '👤 수급자 인적사항 상세\n\n' +
+      '• 성함: ' + (item.pureName || (item.name || '').split('(')[0].trim()) + '\n' +
+      '• 장기요양등급: ' + (item.grade || '-') + '\n' +
+      '• 방문요양 계약유형: ' + ((item.grade === '5등급' || item.cogContract) ? '인지활동형 방문요양 (5등급 기준 적용)' : '일반 방문요양') + '\n' +
+      '• 장기요양인정번호: ' + (item.cert || '(미입력)') + '\n' +
+      '• 생년월일: ' + (item.birth || '(미입력)')
+    );
+  };
 
   document.getElementById('delSeniorBtn').onclick = function() {
-    var list = [];
-    try { list = JSON.parse(localStorage.getItem('dolbom_seniors_v1') || '[]'); } catch(e) {}
+    var list = getSeniors();
     if (list.length <= 1) { alert('최소 1명의 수급자는 남아 있어야 합니다.'); return; }
     var idx = sSel.selectedIndex;
     if (!confirm('[' + list[idx].name + '] 어르신을 목록에서 삭제할까요?')) return;
@@ -1245,35 +1282,72 @@ setTimeout(function() {
     localStorage.setItem('dolbom_seniors_v1', JSON.stringify(list));
     loadSeniors();
   };
-  // 1. 어르신 바에 [📋 인적사항 확인] 버튼 추가 (저장된 인정번호·생년월일 즉시 조회)
-  if (!document.getElementById('infoSeniorBtn')) {
-    var infoBtn = document.createElement('button');
-    infoBtn.type = 'button';
-    infoBtn.id = 'infoSeniorBtn';
-    infoBtn.textContent = '📋 인적사항';
-    infoBtn.style.cssText = 'padding:7px 9px;background:#0284c7;color:#fff;border:none;border-radius:6px;font-weight:bold;font-size:12px;cursor:pointer;';
-    infoBtn.onclick = function() {
-      var list = [];
-      try { list = JSON.parse(localStorage.getItem('dolbom_seniors_v1') || '[]'); } catch(e) {}
-      var item = list[sSel.selectedIndex];
-      if (!item) return;
-      alert(
-        '👤 수급자 인적사항 상세\n\n' +
-        '• 성함: ' + (item.pureName || (item.name || '').split('(')[0].trim()) + '\n' +
-        '• 장기요양등급: ' + (item.grade || '-') + '\n' +
-        '• 치매 여부: ' + (item.dementia || '-') + '\n' +
-        '• 장기요양인정번호: ' + (item.cert || '(미입력)') + '\n' +
-        '• 생년월일: ' + (item.birth || '(미입력)')
-      );
-    };
-    sBar.insertBefore(infoBtn, document.getElementById('delSeniorBtn'));
+
+  function syncCheckboxesAndSenior() {
+    applySeniorAndGrade();
+    var v = tx ? tx.value : '';
+    if (!v.trim()) return;
+
+    var isExerciseCtx = /운동|놀이터|운동기구|놀이기구|바이크|자전거|러닝머신|트레드밀|스트레칭|근력|재활|체조/.test(v);
+    var hasPosture = /체위|눕|엎드|돌려눕|뒤집어눕|자세변경|욕창/.test(v) && !isExerciseCtx;
+    var hasWalkAid = /휠체어|지팡이|워커|보행기|보행차|실버카|목발|부축|이동도움/.test(v) && !/운동기구|놀이기구|놀이터|바이크|자전거|러닝머신|트레드밀/.test(v);
+
+    function forceCheckState(container, state) {
+      if (!container) return;
+      container.querySelectorAll('input[type="checkbox"]').forEach(function(cb) { cb.checked = state; });
+      if (container.innerHTML.indexOf('☑') !== -1 || container.innerHTML.indexOf('□') !== -1 || container.innerHTML.indexOf('✔') !== -1 || container.innerHTML.indexOf('■') !== -1) {
+        container.innerHTML = state ? container.innerHTML.replace(/□/g, '☑') : container.innerHTML.replace(/☑|✔|■/g, '□');
+      }
+    }
+
+    document.querySelectorAll('#printArea tr').forEach(function(tr) {
+      var rowTxt = (tr.textContent || '').replace(/\s+/g, '');
+      if (rowTxt.indexOf('체위변경') !== -1 && rowTxt.indexOf('이동도움') === -1) forceCheckState(tr, hasPosture);
+      if ((rowTxt.indexOf('이동도움') !== -1 || rowTxt.indexOf('보행장구') !== -1 || rowTxt.indexOf('보행도움') !== -1) && rowTxt.indexOf('이동변기') === -1) forceCheckState(tr, hasWalkAid);
+      if ((rowTxt.indexOf('기능회복') !== -1 || rowTxt.indexOf('신체기능의유지') !== -1) && isExerciseCtx) forceCheckState(tr, true);
+      if (rowTxt.indexOf('체위변경') !== -1 && rowTxt.indexOf('이동도움') !== -1) {
+        tr.querySelectorAll('td, th').forEach(function(td) {
+          var ct = (td.textContent || '').replace(/\s+/g, '');
+          if (ct.indexOf('체위변경') !== -1) {
+            forceCheckState(td, hasPosture);
+            if (td.nextElementSibling && td.nextElementSibling.textContent.replace(/\s+/g, '').indexOf('이동도움') === -1) forceCheckState(td.nextElementSibling, hasPosture);
+          }
+          if (ct.indexOf('이동도움') !== -1) {
+            forceCheckState(td, hasWalkAid);
+            if (td.nextElementSibling && td.nextElementSibling.textContent.replace(/\s+/g, '').indexOf('체위변경') === -1) forceCheckState(td.nextElementSibling, hasWalkAid);
+          }
+        });
+      }
+    });
   }
 
-  // 2. 변환 버튼 클릭 후에도 공단 서식 표에 성함·생년월일·인정번호·등급 끝까지 유지
-  setInterval(applySeniorToTable, 1200);
+  document.addEventListener('click', function(e) {
+    var btn = e.target && e.target.closest('button');
+    if (!btn || (btn.textContent || '').indexOf('변환') === -1) return;
 
-  loadSeniors();
-}, 400);
+    var sNameBefore = (sSel && sSel.options[sSel.selectedIndex]) ? sSel.options[sSel.selectedIndex].textContent : '';
+    var dNow = new Date();
+    var todayStr = dNow.getFullYear() + '-' + String(dNow.getMonth() + 1).padStart(2, '0') + '-' + String(dNow.getDate()).padStart(2, '0');
+    var prevList = [];
+    try { prevList = JSON.parse(localStorage.getItem('dolbom_history_v1') || '[]'); } catch(err) {}
+    var prevRecord = prevList.find(function(x) { return x.senior === sNameBefore && x.date !== todayStr && x.html; });
+
+    setTimeout(function() {
+      syncCheckboxesAndSenior();
+
+      if (prevRecord) {
+        var temp = document.createElement('div');
+        temp.innerHTML = prevRecord.html;
+        var oldRows = temp.querySelectorAll('table:first-of-type tr');
+        var newRows = document.querySelectorAll('#printArea table:first-of-type tr');
+        var targetCol = -1;
+
+        oldRows.forEach(function(tr) {
+          if (tr.textContent.replace(/\s+/g, '').indexOf('월/일') !== -1) {
+            var tds = tr.querySelectorAll('td');
+            for (var c = 1; c < tds.length; c++) {
+              var cellTxt = tds[c].textContent.trim();
+
 
 
 </script>
