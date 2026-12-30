@@ -1459,6 +1459,38 @@ if (sb) {
         if (t === '120분' || t === '120 분' || t === '120') el.textContent = t.replace('120', '0');
         if (t === '300분' || t === '300 분' || t === '300') el.textContent = t.replace('300', '180');
       });
+          // 4. [서식 1] 1주일치 표의 '이동 도움' 행 오른쪽 칸 오체크(☑) 무조건 제거 (운동기구·바이크·러닝머신 차단)
+    document.querySelectorAll('#printArea tr').forEach(function(tr) {
+      var cells = tr.querySelectorAll('td, th');
+      if (cells.length < 2) return;
+      var headTxt = (cells[0].textContent || '').replace(/\s+/g, '');
+      if ((headTxt.indexOf('이동도움') !== -1 || headTxt.indexOf('보행') !== -1) && headTxt.indexOf('체위변경') === -1 && headTxt.indexOf('이동변기') === -1) {
+        for (var c = 1; c < cells.length; c++) {
+          var cellHtml = cells[c].innerHTML;
+          if (!hasWalk && /[☑✔■]/.test(cellHtml)) {
+            cells[c].innerHTML = cellHtml.replace(/[☑✔■]/g, '□');
+          }
+        }
+      }
+    });
+
+    // 5. 보호자 안심 알림의 '김순자' -> 선택된 어르신 성함(이영표 등) 자동 변경 + 끝줄 경어체 통일
+    var curOpt = (sSel && sSel.options[sSel.selectedIndex]) ? sSel.options[sSel.selectedIndex].textContent : '';
+    var realName = curOpt.split('(')[0].trim();
+    document.querySelectorAll('textarea, div, p').forEach(function(el) {
+      if (el.id === 'tx' || el.closest('#printArea') || el.closest('#seniorBar')) return;
+      var isTarget = (el.tagName === 'TEXTAREA') ? (el.value.indexOf('방문') !== -1 || el.value.indexOf('김순자') !== -1) : (el.children.length === 0 && (el.textContent.indexOf('방문') !== -1 || el.textContent.indexOf('김순자') !== -1));
+      if (!isTarget) return;
+      var s = (el.tagName === 'TEXTAREA') ? el.value : el.textContent;
+      var fixed = s;
+      if (realName && realName !== '김순자') fixed = fixed.replace(/김순자/g, realName);
+      fixed = fixed.replace(/도모함\.?/g, '도모했습니다.').replace(/유도함\.?/g, '유도해 드렸습니다.').replace(/([가-힣])함\.?(?=\s|$)/g, '$1했습니다.');
+      if (s !== fixed) {
+        if (el.tagName === 'TEXTAREA') el.value = fixed;
+        else el.textContent = fixed;
+      }
+    });
+
     }
   }
 
