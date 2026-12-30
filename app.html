@@ -324,6 +324,7 @@ if (/체위|욕창|돌려눕|뒤집어눕|엎드렸|눕혔/.test(r)) { j.s4 = tr
 
 if (/산책|외출|바깥|밖에|동행|장보기|병원|은행|약국|약\s*타러|약\s*지으러/.test(r) && !/5등급/.test(document.getElementById('seniorSelect')?.selectedOptions[0]?.text || '') && !(j.cog1 > 0 || j.cog2 > 0)) { j.g3 = true; j.g4 = true; } else if (/5등급/.test(document.getElementById('seniorSelect')?.selectedOptions[0]?.text || '') || (j.cog1 > 0 || j.cog2 > 0)) { j.g3 = false; j.g4 = false; }
 
+if (/부축|부추|보축|지팡이|워커|보행기|휠체어|보행\s*연습|걷기\s*연습|걷게\s*해|걷게\s*하/.test(r)) { j.s5 = true; } if (/집\s*안|집안|실내/.test(r) && !/외출|산책|바깥|밖에|병원|약국|약\s*타러|장보기|마트|은행/.test(r)) { j.g4 = false; }
 
 
 chk('ck1',j.s1);chk('ck1b',j.s2);chk('ck2',j.s3);chk('ck3a',j.s4);chk('ck3b',j.s5);chk('ck3c',j.s6);
