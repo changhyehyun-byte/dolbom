@@ -316,7 +316,8 @@ async function conv(){
     chk('ck4a',j.c4a);chk('ck4b',j.c4b);chk('ck4c',j.c4c);chk('ck5',j.c5);chk('ck6a',j.g1);chk('ck6b',j.g2);chk('ck6c',j.g3);chk('ck7',j.g4);
   if (/바이크|자전거|러닝머신|트레드밀|놀이터|운동기구|놀이기구|허리\s*돌리기|등치기|스트레칭/.test(r) && !/지팡이|워커|보행기|휠체어|부축|부추|모시고/.test(r)) { j.s5 = false; }
 
-if (/체위|욕창|돌려눕|뒤집어눕/.test(r) || (/아파|아프|통증|결려|결리|불편/.test(r) && /눕|엎드|엎어|자세/.test(r))) { j.s4 = true; }
+if (/체위|욕창|돌려눕|뒤집어눕|엎드렸|눕혔/.test(r)) { j.s4 = true; } else { j.s4 = false; }
+
 
 if (/산책|외출|바깥|밖에|동행|장보기|병원|은행|약국|약\s*타러|약\s*지으러/.test(r)) { j.g3 = true; j.g4 = true; }
 
