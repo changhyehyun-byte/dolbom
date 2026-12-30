@@ -1265,6 +1265,39 @@ if (sb) {
     }
 
     var v = tx ? tx.value : ''; if (!v.trim()) return;
+    var rules = [
+      { key: /세면/, ok: /세수|세면|얼굴닦/.test(v) },
+      { key: /구강/, ok: /양치|칫솔|치아|틀니|구강/.test(v) },
+      { key: /머리\s*감기/, ok: /머리감|샴푸|두발/.test(v) },
+      { key: /옷\s*갈아입기/, ok: /옷갈아|환복|의복|옷입|옷벗/.test(v) },
+      { key: /몸\s*씻기/, ok: /목욕|샤워|몸씻기|몸을씻/.test(v) },
+      { key: /식사\s*도움/, ok: /식사|밥|죽|반찬|식사도움|섭취/.test(v) },
+      { key: /체위\s*변경/, ok: /체위|눕|엎드|돌려눕|뒤집어눕|자세변경|욕창/.test(v) && !/운동|놀이터|운동기구|바이크|자전거|러닝머신|스트레칭|근력|재활|체조/.test(v) },
+      { key: /이동\s*도움/, ok: /휠체어|지팡이|워커|보행기|보행차|실버카|목발|부축|이동도움/.test(v) && !/운동기구|놀이기구|놀이터|바이크|자전거|러닝머신/.test(v) },
+      { key: /화장실\s*이용/, ok: /소변|대변|실수|기저귀|화장실|배설/.test(v) },
+      { key: /인지자극/, ok: /노래|앨범|회상|종이오리기|퍼즐|그림|색칠|인지자극|치매예방/.test(v) },
+      { key: /일상생활\s*함께/, ok: /산책|보행\s*동행|함께하기|장보기|외출/.test(v) },
+      { key: /인지행동변화/, ok: /불안|대처|안정|수용적|인지행동/.test(v) },
+      { key: /의사소통|말벗/, ok: /말벗|대화|이야기|경청|격려|소통/.test(v) },
+      { key: /식사\s*준비/, ok: /반찬|국|죽\s*끓|식사\s*준비|조리/.test(v) },
+      { key: /청소|주변정돈/, ok: /청소|정리|정돈|설거지|환기/.test(v) }
+    ];
+
+    document.querySelectorAll('#printArea td, #printArea label, #printArea span').forEach(function(el) {
+      if (el.children.length > 4) return;
+      var txt = el.textContent || '';
+      rules.forEach(function(r) {
+        if (!r.key.test(txt)) return;
+        // 1) 실제 <input type="checkbox">가 있는 경우
+        var cb = el.querySelector('input[type="checkbox"]') || (el.previousElementSibling && el.previousElementSibling.tagName === 'INPUT' ? el.previousElementSibling : null);
+        if (cb) cb.checked = r.ok;
+        // 2) 텍스트 기호(□ / ☑)로 되어 있는 경우 (1일 상세 기록지 가로 나열 칸 대응)
+        var reBox = new RegExp('([□☑✔■])(\\s*(?:<[^>]+>\\s*)*' + r.key.source + ')', 'g');
+        if (reBox.test(el.innerHTML)) {
+          el.innerHTML = el.innerHTML.replace(reBox, (r.ok ? '☑' : '□') + '$2');
+        }
+      });
+    });
 
     var isEx = /운동|놀이터|운동기구|놀이기구|바이크|자전거|러닝머신|스트레칭|근력|재활|체조/.test(v);
     var hasPos = /체위|눕|엎드|돌려눕|뒤집어눕|자세변경|욕창/.test(v) && !isEx;
