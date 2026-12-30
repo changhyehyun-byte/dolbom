@@ -1378,6 +1378,27 @@ if (sb) {
       var sb2 = document.getElementById('sendSmsBtn'); if (sb2) sb2.onclick = function() { var m = ga ? ga.value : msg; if (navigator.share) navigator.share({ title: pName + ' 어르신 돌봄 알림', text: m }).catch(function(){}); else location.href = 'sms:?body=' + encodeURIComponent(m); };
     }, 4200);
   });
+  var savedTxHistory = '';
+  var allowClearTx = false;
+  document.addEventListener('click', function(e) {
+    var b = e.target && e.target.closest('button');
+    if (b && /지우기|새로쓰기/.test(b.textContent || '')) {
+      allowClearTx = true;
+      savedTxHistory = '';
+      setTimeout(function() { allowClearTx = false; }, 1000);
+    }
+  });
+  setInterval(function() {
+    if (!tx) return;
+    var cur = tx.value || '';
+    if (allowClearTx) { savedTxHistory = cur; return; }
+    if (savedTxHistory.length > 10 && cur.length > 0 && cur.length < savedTxHistory.length * 0.6 && savedTxHistory.indexOf(cur) === -1) {
+      tx.value = savedTxHistory.trim() + ' ' + cur.trim();
+    }
+    if ((tx.value || '').length >= savedTxHistory.length) {
+      savedTxHistory = tx.value;
+    }
+  }, 300);
 
   loadSeniors();
   setInterval(syncAll, 700);
