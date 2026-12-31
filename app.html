@@ -1925,6 +1925,68 @@ if (sb) {
     setTimeout(lockZeroForCog, 4000);
     setTimeout(lockZeroForCog, 6000);
   });
+  // [센터장님 메일 전송 UI 및 발송 기능]
+  setTimeout(function() {
+    var pa = document.getElementById('printArea');
+    if (!pa || document.getElementById('centerMailBox')) return;
+
+    var box = document.createElement('div');
+    box.id = 'centerMailBox';
+    box.className = 'no-print';
+    box.style.cssText = 'margin:16px 0;padding:16px;background:#eff6ff;border:2px solid #3b82f6;border-radius:14px;';
+    box.innerHTML =
+      '<div style="font-weight:bold;font-size:16px;color:#1e3a8a;margin-bottom:8px;">📧 센터장님께 급여제공기록지 메일 전송</div>' +
+      '<div style="font-size:13px;color:#475569;margin-bottom:8px;">센터장님 이메일 주소를 입력하시면 자동 저장되며, 버튼 한 번으로 기록지가 전송됩니다.</div>' +
+      '<input type="email" id="centerEmailInput" placeholder="예: center@naver.com (센터장님 이메일 입력)" style="width:100%;padding:12px;font-size:15px;border:1.5px solid #93c5fd;border-radius:10px;margin-bottom:10px;box-sizing:border-box;">' +
+      '<button type="button" id="sendCenterMailBtn" style="width:100%;padding:14px;font-size:16px;font-weight:bold;background:#1d4ed8;color:#fff;border:none;border-radius:10px;cursor:pointer;">📨 센터장님께 기록지 메일 바로 보내기</button>';
+    pa.parentNode.insertBefore(box, pa.nextSibling);
+
+    var emailInp = document.getElementById('centerEmailInput');
+    emailInp.value = localStorage.getItem('dolbom_center_email') || '';
+    emailInp.oninput = function() { localStorage.setItem('dolbom_center_email', emailInp.value.trim()); };
+
+    document.getElementById('sendCenterMailBtn').onclick = function() {
+      var toEmail = emailInp.value.trim();
+      if (!toEmail || toEmail.indexOf('@') === -1) {
+        alert('센터장님 이메일 주소를 정확히 입력해 주세요.');
+        emailInp.focus();
+        return;
+      }
+      localStorage.setItem('dolbom_center_email', toEmail);
+
+      // 기존 코드에 들어 있는 구글 앱스 스크립트 주소 자동 추출
+      var scriptMatch = document.documentElement.innerHTML.match(/https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec/);
+      if (!scriptMatch) {
+        alert('연동된 구글 앱스 스크립트 주소를 찾지 못했습니다.');
+        return;
+      }
+
+      var btn = document.getElementById('sendCenterMailBtn');
+      btn.disabled = true;
+      btn.innerText = '⏳ 센터장님 메일로 전송 중입니다...';
+
+      var selEl = document.getElementById('seniorSelect');
+      var seniorNm = (selEl && selEl.options[selEl.selectedIndex]) ? selEl.options[selEl.selectedIndex].textContent.split('(')[0].trim() : '어르신';
+      var subj = '[급여제공기록지] ' + seniorNm + ' 어르신 방문요양 기록지 (' + new Date().toLocaleDateString('ko-KR') + ')';
+      var htmlContent = '<div style="font-family:Malgun Gothic,sans-serif;">' + pa.innerHTML + '</div>';
+
+      fetch(scriptMatch[0], {
+        method: 'POST',
+        body: JSON.stringify({ action: 'sendMail', to: toEmail, subject: subj, htmlBody: htmlContent })
+      })
+      .then(function(res) { return res.text(); })
+      .then(function() {
+        alert('✅ ' + toEmail + ' (센터장님 메일)로 급여제공기록지가 성공적으로 발송되었습니다!');
+      })
+      .catch(function() {
+        alert('전송 중 일시적 오류가 발생했습니다. 네트워크를 확인 후 다시 눌러주세요.');
+      })
+      .finally(function() {
+        btn.disabled = false;
+        btn.innerText = '📨 센터장님께 기록지 메일 바로 보내기';
+      });
+    };
+  }, 1000);
 
 </script>
 
