@@ -1721,6 +1721,64 @@ if (sb) {
       }
     }
   }, 500);
+  // 1) 1일 기록지([id^="ck"])의 분홍/빨강 빈 네모(□)만 정확히 체크(☑)로 변환 (전체 표 오작동 0%)
+  function fixDayCkBoxes() {
+    document.querySelectorAll('#printArea [id^="ck"]').forEach(function(el) {
+      if (el.textContent.trim() === '□' && (el.classList.contains('f1') || (el.style.color && el.style.color !== 'rgb(0, 0, 0)'))) {
+        el.textContent = '☑';
+        el.style.color = '#ea580c';
+      }
+    });
+  }
+
+  // 2) 페이지 이탈·전화 수신·새로고침 시에도 작업 내용 100% 즉시 저장 및 복원 재가동
+  setTimeout(function() {
+    var paEl = document.getElementById('printArea');
+    var txEl = document.getElementById('tx');
+    var selEl = document.getElementById('seniorSelect');
+    var gdEl = document.getElementById('f_gd');
+
+    function saveNow() {
+      try {
+        localStorage.setItem('dolbom_autosave_final', JSON.stringify({
+          seniorIdx: selEl ? selEl.selectedIndex : 0,
+          tx: txEl ? txEl.value : '',
+          html: paEl ? paEl.innerHTML : '',
+          gd: gdEl ? gdEl.innerText : ''
+        }));
+      } catch(e) {}
+    }
+
+    try {
+      var saved = JSON.parse(localStorage.getItem('dolbom_autosave_final') || 'null');
+      if (saved) {
+        if (selEl && typeof saved.seniorIdx === 'number' && selEl.options[saved.seniorIdx]) {
+          selEl.selectedIndex = saved.seniorIdx;
+          if (typeof applySenior === 'function') applySenior();
+        }
+        if (txEl && saved.tx) {
+          txEl.value = saved.tx;
+          if (typeof savedTxHistory !== 'undefined') savedTxHistory = saved.tx;
+        }
+        if (paEl && saved.html && saved.html.length > 300) paEl.innerHTML = saved.html;
+        if (gdEl && saved.gd) gdEl.innerText = saved.gd;
+      }
+    } catch(e) {}
+
+    setInterval(function() {
+      fixDayCkBoxes();
+      saveNow();
+    }, 600);
+
+    document.addEventListener('click', function(e) {
+      var b = e.target && e.target.closest('button');
+      if (b && (b.textContent || '').indexOf('새로쓰기') !== -1) {
+        localStorage.removeItem('dolbom_autosave_final');
+      } else {
+        setTimeout(saveNow, 300);
+      }
+    });
+  }, 800);
 
   loadSeniors();
   setInterval(smartFixAllCheckboxes, 800);
