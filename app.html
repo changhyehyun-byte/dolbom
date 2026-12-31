@@ -1732,6 +1732,20 @@ if (sb) {
       }
     });
   }, 500);
+  // 2일차~7일차 미작성('/') 열의 잘못 찍힌 체크(☑) 즉시 제거
+  setInterval(function() {
+    var wt = document.querySelector('#printArea table');
+    if (!wt) return;
+    var rows = wt.querySelectorAll('tr');
+    var dateTds = null;
+    rows.forEach(function(tr) { if (tr.textContent.replace(/\s+/g, '').indexOf('월/일') !== -1) dateTds = tr.querySelectorAll('td'); });
+    if (!dateTds) return;
+    for (var c = 2; c < dateTds.length; c++) {
+      if (/^[/\-\s]*$/.test(dateTds[c].textContent)) {
+        rows.forEach(function(tr) { var tds = tr.querySelectorAll('td'); if (tds[c] && /[☑✓✔■□]/.test(tds[c].textContent)) tds[c].textContent = ''; });
+      }
+    }
+  }, 500);
 
   loadSeniors();
   setInterval(smartFixAllCheckboxes, 800);
