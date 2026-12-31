@@ -1706,32 +1706,7 @@ if (sb) {
       }
     });
   }, 400);
-  // 빨간색(class="f1" 또는 주황·빨강 색상)으로 표시된 빈 네모(□) 안에 체크(☑) 무조건 삽입
-  setInterval(function() {
-    document.querySelectorAll('#printArea span, #printArea b, #printArea td, #printArea label').forEach(function(el) {
-      if (el.children.length > 0) return;
-      var t = el.textContent.trim();
-      if (t !== '□') return;
-      var c = window.getComputedStyle(el).color;
-      var isColored = el.classList.contains('f1') || (c && c !== 'rgb(0, 0, 0)' && c !== 'rgb(15, 23, 42)' && c !== 'rgb(30, 41, 59)' && c !== 'rgb(51, 65, 85)' && c !== 'rgb(17, 24, 39)');
-      if (isColored) {
-        el.textContent = '☑';
-        el.style.color = '#ea580c';
-      }
-    });
-  }, 400);
-  // 기존 충돌 타이머 전부 정지 + 1일 상세 기록지(ck*) 빨간 네모(□) -> 선명한 체크(☑) 깜빡임 없이 고정
-  window.smartFixAllCheckboxes = function() {};
-  setInterval(function() {
-    document.querySelectorAll('#printArea [id^="ck"]').forEach(function(el) {
-      var t = el.textContent.trim();
-      var isRed = el.classList.contains('f1') || el.style.color === 'rgb(234, 88, 12)' || el.style.color === '#ea580c';
-      if (isRed && t === '□') {
-        el.textContent = '☑';
-        el.style.color = '#ea580c';
-      }
-    });
-  }, 500);
+
   // 2일차~7일차 미작성('/') 열의 잘못 찍힌 체크(☑) 즉시 제거
   setInterval(function() {
     var wt = document.querySelector('#printArea table');
