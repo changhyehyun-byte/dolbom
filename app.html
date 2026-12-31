@@ -1894,23 +1894,24 @@ if (sb) {
       if (el.children.length === 0 && el.textContent.trim() === '120분') el.textContent = '0분';
     });
 
-    // 2. 개인활동지원(외출 동행 등) 체크 해제 + 산책/동행 시 '일상생활 함께하기'에만 ☑ 표시
+        // 2. 5등급 또는 인지형 계약 시 '개인활동지원(외출 동행 등)' 체크 100% 해제 + 산책은 '일상생활 함께하기'로 단일화
+    if (typeof chk === 'function') chk('ck6c', false);
+    if (typeof wchk === 'function') wchk('w_g2', false);
+    var c6 = document.getElementById('ck6c');
+    if (c6) { c6.textContent = '□'; c6.style.color = ''; c6.classList.remove('f1'); }
+    var w2 = document.getElementById('w_g2');
+    if (w2) { w2.textContent = ''; }
+
     var rawTx = document.getElementById('tx') ? document.getElementById('tx').value : '';
     var didWalk = /산책|보행|동행|외출|함께|장보기|걷기/.test(rawTx);
-    pa.querySelectorAll('tr').forEach(function(tr) {
-      var rTxt = tr.textContent.replace(/\s+/g, '');
-      if (rTxt.indexOf('개인활동지원') !== -1 || rTxt.indexOf('외출동행') !== -1) {
-        tr.querySelectorAll('span, label, td').forEach(function(el) {
-          if (el.children.length === 0 && /[☑✓✔■]/.test(el.textContent.trim())) { el.textContent = '□'; el.style.color = ''; }
-        });
-      }
-      if (didWalk && rTxt.indexOf('일상생활함께하기') !== -1) {
-        tr.querySelectorAll('span, label, td').forEach(function(el) {
-          if (el.children.length === 0 && el.textContent.trim() === '□') { el.textContent = '☑'; el.style.color = '#ea580c'; }
-        });
-      }
-    });
+    if (didWalk) {
+      if (typeof chk === 'function') chk('ck4b', true);
+      if (typeof wchk === 'function') wchk('w_c2', true);
+      var c4 = document.getElementById('ck4b');
+      if (c4 && c4.textContent.trim() === '□') { c4.textContent = '☑'; c4.style.color = '#ea580c'; }
+    }
   }
+
 
   setTimeout(lockZeroForCog, 1600);
   document.addEventListener('click', function() {
