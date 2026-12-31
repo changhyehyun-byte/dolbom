@@ -2139,6 +2139,27 @@ if (sb) {
     }
   }
   document.addEventListener('click', function() { setTimeout(fixLaundryCheck, 500); setTimeout(fixLaundryCheck, 2000); });
+  // [요양보호사 공식 심벌마크(효나누미) 로고를 '말로 쓰는 돌봄노트' 타이틀 왼쪽에 배치]
+  setTimeout(function() {
+    var logoSvg = '<svg viewBox="0 0 120 110" style="width:36px;height:33px;vertical-align:middle;margin-right:8px;background:#fff;border-radius:8px;padding:3px;box-shadow:0 1px 3px rgba(0,0,0,0.15);flex-shrink:0;" xmlns="http://w3.org">' +
+      '<circle cx="26" cy="24" r="9" fill="#6387c5"/>' +
+      '<circle cx="94" cy="22" r="9.5" fill="#0093d5"/>' +
+      '<path d="M52 38 C62 28, 74 22, 85 25 C77 32, 66 40, 56 43 Z" fill="#f5a623"/>' +
+      '<path d="M22 39 C35 32, 48 35, 55 43 C42 42, 33 48, 36 63 C40 78, 65 88, 102 91 L98 103 C58 98, 28 84, 21 62 C18 52, 18 44, 22 39 Z" fill="#6387c5"/>' +
+      '<path d="M86 26 C97 34, 103 48, 98 65 C91 84, 62 96, 18 101 L15 88 C55 83, 79 73, 84 56 C87 45, 84 35, 80 30 Z" fill="#0093d5"/>' +
+    '</svg>';
+
+    document.querySelectorAll('h1, h2, h3, div, p, span').forEach(function(el) {
+      if (el.children.length > 0 || el.closest('#printArea')) return;
+      var t = (el.textContent || '').trim();
+      if (t.indexOf('말로 쓰는 돌봄노트') !== -1 || t.indexOf('시제품 직접 체험') !== -1 || t.indexOf('3단계.') !== -1) {
+        el.style.display = 'flex';
+        el.style.alignItems = 'center';
+        el.style.justifyContent = 'center';
+        el.innerHTML = logoSvg + '<span>말로 쓰는 돌봄노트</span>';
+      }
+    });
+  }, 1300);
 
 </script>
 
