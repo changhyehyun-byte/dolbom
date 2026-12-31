@@ -1640,6 +1640,46 @@ if (sb) {
       alert(applied > 0 ? '공단 서식 서명 칸에 전자서명이 깔끔하게 삽입되었습니다!' : '서명 이미지가 준비되었습니다. PDF 저장 시 함께 출력됩니다.');
     };
   }
+  // [A] 위·아래 설문지 카드 및 체험 안내 문구 100% 완전 제거
+  document.querySelectorAll('.card').forEach(function(c) {
+    var hasApp = c.querySelector('#tx, #printArea, #seniorBar, #guardianMsgBox, #signPadWrap');
+    if (!hasApp) c.style.display = 'none';
+  });
+  document.querySelectorAll('p, div, span, small').forEach(function(el) {
+    if (el.children.length > 0 || el.closest('#printArea') || el.closest('#seniorBar')) return;
+    var t = (el.textContent || '').trim();
+    if (/가상\s*인물|체험\s*시\s*실제|설문|응답\s*제출|현장\s*실증/.test(t) && t.length < 300) {
+      el.style.display = 'none';
+    }
+  });
+
+  // [B] 서명 적용 버튼 클릭 시 [서식 1]·[서식 2] 모든 서명/요원 칸에 동시 삽입
+  var applySigBtn = document.getElementById('sigApplyBtn');
+  if (applySigBtn) {
+    applySigBtn.onclick = function() {
+      var cv = document.getElementById('sigCanvas');
+      if (!cv) return;
+      var dataUrl = cv.toDataURL('image/png');
+      var imgHtml = ' <img src="' + dataUrl + '" style="height:26px;max-width:80px;object-fit:contain;vertical-align:middle;border-bottom:1px solid #94a3b8;">';
+      var cnt = 0;
+
+      document.querySelectorAll('#printArea td, #printArea th').forEach(function(cell) {
+        var txt = (cell.textContent || '').replace(/\s+/g, '');
+        if (txt === '서명' || txt === '확인' || txt.indexOf('요양보호사서명') !== -1 || txt.indexOf('종사자서명') !== -1) {
+          var target = cell.nextElementSibling || cell;
+          if (!target.querySelector('img')) target.innerHTML += imgHtml;
+          else target.querySelector('img').src = dataUrl;
+          cnt++;
+        } else if (txt.indexOf('장기요양요원성명') !== -1 && cell.nextElementSibling) {
+          var nx = cell.nextElementSibling;
+          if (!nx.querySelector('img')) nx.innerHTML += imgHtml;
+          else nx.querySelector('img').src = dataUrl;
+          cnt++;
+        }
+      });
+      alert(cnt > 0 ? '[서식 1] 주간 기록지와 [서식 2] 일일 상세 기록지(' + cnt + '곳)에 서명이 동시 삽입되었습니다!' : '서명 이미지가 준비되었습니다.');
+    };
+  }
 
   loadSeniors();
   setInterval(smartFixAllCheckboxes, 800);
