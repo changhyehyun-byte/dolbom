@@ -1894,23 +1894,26 @@ if (sb) {
       if (el.children.length === 0 && el.textContent.trim() === '120분') el.textContent = '0분';
     });
 
-        // 2. 5등급 또는 인지형 계약 시 '개인활동지원(외출 동행 등)' 체크 100% 해제 + 산책은 '일상생활 함께하기'로 단일화
-    if (typeof chk === 'function') chk('ck6c', false);
-    if (typeof wchk === 'function') wchk('w_g2', false);
-    var c6 = document.getElementById('ck6c');
-    if (c6) { c6.textContent = '□'; c6.style.color = ''; c6.classList.remove('f1'); }
+           // 2. 5등급 또는 인지형 계약 시:
+    // (1) 위쪽 주간표 '일상생활 함께하기'에 잘못 찍힌 체크(✓) -> '90분'으로 복구
     var w2 = document.getElementById('w_g2');
-    if (w2) { w2.textContent = ''; }
+    if (w2) w2.textContent = '';
+    var wc2 = document.getElementById('w_c2');
+    if (wc2 && /[✓☑✔]/.test(wc2.textContent)) wc2.textContent = '90분';
 
-    var rawTx = document.getElementById('tx') ? document.getElementById('tx').value : '';
-    var didWalk = /산책|보행|동행|외출|함께|장보기|걷기/.test(rawTx);
-    if (didWalk) {
-      if (typeof chk === 'function') chk('ck4b', true);
-      if (typeof wchk === 'function') wchk('w_c2', true);
-      var c4 = document.getElementById('ck4b');
-      if (c4 && c4.textContent.trim() === '□') { c4.textContent = '☑'; c4.style.color = '#ea580c'; }
-    }
+    // (2) 아래쪽 1일 상세 기록지에서 '개인활동지원(외출 동행 등)' 바로 앞의 ☑만 정확히 찾아 □로 해제
+    pa.querySelectorAll('span, label, b').forEach(function(el) {
+      if (el.children.length === 0 && /[☑✓✔■]/.test(el.textContent.trim())) {
+        var nextTxt = (el.nextSibling && el.nextSibling.textContent ? el.nextSibling.textContent : '').replace(/\s+/g, '');
+        if (nextTxt.indexOf('개인활동지원') === 0 || nextTxt.indexOf('외출동행') === 0) {
+          el.textContent = '□';
+          el.style.color = '';
+          el.classList.remove('f1');
+        }
+      }
+    });
   }
+
 
 
   setTimeout(lockZeroForCog, 1600);
