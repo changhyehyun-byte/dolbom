@@ -46,8 +46,45 @@ th{background:#f1f5f9}.lf{text-align:left;line-height:1.55}
 #lk input{width:100%;padding:14px;font-size:22px;text-align:center;letter-spacing:6px;border:2px solid #185abc;border-radius:12px;margin:14px 0}
 #lk button{width:100%;padding:14px;background:#185abc;color:#fff;border:none;border-radius:12px;font-size:16px;font-weight:bold;cursor:pointer}
 @media print{body *{visibility:hidden}#printArea,#printArea *{visibility:visible}#printArea{position:absolute;left:0;top:0;width:100%}}
-#printArea td[id^="w_"], #printArea td[id^="ck"] { text-align: center !important; vertical-align: middle !important; }
-@media print { @page { size: A4 portrait; margin: 8mm; } body { margin: 0 !important; padding: 0 !important; } #printArea { width: 100% !important; max-width: 100% !important; zoom: 0.92; } #printArea > div:first-of-type { page-break-after: always !important; break-after: page !important; page-break-inside: avoid !important; } #printArea > div:nth-of-type(2) { page-break-before: always !important; break-before: page !important; page-break-inside: avoid !important; } }
+/* 체크 표시와 숫자 정중앙 정렬 */
+#printArea td[id^="w_"], #printArea td[id^="w_"] *, #printArea td[id^="ck"], #printArea td[id^="ck"] * {
+  text-align: center !important;
+  vertical-align: middle !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+/* 공단 제출용 규격: 1·2페이지 모두 A4 1장(277mm) 전체를 꽉 채우도록 고정 */
+@media print {
+  @page { size: A4 portrait; margin: 6mm; }
+  html, body { width: 210mm; margin: 0 !important; padding: 0 !important; }
+  #printArea { width: 100% !important; max-width: 100% !important; }
+  
+  /* 1페이지(주간 기록지)와 2페이지(일일 상세 기록지) 각각 A4 1장 높이로 고정 */
+  #printArea > div:first-of-type,
+  #printArea > div:nth-of-type(2) {
+    height: 277mm !important;
+    max-height: 277mm !important;
+    box-sizing: border-box !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+    page-break-after: always !important;
+    break-after: page !important;
+    page-break-inside: avoid !important;
+  }
+  #printArea > div:nth-of-type(2) {
+    page-break-after: auto !important;
+    break-after: auto !important;
+  }
+  /* 내부 표가 A4 1장 세로 높이를 위아래로 꽉 채우도록 확장 */
+  #printArea > div:first-of-type table,
+  #printArea > div:nth-of-type(2) table {
+    height: 100% !important;
+    flex: 1 !important;
+  }
+}
+
 
 
 </style>
