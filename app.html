@@ -1987,6 +1987,75 @@ if (sb) {
       });
     };
   }, 1000);
+  // [센터장님 메일 전송 UI -> 서버의 A4 PDF 첨부 메일(htmlpdf) 즉시 호출]
+  setTimeout(function() {
+    var pa = document.getElementById('printArea');
+    if (!pa || document.getElementById('centerMailBox')) return;
+
+    var box = document.createElement('div');
+    box.id = 'centerMailBox';
+    box.className = 'no-print';
+    box.style.cssText = 'margin:16px 0;padding:16px;background:#eff6ff;border:2px solid #3b82f6;border-radius:14px;';
+    box.innerHTML =
+      '<div style="font-weight:bold;font-size:16px;color:#1e3a8a;margin-bottom:6px;">📧 센터장님께 급여제공기록지(PDF) 메일 전송</div>' +
+      '<div style="font-size:13px;color:#475569;margin-bottom:8px;">센터장님 이메일 주소를 한 번만 입력하시면 자동 저장되며, PDF 파일로 첨부되어 발송됩니다.</div>' +
+      '<input type="email" id="centerEmailInput" placeholder="예: center@naver.com (센터장님 이메일 입력)" style="width:100%;padding:12px;font-size:15px;border:1.5px solid #93c5fd;border-radius:10px;margin-bottom:10px;box-sizing:border-box;">' +
+      '<button type="button" id="sendCenterMailBtn" style="width:100%;padding:14px;font-size:16px;font-weight:bold;background:#1d4ed8;color:#fff;border:none;border-radius:10px;cursor:pointer;">📨 센터장님께 PDF 기록지 메일 바로 보내기</button>';
+    pa.parentNode.insertBefore(box, pa.nextSibling);
+
+    var emailInp = document.getElementById('centerEmailInput');
+    emailInp.value = localStorage.getItem('dolbom_center_email') || '';
+    emailInp.oninput = function() { localStorage.setItem('dolbom_center_email', emailInp.value.trim()); };
+
+    document.getElementById('sendCenterMailBtn').onclick = function() {
+      var toEmail = emailInp.value.trim();
+      if (!toEmail || toEmail.indexOf('@') === -1) {
+        alert('센터장님 이메일 주소를 정확히 입력해 주세요.');
+        emailInp.focus();
+        return;
+      }
+      localStorage.setItem('dolbom_center_email', toEmail);
+
+      var scriptMatch = document.documentElement.innerHTML.match(/https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec/);
+      if (!scriptMatch) {
+        alert('연동된 구글 앱스 스크립트 주소를 찾지 못했습니다.');
+        return;
+      }
+
+      var btn = document.getElementById('sendCenterMailBtn');
+      btn.disabled = true;
+      btn.innerText = '⏳ A4 PDF 생성 및 센터장님 메일 발송 중...';
+
+      var selEl = document.getElementById('seniorSelect');
+      var seniorNm = (selEl && selEl.options[selEl.selectedIndex]) ? selEl.options[selEl.selectedIndex].textContent.split('(')[0].trim() : '어르신';
+
+      fetch(scriptMatch[0], {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain' },
+        body: JSON.stringify({
+          mode: 'htmlpdf',
+          email: toEmail,
+          name: seniorNm,
+          html: pa.innerHTML
+        })
+      })
+      .then(function(res) { return res.json(); })
+      .then(function(data) {
+        if (data && data.ok) {
+          alert('✅ ' + toEmail + ' (센터장님 메일)로 A4 PDF 급여제공기록지가 발송되었습니다!');
+        } else {
+          alert('발송 확인 중 오류가 발생했습니다: ' + (data && data.error ? data.error : '다시 시도해 주세요.'));
+        }
+      })
+      .catch(function() {
+        alert('전송 중 일시적 네트워크 오류가 발생했습니다. 다시 한 번 눌러주세요.');
+      })
+      .finally(function() {
+        btn.disabled = false;
+        btn.innerText = '📨 센터장님께 PDF 기록지 메일 바로 보내기';
+      });
+    };
+  }, 1000);
 
 </script>
 
