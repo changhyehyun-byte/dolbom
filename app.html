@@ -1720,6 +1720,18 @@ if (sb) {
       }
     });
   }, 400);
+  // 기존 충돌 타이머 전부 정지 + 1일 상세 기록지(ck*) 빨간 네모(□) -> 선명한 체크(☑) 깜빡임 없이 고정
+  window.smartFixAllCheckboxes = function() {};
+  setInterval(function() {
+    document.querySelectorAll('#printArea [id^="ck"]').forEach(function(el) {
+      var t = el.textContent.trim();
+      var isRed = el.classList.contains('f1') || el.style.color === 'rgb(234, 88, 12)' || el.style.color === '#ea580c';
+      if (isRed && t === '□') {
+        el.textContent = '☑';
+        el.style.color = '#ea580c';
+      }
+    });
+  }, 500);
 
   loadSeniors();
   setInterval(smartFixAllCheckboxes, 800);
