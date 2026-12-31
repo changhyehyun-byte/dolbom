@@ -46,44 +46,84 @@ th{background:#f1f5f9}.lf{text-align:left;line-height:1.55}
 #lk input{width:100%;padding:14px;font-size:22px;text-align:center;letter-spacing:6px;border:2px solid #185abc;border-radius:12px;margin:14px 0}
 #lk button{width:100%;padding:14px;background:#185abc;color:#fff;border:none;border-radius:12px;font-size:16px;font-weight:bold;cursor:pointer}
 @media print{body *{visibility:hidden}#printArea,#printArea *{visibility:visible}#printArea{position:absolute;left:0;top:0;width:100%}}
-/* 체크 표시와 숫자 정중앙 정렬 */
-#printArea td[id^="w_"], #printArea td[id^="w_"] *, #printArea td[id^="ck"], #printArea td[id^="ck"] * {
+/* 1. 1번·2번 서식 모든 체크(✓)·숫자·글자 정중앙 정렬 (.fl 왼쪽 정렬 덮어쓰기) */
+#printArea .fl,
+#printArea td[id^="w_"],
+#printArea td[id^="ck"] {
   text-align: center !important;
   vertical-align: middle !important;
-  margin-left: auto !important;
-  margin-right: auto !important;
 }
 
-/* 공단 제출용 규격: 1·2페이지 모두 A4 1장(277mm) 전체를 꽉 채우도록 고정 */
+/* 2. 공단 제출용 인쇄 규격: 1·2페이지 모두 A4 1장 전체를 꽉 채우고 칸 균등 고정 */
 @media print {
   @page { size: A4 portrait; margin: 6mm; }
-  html, body { width: 210mm; margin: 0 !important; padding: 0 !important; }
-  #printArea { width: 100% !important; max-width: 100% !important; }
+  html, body { width: 100% !important; margin: 0 !important; padding: 0 !important; }
   
-  /* 1페이지(주간 기록지)와 2페이지(일일 상세 기록지) 각각 A4 1장 높이로 고정 */
-  #printArea > div:first-of-type,
-  #printArea > div:nth-of-type(2) {
-    height: 277mm !important;
-    max-height: 277mm !important;
-    box-sizing: border-box !important;
+  /* 인쇄 영역 전체 폭 A4 맞춤 및 가로 스크롤(overflow) 해제 */
+  #printArea {
+    position: static !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  #printArea div[style*="overflow-x"] {
+    overflow: visible !important;
+    padding: 4px !important;
+    border: none !important;
+  }
+  #printArea table {
+    width: 100% !important;
+    min-width: 100% !important;
+    border-collapse: collapse !important;
+  }
+
+  /* 1번 서식(주간 기록지) 맨 위 제목과 표가 한 장 안에 꽉 차게 고정 */
+  #printArea > div:nth-of-type(1) {
+    height: 268mm !important;
+    max-height: 268mm !important;
     display: flex !important;
     flex-direction: column !important;
     justify-content: space-between !important;
+    box-sizing: border-box !important;
     page-break-after: always !important;
     break-after: page !important;
     page-break-inside: avoid !important;
   }
-  #printArea > div:nth-of-type(2) {
-    page-break-after: auto !important;
-    break-after: auto !important;
+  #printArea > div:nth-of-type(1) table {
+    height: 100% !important;
+    flex: 1 !important;
   }
-  /* 내부 표가 A4 1장 세로 높이를 위아래로 꽉 채우도록 확장 */
-  #printArea > div:first-of-type table,
+  #printArea > div:nth-of-type(1) td,
+  #printArea > div:nth-of-type(1) th {
+    padding: 2px 3px !important;
+    font-size: 9.5px !important;
+    line-height: 1.15 !important;
+  }
+
+  /* 2번 서식(일일 상세 기록지)도 A4 둘째 장 맨 아래까지 꽉 차게 고정 */
+  #printArea > div:nth-of-type(2) {
+    height: 268mm !important;
+    max-height: 268mm !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+    box-sizing: border-box !important;
+    page-break-before: always !important;
+    break-before: page !important;
+    page-break-inside: avoid !important;
+  }
   #printArea > div:nth-of-type(2) table {
     height: 100% !important;
     flex: 1 !important;
   }
+  #printArea > div:nth-of-type(2) td,
+  #printArea > div:nth-of-type(2) th {
+    padding: 5px 6px !important;
+    font-size: 11px !important;
+  }
 }
+
 
 
 
