@@ -1818,6 +1818,32 @@ if (sb) {
       });
     }, 800);
   }, 1000);
+  // 1. 1초 뒤(loadSeniors 완료 후) 기존 충돌 타이머 전부 정지 -> 네모 깜빡임 100% 멈춤
+  setTimeout(function() {
+    for (var _id = 1; _id < 99999; _id++) { try { clearInterval(_id); } catch(e) {} }
+    window.smartFixAllCheckboxes = function() {};
+    document.querySelectorAll('#printArea .f1').forEach(function(el) {
+      if (el.children.length === 0 && el.textContent.trim() === '□') {
+        el.textContent = '☑';
+        el.style.color = '#ea580c';
+      }
+    });
+  }, 1200);
+
+  // 2. [새로쓰기] / [새로 쓰기] 버튼에 직접 초기화 연결 (무조건 작동)
+  setTimeout(function() {
+    document.querySelectorAll('button').forEach(function(btn) {
+      if (/새로\s*쓰기/.test(btn.textContent || '')) {
+        btn.onclick = function(ev) {
+          ev.preventDefault();
+          ev.stopPropagation();
+          window._stopSave = true;
+          localStorage.removeItem('dolbom_autosave_final');
+          location.href = location.pathname + '?reset=' + Date.now();
+        };
+      }
+    });
+  }, 1000);
 
 </script>
 
