@@ -2122,6 +2122,23 @@ if (sb) {
     setTimeout(blockFalseOuting, 1800);
     setTimeout(blockFalseOuting, 3500);
   });
+  // [가사·일상생활 '세탁' 1일 상세 기록지 네모(☑) 100% 연동]
+  function fixLaundryCheck() {
+    var rawTx = document.getElementById('tx') ? document.getElementById('tx').value : '';
+    if (!/세탁|빨래|건조기|빨랫감/.test(rawTx)) return;
+    if (typeof chk === 'function') chk('ck6b', true);
+    if (typeof wchk === 'function') wchk('w_g1', true);
+    var pa = document.getElementById('printArea');
+    if (pa) {
+      pa.querySelectorAll('span, label, b').forEach(function(el) {
+        if (el.children.length === 0 && el.textContent.trim() === '□') {
+          var nextTxt = (el.nextSibling && el.nextSibling.textContent ? el.nextSibling.textContent : '').replace(/\s+/g, '');
+          if (nextTxt.indexOf('세탁') === 0) { el.textContent = '☑'; el.style.color = '#ea580c'; }
+        }
+      });
+    }
+  }
+  document.addEventListener('click', function() { setTimeout(fixLaundryCheck, 500); setTimeout(fixLaundryCheck, 2000); });
 
 </script>
 
