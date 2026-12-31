@@ -320,6 +320,9 @@ if (/산책|외출|바깥|밖에|동행|장보기|마트|시장|병원|은행|�
 if (/부축|지팡이|워커|보행기|휠체어|보행\s*연습|걷기\s*연습|걷게\s*해|걷게\s*하/.test(r)) { j.s5 = true; }
 if (/리큐어|리츄어|리쿠어|이큐어|리키어|니큐어|리퀴어|리큐르|우유|두유|물|차|음료/.test(r) && !/죽|미음|먹여|떠먹|식사\s*보조|식사\s*도움|밥을\s*먹|밥\s*먹/.test(r)) { j.s3 = false; }
 if (/소변|대변|배변|용변|묽은\s*변|설사|실수|실례|기저귀|화장실|뒤처리/.test(r) || (j.cnt && j.cnt !== '대변 0회 / 소변 0회')) { j.s6 = true; }
+    if (/나가지\s*도?\s*(않|못)|나가지\s*않|외출\s*(안|못|하지\s*않)|실내에서\s*만|집\s*안에서\s*만|집안에서\s*만/.test(r)) { j.g3 = false; }
+chk('ck6a',j.g1);chk('ck6b',j.g2);chk('ck6c',j.g3);wchk('w_g2',j.g3||j.g4);
+
 chk('ck3a',j.s4);chk('ck3b',j.s5);chk('ck3c',j.s6);
 
 
@@ -1956,11 +1959,8 @@ if (sb) {
       localStorage.setItem('dolbom_center_email', toEmail);
 
       // 기존 코드에 들어 있는 구글 앱스 스크립트 주소 자동 추출
-      var scriptMatch = document.documentElement.innerHTML.match(/https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec/);
-      if (!scriptMatch) {
-        alert('연동된 구글 앱스 스크립트 주소를 찾지 못했습니다.');
-        return;
-      }
+        var targetUrl = 'https://script.google.com/macros/s/AKfycbyHsJbWs0HryB56FO_AhSDzpTtSP6tzjIBRWNLN4AfHfJTQUsCMhGzvfd7NzuFAbmfTGg/exec';
+
 
       var btn = document.getElementById('sendCenterMailBtn');
       btn.disabled = true;
@@ -1971,10 +1971,14 @@ if (sb) {
       var subj = '[급여제공기록지] ' + seniorNm + ' 어르신 방문요양 기록지 (' + new Date().toLocaleDateString('ko-KR') + ')';
       var htmlContent = '<div style="font-family:Malgun Gothic,sans-serif;">' + pa.innerHTML + '</div>';
 
-      fetch(scriptMatch[0], {
+           var selEl = document.getElementById('seniorSelect');
+      var seniorNm = (selEl && selEl.options[selEl.selectedIndex]) ? selEl.options[selEl.selectedIndex].textContent.split('(')[0].trim() : '어르신';
+      fetch(targetUrl, {
         method: 'POST',
-        body: JSON.stringify({ action: 'sendMail', to: toEmail, subject: subj, htmlBody: htmlContent })
+        headers: { 'Content-Type': 'text/plain' },
+        body: JSON.stringify({ mode: 'htmlpdf', email: toEmail, name: seniorNm, html: pa.innerHTML })
       })
+
       .then(function(res) { return res.text(); })
       .then(function() {
         alert('✅ ' + toEmail + ' (센터장님 메일)로 급여제공기록지가 성공적으로 발송되었습니다!');
