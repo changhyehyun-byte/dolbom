@@ -1212,6 +1212,7 @@ if (sb) {
   var tx = document.getElementById('tx'), pa = document.getElementById('printArea');
   var card = tx ? (tx.closest('.card') || tx.parentElement) : document.getElementById('mn');
   if (!card) return;
+if (!document.getElementById('appTopLogoBar')) { var tb = document.createElement('div'); tb.id = 'appTopLogoBar'; tb.style.cssText = 'width:100%;background:#eef6ff;border-left:5px solid #1a5abc;padding:12px 14px;margin-bottom:12px;border-radius:8px;font-size:18px;font-weight:900;color:#1a5abc;display:flex;align-items:center;gap:8px;box-sizing:border-box;'; tb.innerHTML = '<img src="logo.png" alt="로고" style="height:28px;vertical-align:middle;">말로 쓰는 돌봄노트'; var pCard = document.getElementById('tx')?.closest('.card'); if (pCard && pCard.parentElement) pCard.parentElement.insertBefore(tb, pCard); }
 
   if (!document.getElementById('seniorBar')) {
     var sb = document.createElement('div');
