@@ -1672,6 +1672,23 @@ if (sb) {
     });
   }
 
+  // 색깔과 글자 모양이 따로 노는 현상(빨간 빈 네모 / 흐린 체크 네모) 100% 강제 통일
+  setInterval(function() {
+    document.querySelectorAll('#printArea span, #printArea label').forEach(function(el) {
+      if (el.children.length > 0) return;
+      var t = el.textContent.trim();
+      if (t !== '□' && t !== '☑' && t !== '✔' && t !== '■') return;
+      var hasColor = !!(el.style.color && el.style.color !== '' && el.style.color !== 'inherit' && el.style.color !== 'rgb(0, 0, 0)');
+      var isChecked = (t !== '□') || hasColor;
+      if (isChecked) {
+        if (t !== '☑') el.textContent = '☑';
+        if (el.style.color !== 'rgb(234, 88, 12)') el.style.color = '#ea580c';
+      } else {
+        if (t !== '□') el.textContent = '□';
+        if (el.style.color !== '') el.style.color = '';
+      }
+    });
+  }, 400);
 
   loadSeniors();
   setInterval(smartFixAllCheckboxes, 800);
