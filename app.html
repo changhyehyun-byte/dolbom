@@ -1879,6 +1879,26 @@ if (sb) {
       });
     }
   });
+  // [강력 잠금] 5등급이거나 상단 인지형 체크박스가 켜져 있으면 표 안의 '120'을 무조건 '0'으로 변환
+  function lockZeroForCog() {
+    var pa = document.getElementById('printArea');
+    if (!pa) return;
+    var hasBox = Array.from(document.querySelectorAll('input[type="checkbox"]')).some(function(c) { return c.checked; });
+    var is5orCog = hasBox || (pa.textContent.indexOf('5등급') !== -1) || (window.curGrade === '5등급');
+    if (!is5orCog) return;
+
+    pa.querySelectorAll('td, span, b, div').forEach(function(el) {
+      if (el.children.length === 0 && el.textContent.trim() === '120') el.textContent = '0';
+      if (el.children.length === 0 && el.textContent.trim() === '120분') el.textContent = '0분';
+    });
+  }
+  setTimeout(lockZeroForCog, 1600);
+  document.addEventListener('click', function() {
+    setTimeout(lockZeroForCog, 500);
+    setTimeout(lockZeroForCog, 2000);
+    setTimeout(lockZeroForCog, 4000);
+    setTimeout(lockZeroForCog, 6000);
+  });
 
 </script>
 
