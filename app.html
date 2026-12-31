@@ -1819,6 +1819,22 @@ setInterval(function() {
     }
   });
 }, 800);
+// 숨겨진 상단 '어르신 선택 · 추가하기' 바 즉시 복구
+if (typeof loadSeniors === 'function') loadSeniors();
+var sb = document.getElementById('seniorBar') || (document.getElementById('seniorSelect') && document.getElementById('seniorSelect').closest('div'));
+if (sb) {
+  sb.style.display = 'block';
+  var pCard = sb.closest('.card');
+  if (pCard) pCard.style.display = 'block';
+}
+  // 상단 '어르신 선택 · 추가하기' 창 즉시 복구 및 표시
+  if (typeof loadSeniors === 'function') loadSeniors();
+  var sb = document.getElementById('seniorBar') || (document.getElementById('seniorSelect') && document.getElementById('seniorSelect').closest('div'));
+  if (sb) {
+    sb.style.display = 'block';
+    var pCard = sb.closest('.card');
+    if (pCard) pCard.style.display = 'block';
+  }
 
 </script>
 
