@@ -2061,6 +2061,67 @@ if (sb) {
       });
     };
   }, 1000);
+  // [최종 정리] 1. 설문 흔적 완전 제거 + 앱 제목 정돈 + 메일 버튼 줄바꿈 수정 + 순서 재배치
+  setTimeout(function() {
+    // (1) 제목 변경 & 가상인물 안내 & 설문 응답 완료 버튼 숨김
+    document.querySelectorAll('h1, h2, h3, div, p, span, button, a').forEach(function(el) {
+      if (el.children.length > 0 || el.closest('#printArea')) return;
+      var t = (el.textContent || '').trim();
+      if (t.indexOf('시제품 직접 체험') !== -1 || t.indexOf('3단계.') !== -1) {
+        el.textContent = '📋 말로 쓰는 돌봄노트';
+      } else if (t.indexOf('가상 인물을 선택') !== -1 || t.indexOf('실제 어르신 성함은 입력하지') !== -1) {
+        el.style.display = 'none';
+      } else if (t.indexOf('설문 응답 완료') !== -1) {
+        var bWrap = el.closest('button') || el;
+        bWrap.style.display = 'none';
+      }
+    });
+
+    // (2) 메일 발송 버튼 글자 줄바꿈 깨짐('보 / 내기') 수정 -> 한 줄 고정
+    var mBtn = document.getElementById('sendCenterMailBtn');
+    if (mBtn) {
+      mBtn.innerText = '📨 센터장님께 메일 바로 보내기';
+      mBtn.style.whiteSpace = 'nowrap';
+      mBtn.style.fontSize = '15px';
+    }
+
+    // (3) 메일 전송 박스를 PDF 저장 버튼 바로 아래(맨 하단)로 자연스럽게 배치
+    var mBox = document.getElementById('centerMailBox');
+    var pdfBtn = Array.from(document.querySelectorAll('button')).find(function(b) { return (b.textContent || '').indexOf('PDF 저장') !== -1; });
+    if (mBox && pdfBtn && pdfBtn.parentNode) {
+      pdfBtn.parentNode.insertBefore(mBox, pdfBtn.nextSibling);
+    }
+  }, 1100);
+
+  // [최종 정리] 2. '못 나갔다 / 안 나갔다 / 집안에서' 표현 시 개인활동지원(외출 동행) 오체크 100% 차단
+  function blockFalseOuting() {
+    var rawTx = document.getElementById('tx') ? document.getElementById('tx').value : '';
+    if (/못\s*나갔|못\s*나간|나가지\s*(도?\s*않|못)|외출\s*(안|못|하지\s*않)|집\s*안에서|실내에서/.test(rawTx) && !/외출했|나갔다\s*왔|산책\s*다녀|병원\s*다녀|장\s*보러/.test(rawTx)) {
+      if (typeof chk === 'function') chk('ck6c', false);
+      if (typeof wchk === 'function') wchk('w_g2', false);
+      var w2 = document.getElementById('w_g2');
+      if (w2) w2.textContent = '';
+      var pa = document.getElementById('printArea');
+      if (pa) {
+        pa.querySelectorAll('span, label, b').forEach(function(el) {
+          if (el.children.length === 0 && /[☑✓✔■]/.test(el.textContent.trim())) {
+            var nextTxt = (el.nextSibling && el.nextSibling.textContent ? el.nextSibling.textContent : '').replace(/\s+/g, '');
+            if (nextTxt.indexOf('개인활동지원') === 0 || nextTxt.indexOf('외출동행') === 0) {
+              el.textContent = '□';
+              el.style.color = '#000000';
+              el.classList.remove('f1');
+              if (el.parentElement) { el.parentElement.style.color = '#000000'; el.parentElement.classList.remove('f1'); }
+            }
+          }
+        });
+      }
+    }
+  }
+  document.addEventListener('click', function() {
+    setTimeout(blockFalseOuting, 400);
+    setTimeout(blockFalseOuting, 1800);
+    setTimeout(blockFalseOuting, 3500);
+  });
 
 </script>
 
