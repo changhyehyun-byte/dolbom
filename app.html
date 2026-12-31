@@ -1579,6 +1579,67 @@ if (sb) {
 
     }
   }
+  // 1. 불필요한 설문지 머리·꼬리·가상인물 안내 문구 깔끔하게 제거
+  document.querySelectorAll('.card, div, p, section, h1, h2, h3').forEach(function(el) {
+    if (el.id === 'printArea' || el.closest('#printArea') || el.id === 'seniorBar' || el.closest('#seniorBar')) return;
+    if (tx && (el === tx || el.contains(tx))) return;
+    var t = (el.textContent || '').trim();
+    if (/설문|현장\s*실증|상품권|가상\s*인물|체험\s*시\s*실제\s*어르신|응답\s*제출/.test(t) && t.length < 400) {
+      el.style.display = 'none';
+    }
+  });
+
+  // 2. 깔끔한 앱 전용 헤더 및 디자인 스타일 적용
+  if (!document.getElementById('cleanAppStyle')) {
+    var st = document.createElement('style');
+    st.id = 'cleanAppStyle';
+    st.textContent =
+      'body { background: #f1f5f9 !important; font-family: "Pretendard", "Malgun Gothic", sans-serif !important; }' +
+      '.card { border-radius: 14px !important; box-shadow: 0 4px 14px rgba(15,23,42,0.06) !important; border: 1px solid #e2e8f0 !important; }' +
+      '#tx { font-size: 16px !important; line-height: 1.6 !important; border-radius: 10px !important; border: 1.5px solid #94a3b8 !important; padding: 12px !important; }' +
+      '@media print { #seniorBar, #guardianMsgBox, #signPadWrap, button, textarea, .no-print { display: none !important; } body { background: #fff !important; } }';
+    document.head.appendChild(st);
+  }
+
+  // 3. 전자서명 캔버스(큰 서명 패드) 복구 및 [서식 1]·[서식 2] 동시 삽입
+  if (!document.getElementById('signPadWrap') && pa) {
+    var sw = document.createElement('div');
+    sw.id = 'signPadWrap';
+    sw.style.cssText = 'margin:14px 0;padding:12px;background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:12px;text-align:center;';
+    sw.innerHTML =
+      '<div style="font-weight:bold;color:#1e293b;margin-bottom:8px;font-size:14px;">✍️ 요양보호사 전자서명 (아래 칸에 손가락으로 서명 후 적용)</div>' +
+      '<canvas id="sigCanvas" width="320" height="110" style="background:#fff;border:1.5px dashed #64748b;border-radius:8px;touch-action:none;max-width:100%;"></canvas>' +
+      '<div style="display:flex;gap:8px;margin-top:8px;">' +
+        '<button type="button" id="sigClearBtn" style="flex:1;padding:9px;background:#64748b;color:#fff;border:none;border-radius:8px;font-weight:bold;cursor:pointer;">다시 쓰기</button>' +
+        '<button type="button" id="sigApplyBtn" style="flex:2;padding:9px;background:#0f766e;color:#fff;border:none;border-radius:8px;font-weight:bold;cursor:pointer;">✅ 공단 서식(1·2페이지)에 서명 넣기</button>' +
+      '</div>';
+    pa.parentNode.insertBefore(sw, pa.nextSibling);
+
+    var cv = document.getElementById('sigCanvas'), ctx = cv.getContext('2d'), drawing = false;
+    ctx.lineWidth = 2.6; ctx.lineCap = 'round'; ctx.strokeStyle = '#0f172a';
+    function getPos(e) {
+      var rect = cv.getBoundingClientRect(), t = e.touches ? e.touches[0] : e;
+      return { x: (t.clientX - rect.left) * (cv.width / rect.width), y: (t.clientY - rect.top) * (cv.height / rect.height) };
+    }
+    cv.onmousedown = cv.ontouchstart = function(e) { e.preventDefault(); drawing = true; var p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); };
+    cv.onmousemove = cv.ontouchmove = function(e) { if (!drawing) return; e.preventDefault(); var p = getPos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); };
+    cv.onmouseup = cv.ontouchend = function() { drawing = false; };
+
+    document.getElementById('sigClearBtn').onclick = function() { ctx.clearRect(0, 0, cv.width, cv.height); };
+    document.getElementById('sigApplyBtn').onclick = function() {
+      var dataUrl = cv.toDataURL('image/png');
+      var applied = 0;
+      document.querySelectorAll('#printArea td, #printArea th').forEach(function(cell) {
+        var txt = (cell.textContent || '').replace(/\s+/g, '');
+        if (txt === '서명' || txt === '확인' || txt.indexOf('요양보호사서명') !== -1) {
+          var target = cell.nextElementSibling || cell;
+          target.innerHTML = '<img src="' + dataUrl + '" style="height:28px;max-width:85px;object-fit:contain;vertical-align:middle;">';
+          applied++;
+        }
+      });
+      alert(applied > 0 ? '공단 서식 서명 칸에 전자서명이 깔끔하게 삽입되었습니다!' : '서명 이미지가 준비되었습니다. PDF 저장 시 함께 출력됩니다.');
+    };
+  }
 
   loadSeniors();
   setInterval(smartFixAllCheckboxes, 800);
