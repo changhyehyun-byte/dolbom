@@ -1725,12 +1725,31 @@ if (sb) {
   }, 500);
   // 1) 1일 기록지([id^="ck"])의 분홍/빨강 빈 네모(□)만 정확히 체크(☑)로 변환 (전체 표 오작동 0%)
   function fixDayCkBoxes() {
-    document.querySelectorAll('#printArea [id^="ck"]').forEach(function(el) {
-      if (el.textContent.trim() === '□' && (el.classList.contains('f1') || (el.style.color && el.style.color !== 'rgb(0, 0, 0)'))) {
+    var noteTxt = (document.getElementById('f_note') ? document.getElementById('f_note').textContent : '') + ' ' + (document.getElementById('tx') ? document.getElementById('tx').value : '');
+    var needPersonal = /옷|갈아입|환복|세수|세면|양치|구강|머리감|면도|몸단장/.test(noteTxt);
+    document.querySelectorAll('#printArea span, #printArea [id^="ck"]').forEach(function(el) {
+      if (el.children.length > 0 || el.textContent.trim() !== '□') return;
+      var parentTxt = (el.parentElement ? el.parentElement.textContent : '').replace(/\s+/g, '');
+      var cc = window.getComputedStyle(el).color;
+      var isColored = el.classList.contains('f1') || (cc && cc !== 'rgb(0, 0, 0)' && cc !== 'rgb(15, 23, 42)' && cc !== 'rgb(30, 41, 59)' && cc !== 'rgb(51, 65, 85)' && cc !== 'rgb(17, 24, 39)');
+      if (isColored || (needPersonal && parentTxt.indexOf('개인위생') !== -1)) {
         el.textContent = '☑';
         el.style.color = '#ea580c';
       }
     });
+
+    var gdEl = document.getElementById('f_gd');
+    if (gdEl && gdEl.innerText) {
+      var fixedGd = gdEl.innerText
+        .replace(/갈아입힘\.?/g, '갈아입혀 드렸습니다.')
+        .replace(/입힘\.?/g, '입혀 드렸습니다.')
+        .replace(/씻김\.?/g, '씻겨 드렸습니다.')
+        .replace(/먹임\.?/g, '먹여 드렸습니다.')
+        .replace(/시킴\.?/g, '시켜 드렸습니다.')
+        .replace(/([가-힣])함\.?(?=\s|$)/g, '$1했습니다.')
+        .replace(/([가-힣])됨\.?(?=\s|$)/g, '$1되었습니다.');
+      if (gdEl.innerText !== fixedGd) gdEl.innerText = fixedGd;
+    }
   }
 
   // 2) 페이지 이탈·전화 수신·새로고침 시에도 작업 내용 100% 즉시 저장 및 복원 재가동
