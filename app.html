@@ -1808,33 +1808,16 @@ if (sb) {
   setInterval(smartFixAllCheckboxes, 800);
 
 }, 400);
-// 모든 중복 타이머 즉시 정지 -> 깜빡임 100% 제거
-for (var _t = 1; _t < 99999; _t++) { try { clearInterval(_t); } catch(e) {} }
-window.smartFixAllCheckboxes = function() {};
-setInterval(function() {
-  document.querySelectorAll('#printArea .f1').forEach(function(el) {
-    if (el.children.length === 0 && el.textContent.trim() === '□') {
-      el.textContent = '☑';
-      el.style.color = '#ea580c';
-    }
-  });
-}, 800);
-// 숨겨진 상단 '어르신 선택 · 추가하기' 바 즉시 복구
-if (typeof loadSeniors === 'function') loadSeniors();
-var sb = document.getElementById('seniorBar') || (document.getElementById('seniorSelect') && document.getElementById('seniorSelect').closest('div'));
-if (sb) {
-  sb.style.display = 'block';
-  var pCard = sb.closest('.card');
-  if (pCard) pCard.style.display = 'block';
-}
-  // 상단 '어르신 선택 · 추가하기' 창 즉시 복구 및 표시
-  if (typeof loadSeniors === 'function') loadSeniors();
-  var sb = document.getElementById('seniorBar') || (document.getElementById('seniorSelect') && document.getElementById('seniorSelect').closest('div'));
-  if (sb) {
-    sb.style.display = 'block';
-    var pCard = sb.closest('.card');
-    if (pCard) pCard.style.display = 'block';
-  }
+  setTimeout(function() {
+    setInterval(function() {
+      document.querySelectorAll('#printArea .f1').forEach(function(el) {
+        if (el.children.length === 0 && el.textContent.trim() === '□') {
+          el.textContent = '☑';
+          el.style.color = '#ea580c';
+        }
+      });
+    }, 800);
+  }, 1000);
 
 </script>
 
