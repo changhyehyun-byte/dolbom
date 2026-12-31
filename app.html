@@ -1634,34 +1634,44 @@ if (sb) {
 
     document.getElementById('sigCloseBtn').onclick = function() { modal.style.display = 'none'; };
     document.getElementById('sigClearBtn').onclick = function() { ctx.clearRect(0, 0, cv.width, cv.height); };
+       var lastSigCell = null;
     document.getElementById('sigApplyBtn').onclick = function() {
       var dataUrl = cv.toDataURL('image/png');
-      var imgHtml = ' <img src="' + dataUrl + '" style="height:26px;max-width:80px;object-fit:contain;vertical-align:middle;">';
-      document.querySelectorAll('#printArea td, #printArea th').forEach(function(cell) {
-        var txt = (cell.textContent || '').replace(/\s+/g, '');
-        if (txt === '서명' || txt === '확인' || txt.indexOf('요양보호사서명') !== -1 || txt.indexOf('종사자서명') !== -1) {
-          var target = cell.nextElementSibling || cell;
-          if (!target.querySelector('img')) target.innerHTML += imgHtml;
-          else target.querySelector('img').src = dataUrl;
-        } else if (txt.indexOf('장기요양요원성명') !== -1 && cell.nextElementSibling) {
-          var nx = cell.nextElementSibling;
-          if (!nx.querySelector('img')) nx.innerHTML += imgHtml;
-          else nx.querySelector('img').src = dataUrl;
-        }
-      });
+      var imgHtml = ' <img src="' + dataUrl + '" style="height:24px;max-width:80px;object-fit:contain;vertical-align:middle;">';
+
+      if (lastSigCell) {
+        var targetCell = (lastSigCell.textContent.trim().length <= 4 && lastSigCell.nextElementSibling) ? lastSigCell.nextElementSibling : lastSigCell;
+        var oldImg = targetCell.querySelector('img');
+        if (oldImg) oldImg.src = dataUrl;
+        else targetCell.innerHTML += imgHtml;
+      } else {
+        document.querySelectorAll('#printArea td, #printArea th').forEach(function(cell) {
+          var rowTxt = (cell.parentElement ? cell.parentElement.textContent : '').replace(/\s+/g, '');
+          if (rowTxt.indexOf('수급자') !== -1 || rowTxt.indexOf('보호자') !== -1) return;
+          var txt = (cell.textContent || '').replace(/\s+/g, '');
+          if (txt.indexOf('장기요양요원') !== -1 || txt.indexOf('요양보호사') !== -1 || txt.indexOf('제공자') !== -1) {
+            var nx = cell.nextElementSibling || cell;
+            var img = nx.querySelector('img');
+            if (img) img.src = dataUrl;
+            else nx.innerHTML += imgHtml;
+          }
+        });
+      }
       modal.style.display = 'none';
     };
 
-    // 서식 표 안의 서명/확인/요양보호사 성명 칸을 터치하면 큰 서명 팝업창 열기
     document.addEventListener('click', function(e) {
       var cell = e.target && e.target.closest('#printArea td, #printArea th');
       if (!cell) return;
-      var rowTxt = (cell.parentElement ? cell.parentElement.textContent : '').replace(/\s+/g, '');
-      if (rowTxt.indexOf('서명') !== -1 || rowTxt.indexOf('장기요양요원성명') !== -1 || rowTxt.indexOf('확인') !== -1) {
+      var cTxt = (cell.textContent || '').replace(/\s+/g, '');
+      var rTxt = (cell.parentElement ? cell.parentElement.textContent : '').replace(/\s+/g, '');
+      if (rTxt.indexOf('서명') !== -1 || rTxt.indexOf('(인)') !== -1 || rTxt.indexOf('장기요양요원성명') !== -1 || rTxt.indexOf('확인') !== -1 || cTxt.indexOf('김요양') !== -1) {
+        lastSigCell = cell;
         modal.style.display = 'flex';
       }
     });
   }
+
 
   loadSeniors();
   setInterval(smartFixAllCheckboxes, 800);
