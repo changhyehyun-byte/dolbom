@@ -1906,9 +1906,11 @@ if (sb) {
       if (el.children.length === 0 && /[☑✓✔■]/.test(el.textContent.trim())) {
         var nextTxt = (el.nextSibling && el.nextSibling.textContent ? el.nextSibling.textContent : '').replace(/\s+/g, '');
         if (nextTxt.indexOf('개인활동지원') === 0 || nextTxt.indexOf('외출동행') === 0) {
-          el.textContent = '□';
-          el.style.color = '';
+                 el.textContent = '□';
+          el.style.color = '#000000';
           el.classList.remove('f1');
+          if (el.parentElement) { el.parentElement.style.color = '#000000'; el.parentElement.classList.remove('f1'); }
+
         }
       }
     });
