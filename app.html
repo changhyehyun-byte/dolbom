@@ -348,7 +348,9 @@ wchk('w_g1',j.g1||j.g2||j.g3);wchk('w_g2',j.g4);
     document.getElementById('f_gd').innerText='[보호자 안심 알림] 오늘('+ds+') '+nm+' 어르신 방문요양 잘 마쳤습니다. '+nt;
     var _selEl = document.getElementById('seniorSelect');
 var _realNm = (_selEl && _selEl.options[_selEl.selectedIndex]) ? _selEl.options[_selEl.selectedIndex].textContent.split('(')[0].trim() : nm;
-var _politeNt = nt.replace(/도모함\.?/g,'도모했습니다.').replace(/유지함\.?/g,'유지하셨습니다.').replace(/회복함\.?/g,'회복하셨습니다.').replace(/진행함\.?/g,'진행했습니다.').replace(/유도함\.?/g,'유도해 드렸습니다.').replace(/보조함\.?/g,'정성껏 도와드렸습니다.').replace(/완료함\.?/g,'깔끔히 마쳤습니다.').replace(/제공함\.?/g,'제공해 드렸습니다.').replace(/드림\.?/g,'드렸습니다.').replace(/([가-힣])함\.?(?=\s|$)/g,'$1했습니다.');
+var _cleanNt = nt.replace(/\s*(진행|제공|도모|유지|완료|보조|실시|수행|지원|관찰)\s*$/, '$1함.');
+var _politeNt = _cleanNt.replace(/도모함\.?/g,'도모했습니다.').replace(/유지함\.?/g,'유지하셨습니다.').replace(/회복함\.?/g,'회복하셨습니다.').replace(/진행함\.?/g,'진행했습니다.').replace(/유도함\.?/g,'유도해 드렸습니다.').replace(/보조함\.?/g,'정성껏 도와드렸습니다.').replace(/완료함\.?/g,'깔끔히 마쳤습니다.').replace(/제공함\.?/g,'제공해 드렸습니다.').replace(/실시함\.?/g,'실시했습니다.').replace(/지원함\.?/g,'지원해 드렸습니다.').replace(/관찰됨\.?/g,'관찰되었습니다.').replace(/관찰함\.?/g,'관찰했습니다.').replace(/됨\.?(?=\s|$)/g,'되었습니다.').replace(/드림\.?/g,'드렸습니다.').replace(/([가-힣])함\.?(?=\s|$)/g,'$1했습니다.');
+
 document.getElementById('f_gd').innerText = '[보호자 안심 알림] 오늘(' + ds + ') ' + _realNm + ' 어르신 방문요양 잘 마쳤습니다. ' + _politeNt;
 
     var c1t=j.c1||0,c2t=j.c2||0,cmt=j.cm||0,em=j.em||0,hs=j.hs||0,bd=j.bd||120;
