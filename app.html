@@ -357,15 +357,23 @@ document.getElementById('f_gd').innerText = '[보호자 안심 알림] 오늘(' 
 
     var c1t=j.c1||0,c2t=j.c2||0,cmt=j.cm||0,em=j.em||0,hs=j.hs||0,bd=j.bd||120;
     document.getElementById('f_cog').innerText=(c1t+c2t)+'분';document.getElementById('f_c1').innerText=c1t;document.getElementById('f_c2').innerText=c2t;document.getElementById('f_cm').innerText=cmt;document.getElementById('f_em').innerText=em;
-    var _selG = document.getElementById('seniorSelect');
+   var _selG = document.getElementById('seniorSelect');
 var _isCog5 = (window.curGrade === '5등급') || (_selG && _selG.options[_selG.selectedIndex] && _selG.options[_selG.selectedIndex].textContent.indexOf('5등급') !== -1) || (document.getElementById('cogChk') && document.getElementById('cogChk').checked);
 if (_isCog5) {
+  if (!/지팡이|워커|보행기|보행차|실버카|휠체어|목발|부축/.test(r)) {
+    j.s5 = false;
+    chk('ck3b', false);
+    wchk('w_s5', false);
+  }
   if (document.getElementById('f_bd')) document.getElementById('f_bd').innerText = '0분';
   if (document.getElementById('w_bd')) document.getElementById('w_bd').innerText = '0분';
-  document.querySelectorAll('#printArea tr').forEach(function(tr) {
-    if (tr.textContent.replace(/\s+/g, '').indexOf('신체활동') !== -1) tr.innerHTML = tr.innerHTML.replace(/120\s*분/g, '0분');
+  document.querySelectorAll('#printArea td, #printArea span, #printArea b').forEach(function(el) {
+    if (el.children.length === 0 && /^120\s*분?$/.test(el.textContent.trim())) {
+      el.textContent = el.textContent.replace('120', '0');
+    }
   });
 }
+
 
     document.getElementById('w_dt').innerText=ds;document.getElementById('w_tm').innerText=(j.tot||tot)+'분';document.getElementById('w_bd').innerText=bd+'분';document.getElementById('w_c1').innerText=c1t+'분';document.getElementById('w_c2').innerText=c2t+'분';document.getElementById('w_cm').innerText=cmt+'분';document.getElementById('w_em').innerText=em+'분';document.getElementById('w_hs').innerText=hs+'분';
     document.getElementById('w_st1').innerText=j.st1||'유지';document.getElementById('w_st2').innerText=j.st2||'유지';document.getElementById('w_st3').innerText=j.st3||'유지';
