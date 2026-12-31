@@ -1791,14 +1791,17 @@ if (sb) {
       saveNow();
     }, 600);
 
-    document.addEventListener('click', function(e) {
+        document.addEventListener('click', function(e) {
       var b = e.target && e.target.closest('button');
       if (b && (b.textContent || '').indexOf('새로쓰기') !== -1) {
+        window._stopSave = true;
         localStorage.removeItem('dolbom_autosave_final');
-      } else {
+        location.reload();
+      } else if (!window._stopSave) {
         setTimeout(saveNow, 300);
       }
-    });
+    }, true);
+
   }, 800);
 
   loadSeniors();
