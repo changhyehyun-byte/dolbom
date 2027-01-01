@@ -3682,6 +3682,107 @@ setInterval(function() {
       }
     }, true);
   })();
+  // [📋 인적사항 이모지 복구 + 어르신 추가/인적사항 6단계 팝업 최우선 실행]
+  (function() {
+    function getMasterDB() { try { return JSON.parse(localStorage.getItem('dolbom_senior_master_v2') || '{}'); } catch(e) { return {}; } }
+    function setMasterDB(d) { localStorage.setItem('dolbom_senior_master_v2', JSON.stringify(d)); }
+
+    function syncSeniorAll() {
+      var sel = document.getElementById('seniorSelect');
+      if (!sel) return;
+      var db = getMasterDB();
+      Array.from(sel.options).forEach(function(o) {
+        var nm = o.textContent.split('(')[0].trim();
+        var info = db[nm] || {};
+        var gr = info.grade || (o.textContent.match(/(\d등급|인지지원등급)/) ? o.textContent.match(/(\d등급|인지지원등급)/)[1] : '3등급');
+        var gd = info.gender || (nm === '장길수' ? '남' : '여');
+        if (!db[nm]) { db[nm] = { name: nm, grade: gr, gender: gd, certNo: '', birth: '', isCog: false }; setMasterDB(db); }
+        o.textContent = nm + '(' + gr + '/' + gd + ')';
+      });
+      var cur = sel.options[sel.selectedIndex];
+      if (!cur) return;
+      var cNm = cur.textContent.split('(')[0].trim();
+      var cInfo = getMasterDB()[cNm] || { grade: '3등급', gender: '여', certNo: '', birth: '' };
+      document.querySelectorAll('table td, table th').forEach(function(td) {
+        var t = td.textContent.replace(/\s+/g, ''), nxt = td.nextElementSibling;
+        if (!nxt) return;
+        if (t === '성별' || t === '성별(남/여)') nxt.textContent = cInfo.gender;
+        else if ((t === '생년월일' || t === '생년월일(나이)') && cInfo.birth) nxt.textContent = cInfo.birth;
+        else if ((t === '장기요양인정번호' || t === '인정번호') && cInfo.certNo) nxt.textContent = cInfo.certNo;
+        else if ((t === '장기요양등급' || t === '등급') && cInfo.grade) nxt.textContent = cInfo.grade;
+      });
+    }
+
+    function launch6StepPopup(editName) {
+      var sel = document.getElementById('seniorSelect');
+      if (!sel) return;
+      var db = getMasterDB();
+      var old = editName ? (db[editName] || { name: editName, birth: '', certNo: '', grade: '3등급', gender: '여', isCog: false }) : { name: '', birth: '', certNo: '', grade: '3등급', gender: '여', isCog: false };
+
+      var name = window.prompt('1단계: 어르신 성함을 입력하세요 (예: 홍길동)', old.name);
+      if (!name || !name.trim()) return;
+      name = name.trim();
+
+      var birth = window.prompt('2단계: 생년월일을 입력하세요 (예: 1942.05.12)', old.birth);
+      if (birth === null) return;
+
+      var certNo = window.prompt('3단계: 장기요양인정번호를 입력하세요 (예: L1234567890)', old.certNo);
+      if (certNo === null) return;
+
+      var grade = window.prompt('4단계: 장기요양등급을 입력하세요 (1등급, 2등급, 3등급, 4등급, 5등급)', old.grade || '3등급');
+      if (grade === null) return;
+      grade = grade.trim() || '3등급';
+
+      var gender = window.confirm('5단계: 어르신 성별을 선택하세요.\n\n[확인] = 여성 (여)\n[취소] = 남성 (남)') ? '여' : '남';
+      var isCog = window.confirm('6단계: [인지활동형 방문요양] 계약 대상자인가요?\n\n[확인] = 인지형 계약 (O)\n[취소] = 일반 계약 (X)');
+
+      if (editName && editName !== name) delete db[editName];
+      db[name] = { name: name, birth: birth.trim(), certNo: certNo.trim(), grade: grade, gender: gender, isCog: isCog };
+      setMasterDB(db);
+
+      var opt = Array.from(sel.options).find(function(o) { return o.textContent.split('(')[0].trim() === (editName || name); });
+      if (!opt) { opt = document.createElement('option'); sel.appendChild(opt); }
+      opt.value = name;
+      opt.textContent = name + '(' + grade + '/' + gender + ')';
+      sel.value = name;
+
+      var topCog = document.querySelector('input[type="checkbox"]');
+      if (topCog && topCog.checked !== isCog) topCog.click();
+
+      syncSeniorAll();
+      window.alert('✅ [' + name + '(' + grade + '/' + gender + ')] ' + (isCog ? '인지형 계약' : '일반 계약') + ' 저장 완료!');
+    }
+
+    // 옛날 성별 팝업보다 먼저 클릭을 가로채서 6단계 팝업 실행
+    document.addEventListener('click', function(e) {
+      var btn = e.target && e.target.closest('button');
+      if (!btn) return;
+      var txt = (btn.textContent || '').trim();
+      if (txt.indexOf('어르신 추가') !== -1) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        launch6StepPopup(null);
+      } else if (txt.indexOf('인적사항') !== -1) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        var sel = document.getElementById('seniorSelect');
+        var curNm = (sel && sel.options[sel.selectedIndex]) ? sel.options[sel.selectedIndex].textContent.split('(')[0].trim() : '';
+        launch6StepPopup(curNm);
+      }
+    }, true);
+
+    // '📋 인적사항' 이모지 복구 및 표 동기화 유지
+    setInterval(function() {
+      document.querySelectorAll('button').forEach(function(b) {
+        if ((b.textContent || '').trim() === '인적사항') {
+          b.innerHTML = '📋 인적사항';
+          b.style.padding = '8px 6px';
+          b.style.fontSize = '11.5px';
+        }
+      });
+      syncSeniorAll();
+    }, 900);
+  })();
 
 </script>
 
