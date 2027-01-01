@@ -1480,7 +1480,8 @@ setInterval(function() {
       var val = '';
       if (rTxt.indexOf('총제공') !== -1 || rTxt.indexOf('제공시간(분)') !== -1) val = '180분';
       else if (rTxt.indexOf('신체활동') !== -1 && rTxt.indexOf('제공') === -1) val = '120분';
-      else if (rTxt.indexOf('인지활동') !== -1 && rTxt.indexOf('제공') === -1) val = isCog ? '60분' : '30분';
+      else if (rTxt.indexOf('인지활동') !== -1 && rTxt.indexOf('제공') === -1) val = isCog ? '60분' : '0분';
+      else if (rTxt.indexOf('정서') !== -1) val = isCog ? '0분' : '30분';
       else if (rTxt.indexOf('가사') !== -1 || rTxt.indexOf('일상생활') !== -1) val = isCog ? '0분' : '30분';
       if (val) {
         var tds = Array.from(tr.querySelectorAll('td')).filter(function(td) {
@@ -1574,6 +1575,7 @@ setInterval(function() {
     }, true);
   }
 }, 400);
+
 
 
 
