@@ -1389,6 +1389,51 @@ if (!document.getElementById('appTopLogoBar')) { var tb = document.createElement
   }
   var sel=document.getElementById('seniorSelect');
   if(sel){
+    var list=JSON.parse(localStorage.getItem('dolbom_seniors_v1')||'[]');
+    var idx=sel.selectedIndex;
+    if(window._lastG && list[idx]){
+      var g=window._lastG;
+      if(String(list[idx].grade||'').indexOf('·')===-1){
+        list[idx].grade=(list[idx].grade||'3등급')+'·'+g;
+        list[idx].name=list[idx].name.replace(/\((남|여)\)/g,'').trim();
+        localStorage.setItem('dolbom_seniors_v1',JSON.stringify(list));
+        window._lastG='';
+      }
+    }
+    Array.from(sel.options).forEach(function(op,i){
+      if(list[i] && String(list[i].grade||'').indexOf('·')!==-1){
+        var base=op.text.split(' (')[0].replace(/\((남|여)\)/g,'').trim();
+        var want=base+' ('+list[i].grade+')';
+        if(op.text!==want) op.text=want;
+      }
+    });
+  }
+  var ab=Array.from(document.querySelectorAll('#seniorBar button')).find(function(b){return b.textContent.indexOf('추가')!==-1;});
+  if(ab && !ab.dataset.gStore){
+    ab.dataset.gStore='1';
+    ab.addEventListener('click',function(){
+      window._lastG=confirm('등록하실 어르신의 성별을 선택해 주세요.\n\n[확인] = 여성 (여)\n[취소] = 남성 (남)')?'여':'남';
+    },true);
+  }
+}, 300);
+
+  document.querySelectorAll('#printArea td').forEach(function(el){
+    if(el.textContent.indexOf('☑')!==-1) el.style.color='#dc2626';
+  });
+  var txEl=document.getElementById('tx');
+  var paEl=document.getElementById('printArea');
+  if(txEl && paEl){
+    if(!window._draftOk){
+      window._draftOk=true;
+      var d=JSON.parse(localStorage.getItem('dolbom_draft')||'null');
+      if(d && d.tx) txEl.value=d.tx;
+      if(d && d.html) paEl.innerHTML=d.html;
+    } else {
+      localStorage.setItem('dolbom_draft', JSON.stringify({tx:txEl.value, html:paEl.innerHTML}));
+    }
+  }
+  var sel=document.getElementById('seniorSelect');
+  if(sel){
     Array.from(sel.options).forEach(function(op){
       if(op.text.indexOf('(여) (')!==-1) op.text=op.text.replace('(여) (','(').replace(')','·여)');
       if(op.text.indexOf('(남) (')!==-1) op.text=op.text.replace('(남) (','(').replace(')','·남)');
