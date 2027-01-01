@@ -1381,31 +1381,44 @@ setInterval(function() {
   var addBtn = btns.find(function(b) { return b.textContent.indexOf('추가') !== -1; });
   var delBtn = btns.find(function(b) { return b.textContent.indexOf('삭제') !== -1 && b.textContent.indexOf('기록') === -1; });
 
-  var curArr = JSON.parse(localStorage.getItem('dolbom_seniors_v1') || '[]');
-  var curIt = curArr[sel.selectedIndex];
-  if (curIt) {
-    var bEl = document.getElementById('f_birth');
-    var nEl = document.getElementById('f_no') || document.getElementById('f_ltc');
-    var gEl = document.getElementById('f_grade');
-    if (bEl && curIt.birth) bEl.textContent = curIt.birth;
-    if (nEl && curIt.ltcNo) nEl.textContent = curIt.ltcNo;
-    if (gEl && curIt.grade) gEl.textContent = curIt.grade.split('·')[0];
+  if (infoBtn && infoBtn.textContent.indexOf('📋') === -1) {
+    infoBtn.textContent = '📋 인적사항';
   }
 
-  if (addBtn && !addBtn.dataset.cleanAdd) {
+  var curArr = JSON.parse(localStorage.getItem('dolbom_seniors_v1') || '[]');
+  Array.from(sel.options).forEach(function(op, idx) {
+    var item = curArr[idx];
+    if (item) {
+      var pure = (item.pureName || item.name || '').split('(')[0].trim();
+      var grd = item.grade || '3등급';
+      var label = pure + ' (' + grd + ')';
+      if (op.text !== label) op.text = label;
+    }
+  });
+
+  var curIt = curArr[sel.selectedIndex];
+  if (curIt) {
+    ['f_birth', 'f_birth2'].forEach(function(id) { var el = document.getElementById(id); if (el && curIt.birth) el.textContent = curIt.birth; });
+    ['f_no', 'f_ltc', 'f_ltcNo', 'f_no2'].forEach(function(id) { var el = document.getElementById(id); if (el && curIt.ltcNo) el.textContent = curIt.ltcNo; });
+    ['f_grade', 'f_grade2'].forEach(function(id) { var el = document.getElementById(id); if (el && curIt.grade) el.textContent = curIt.grade.split('·')[0]; });
+  }
+
+  if (addBtn && addBtn.parentElement && addBtn.parentElement !== sb && !addBtn.dataset.step5Ok) {
     var freshAdd = addBtn.cloneNode(true);
-    freshAdd.dataset.cleanAdd = '1';
-    addBtn.parentNode.replaceChild(freshAdd, addBtn);
-    freshAdd.onclick = function() {
-      var nm = prompt('1단계: 수급자 성함을 입력해 주세요. (예: 김순자)');
+    freshAdd.dataset.step5Ok = '1';
+    addBtn.parentElement.replaceChild(freshAdd, addBtn);
+    freshAdd.onclick = function(e) {
+      e.preventDefault();
+      e.stopPropagation();
+      var nm = prompt('1단계/5: 수급자 성함을 입력해 주세요. (예: 김순자)');
       if (!nm || !nm.trim()) return;
-      var br = prompt('2단계: 생년월일을 입력해 주세요. (예: 1942.05.14)', '');
+      var br = prompt('2단계/5: 생년월일을 입력해 주세요. (예: 1942.05.14)', '');
       if (br === null) return;
-      var no = prompt('3단계: 장기요양인정번호를 입력해 주세요. (예: L1234567890)', '');
+      var no = prompt('3단계/5: 장기요양인정번호를 입력해 주세요. (예: L1234567890)', '');
       if (no === null) return;
-      var gr = prompt('4단계: 장기요양 등급을 입력해 주세요. (예: 3등급)', '3등급');
+      var gr = prompt('4단계/5: 장기요양 등급을 입력해 주세요. (예: 3등급)', '3등급');
       if (gr === null) return;
-      var sx = confirm('5단계: 어르신의 성별을 선택해 주세요.\n\n[확인] = 여성 (여)\n[취소] = 남성 (남)') ? '여' : '남';
+      var sx = confirm('5단계/5: 어르신의 성별을 선택해 주세요.\n\n[확인] = 여성 (여)\n[취소] = 남성 (남)') ? '여' : '남';
       var pureN = nm.trim().replace(/\((남|여)\)/g, '').trim();
       var fullG = (gr.trim() || '3등급').replace(/·(남|여)/g, '').trim() + '·' + sx;
       var arr = JSON.parse(localStorage.getItem('dolbom_seniors_v1') || '[]');
@@ -1420,13 +1433,12 @@ setInterval(function() {
       localStorage.setItem('dolbom_seniors_v1', JSON.stringify(arr));
       if (typeof renderSeniors === 'function') renderSeniors(arr.length - 1);
       else location.reload();
-      alert('등록 완료: ' + pureN + ' (' + fullG + ')');
+      alert('등록 완료!\n• 성명: ' + pureN + '\n• 생년월일: ' + br.trim() + '\n• 인정번호: ' + no.trim() + '\n• 등급/성별: ' + fullG);
     };
   }
 
   if (infoBtn && !infoBtn.dataset.btnFixed) {
     infoBtn.dataset.btnFixed = '1';
-    infoBtn.textContent = '📋 인적사항';
     infoBtn.onclick = function() {
       var arr = JSON.parse(localStorage.getItem('dolbom_seniors_v1') || '[]');
       var it = arr[sel.selectedIndex];
@@ -1468,6 +1480,7 @@ setInterval(function() {
     };
   }
 }, 400);
+
 
   function syncAll() {
     applySenior();
