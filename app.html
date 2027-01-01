@@ -4384,6 +4384,101 @@ setInterval(function() {
       setTimeout(applyExactTimeRules, 4400);
     }
   });
+  // [7일차 등 체크된 일차 열로 변환 결과 자동 이동 및 1~7일차 누적 보존]
+  (function() {
+    function getCheckedDayIndex() {
+      var tbl1 = document.querySelector('table');
+      if (!tbl1) return 0;
+      var foundIdx = -1;
+      Array.from(tbl1.querySelectorAll('tr')).forEach(function(tr) {
+        var txt = tr.textContent.replace(/\s+/g, '');
+        if (txt.indexOf('1일차') !== -1 && txt.indexOf('7일차') !== -1) {
+          var cbs = Array.from(tr.querySelectorAll('input[type="checkbox"]'));
+          cbs.forEach(function(cb, idx) {
+            if (cb.checked) foundIdx = idx;
+          });
+        }
+      });
+      if (foundIdx !== -1) return foundIdx;
+      return (typeof window._selectedDayCol === 'number') ? window._selectedDayCol : 0;
+    }
+
+    function moveResultToCheckedDay() {
+      var targetCol = getCheckedDayIndex();
+      var sel = document.getElementById('seniorSelect');
+      var sKey = (sel && sel.options[sel.selectedIndex]) ? sel.options[sel.selectedIndex].textContent.split('(')[0].trim() : 'default';
+
+      var store = {};
+      try { store = JSON.parse(localStorage.getItem('dolbom_7day_col_store') || '{}'); } catch(e) {}
+      if (!store[sKey]) store[sKey] = {};
+
+      var tbl1 = document.querySelector('table');
+      if (!tbl1) return;
+
+      // 원본 엔진이 0번 열(1일차)에 찍은 오늘 날짜 및 모든 칸 값 추출
+      var headerPassed = false;
+      var todayDate = '';
+      var todayValues = [];
+      var targetRows = [];
+
+      Array.from(tbl1.querySelectorAll('tr')).forEach(function(tr) {
+        var txt = tr.textContent.replace(/\s+/g, '');
+        var tds = Array.from(tr.querySelectorAll('td, th'));
+        if (!headerPassed && txt.indexOf('1일차') !== -1 && txt.indexOf('7일차') !== -1) {
+          headerPassed = true;
+          return;
+        }
+        if (headerPassed && tds.length >= 7) {
+          var cells7 = tds.slice(-7);
+          if (!todayDate && (txt.indexOf('월/일') !== -1 || txt.indexOf('제공일자') !== -1)) {
+            var rawD = cells7[0].textContent.trim();
+            var now = new Date();
+            todayDate = (rawD && rawD !== '/' && rawD !== '-') ? rawD : ((now.getMonth() + 1) + '/' + now.getDate());
+            targetRows.push({ type: 'date', cells: cells7 });
+          } else {
+            todayValues.push(cells7[0].textContent.trim());
+            targetRows.push({ type: 'data', cells: cells7, valIdx: todayValues.length - 1 });
+          }
+        }
+      });
+
+      if (!todayDate) return;
+
+      // 기존에 사용자가 직접 고쳐둔 날짜가 있으면 유지
+      var existingDate = (store[sKey][targetCol] && store[sKey][targetCol].date && store[sKey][targetCol].date !== '/') ? store[sKey][targetCol].date : todayDate;
+      store[sKey][targetCol] = { date: existingDate, vals: todayValues };
+      localStorage.setItem('dolbom_7day_col_store', JSON.stringify(store));
+
+      // 표의 1일차~7일차 전체 열을 저장된 데이터대로 정확히 다시 그리기 (targetCol에 오늘 결과가 들어가고, 1일차는 원래 1일차 기록 복원)
+      targetRows.forEach(function(rowObj) {
+        for (var c = 0; c < 7; c++) {
+          var saved = store[sKey][c];
+          if (rowObj.type === 'date') {
+            rowObj.cells[c].textContent = saved ? (saved.date || '/') : '/';
+          } else {
+            if (saved && Array.isArray(saved.vals) && typeof saved.vals[rowObj.valIdx] === 'string') {
+              rowObj.cells[c].textContent = saved.vals[rowObj.valIdx];
+            } else {
+              var cur = rowObj.cells[c].textContent.trim();
+              if (cur === '✓' || cur === '√' || cur === '☑') rowObj.cells[c].textContent = '□';
+              else if (/\d+분/.test(cur)) rowObj.cells[c].textContent = '0분';
+              else if (/\d+회/.test(cur)) rowObj.cells[c].textContent = '0회';
+            }
+          }
+        }
+      });
+    }
+
+    // 변환 버튼 클릭 시 1일차에 찍힌 결과를 체크된 일차(예: 7일차) 열로 즉시 이동
+    document.addEventListener('click', function(e) {
+      var b = e.target && e.target.closest('button');
+      if (b && (b.textContent || '').indexOf('변환') !== -1) {
+        setTimeout(moveResultToCheckedDay, 1700);
+        setTimeout(moveResultToCheckedDay, 3500);
+        setTimeout(moveResultToCheckedDay, 4500);
+      }
+    });
+  })();
 
 </script>
 
