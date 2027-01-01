@@ -2821,6 +2821,85 @@ setInterval(function() {
   },500);
 })();
 </script>
+<script>
+(function(){
+  const K='dolbom_senior_master_v2';
+  const getS=()=>{try{return JSON.parse(localStorage.getItem(K)||'{}')}catch(e){return{}}};
+  const setS=d=>localStorage.setItem(K,JSON.stringify(d));
+  function applySenior(nm){
+    const db=getS(),info=db[nm]; if(!info)return;
+    const cb=document.querySelector('input[type="checkbox"]');
+    if(cb&&cb.checked!==!!info.isCog)cb.click();
+    const lbl=info.name+' ('+info.grade+'·'+info.gender+')';
+    document.querySelectorAll('#printArea tr').forEach(tr=>{
+      const cells=tr.querySelectorAll('th,td');
+      for(let i=0;i<cells.length-1;i++){
+        const k=cells[i].textContent.replace(/\s+/g,'');
+        if(k.includes('수급자성명'))cells[i+1].textContent=lbl;
+        else if(k.includes('장기요양등급'))cells[i+1].textContent=info.grade;
+        else if(k.includes('생년월일')&&info.birth)cells[i+1].textContent=info.birth;
+        else if((k.includes('인정번호')||k.includes('인증번호'))&&info.certNo)cells[i+1].textContent=info.certNo;
+      }
+    });
+  }
+  function run6(editNm){
+    const db=getS(),o=editNm&&db[editNm]?db[editNm]:{name:editNm||'',grade:'3등급',birth:'',certNo:'',gender:'여',isCog:false};
+    const nm=prompt('1단계: 성함 입력',o.name); if(!nm||!nm.trim())return;
+    const gr=prompt('2단계: 등급 입력 (1~5등급)',o.grade); if(gr===null)return;
+    const bt=prompt('3단계: 생년월일 입력',o.birth); if(bt===null)return;
+    const cn=prompt('4단계: 인정번호 입력',o.certNo); if(cn===null)return;
+    const gd=confirm('5단계: 성별 선택 ([확인]=여 / [취소]=남)')?'여':'남';
+    const g=gr.trim()||'3등급',isCog=(g.includes('5')||g.includes('인지'))?true:confirm('6단계: 인지형 방문계약 대상자입니까? ([확인]=예 / [취소]=아니오)');
+    const n=nm.trim(); if(editNm&&editNm!==n)delete db[editNm];
+    db[n]={name:n,grade:g,birth:bt.trim(),certNo:cn.trim(),gender:gd,isCog:isCog}; setS(db);
+    const s=document.querySelector('select');
+    if(s){
+      let opt=[...s.options].find(x=>x.textContent.split('(')[0].trim()===(editNm||n));
+      if(!opt){opt=document.createElement('option');s.appendChild(opt);}
+      opt.value=n; opt.textContent=n+' ('+g+'·'+gd+')'; s.value=n;
+    }
+    applySenior(n);
+    alert('✅ '+n+' ('+g+'·'+gd+' / '+(isCog?'인지형:예':'일반형:아니오')+') 저장 완료');
+  }
+  document.addEventListener('change',e=>{
+    if(e.target&&e.target.tagName==='SELECT'){
+      const nm=e.target.options[e.target.selectedIndex].textContent.split('(')[0].trim();
+      applySenior(nm);
+    }
+  },true);
+  document.addEventListener('click',e=>{
+    const b=e.target.closest('button'); if(!b)return;
+    const t=(b.textContent||'').trim(),s=document.querySelector('select');
+    if(t.includes('인적사항')){e.stopImmediatePropagation();run6(s?s.options[s.selectedIndex].textContent.split('(')[0].trim():'');}
+    else if(t.includes('어르신 추가')||t==='+ 추가'){e.stopImmediatePropagation();run6(null);}
+    else if(t==='삭제'){
+      e.stopImmediatePropagation();
+      if(!s||s.selectedIndex<0)return;
+      const cur=s.options[s.selectedIndex].textContent.split('(')[0].trim();
+      if(!confirm('['+cur+'] 어르신을 목록에서 삭제할까요?'))return;
+      const db=getS(); delete db[cur]; setS(db); s.remove(s.selectedIndex);
+    }
+  },true);
+  setInterval(()=>{
+    const s=document.querySelector('select');
+    if(s){
+      s.style.cssText='font-size:12.5px!important;padding:7px 22px 7px 7px!important;min-width:0!important;width:auto!important;max-width:155px!important;flex:1 1 auto!important;';
+      if(s.parentElement)s.parentElement.style.cssText='display:flex!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:space-between!important;gap:5px!important;';
+      const db=getS();
+      [...s.options].forEach(o=>{
+        const n=o.textContent.split('(')[0].trim();
+        if(db[n])o.textContent=n+' ('+db[n].grade+'·'+db[n].gender+')';
+      });
+    }
+    document.querySelectorAll('button').forEach(b=>{
+      if((b.textContent||'').includes('인적사항')){
+        if(!b.textContent.includes('📋'))b.innerHTML='📋 인적사항';
+        b.style.cssText='white-space:nowrap!important;padding:7px 9px!important;font-size:12.5px!important;flex-shrink:0!important;';
+      }
+    });
+  },300);
+})();
+</script>
 
 </body>
 </html>
