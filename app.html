@@ -3035,6 +3035,25 @@ setInterval(function() {
     if (sel) sel.addEventListener('change', function() { setTimeout(renderAllCols, 200); });
     setTimeout(renderAllCols, 400);
   }, 1500);
+  // [공단 공문서 스타일 통일] 1일차 빨간색(f1) 및 굵은 고딕체 차이 제거 -> 1~7일차 전체 검정색·동일 서체 통일
+  function unifyOfficialFormStyle() {
+    var pa = document.getElementById('printArea');
+    if (!pa) return;
+    pa.querySelectorAll('td, th, span, b, p, div, label').forEach(function(el) {
+      el.classList.remove('f1');
+      el.style.color = '#000000';
+      el.style.fontFamily = "'Malgun Gothic', '맑은 고딕', dotum, sans-serif";
+      if (el.tagName !== 'TH' && !el.closest('th')) {
+        el.style.fontWeight = 'normal';
+      }
+    });
+  }
+  setTimeout(unifyOfficialFormStyle, 800);
+  document.addEventListener('click', function() {
+    setTimeout(unifyOfficialFormStyle, 500);
+    setTimeout(unifyOfficialFormStyle, 1900);
+    setTimeout(unifyOfficialFormStyle, 3900);
+  });
 
 </script>
 
