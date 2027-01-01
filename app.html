@@ -1371,7 +1371,48 @@ if (!document.getElementById('appTopLogoBar')) { var tb = document.createElement
   }
 
   sSel.onchange = applySenior;
-  if (cogChk) cogChk.onchange = function() { var l = getList(); if (l[sSel.selectedIndex]) { l[sSel.selectedIndex].cogContract = cogChk.checked; localStorage.setItem('dolbom_seniors_v1', JSON.stringify(l)); applySenior(); } };
+ setInterval(function(){
+  document.querySelectorAll('#printArea td').forEach(function(el){
+    if(el.textContent.indexOf('☑')!==-1) el.style.color='#dc2626';
+  });
+  var txEl=document.getElementById('tx');
+  var paEl=document.getElementById('printArea');
+  if(txEl && paEl){
+    if(!window._draftOk){
+      window._draftOk=true;
+      var d=JSON.parse(localStorage.getItem('dolbom_draft')||'null');
+      if(d && d.tx) txEl.value=d.tx;
+      if(d && d.html) paEl.innerHTML=d.html;
+    } else {
+      localStorage.setItem('dolbom_draft', JSON.stringify({tx:txEl.value, html:paEl.innerHTML}));
+    }
+  }
+  var sel=document.getElementById('seniorSelect');
+  if(sel){
+    Array.from(sel.options).forEach(function(op){
+      if(op.text.indexOf('(여) (')!==-1) op.text=op.text.replace('(여) (','(').replace(')','·여)');
+      if(op.text.indexOf('(남) (')!==-1) op.text=op.text.replace('(남) (','(').replace(')','·남)');
+    });
+    if(window._lastG && sel.selectedOptions[0] && sel.selectedOptions[0].text.indexOf('·')===-1){
+      var g=window._lastG; window._lastG='';
+      var list=JSON.parse(localStorage.getItem('dolbom_seniors_v1')||'[]');
+      var idx=sel.selectedIndex;
+      if(list[idx]){
+        list[idx].name=list[idx].name.replace(/\((남|여)\)/g,'').replace(')','·'+g+')');
+        localStorage.setItem('dolbom_seniors_v1',JSON.stringify(list));
+      }
+      sel.selectedOptions[0].text=sel.selectedOptions[0].text.replace(/\((남|여)\)/g,'').replace(')','·'+g+')');
+    }
+  }
+  var ab=Array.from(document.querySelectorAll('#seniorBar button')).find(function(b){return b.textContent.indexOf('추가')!==-1;});
+  if(ab && !ab.dataset.gStore){
+    ab.dataset.gStore='1';
+    ab.addEventListener('click',function(){
+      window._lastG=confirm('등록하실 어르신의 성별을 선택해 주세요.\n\n[확인] = 여성 (여)\n[취소] = 남성 (남)')?'여':'남';
+    },true);
+  }
+}, 500);
+
 
   document.getElementById('addSeniorBtn').onclick = function() {
     var nm = prompt('1단계: 어르신 성함 (예: 홍길동)'); if (!nm || !nm.trim()) return;
