@@ -4235,6 +4235,60 @@ setInterval(function() {
     window.SpeechRecognition = WrappedSR;
     window.webkitSpeechRecognition = WrappedSR;
   })();
+  // [안드로이드 크롬 '딸깍' 재시작 시 덮어쓰기 100% 원천 차단 금고]
+  (function() {
+    var tx = document.getElementById('tx');
+    if (!tx) return;
+
+    var lockedPrefix = '';
+    var micActive = false;
+
+    document.addEventListener('click', function(e) {
+      var b = e.target && e.target.closest('button');
+      if (!b) return;
+      var t = (b.textContent || '').trim();
+      if (t.indexOf('말하기') !== -1 || t.indexOf('녹음 시작') !== -1) {
+        micActive = true;
+        lockedPrefix = tx.value.trim();
+      } else if (t.indexOf('중지') !== -1 || t.indexOf('완료') !== -1 || t.indexOf('변환') !== -1) {
+        micActive = false;
+        lockedPrefix = tx.value.trim();
+      } else if (t.indexOf('지우기') !== -1 || t.indexOf('새로쓰기') !== -1) {
+        micActive = false;
+        lockedPrefix = '';
+      }
+    }, true);
+
+    var desc = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value');
+    if (desc && desc.set && desc.get) {
+      Object.defineProperty(tx, 'value', {
+        get: function() { return desc.get.call(this); },
+        set: function(newVal) {
+          var v = String(newVal || '').trim();
+          // 녹음 중 '딸깍' 재시작으로 기존 lockedPrefix가 사라진 짧은 새 문장이 들어오면 무조건 뒤에 이어 붙임
+          if (micActive && lockedPrefix && v && v.indexOf(lockedPrefix) !== 0) {
+            // 앞 문장과 새 문장이 겹치지 않으면 금고 뒤에 누적
+            var combined = (lockedPrefix + ' ' + v).trim();
+            // 확정된 문장이 길어지면 금고도 함께 갱신
+            if (v.length >= 4 && !/[ㄱ-ㅎㅏ-ㅣ]$/.test(v)) {
+              // interim(임시)이 아닌 경우를 위해 이전 임시값과 비교
+              if (this._lastRawV && v.indexOf(this._lastRawV) !== 0 && this._lastRawV.length > 2) {
+                lockedPrefix = (lockedPrefix + ' ' + this._lastRawV).trim();
+                combined = (lockedPrefix + ' ' + v).trim();
+              }
+            }
+            this._lastRawV = v;
+            desc.set.call(this, combined);
+            return;
+          }
+          if (micActive && v.indexOf(lockedPrefix) === 0 && v.length > lockedPrefix.length + 3) {
+            lockedPrefix = v;
+          }
+          desc.set.call(this, newVal);
+        }
+      });
+    }
+  })();
 
 </script>
 
