@@ -1384,7 +1384,7 @@ setInterval(function() {
     infoBtn.textContent = '📋 인적사항';
   }
 
-  function moveToPickedDay() {
+  function keepAndWritePickedDay() {
     var chk = document.querySelector('.dayPickChk:checked');
     var targetDay = chk ? parseInt(chk.getAttribute('data-day'), 10) : 1;
     var wTbl = document.querySelector('#printArea table');
@@ -1396,13 +1396,11 @@ setInterval(function() {
       var curTd = tds.find(function(td) { return td.id && td.id.indexOf('w_') === 0; });
       var targetTd = tds[targetDay - 1];
       if (curTd && targetTd && curTd !== targetTd) {
-        targetTd.id = curTd.id;
-        targetTd.className = curTd.className;
-        targetTd.style.cssText = curTd.style.cssText;
-        targetTd.innerHTML = curTd.innerHTML;
-        curTd.removeAttribute('id');
-        curTd.className = '';
-        curTd.innerHTML = '';
+        if (curTd.dataset.prevHtml !== undefined) {
+          targetTd.innerHTML = curTd.innerHTML;
+          targetTd.style.cssText = curTd.style.cssText;
+          curTd.innerHTML = curTd.dataset.prevHtml;
+        }
       }
     }
   }
@@ -1411,10 +1409,17 @@ setInterval(function() {
   if (convBtn && !convBtn.dataset.daySyncHook) {
     convBtn.dataset.daySyncHook = '1';
     convBtn.addEventListener('click', function() {
-      moveToPickedDay();
-      setTimeout(moveToPickedDay, 200);
-      setTimeout(moveToPickedDay, 600);
-    });
+      var chk = document.querySelector('.dayPickChk:checked');
+      var targetDay = chk ? parseInt(chk.getAttribute('data-day'), 10) : 1;
+      var wTbl = document.querySelector('#printArea table');
+      if (wTbl && targetDay > 1) {
+        wTbl.querySelectorAll('td[id^="w_"]').forEach(function(td) {
+          td.dataset.prevHtml = td.innerHTML;
+        });
+      }
+      setTimeout(keepAndWritePickedDay, 200);
+      setTimeout(keepAndWritePickedDay, 600);
+    }, true);
   }
 
   var curArr = JSON.parse(localStorage.getItem('dolbom_seniors_v1') || '[]');
