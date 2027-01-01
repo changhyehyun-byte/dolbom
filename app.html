@@ -3054,6 +3054,23 @@ setInterval(function() {
     setTimeout(unifyOfficialFormStyle, 1900);
     setTimeout(unifyOfficialFormStyle, 3900);
   });
+  // [1~7일차 전체 빨간색(f1) 완전 제거 -> 무조건 단정한 검정색(#000) 통일]
+  function forceAllBlack() {
+    var pa = document.getElementById('printArea');
+    if (!pa) return;
+    pa.querySelectorAll('*').forEach(function(el) {
+      if (el.classList && el.classList.contains('f1')) el.classList.remove('f1');
+      if (el.style && el.style.color && el.style.color !== 'rgb(0, 0, 0)' && el.style.color !== '#000000') {
+        el.style.color = '#000000';
+      }
+      if (el.tagName !== 'TH' && !el.closest('th') && el.style) {
+        el.style.fontWeight = 'normal';
+        el.style.fontFamily = "'Malgun Gothic', '맑은 고딕', dotum, sans-serif";
+      }
+    });
+  }
+  setInterval(forceAllBlack, 600);
+
 
 </script>
 
