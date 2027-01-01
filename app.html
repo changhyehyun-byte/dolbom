@@ -4002,6 +4002,59 @@ setInterval(function() {
     window.addEventListener('pointerdown', openSingleInfoPopup, true);
     window.addEventListener('click', openSingleInfoPopup, true);
   })();
+  // [수급자 변경 시 1일 상세 기록지([서식 2]) 성명·성별·생년월일·인정번호·등급 100% 실시간 동기화]
+  (function() {
+    function syncAllFormsSeniorInfo() {
+      var sel = document.getElementById('seniorSelect');
+      if (!sel || !sel.options[sel.selectedIndex]) return;
+
+      var curName = sel.options[sel.selectedIndex].textContent.split('(')[0].trim();
+      var db = {};
+      try { db = JSON.parse(localStorage.getItem('dolbom_senior_master_v2') || '{}'); } catch(e) {}
+      var info = db[curName] || {};
+      var grade = info.grade || (sel.options[sel.selectedIndex].textContent.match(/(\d등급|인지지원등급)/) ? sel.options[sel.selectedIndex].textContent.match(/(\d등급|인지지원등급)/)[1] : '3등급');
+      var gender = info.gender || (curName === '장길수' ? '남' : '여');
+      var birth = info.birth || '';
+      var certNo = info.certNo || '';
+
+      // 문서 내 모든 표([서식 1] 주간 기록지 + [서식 2] 1일 상세 기록지)의 수급자 칸 동기화
+      document.querySelectorAll('table td, table th').forEach(function(td) {
+        var label = td.textContent.replace(/\s+/g, '');
+        var valCell = td.nextElementSibling;
+        if (!valCell) return;
+
+        if (label === '수급자성명' || label === '성명' || label === '수급자명' || label === '수급자') {
+          if (valCell.textContent.trim() !== curName) valCell.textContent = curName;
+        } else if (label === '성별' || label === '성별(남/여)') {
+          if (valCell.textContent.trim() !== gender) valCell.textContent = gender;
+        } else if (label === '생년월일' || label === '생년월일(나이)') {
+          if (birth && valCell.textContent.trim() !== birth) valCell.textContent = birth;
+        } else if (label === '장기요양인정번호' || label === '인정번호') {
+          if (certNo && valCell.textContent.trim() !== certNo) valCell.textContent = certNo;
+        } else if (label === '장기요양등급' || label === '등급') {
+          if (grade && valCell.textContent.trim() !== grade) valCell.textContent = grade;
+        }
+      });
+
+      // 혹시 본문 텍스트 노드 안에 박혀 있던 기존 샘플 이름(김순자 등)도 현재 선택된 성함으로 치환
+      var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+      var node;
+      while ((node = walker.nextNode())) {
+        if (node.parentElement && node.parentElement.closest('#seniorSelect')) continue;
+        if (node.nodeValue && node.nodeValue.trim() === '김순자' && curName !== '김순자') {
+          node.nodeValue = curName;
+        }
+      }
+    }
+
+    document.addEventListener('change', function(e) {
+      if (e.target && e.target.id === 'seniorSelect') {
+        setTimeout(syncAllFormsSeniorInfo, 50);
+        setTimeout(syncAllFormsSeniorInfo, 300);
+      }
+    });
+    setInterval(syncAllFormsSeniorInfo, 600);
+  })();
 
 </script>
 
