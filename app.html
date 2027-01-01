@@ -3395,6 +3395,13 @@ setInterval(function() {
   }, 2600);
 
 </script>
+<script>
+window.addEventListener('load', () => {
+  const s = document.getElementById('seniorSelect');
+  if (s) s.style.cssText = 'font-size:13px;padding:8px 26px 8px 8px;min-width:170px;';
+  document.querySelectorAll('button').forEach(b => { if (b.textContent.includes('인적사항')) b.textContent = '📋 인적사항'; });
+});
+</script>
 
 </body>
 </html>
