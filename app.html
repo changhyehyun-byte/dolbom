@@ -1212,7 +1212,52 @@ window.addEventListener('load', function() {
       '<select id="historySelect" style="padding:7px 8px;font-size:13px;border-radius:6px;border:1px solid #94a3b8;max-width:200px;"><option value="">📂 지난 기록 불러오기</option></select>' +
       '<button type="button" id="delHistoryBtn" style="padding:7px 9px;background:#dc2626;color:#fff;border:none;border-radius:6px;font-weight:bold;font-size:12px;cursor:pointer;">기록삭제</button>' +
       '<button type="button" id="clearDraftBtn" style="padding:7px 9px;background:#64748b;color:#fff;border:none;border-radius:6px;font-size:12px;cursor:pointer;">새로쓰기</button>';
-if (!document.getElementById('appTopLogoBar')) { var tb = document.createElement('div'); tb.id = 'appTopLogoBar'; tb.style.cssText = 'width:100%;background:#eef6ff;border-left:5px solid #1a5abc;padding:12px 14px;margin-bottom:6px;border-radius:8px;font-size:18px;font-weight:900;color:#1a5abc;display:flex;align-items:center;gap:8px;box-sizing:border-box;'; tb.innerHTML = '<img src="효나누미.jpg" alt="로고" style="height:28px;vertical-align:middle;border-radius:4px;">말로 쓰는 돌봄노트'; var pNotice = document.createElement('div'); pNotice.id = 'patentNoticeBar'; pNotice.style.cssText = 'width:100%;background:#f8fafc;border:1px solid #cbd5e1;padding:6px 10px;margin-bottom:12px;border-radius:6px;font-size:11.5px;color:#475569;text-align:center;line-height:1.4;box-sizing:border-box;'; pNotice.innerHTML = '<b>특허출원 제10-2026-0262432호 권리 보호 대상</b><br>무단 복제·배포 및 상업적 이용 금지'; var pCard = document.getElementById('tx')?.closest('.card'); if (pCard && pCard.parentElement) { pCard.parentElement.insertBefore(tb, pCard); pCard.parentElement.insertBefore(pNotice, pCard); if (tb.previousElementSibling && tb.previousElementSibling.textContent.indexOf('말로 쓰는 돌봄노트') !== -1) tb.previousElementSibling.style.display = 'none'; } var fixTimer = setInterval(function() { var fn = document.getElementById('f_name'); if (fn && /\((남|여)\)/.test(fn.textContent)) fn.textContent = fn.textContent.replace(/\s*\((남|여)\)/g, ''); var sb = document.getElementById('seniorBar'); if (sb && !sb.dataset.fixed2Row) { sb.dataset.fixed2Row = '1'; sb.style.cssText = 'display:flex !important;flex-wrap:wrap !important;align-items:center !important;justify-content:space-between !important;gap:4px !important;background:#f8fbff;border:1px solid #dbeafe;padding:9px;border-radius:10px;margin-bottom:12px;box-sizing:border-box;'; var sel = document.getElementById('seniorSelect'); var allBtns = Array.from(sb.querySelectorAll('button')); var infoBtn = allBtns.find(function(b) { return b.textContent.indexOf('인적') !== -1; }); var addBtn = allBtns.find(function(b) { return b.textContent.indexOf('추가') !== -1; }); var delBtn = allBtns.find(function(b) { return b.textContent.indexOf('삭제') !== -1 && b.textContent.indexOf('기록') === -1; }); var cogLbl = sb.querySelector('label'); if (sel) sel.setAttribute('style', 'flex:1 1 auto !important;width:auto !important;min-width:80px !important;max-width:45% !important;padding:6px 3px !important;border-radius:8px;border:1px solid #cbd5e1;font-size:13px;font-weight:bold;'); if (infoBtn) { infoBtn.textContent = '인적사항'; infoBtn.setAttribute('style', 'padding:7px 8px !important;background:#2563eb;color:#fff;border:none;border-radius:8px;font-size:12px;font-weight:bold;white-space:nowrap;flex-shrink:0;margin:0 !important;'); sb.insertBefore(infoBtn, cogLbl || null); } var row2 = document.createElement('div'); row2.style.cssText = 'display:flex;width:100%;align-items:center;justify-content:space-between;gap:5px;margin-top:5px;'; if (cogLbl) { cogLbl.style.cssText = 'display:flex;align-items:center;gap:4px;font-size:12px;font-weight:bold;color:#1e3a8a;background:#fefce8;border:1px solid #fde047;padding:6px 8px;border-radius:8px;white-space:nowrap;flex-shrink:0;'; row2.appendChild(cogLbl); } if (addBtn) { addBtn.style.cssText = 'flex:1;padding:7px 6px;background:#2563eb;color:#fff;border:none;border-radius:8px;font-size:12px;font-weight:bold;white-space:nowrap;text-align:center;'; row2.appendChild(addBtn); } if (delBtn) { delBtn.style.cssText = 'padding:7px 10px;background:#94a3b8;color:#fff;border:none;border-radius:8px;font-size:12px;font-weight:bold;white-space:nowrap;flex-shrink:0;'; row2.appendChild(delBtn); } sb.appendChild(row2); } document.querySelectorAll('div').forEach(function(m) { if (m.style.position === 'fixed' && m.textContent.indexOf('어르신 추가') !== -1 && !m.dataset.genderAdded) { m.dataset.genderAdded = '1'; var inp = m.querySelector('input[type="text"]'); if (inp) { var gWrap = document.createElement('div'); gWrap.style.cssText = 'margin:8px 0;padding:8px;background:#f1f5f9;border-radius:8px;font-size:13px;font-weight:bold;display:flex;align-items:center;gap:12px;'; gWrap.innerHTML = '<span>성별 선택:</span><label style="cursor:pointer;"><input type="radio" name="popGender" value="여" checked> 여성(여)</label><label style="cursor:pointer;"><input type="radio" name="popGender" value="남"> 남성(남)</label>'; inp.insertAdjacentElement('afterend', gWrap); var okBtn = Array.from(m.querySelectorAll('button')).find(function(b) { return b.textContent.indexOf('추가') !== -1 || b.textContent.indexOf('저장') !== -1 || b.textContent.indexOf('확인') !== -1; }); if (okBtn) { okBtn.addEventListener('click', function() { var gv = m.querySelector('input[name="popGender"]:checked')?.value || '여'; if (inp.value && !/\((남|여)\)/.test(inp.value)) inp.value = inp.value.trim() + '(' + gv + ')'; }, true); } } } }); var pa = document.getElementById('printArea'); if (pa && !document.getElementById('customHistWrap')) { var oldSave = document.getElementById('saveRecordBtn'); if (oldSave && oldSave.parentElement) oldSave.parentElement.remove(); var hw = document.createElement('div'); hw.id = 'customHistWrap'; hw.style.cssText = 'display:flex !important;flex-wrap:wrap !important;align-items:center !important;gap:6px !important;width:100% !important;background:#ffffff !important;border:1px solid #cbd5e1 !important;padding:10px !important;border-radius:10px !important;margin:10px 0 12px 0 !important;box-sizing:border-box !important;'; hw.innerHTML = '<button type="button" id="saveRecordBtn" style="padding:7px 10px;background:#059669;color:#fff;border:none;border-radius:6px;font-weight:bold;font-size:12.5px;cursor:pointer;">💾 오늘 기록 보관</button><select id="historySelect" style="flex:1;min-width:120px;padding:7px 6px;border-radius:6px;border:1px solid #94a3b8;font-size:12.5px;"><option value="">📂 지난 기록 불러오기</option></select><button type="button" id="delHistoryBtn" style="padding:7px 8px;background:#dc2626;color:#fff;border:none;border-radius:6px;font-weight:bold;font-size:12px;cursor:pointer;">기록삭제</button><button type="button" id="clearDraftBtn" style="padding:7px 8px;background:#64748b;color:#fff;border:none;border-radius:6px;font-size:12px;cursor:pointer;">새로쓰기</button>'; pa.parentElement.insertBefore(hw, pa); if (typeof refreshHistoryList === 'function') refreshHistoryList(); } var wTbl = document.querySelector('#printArea table'); if (wTbl && !wTbl.dataset.dayPickInit) { wTbl.dataset.dayPickInit = '1'; var trs = wTbl.querySelectorAll('tr'); var hRow = null; for (var i = 0; i < trs.length; i++) { if (trs[i].textContent.indexOf('1일차') !== -1) { hRow = trs[i]; break; } } if (hRow) { var ths = hRow.querySelectorAll('th'); var startIdx = -1; for (var j = 0; j < ths.length; j++) { if (ths[j].textContent.indexOf('1일차') !== -1) { startIdx = j; break; } } if (startIdx !== -1) { for (var d = 1; d <= 7; d++) { var th = ths[startIdx + d - 1]; if (th) { th.innerHTML = '<label style="display:inline-flex;align-items:center;justify-content:center;gap:2px;cursor:pointer;margin:0;white-space:nowrap;"><input type="checkbox" class="dayPickChk" data-day="' + d + '" ' + (d === 1 ? 'checked' : '') + ' style="width:13px;height:13px;margin:0;cursor:pointer;"><span>' + d + '일차</span></label>'; } } hRow.addEventListener('change', function(e) { if (!e.target.classList.contains('dayPickChk')) return; var targetDay = parseInt(e.target.getAttribute('data-day'), 10); hRow.querySelectorAll('.dayPickChk').forEach(function(cb) { cb.checked = (parseInt(cb.getAttribute('data-day'), 10) === targetDay); }); var rows = wTbl.querySelectorAll('tr'); for (var r = 5; r < rows.length; r++) { var tds = rows[r].querySelectorAll('td'); if (tds.length < 7) continue; var curTd = rows[r].querySelector('td[id^="w_"]'); var targetTd = tds[targetDay - 1]; if (curTd && targetTd && curTd !== targetTd) { targetTd.id = curTd.id; targetTd.className = curTd.className; targetTd.style.cssText = curTd.style.cssText; targetTd.innerHTML = curTd.innerHTML; curTd.removeAttribute('id'); curTd.className = ''; curTd.innerHTML = ''; } } }); } } } }, 300); }
+setInterval(function() {
+  var fn = document.getElementById('f_name');
+  if (fn && (fn.textContent.indexOf('(남)') !== -1 || fn.textContent.indexOf('(여)') !== -1)) {
+    fn.textContent = fn.textContent.replace('(남)', '').replace('(여)', '').trim();
+  }
+  var sb = document.getElementById('seniorBar');
+  if (sb && !sb.dataset.gHookDone) {
+    var addB = Array.from(sb.querySelectorAll('button')).find(function(b) { return b.textContent.indexOf('추가') !== -1; });
+    if (addB) {
+      sb.dataset.gHookDone = '1';
+      addB.addEventListener('click', function() {
+        var g = confirm('어르신 성별을 선택해 주세요.\n\n[확인] = 여성 (여)\n[취소] = 남성 (남)') ? '여' : '남';
+        var oldLen = document.getElementById('seniorSelect')?.options.length || 0;
+        var wt = setInterval(function() {
+          var s = document.getElementById('seniorSelect');
+          if (s && s.options.length > oldLen) {
+            clearInterval(wt);
+            var opt = s.selectedOptions[0];
+            if (opt && opt.text.indexOf('(남)') === -1 && opt.text.indexOf('(여)') === -1) {
+              opt.text = opt.text.replace(' (', '(' + g + ') (');
+            }
+          }
+        }, 250);
+        setTimeout(function() { clearInterval(wt); }, 60000);
+      }, true);
+    }
+  }
+  var saveB = document.getElementById('saveRecordBtn');
+  var histS = document.getElementById('historySelect');
+  if (saveB && !saveB.dataset.nameLabelDone) {
+    saveB.dataset.nameLabelDone = '1';
+    saveB.addEventListener('click', function() {
+      setTimeout(function() {
+        var sEl = document.getElementById('seniorSelect');
+        var sName = (sEl?.selectedOptions[0]?.text || '수급자').split(' (')[0].trim();
+        if (histS && histS.options.length > 1) {
+          var firstOpt = histS.options[1];
+          if (firstOpt && firstOpt.text.indexOf(sName) === -1) {
+            firstOpt.text = sName + ' (' + firstOpt.text.trim() + ')';
+          }
+        }
+      }, 150);
+    });
+  }
+}, 500);
+
 
 
 
