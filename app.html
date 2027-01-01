@@ -3416,6 +3416,36 @@ setInterval(function() {
       location.reload();
     };
   }, 1500);
+  // ['새로쓰기' 찌꺼기 100% 완전 소거 버전]
+  setTimeout(function() {
+    var resetBtn = Array.from(document.querySelectorAll('button')).find(function(b) {
+      return (b.textContent || '').replace(/\s+/g, '').indexOf('새로쓰기') !== -1;
+    });
+    if (!resetBtn) return;
+
+    var hardReset = resetBtn.cloneNode(true);
+    resetBtn.parentNode.replaceChild(hardReset, resetBtn);
+
+    hardReset.onclick = function(e) {
+      e.preventDefault();
+      e.stopPropagation();
+
+      // 1. 입력창 비우기
+      var tx = document.getElementById('tx');
+      if (tx) tx.value = '';
+
+      // 2. 7일 누적 저장소 및 임시 자동복원 찌꺼기 데이터 완전 삭제 (어르신 명단·센터 메일은 보존)
+      var keepKeys = ['dolbom_senior_master_v2', 'dolbom_gender_map', 'dolbom_center_email', 'dolbom_history'];
+      Object.keys(localStorage).forEach(function(key) {
+        if (keepKeys.indexOf(key) === -1 && key.indexOf('hist') === -1) {
+          localStorage.removeItem(key);
+        }
+      });
+
+      // 3. 깨끗한 초기 화면으로 즉시 리로드
+      location.reload();
+    };
+  }, 1800);
 
 </script>
 
