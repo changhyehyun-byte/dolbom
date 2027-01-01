@@ -3637,6 +3637,51 @@ setInterval(function() {
       }
     });
   }, 2400);
+  // [원본 백지 스냅샷 복원 방식] '지우기'·'새로쓰기' 클릭 시 찌꺼기 0.0% 즉시 초기 백지화
+  (function() {
+    var cleanTableSnapshots = [];
+    window.addEventListener('DOMContentLoaded', function() {
+      // 페이지 처음 열릴 때의 깨끗한 표 상태 저장
+      document.querySelectorAll('table').forEach(function(tbl) {
+        cleanTableSnapshots.push(tbl.innerHTML);
+      });
+    });
+
+    // 캡처링 단계(true)에서 '지우기' 또는 '새로쓰기' 클릭을 가장 먼저 가로채 실행
+    document.addEventListener('click', function(e) {
+      var btn = e.target && e.target.closest('button');
+      if (!btn) return;
+      var txt = (btn.textContent || '').replace(/\s+/g, '');
+      if (txt === '지우기' || txt === '새로쓰기') {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+
+        // 1. 말하기 입력창 비우기
+        var tx = document.getElementById('tx');
+        if (tx) tx.value = '';
+
+        // 2. 임시 저장소 찌꺼기 전부 삭제 (어르신 명단·센터 메일·보관함만 유지)
+        Object.keys(localStorage).forEach(function(k) {
+          if (k !== 'dolbom_senior_master_v2' && k !== 'dolbom_gender_map' && k !== 'dolbom_center_email' && k !== 'dolbom_history') {
+            localStorage.removeItem(k);
+          }
+        });
+
+        // 3. 모든 표를 처음 열렸을 때의 깨끗한 백지 상태로 100% 복원
+        var tables = document.querySelectorAll('table');
+        tables.forEach(function(tbl, i) {
+          if (cleanTableSnapshots[i]) tbl.innerHTML = cleanTableSnapshots[i];
+        });
+
+        // 4. 보호자 안심 알림 문자 초기화
+        document.querySelectorAll('div, p, textarea').forEach(function(el) {
+          if (el.children.length === 0 && (el.textContent || '').indexOf('안녕하세요, 보호자님') !== -1) {
+            el.textContent = '[보호자 안심 알림] 변환 버튼을 누르면 보호자 전송 문구가 생성됩니다.';
+          }
+        });
+      }
+    }, true);
+  })();
 
 </script>
 
