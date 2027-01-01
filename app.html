@@ -4161,6 +4161,80 @@ setInterval(function() {
       setTimeout(wipeAllStatusChecksDirect, 350);
     }
   });
+  // [긴 구술 유실 100% 방지] 음성인식이 중간에 끊겼다 재시작돼도 앞선 구술 문장이 절대 지워지지 않고 계속 누적됨
+  (function() {
+    var NativeSR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!NativeSR) return;
+
+    var baseTextBeforeMic = '';
+    var isUserRecording = false;
+
+    // '눌러서 말하기' / '녹음 중지' 버튼 클릭 감지
+    document.addEventListener('click', function(e) {
+      var btn = e.target && e.target.closest('button');
+      if (!btn) return;
+      var t = (btn.textContent || '').trim();
+      var tx = document.getElementById('tx');
+      if (t.indexOf('말하기') !== -1 || t.indexOf('녹음 시작') !== -1) {
+        isUserRecording = true;
+        baseTextBeforeMic = tx ? tx.value.trim() : '';
+      } else if (t.indexOf('중지') !== -1 || t.indexOf('완료') !== -1 || t.indexOf('변환') !== -1) {
+        isUserRecording = false;
+        if (tx) baseTextBeforeMic = tx.value.trim();
+      }
+    }, true);
+
+    // SpeechRecognition 생성자를 감싸서 중간 끊김·재시작 시 앞 문장 덮어쓰기 원천 차단
+    var WrappedSR = function() {
+      var rec = new NativeSR();
+      var sessionFinal = '';
+
+      rec.addEventListener('start', function() {
+        var tx = document.getElementById('tx');
+        if (tx && tx.value.trim().length > baseTextBeforeMic.length) {
+          baseTextBeforeMic = tx.value.trim();
+        }
+        sessionFinal = '';
+      });
+
+      rec.addEventListener('result', function(ev) {
+        var tx = document.getElementById('tx');
+        if (!tx) return;
+        var curFinal = '', curInterim = '';
+        for (var i = ev.resultIndex; i < ev.results.length; i++) {
+          var str = ev.results[i][0].transcript;
+          if (ev.results[i].isFinal) curFinal += str;
+          else curInterim += str;
+        }
+        if (curFinal) {
+          sessionFinal = (sessionFinal + ' ' + curFinal.trim()).trim();
+          var joined = baseTextBeforeMic ? (baseTextBeforeMic + ' ' + sessionFinal) : sessionFinal;
+          tx.value = joined.trim();
+          baseTextBeforeMic = tx.value;
+          sessionFinal = '';
+        } else if (curInterim) {
+          var preview = baseTextBeforeMic ? (baseTextBeforeMic + ' ' + curInterim.trim()) : curInterim.trim();
+          tx.value = preview.trim();
+        }
+      });
+
+      rec.addEventListener('end', function() {
+        var tx = document.getElementById('tx');
+        if (tx && tx.value.trim()) baseTextBeforeMic = tx.value.trim();
+        // 사용자가 중지를 누르지 않았는데 브라우저가 스스로 끊었으면 0.2초 뒤 자동 재연결
+        if (isUserRecording) {
+          setTimeout(function() {
+            try { if (isUserRecording) rec.start(); } catch(err) {}
+          }, 200);
+        }
+      });
+
+      return rec;
+    };
+
+    window.SpeechRecognition = WrappedSR;
+    window.webkitSpeechRecognition = WrappedSR;
+  })();
 
 </script>
 
