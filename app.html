@@ -2338,6 +2338,102 @@ if (!document.getElementById('appTopLogoBar')) { var tb = document.createElement
     setInterval(applyGenderAll, 1000);
     applyGenderAll();
   }, 1600);
+  // [확정 적용] 상단 수급자 영역 2줄 컴팩트 배치 + 어르신 추가 시 성별(확인=여성 / 취소=남성) 선택 및 표 자동 반영
+  setTimeout(function() {
+    var sel = document.getElementById('seniorSelect');
+    if (!sel) return;
+
+    var allBtns = Array.from(document.querySelectorAll('button'));
+    var cogLbl = Array.from(document.querySelectorAll('label')).find(function(l) { return (l.textContent || '').indexOf('인지') !== -1; });
+    var addBtn = allBtns.find(function(b) { return (b.textContent || '').indexOf('추가') !== -1; });
+    var infoBtn = allBtns.find(function(b) { return (b.textContent || '').indexOf('인적') !== -1; });
+    var delBtn = allBtns.find(function(b) { return (b.textContent || '').indexOf('삭제') !== -1 && (b.textContent || '').indexOf('기록') === -1; });
+
+    // 1. 수급자 영역 2줄 깔끔 배치
+    if (cogLbl && addBtn && infoBtn && delBtn) {
+      var targetBox = sel.parentElement;
+      for (var i = 0; i < 4; i++) {
+        if (targetBox && targetBox.contains(delBtn) && targetBox.contains(cogLbl)) break;
+        if (targetBox) targetBox = targetBox.parentElement;
+      }
+
+      if (targetBox) {
+        var r1 = document.createElement('div');
+        r1.style.cssText = 'display:flex;align-items:center;gap:5px;margin-bottom:8px;width:100%;';
+        var lbl1 = document.createElement('span');
+        lbl1.innerHTML = '👤 <b>수급자:</b>';
+        lbl1.style.cssText = 'font-size:13.5px;white-space:nowrap;flex-shrink:0;';
+        sel.style.cssText = 'flex:1;min-width:0;padding:8px 4px;font-size:13.5px;font-weight:bold;border:1.5px solid #cbd5e1;border-radius:8px;background:#fff;';
+        infoBtn.innerHTML = '📋 인적사항';
+        infoBtn.style.cssText = 'padding:8px 8px;font-size:12px;font-weight:bold;background:#0284c7;color:#fff;border:none;border-radius:8px;white-space:nowrap;flex-shrink:0;cursor:pointer;';
+        r1.appendChild(lbl1);
+        r1.appendChild(sel);
+        r1.appendChild(infoBtn);
+
+        var r2 = document.createElement('div');
+        r2.style.cssText = 'display:flex;align-items:center;gap:5px;width:100%;';
+        cogLbl.style.cssText = 'display:flex;align-items:center;gap:4px;padding:7px 5px;border:1.5px solid #eab308;border-radius:8px;background:#fefce8;font-size:11.5px;font-weight:bold;white-space:nowrap;flex:1;min-width:0;justify-content:center;cursor:pointer;';
+        addBtn.innerHTML = '+ 어르신 추가';
+        addBtn.style.cssText = 'padding:8px 8px;font-size:12px;font-weight:bold;background:#1d4ed8;color:#fff;border:none;border-radius:8px;white-space:nowrap;flex-shrink:0;cursor:pointer;';
+        delBtn.innerHTML = '삭제';
+        delBtn.style.cssText = 'padding:8px 9px;font-size:12px;font-weight:bold;background:#64748b;color:#fff;border:none;border-radius:8px;white-space:nowrap;flex-shrink:0;cursor:pointer;';
+        r2.appendChild(cogLbl);
+        r2.appendChild(addBtn);
+        r2.appendChild(delBtn);
+
+        while (targetBox.firstChild) targetBox.removeChild(targetBox.firstChild);
+        targetBox.appendChild(r1);
+        targetBox.appendChild(r2);
+      }
+    }
+
+    // 2. 성별(남/여) 저장 및 드롭다운·기록지 표 자동 표기
+    function getGMap() { try { return JSON.parse(localStorage.getItem('dolbom_gender_map') || '{}'); } catch(e) { return {}; } }
+    function setGMap(nm, g) { var m = getGMap(); m[nm] = g; localStorage.setItem('dolbom_gender_map', JSON.stringify(m)); }
+
+    function applyGenderAll() {
+      var m = getGMap();
+      Array.from(sel.options).forEach(function(opt) {
+        var base = opt.textContent.replace(/\s*\([남여]\s*·\s*/g, ' (');
+        var nm = base.split('(')[0].trim();
+        var g = m[nm] || (nm === '장길수' ? '남' : (nm === '김정애' ? '여' : ''));
+        if (g && base.indexOf('(') !== -1 && opt.textContent.indexOf(g + '·') === -1) {
+          opt.textContent = base.replace('(', '(' + g + '·');
+        }
+      });
+      var curOpt = sel.options[sel.selectedIndex];
+      if (!curOpt) return;
+      var curNm = curOpt.textContent.split('(')[0].trim();
+      var curG = m[curNm] || (curNm === '장길수' ? '남' : (curNm === '김정애' ? '여' : ''));
+      var pa = document.getElementById('printArea');
+      if (pa && curG) {
+        pa.querySelectorAll('td, th').forEach(function(td) {
+          var t = td.textContent.replace(/\s+/g, '');
+          if ((t === '성별' || t === '성별(남/여)') && td.nextElementSibling) td.nextElementSibling.textContent = curG;
+        });
+      }
+    }
+
+    if (addBtn && !addBtn.dataset.gAdded) {
+      addBtn.dataset.gAdded = '1';
+      addBtn.addEventListener('click', function() {
+        var beforeNames = Array.from(sel.options).map(function(o) { return o.textContent.split('(')[0].trim(); });
+        setTimeout(function() {
+          var newOpt = Array.from(sel.options).find(function(o) { return beforeNames.indexOf(o.textContent.split('(')[0].trim()) === -1; });
+          if (newOpt) {
+            var newNm = newOpt.textContent.split('(')[0].trim();
+            var isFemale = window.confirm('마지막 단계: [' + newNm + '] 어르신의 성별을 선택해 주세요.\n\n[확인] = 여성 (여)\n[취소] = 남성 (남)');
+            setGMap(newNm, isFemale ? '여' : '남');
+            applyGenderAll();
+          }
+        }, 150);
+      });
+    }
+
+    sel.addEventListener('change', function() { setTimeout(applyGenderAll, 150); });
+    setInterval(applyGenderAll, 1000);
+    applyGenderAll();
+  }, 1800);
 
 </script>
 
