@@ -2811,6 +2811,71 @@ if (!document.getElementById('appTopLogoBar')) { var tb = document.createElement
     sel.addEventListener('change', function() { setTimeout(loadW, 200); });
     setTimeout(loadW, 300);
   }, 1900);
+  // [초단순 강제 2줄 정렬 + 7일 주간 누적 저장]
+  setTimeout(function() {
+    var sel = document.getElementById('seniorSelect');
+    if (sel) {
+      // seniorSelect가 들어 있는 가장 가까운 카드/박스 찾기
+      var wrap = sel.parentElement;
+      while (wrap && wrap.parentElement && wrap.querySelectorAll('button').length < 3) {
+        wrap = wrap.parentElement;
+      }
+      if (wrap) {
+        var btns = Array.from(wrap.querySelectorAll('button'));
+        var infoB = btns.find(function(b) { return b.textContent.indexOf('인적') !== -1; });
+        var addB  = btns.find(function(b) { return b.textContent.indexOf('추가') !== -1; });
+        var delB  = btns.find(function(b) { return b.textContent.indexOf('삭제') !== -1; });
+        var cogL  = wrap.querySelector('label') || (wrap.querySelector('input[type="checkbox"]') && wrap.querySelector('input[type="checkbox"]').parentElement);
+
+        if (infoB && addB && delB && cogL) {
+          var row1 = document.createElement('div');
+          row1.style.cssText = 'display:flex;align-items:center;gap:6px;margin-bottom:8px;width:100%;';
+          var sp = document.createElement('span');
+          sp.innerHTML = '👤 <b>수급자:</b>';
+          sp.style.cssText = 'font-size:13.5px;white-space:nowrap;flex-shrink:0;';
+          sel.style.cssText = 'flex:1;min-width:0;padding:8px 4px;font-size:13.5px;font-weight:bold;border:1.5px solid #cbd5e1;border-radius:8px;background:#fff;';
+          infoB.textContent = '📋 인적사항';
+          infoB.style.cssText = 'padding:8px 8px;font-size:12px;font-weight:bold;background:#0284c7;color:#fff;border:none;border-radius:8px;white-space:nowrap;flex-shrink:0;';
+          row1.appendChild(sp); row1.appendChild(sel); row1.appendChild(infoB);
+
+          var row2 = document.createElement('div');
+          row2.style.cssText = 'display:flex;align-items:center;gap:6px;width:100%;';
+          cogL.style.cssText = 'display:flex;align-items:center;justify-content:center;gap:4px;padding:7px 5px;border:1.5px solid #eab308;border-radius:8px;background:#fefce8;font-size:11.5px;font-weight:bold;white-space:nowrap;flex:1;min-width:0;';
+          addB.textContent = '+ 어르신 추가';
+          addB.style.cssText = 'padding:8px 8px;font-size:12px;font-weight:bold;background:#1d4ed8;color:#fff;border:none;border-radius:8px;white-space:nowrap;flex-shrink:0;';
+          delB.textContent = '삭제';
+          delB.style.cssText = 'padding:8px 9px;font-size:12px;font-weight:bold;background:#64748b;color:#fff;border:none;border-radius:8px;white-space:nowrap;flex-shrink:0;';
+          row2.appendChild(cogL); row2.appendChild(addB); row2.appendChild(delB);
+
+          wrap.innerHTML = '';
+          wrap.appendChild(row1);
+          wrap.appendChild(row2);
+        }
+      }
+    }
+
+    // 7일 주간 누적 안내 배지 및 저장/복원
+    var pa = document.getElementById('printArea');
+    if (sel && pa) {
+      if (!document.getElementById('weeklyStatusBanner')) {
+        var banner = document.createElement('div');
+        banner.id = 'weeklyStatusBanner';
+        banner.className = 'no-print';
+        banner.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;margin:10px 0;background:#f0fdf4;border:1.5px solid #22c55e;border-radius:10px;font-size:13px;color:#166534;font-weight:bold;';
+        banner.innerHTML = '<span>📅 주간 7일 누적 자동기록 켜짐</span><button type="button" id="resetWeeklyBtn2" style="padding:6px 10px;font-size:12px;font-weight:bold;background:#fff;color:#15803d;border:1px solid #86efac;border-radius:8px;cursor:pointer;">🗓️ 새 주간 시작</button>';
+        pa.parentNode.insertBefore(banner, pa);
+
+        document.getElementById('resetWeeklyBtn2').onclick = function() {
+          var k = sel.options[sel.selectedIndex].textContent.replace(/\s*\([남여]\s*·\s*/g, ' (').split('(')[0].trim();
+          if (!confirm('[' + k + '] 어르신의 주간 7일 누적 기록을 초기화할까요?')) return;
+          var st = JSON.parse(localStorage.getItem('dolbom_weekly_7days_v1') || '{}');
+          delete st[k];
+          localStorage.setItem('dolbom_weekly_7days_v1', JSON.stringify(st));
+          location.reload();
+        };
+      }
+    }
+  }, 2300);
 
 </script>
 
