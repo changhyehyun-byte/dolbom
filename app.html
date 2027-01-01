@@ -1470,28 +1470,30 @@ setInterval(function() {
 
   var btns = Array.from(sb.querySelectorAll('button'));
   var infoBtn = btns.find(function(b) { return b.textContent.indexOf('인적') !== -1; });
-  var addBtn = btns.find(function(b) { return b.textContent.indexOf('추가') !== -1; });
-  var delBtn = btns.find(function(b) { return b.textContent.indexOf('삭제') !== -1 && b.textContent.indexOf('기록') === -1; });
   if (infoBtn && infoBtn.textContent.indexOf('📋') === -1) infoBtn.textContent = '📋 인적사항';
 
   var isCog = !!(sb.querySelector('input[type="checkbox"]')?.checked || (sel.selectedOptions[0]?.text || '').indexOf('5등급') !== -1);
   var wTbl = pa.querySelector('table');
   if (wTbl) {
     wTbl.querySelectorAll('tr').forEach(function(tr) {
-      var thTxt = (tr.querySelector('th')?.textContent || tr.cells[0]?.textContent || '').replace(/\s+/g, '');
+      var rTxt = (tr.textContent || '').replace(/\s+/g, '');
       var val = '';
-      if (thTxt.indexOf('총제공') !== -1 || thTxt === '제공시간' || thTxt.indexOf('제공시간(분)') !== -1) val = '180분';
-      else if (thTxt.indexOf('신체활동') !== -1) val = '120분';
-      else if (thTxt.indexOf('인지활동') !== -1) val = isCog ? '60분' : '30분';
-      else if (thTxt.indexOf('가사') !== -1 || thTxt.indexOf('일상생활') !== -1) val = isCog ? '0분' : '30분';
+      if (rTxt.indexOf('총제공') !== -1 || rTxt.indexOf('제공시간(분)') !== -1) val = '180분';
+      else if (rTxt.indexOf('신체활동') !== -1 && rTxt.indexOf('제공') === -1) val = '120분';
+      else if (rTxt.indexOf('인지활동') !== -1 && rTxt.indexOf('제공') === -1) val = isCog ? '60분' : '30분';
+      else if (rTxt.indexOf('가사') !== -1 || rTxt.indexOf('일상생활') !== -1) val = isCog ? '0분' : '30분';
       if (val) {
-        var tds = Array.from(tr.querySelectorAll('td')).filter(function(td) { return td.colSpan <= 1 && !td.classList.contains('lf'); });
+        var tds = Array.from(tr.querySelectorAll('td')).filter(function(td) {
+          return td.colSpan <= 1 && td.rowSpan <= 1 && td.textContent.replace(/\s+/g, '').length <= 6;
+        });
         if (tds.length >= 7) {
+          var start = tds.length - 7;
           for (var c = 0; c < 7; c++) {
-            var cur = tds[c].textContent.trim();
-            if (!tds[c].dataset.edited && (cur === '' || cur === '0분' || cur === '-')) {
-              tds[c].textContent = val;
-              tds[c].style.textAlign = 'center';
+            var cell = tds[start + c];
+            var cur = cell.textContent.trim();
+            if (!cell.dataset.edited && (cur === '' || cur === '0분' || cur === '-')) {
+              cell.textContent = val;
+              cell.style.textAlign = 'center';
             }
           }
         }
@@ -1572,6 +1574,7 @@ setInterval(function() {
     }, true);
   }
 }, 400);
+
 
 
 
