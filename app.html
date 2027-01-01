@@ -4113,6 +4113,27 @@ setInterval(function() {
     var b = e.target && e.target.closest('button');
     if (b && /지우기|새로쓰기/.test(b.textContent || '')) setTimeout(uncheckStatusWhenEmpty, 100);
   });
+  // [구술 전 변화상태(신체·식사·인지기능) 체크 완전 제거 -> □호전 □유지 □악화]
+  function clearInitialStatusChecks() {
+    var tx = document.getElementById('tx');
+    if (tx && tx.value.trim() !== '') return;
+    document.querySelectorAll('table tr').forEach(function(tr) {
+      var rTxt = tr.textContent.replace(/\s+/g, '');
+      if (rTxt.indexOf('호전') !== -1 && rTxt.indexOf('유지') !== -1 && rTxt.indexOf('악화') !== -1) {
+        tr.innerHTML = tr.innerHTML.replace(/[☑✓✔■]/g, '□');
+      }
+    });
+  }
+  setTimeout(clearInitialStatusChecks, 400);
+  setTimeout(clearInitialStatusChecks, 1600);
+  setTimeout(clearInitialStatusChecks, 3000);
+  document.addEventListener('click', function(e) {
+    var b = e.target && e.target.closest('button');
+    if (b && /지우기|새로쓰기/.test(b.textContent || '')) {
+      setTimeout(clearInitialStatusChecks, 50);
+      setTimeout(clearInitialStatusChecks, 300);
+    }
+  });
 
 </script>
 
