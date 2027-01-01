@@ -2390,85 +2390,8 @@ if (!document.getElementById('appTopLogoBar')) { var tb = document.createElement
     applyGenderAll();
   }
   setTimeout(setupSeniorLayoutAndGender, 1600);
-  // [통합 복구 및 완성] 1. 설문지 흔적 완전 제거 + 요양보호사 공식 로고 타이틀 + 메일 전송 버튼 복구
-  setTimeout(function() {
-    var logoSvg = '<svg viewBox="0 0 120 110" style="width:36px;height:33px;vertical-align:middle;margin-right:8px;background:#fff;border-radius:8px;padding:3px;box-shadow:0 1px 3px rgba(0,0,0,0.15);flex-shrink:0;" xmlns="http://w3.org">' +
-      '<circle cx="26" cy="24" r="9" fill="#6387c5"/>' +
-      '<circle cx="94" cy="22" r="9.5" fill="#0093d5"/>' +
-      '<path d="M52 38 C62 28, 74 22, 85 25 C77 32, 66 40, 56 43 Z" fill="#f5a623"/>' +
-      '<path d="M22 39 C35 32, 48 35, 55 43 C42 42, 33 48, 36 63 C40 78, 65 88, 102 91 L98 103 C58 98, 28 84, 21 62 C18 52, 18 44, 22 39 Z" fill="#6387c5"/>' +
-      '<path d="M86 26 C97 34, 103 48, 98 65 C91 84, 62 96, 18 101 L15 88 C55 83, 79 73, 84 56 C87 45, 84 35, 80 30 Z" fill="#0093d5"/>' +
-    '</svg>';
-
-    // 설문 머리말·꼬리말·가상인물 안내·설문완료 버튼 숨김 + 타이틀 로고 교체
-    document.querySelectorAll('h1, h2, h3, div, p, span, button, a, label').forEach(function(el) {
-      if (el.closest('#printArea')) return;
-      var t = (el.textContent || '').trim();
-      if (el.children.length === 0 && (t.indexOf('말로 쓰는 돌봄노트') !== -1 || t.indexOf('시제품 직접 체험') !== -1 || t.indexOf('3단계.') !== -1)) {
-        el.style.display = 'flex';
-        el.style.alignItems = 'center';
-        el.style.justifyContent = 'center';
-        el.innerHTML = logoSvg + '<span>말로 쓰는 돌봄노트</span>';
-      } else if (el.children.length === 0 && (t.indexOf('가상 인물을 선택') !== -1 || t.indexOf('실제 어르신 성함은 입력하지') !== -1)) {
-        el.style.display = 'none';
-      } else if (t.indexOf('설문 응답 완료') !== -1 || t.indexOf('1단계.') !== -1 || t.indexOf('2단계.') !== -1 || t.indexOf('4단계.') !== -1 || t.indexOf('현장 실증 설문') !== -1 || t.indexOf('만족도') !== -1 || t.indexOf('개인정보 수집') !== -1) {
-        var card = el.closest('.card') || el.closest('button') || el;
-        if (card && !card.querySelector('#seniorSelect') && !card.querySelector('#tx') && !card.querySelector('#printArea')) {
-          card.style.display = 'none';
-        }
-      }
-    });
-
-    // 센터장님 메일 전송 박스 복구
-    var pa = document.getElementById('printArea');
-    if (pa && !document.getElementById('centerMailBox')) {
-      var box = document.createElement('div');
-      box.id = 'centerMailBox';
-      box.className = 'no-print';
-      box.style.cssText = 'margin:16px 0;padding:16px;background:#eff6ff;border:2px solid #3b82f6;border-radius:14px;';
-      box.innerHTML =
-        '<div style="font-weight:bold;font-size:16px;color:#1e3a8a;margin-bottom:6px;">📧 센터장님께 급여제공기록지(PDF) 메일 전송</div>' +
-        '<div style="font-size:13px;color:#475569;margin-bottom:8px;">센터장님 이메일 주소를 입력하시면 자동 저장되며, PDF 파일로 발송됩니다.</div>' +
-        '<input type="email" id="centerEmailInput" placeholder="예: center@naver.com" style="width:100%;padding:12px;font-size:15px;border:1.5px solid #93c5fd;border-radius:10px;margin-bottom:10px;box-sizing:border-box;">' +
-        '<button type="button" id="sendCenterMailBtn" style="width:100%;padding:14px;font-size:15px;font-weight:bold;background:#1d4ed8;color:#fff;border:none;border-radius:10px;cursor:pointer;white-space:nowrap;">📨 센터장님께 메일 바로 보내기</button>';
-
-      var pdfBtn = Array.from(document.querySelectorAll('button')).find(function(b) { return (b.textContent || '').indexOf('PDF 저장') !== -1; });
-      if (pdfBtn && pdfBtn.parentNode) pdfBtn.parentNode.insertBefore(box, pdfBtn.nextSibling);
-      else pa.parentNode.insertBefore(box, pa.nextSibling);
-
-      var emailInp = document.getElementById('centerEmailInput');
-      emailInp.value = localStorage.getItem('dolbom_center_email') || '';
-      emailInp.oninput = function() { localStorage.setItem('dolbom_center_email', emailInp.value.trim()); };
-
-      document.getElementById('sendCenterMailBtn').onclick = function() {
-        var toEmail = emailInp.value.trim();
-        if (!toEmail || toEmail.indexOf('@') === -1) { alert('센터장님 이메일 주소를 입력해 주세요.'); return; }
-        localStorage.setItem('dolbom_center_email', toEmail);
-        var scriptMatch = document.documentElement.innerHTML.match(/https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec/);
-        if (!scriptMatch) { alert('서버 주소를 찾지 못했습니다.'); return; }
-        var btn = document.getElementById('sendCenterMailBtn');
-        btn.disabled = true;
-        btn.innerText = '⏳ A4 PDF 생성 및 메일 발송 중...';
-        var selEl = document.getElementById('seniorSelect');
-        var seniorNm = (selEl && selEl.options[selEl.selectedIndex]) ? selEl.options[selEl.selectedIndex].textContent.split('(')[0].trim() : '어르신';
-        fetch(scriptMatch[0], {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain' },
-          body: JSON.stringify({ mode: 'htmlpdf', email: toEmail, name: seniorNm, html: pa.innerHTML })
-        })
-        .then(function(r) { return r.json(); })
-        .then(function(d) {
-          if (d && d.ok) alert('✅ ' + toEmail + ' 로 PDF 기록지가 발송되었습니다!');
-          else alert('발송 중 오류가 발생했습니다.');
-        })
-        .catch(function() { alert('네트워크 오류입니다. 다시 눌러주세요.'); })
-        .finally(function() { btn.disabled = false; btn.innerText = '📨 센터장님께 메일 바로 보내기'; });
-      };
-    }
-  }, 900);
 
 </script>
 
 </body>
 </html>
-
