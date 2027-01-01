@@ -1381,22 +1381,23 @@ setInterval(function() {
   var addBtn = btns.find(function(b) { return b.textContent.indexOf('추가') !== -1; });
   var delBtn = btns.find(function(b) { return b.textContent.indexOf('삭제') !== -1 && b.textContent.indexOf('기록') === -1; });
 
-  if (addBtn && !addBtn.dataset.addFixed) {
-    addBtn.dataset.addFixed = '1';
-    addBtn.onclick = function() {
-      var nm = prompt('등록하실 어르신의 성함을 입력해 주세요. (예: 김순자)');
+  if (addBtn && !addBtn.dataset.cleanAdd) {
+    var freshAdd = addBtn.cloneNode(true);
+    freshAdd.dataset.cleanAdd = '1';
+    addBtn.parentNode.replaceChild(freshAdd, addBtn);
+    freshAdd.onclick = function() {
+      var nm = prompt('1단계: 등록하실 어르신의 성함을 입력해 주세요. (예: 김순자)');
       if (!nm || !nm.trim()) return;
-      var gr = prompt('장기요양 등급을 입력해 주세요. (예: 3등급)', '3등급');
+      var gr = prompt('2단계: 장기요양 등급을 입력해 주세요. (예: 3등급)', '3등급');
       if (gr === null) return;
-      var sx = confirm('어르신의 성별을 선택해 주세요.\n\n[확인] = 여성 (여)\n[취소] = 남성 (남)') ? '여' : '남';
+      var sx = confirm('3단계: 어르신의 성별을 선택해 주세요.\n\n[확인] = 여성 (여)\n[취소] = 남성 (남)') ? '여' : '남';
       var pureN = nm.trim().replace(/\((남|여)\)/g, '').trim();
       var fullG = (gr.trim() || '3등급').replace(/·(남|여)/g, '').trim() + '·' + sx;
       var arr = JSON.parse(localStorage.getItem('dolbom_seniors_v1') || '[]');
       arr.push({ name: pureN + ' (' + fullG + ')', pureName: pureN, grade: fullG, cogContract: false });
       localStorage.setItem('dolbom_seniors_v1', JSON.stringify(arr));
-      if (typeof loadSeniors === 'function') loadSeniors();
-      sel.selectedIndex = arr.length - 1;
-      sel.dispatchEvent(new Event('change'));
+      if (typeof renderSeniors === 'function') renderSeniors(arr.length - 1);
+      else location.reload();
       alert('등록 완료: ' + pureN + ' (' + fullG + ')');
     };
   }
@@ -1417,7 +1418,8 @@ setInterval(function() {
         it.grade = String(gr).replace(/·(남|여)/g, '').trim() + '·' + g;
         it.name = nm + ' (' + it.grade + ')';
         localStorage.setItem('dolbom_seniors_v1', JSON.stringify(arr));
-        if (typeof loadSeniors === 'function') loadSeniors();
+        if (typeof renderSeniors === 'function') renderSeniors(sel.selectedIndex);
+        else location.reload();
       }
     };
   }
@@ -1433,11 +1435,11 @@ setInterval(function() {
       if (!confirm('[' + target.name + '] 어르신 정보를 삭제할까요?')) return;
       arr.splice(idx, 1);
       localStorage.setItem('dolbom_seniors_v1', JSON.stringify(arr));
-      if (typeof loadSeniors === 'function') loadSeniors();
+      if (typeof renderSeniors === 'function') renderSeniors(0);
+      else location.reload();
     };
   }
 }, 400);
-
 
   function syncAll() {
     applySenior();
