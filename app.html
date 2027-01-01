@@ -4134,6 +4134,33 @@ setInterval(function() {
       setTimeout(clearInitialStatusChecks, 300);
     }
   });
+  // [텍스트 노드 직접 치환] 구술 전 '유지' 체크 두 군데 100% □로 비우기
+  function wipeAllStatusChecksDirect() {
+    var tx = document.getElementById('tx');
+    if (tx && tx.value.trim() !== '') return;
+    document.querySelectorAll('table td, table th').forEach(function(cell) {
+      var cTxt = cell.textContent.replace(/\s+/g, '');
+      if (cTxt.indexOf('호전') !== -1 && cTxt.indexOf('유지') !== -1 && cTxt.indexOf('악화') !== -1) {
+        var walker = document.createTreeWalker(cell, NodeFilter.SHOW_TEXT, null, false);
+        var n;
+        while ((n = walker.nextNode())) {
+          if (/[☑✓✔■]/.test(n.nodeValue)) {
+            n.nodeValue = n.nodeValue.replace(/[☑✓✔■]/g, '□');
+          }
+        }
+      }
+    });
+  }
+  setTimeout(wipeAllStatusChecksDirect, 500);
+  setTimeout(wipeAllStatusChecksDirect, 1700);
+  setTimeout(wipeAllStatusChecksDirect, 3200);
+  document.addEventListener('click', function(e) {
+    var b = e.target && e.target.closest('button');
+    if (b && /지우기|새로쓰기/.test(b.textContent || '')) {
+      setTimeout(wipeAllStatusChecksDirect, 50);
+      setTimeout(wipeAllStatusChecksDirect, 350);
+    }
+  });
 
 </script>
 
