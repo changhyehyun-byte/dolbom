@@ -3396,11 +3396,13 @@ setInterval(function() {
 
 </script>
 <script>
-window.addEventListener('load', () => {
-  const s = document.getElementById('seniorSelect');
-  if (s) s.style.cssText = 'font-size:13px;padding:8px 26px 8px 8px;min-width:170px;';
-  document.querySelectorAll('button').forEach(b => { if (b.textContent.includes('인적사항')) b.textContent = '📋 인적사항'; });
-});
+setInterval(function(){
+  var box=document.querySelector('select');
+  if(box){box.style.cssText='font-size:13px!important;padding:8px 26px 8px 8px!important;min-width:175px!important;width:auto!important;';}
+  document.querySelectorAll('button').forEach(function(el){
+    if(el.innerText.indexOf('인적사항')>-1&&el.innerText.indexOf('📋')===-1){el.innerText='📋 인적사항';}
+  });
+},400);
 </script>
 
 </body>
