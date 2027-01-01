@@ -3086,6 +3086,123 @@ setInterval(function() {
       }
     });
   }, 500);
+  // [완전 복구] 1. '돌 같았어요' 제거 + 2. (3등급, 여/남) 표기 + 3. 📋 인적사항 이모지 복구 + 4. 어르신 추가·인적사항 6단계 복구
+  setTimeout(function() {
+    // (1) 입력창에 '돌 같았어요' 테스트 잔여 문구가 자동으로 뜨면 즉시 비우기
+    var txBox = document.getElementById('tx');
+    if (txBox && txBox.value.indexOf('돌 같았어요') !== -1) txBox.value = '';
+    Object.keys(localStorage).forEach(function(k) {
+      if ((localStorage.getItem(k) || '').indexOf('돌 같았어요') !== -1) localStorage.removeItem(k);
+    });
+
+    // (2) 어르신 인적사항·성별 저장소 관리
+    var sel = document.getElementById('seniorSelect');
+    if (!sel) return;
+
+    function getSeniorDB() {
+      try { return JSON.parse(localStorage.getItem('dolbom_senior_master_v2') || '{}'); } catch(e) { return {}; }
+    }
+    function setSeniorDB(db) {
+      localStorage.setItem('dolbom_senior_master_v2', JSON.stringify(db));
+    }
+
+    // 드롭다운 '(3등급, 여)' 표기 및 공단 서식 표 동기화
+    function syncAllSeniorUI() {
+      var db = getSeniorDB();
+      Array.from(sel.options).forEach(function(opt) {
+        var raw = opt.textContent.trim();
+        var nm = raw.split('(')[0].trim();
+        var info = db[nm] || {};
+        var grade = info.grade || (raw.match(/(\d등급|인지지원등급)/) ? raw.match(/(\d등급|인지지원등급)/)[1] : '3등급');
+        var gender = info.gender || (nm === '장길수' ? '남' : '여');
+        if (!db[nm]) { db[nm] = { name: nm, grade: grade, gender: gender, certNo: info.certNo || '', birth: info.birth || '', isCog: false }; setSeniorDB(db); }
+        opt.textContent = nm + ' (' + grade + ', ' + gender + ')';
+      });
+
+      var curOpt = sel.options[sel.selectedIndex];
+      if (!curOpt) return;
+      var curNm = curOpt.textContent.split('(')[0].trim();
+      var curInfo = getSeniorDB()[curNm] || { grade: '3등급', gender: '여', certNo: '', birth: '' };
+
+      document.querySelectorAll('table td, table th').forEach(function(td) {
+        var t = td.textContent.replace(/\s+/g, '');
+        var nxt = td.nextElementSibling;
+        if (!nxt) return;
+        if (t === '성별' || t === '성별(남/여)') nxt.textContent = curInfo.gender;
+        else if ((t === '생년월일' || t === '생년월일(나이)') && curInfo.birth) nxt.textContent = curInfo.birth;
+        else if ((t === '장기요양인정번호' || t === '인정번호') && curInfo.certNo) nxt.textContent = curInfo.certNo;
+        else if ((t === '장기요양등급' || t === '등급') && curInfo.grade) nxt.textContent = curInfo.grade;
+      });
+    }
+
+    // (3) '📋 인적사항' 이모지 복구 및 '+ 어르신 추가' 6단계 입력/수정 기능 완전 복구
+    var allBtns = Array.from(document.querySelectorAll('button'));
+    var addBtn = allBtns.find(function(b) { return (b.textContent || '').indexOf('어르신 추가') !== -1; });
+    var infoBtn = allBtns.find(function(b) { return (b.textContent || '').indexOf('인적사항') !== -1; });
+
+    function runSeniorWizard(editName) {
+      var db = getSeniorDB();
+      var old = editName ? (db[editName] || { name: editName, certNo: '', birth: '', grade: '3등급', gender: '여', isCog: false }) : { name: '', certNo: '', birth: '', grade: '3등급', gender: '여', isCog: false };
+
+      var name = prompt('1단계: 어르신 성함 (예: 홍길동)', old.name);
+      if (!name || !name.trim()) return;
+      name = name.trim();
+
+      var certNo = prompt('2단계: 장기요양인정번호 (없으면 확인)', old.certNo);
+      if (certNo === null) return;
+
+      var birth = prompt('3단계: 생년월일 (예: 1942.05.12)', old.birth);
+      if (birth === null) return;
+
+      var grade = prompt('4단계: 장기요양등급 (예: 1등급, 2등급, 3등급, 4등급, 5등급)', old.grade || '3등급');
+      if (grade === null) return;
+      grade = grade.trim() || '3등급';
+
+      var isFemale = confirm('5단계: 어르신 성별을 선택해 주세요.\n\n[확인] = 여성 (여)\n[취소] = 남성 (남)');
+      var gender = isFemale ? '여' : '남';
+
+      var isCog = confirm('6단계: [인지활동형 방문요양] 계약 대상자인가요?\n\n[확인] = 인지형 계약\n[취소] = 일반 계약');
+
+      if (editName && editName !== name) delete db[editName];
+      db[name] = { name: name, certNo: certNo.trim(), birth: birth.trim(), grade: grade, gender: gender, isCog: isCog };
+      setSeniorDB(db);
+
+      var targetOpt = Array.from(sel.options).find(function(o) { return o.textContent.split('(')[0].trim() === (editName || name); });
+      if (!targetOpt) {
+        targetOpt = document.createElement('option');
+        sel.appendChild(targetOpt);
+      }
+      targetOpt.value = name;
+      targetOpt.textContent = name + ' (' + grade + ', ' + gender + ')';
+      sel.value = name;
+
+      var cogCb = document.querySelector('input[type="checkbox"]');
+      if (cogCb && cogCb.checked !== isCog) cogCb.click();
+
+      syncAllSeniorUI();
+      alert('✅ [' + name + ' (' + grade + ', ' + gender + ')] 어르신 정보가 저장되었습니다.');
+    }
+
+    if (addBtn) {
+      var newAdd = addBtn.cloneNode(true);
+      addBtn.parentNode.replaceChild(newAdd, addBtn);
+      newAdd.onclick = function(e) { e.preventDefault(); e.stopPropagation(); runSeniorWizard(null); };
+    }
+    if (infoBtn) {
+      var newInfo = infoBtn.cloneNode(true);
+      newInfo.innerHTML = '📋 인적사항';
+      infoBtn.parentNode.replaceChild(newInfo, infoBtn);
+      newInfo.onclick = function(e) {
+        e.preventDefault(); e.stopPropagation();
+        var curNm = sel.options[sel.selectedIndex] ? sel.options[sel.selectedIndex].textContent.split('(')[0].trim() : '';
+        runSeniorWizard(curNm);
+      };
+    }
+
+    sel.addEventListener('change', function() { setTimeout(syncAllSeniorUI, 150); });
+    setInterval(syncAllSeniorUI, 1000);
+    syncAllSeniorUI();
+  }, 1600);
 
 </script>
 
