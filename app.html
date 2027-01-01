@@ -2299,98 +2299,22 @@ if (!document.getElementById('appTopLogoBar')) { var tb = document.createElement
     box.appendChild(row2);
 
     // 3. 성별(남/여) 데이터 저장소 및 UI 연동
-    function getGenderMap() {
-      try { return JSON.parse(localStorage.getItem('dolbom_gender_map') || '{}'); } catch(e) { return {}; }
-    }
-    function saveGender(name, gender) {
-      if (!name || !gender) return;
-      var m = getGenderMap();
-      m[name.trim()] = gender;
-      localStorage.setItem('dolbom_gender_map', JSON.stringify(m));
-    }
-
-    // 드롭다운 및 기록지 표에 성별 자동 표시
-    function syncGenderToUI() {
-      var m = getGenderMap();
-      Array.from(sel.options).forEach(function(opt) {
-        var raw = opt.textContent.replace(/\s*\([남여]\s*·\s*/g, ' (');
-        var nm = raw.split('(')[0].trim();
-        var g = m[nm] || (nm === '장길수' ? '남' : '');
-        if (g && raw.indexOf('(') !== -1 && opt.textContent.indexOf(g + '·') === -1) {
-          opt.textContent = raw.replace('(', '(' + g + '·');
-        }
-      });
-
-      var curOpt = sel.options[sel.selectedIndex];
-      if (!curOpt) return;
-      var curName = curOpt.textContent.split('(')[0].trim();
-      var curG = m[curName] || (curName === '장길수' ? '남' : '');
-      if (!curG) return;
-
-      var pa = document.getElementById('printArea');
-      if (pa) {
-        pa.querySelectorAll('td, th').forEach(function(td) {
-          var t = td.textContent.replace(/\s+/g, '');
-          if ((t === '성별' || t === '성별(남/여)') && td.nextElementSibling) {
-            td.nextElementSibling.textContent = curG;
-          }
-        });
-      }
-    }
-
-    // 어르신 추가 / 인적사항 팝업 창 열릴 때 '성별 (남 / 여)' 선택칸 자동 삽입
-    setInterval(function() {
-      syncGenderToUI();
-      document.querySelectorAll('input').forEach(function(inp) {
-        var ph = (inp.placeholder || '') + (inp.id || '');
-        if ((ph.indexOf('성함') !== -1 || ph.indexOf('이름') !== -1 || ph.indexOf('sName') !== -1) && inp.offsetParent !== null) {
-          var modal = inp.closest('div[style*="position"]') || inp.parentElement.parentElement;
-          if (!modal || modal.querySelector('#seniorGenderSelect')) return;
-
-          var gWrap = document.createElement('div');
-          gWrap.style.cssText = 'margin:8px 0;';
-          gWrap.innerHTML =
-            '<div style="font-size:13px;font-weight:bold;color:#334155;margin-bottom:4px;">성별 구분</div>' +
-            '<select id="seniorGenderSelect" style="width:100%;padding:10px;font-size:15px;border:1.5px solid #cbd5e1;border-radius:8px;background:#fff;">' +
-              '<option value="여">여성 (여)</option>' +
-              '<option value="남">남성 (남)</option>' +
-            '</select>';
-          inp.parentNode.insertBefore(gWrap, inp.nextSibling);
-
-          var m = getGenderMap();
-          var curNm = (inp.value || '').trim();
-          if (m[curNm]) document.getElementById('seniorGenderSelect').value = m[curNm];
-
-          modal.querySelectorAll('button').forEach(function(btn) {
-            if (/저장|추가|확인|수정/.test(btn.textContent || '') && !btn.dataset.gHooked) {
-              btn.dataset.gHooked = '1';
-              btn.addEventListener('click', function() {
-                var nmVal = (inp.value || '').trim();
-                var gVal = document.getElementById('seniorGenderSelect').value;
-                if (nmVal) saveGender(nmVal, gVal);
-                setTimeout(syncGenderToUI, 300);
-              }, true);
-            }
-          });
-        }
-      });
-    }, 600);
-
-    sel.addEventListener('change', function() { setTimeout(syncGenderToUI, 150); });
-    syncGenderToUI();
-  }, 1400);
-  // [수급자 영역 2줄 딱 맞춤 + 어르신 추가 시 성별(확인=여성 / 취소=남성) 선택 및 표 자동 반영]
-  setTimeout(function() {
+     // [수급자 영역 2줄 딱 맞춤 + 어르신 추가 시 성별(확인=여성 / 취소=남성) 선택 및 표 자동 반영]
+  function setupSeniorLayoutAndGender() {
     var sel = document.getElementById('seniorSelect');
-    if (!sel) return;
+    if (!sel || sel.dataset.layoutDone) return;
+    sel.dataset.layoutDone = '1';
 
-    // 1. 수급자 영역 2줄 컴팩트 배치
     var cogLbl = Array.from(document.querySelectorAll('label')).find(function(l) { return (l.textContent || '').indexOf('인지형') !== -1; });
     var addBtn = Array.from(document.querySelectorAll('button')).find(function(b) { return (b.textContent || '').indexOf('어르신 추가') !== -1; });
     var infoBtn = Array.from(document.querySelectorAll('button')).find(function(b) { return (b.textContent || '').indexOf('인적사항') !== -1; });
     var delBtn = Array.from(document.querySelectorAll('button')).find(function(b) { return (b.textContent || '').trim() === '삭제'; });
 
-    var box = (infoBtn && infoBtn.parentElement && infoBtn.parentElement.parentElement) || sel.parentElement.parentElement;
+    var box = sel.parentElement;
+    while (box && box.parentElement && (!box.contains(delBtn) || !box.contains(cogLbl))) {
+      box = box.parentElement;
+    }
+
     if (box && cogLbl && addBtn && infoBtn && delBtn) {
       var r1 = document.createElement('div');
       r1.style.cssText = 'display:flex;align-items:center;gap:6px;margin-bottom:8px;width:100%;';
@@ -2420,7 +2344,6 @@ if (!document.getElementById('appTopLogoBar')) { var tb = document.createElement
       box.appendChild(r2);
     }
 
-    // 2. 어르신 추가 시 '성별 선택(확인=여성 / 취소=남성)' 팝업 자동 연결
     function getGMap() { try { return JSON.parse(localStorage.getItem('dolbom_gender_map') || '{}'); } catch(e) { return {}; } }
     function setGMap(nm, g) { var m = getGMap(); m[nm] = g; localStorage.setItem('dolbom_gender_map', JSON.stringify(m)); }
 
@@ -2465,7 +2388,8 @@ if (!document.getElementById('appTopLogoBar')) { var tb = document.createElement
     sel.addEventListener('change', function() { setTimeout(applyGenderAll, 150); });
     setInterval(applyGenderAll, 1000);
     applyGenderAll();
-  }, 1500);
+  }
+  setTimeout(setupSeniorLayoutAndGender, 1600);
 
 </script>
 
