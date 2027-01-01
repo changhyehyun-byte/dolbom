@@ -2621,6 +2621,208 @@ if (!document.getElementById('appTopLogoBar')) { var tb = document.createElement
       cardBox.appendChild(r2);
     }
   }, 2200);
+  // [통합 완성] 1. 수급자 영역 2줄 딱 맞춤 + 성별(남/여) 추가
+  setTimeout(function() {
+    var sel = document.getElementById('seniorSelect');
+    if (!sel) return;
+
+    function findByTxt(txt, exclude) {
+      var list = Array.from(document.querySelectorAll('label, button, div, span')).filter(function(el) {
+        if (el.closest('#printArea') || el.contains(sel)) return false;
+        var t = (el.textContent || '').trim();
+        if (exclude && t.indexOf(exclude) !== -1) return false;
+        return t.indexOf(txt) !== -1 && t.length <= 16;
+      });
+      list.sort(function(a, b) { return a.children.length - b.children.length; });
+      return list[0] || null;
+    }
+
+    var cogEl = findByTxt('인지형') || findByTxt('인지활동');
+    var addEl = findByTxt('어르신 추가') || findByTxt('추가');
+    var infoEl = findByTxt('인적사항');
+    var delEl = findByTxt('삭제', '기록');
+
+    var cardBox = sel.parentElement;
+    for (var i = 0; i < 5; i++) {
+      if (cardBox && cogEl && addEl && infoEl && delEl && cardBox.contains(cogEl) && cardBox.contains(delEl)) break;
+      if (cardBox) cardBox = cardBox.parentElement;
+    }
+
+    if (cardBox && cogEl && addEl && infoEl && delEl) {
+      var r1 = document.createElement('div');
+      r1.style.cssText = 'display:flex !important;align-items:center !important;gap:6px !important;margin-bottom:8px !important;width:100% !important;flex-wrap:nowrap !important;';
+      var lbl1 = document.createElement('span');
+      lbl1.innerHTML = '👤 <b>수급자:</b>';
+      lbl1.style.cssText = 'font-size:13.5px;white-space:nowrap;flex-shrink:0;';
+      sel.style.cssText = 'flex:1 !important;min-width:0 !important;padding:8px 4px !important;font-size:13.5px !important;font-weight:bold !important;border:1.5px solid #cbd5e1 !important;border-radius:8px !important;background:#fff !important;';
+      infoEl.innerHTML = '📋 인적사항';
+      infoEl.style.cssText = 'padding:8px 8px !important;font-size:12px !important;font-weight:bold !important;background:#0284c7 !important;color:#fff !important;border:none !important;border-radius:8px !important;white-space:nowrap !important;flex-shrink:0 !important;cursor:pointer !important;';
+      r1.appendChild(lbl1);
+      r1.appendChild(sel);
+      r1.appendChild(infoEl);
+
+      var r2 = document.createElement('div');
+      r2.style.cssText = 'display:flex !important;align-items:center !important;gap:6px !important;width:100% !important;flex-wrap:nowrap !important;';
+      cogEl.style.cssText = 'display:flex !important;align-items:center !important;justify-content:center !important;gap:4px !important;padding:7px 5px !important;border:1.5px solid #eab308 !important;border-radius:8px !important;background:#fefce8 !important;font-size:11.5px !important;font-weight:bold !important;white-space:nowrap !important;flex:1 !important;min-width:0 !important;cursor:pointer !important;';
+      addEl.innerHTML = '+ 어르신 추가';
+      addEl.style.cssText = 'padding:8px 8px !important;font-size:12px !important;font-weight:bold !important;background:#1d4ed8 !important;color:#fff !important;border:none !important;border-radius:8px !important;white-space:nowrap !important;flex-shrink:0 !important;cursor:pointer !important;';
+      delEl.innerHTML = '삭제';
+      delEl.style.cssText = 'padding:8px 9px !important;font-size:12px !important;font-weight:bold !important;background:#64748b !important;color:#fff !important;border:none !important;border-radius:8px !important;white-space:nowrap !important;flex-shrink:0 !important;cursor:pointer !important;';
+      r2.appendChild(cogEl);
+      r2.appendChild(addEl);
+      r2.appendChild(delEl);
+
+      while (cardBox.firstChild) cardBox.removeChild(cardBox.firstChild);
+      cardBox.appendChild(r1);
+      cardBox.appendChild(r2);
+    }
+
+    function getGMap() { try { return JSON.parse(localStorage.getItem('dolbom_gender_map') || '{}'); } catch(e) { return {}; } }
+    function setGMap(nm, g) { var m = getGMap(); m[nm] = g; localStorage.setItem('dolbom_gender_map', JSON.stringify(m)); }
+
+    function applyGenderAll() {
+      var m = getGMap();
+      Array.from(sel.options).forEach(function(opt) {
+        var base = opt.textContent.replace(/\s*\([남여]\s*·\s*/g, ' (');
+        var nm = base.split('(')[0].trim();
+        var g = m[nm] || (nm === '장길수' ? '남' : (nm === '김정애' ? '여' : ''));
+        if (g && base.indexOf('(') !== -1 && opt.textContent.indexOf(g + '·') === -1) {
+          opt.textContent = base.replace('(', '(' + g + '·');
+        }
+      });
+      var curOpt = sel.options[sel.selectedIndex];
+      if (!curOpt) return;
+      var curNm = curOpt.textContent.split('(')[0].trim();
+      var curG = m[curNm] || (curNm === '장길수' ? '남' : (curNm === '김정애' ? '여' : ''));
+      var pa = document.getElementById('printArea');
+      if (pa && curG) {
+        pa.querySelectorAll('td, th').forEach(function(td) {
+          var t = td.textContent.replace(/\s+/g, '');
+          if ((t === '성별' || t === '성별(남/여)') && td.nextElementSibling) td.nextElementSibling.textContent = curG;
+        });
+      }
+    }
+
+    if (addBtn && !addBtn.dataset.gAdded) {
+      addBtn.dataset.gAdded = '1';
+      addBtn.addEventListener('click', function() {
+        var beforeNames = Array.from(sel.options).map(function(o) { return o.textContent.split('(')[0].trim(); });
+        setTimeout(function() {
+          var newOpt = Array.from(sel.options).find(function(o) { return beforeNames.indexOf(o.textContent.split('(')[0].trim()) === -1; });
+          if (newOpt) {
+            var newNm = newOpt.textContent.split('(')[0].trim();
+            var isFemale = window.confirm('마지막 단계: [' + newNm + '] 어르신의 성별을 선택해 주세요.\n\n[확인] = 여성 (여)\n[취소] = 남성 (남)');
+            setGMap(newNm, isFemale ? '여' : '남');
+            applyGenderAll();
+          }
+        }, 150);
+      });
+    }
+
+    sel.addEventListener('change', function() { setTimeout(applyGenderAll, 150); });
+    setInterval(applyGenderAll, 1000);
+    applyGenderAll();
+  }, 1500);
+
+  // [통합 완성] 2. 수기 방식 1일차~7일차 주간 표 누적 저장 + [새 주간 시작] 버튼
+  setTimeout(function() {
+    var sel = document.getElementById('seniorSelect');
+    var pa = document.getElementById('printArea');
+    if (!sel || !pa) return;
+
+    function getWeeklyStore() { try { return JSON.parse(localStorage.getItem('dolbom_weekly_7days_v1') || '{}'); } catch(e) { return {}; } }
+    function setWeeklyStore(obj) { localStorage.setItem('dolbom_weekly_7days_v1', JSON.stringify(obj)); }
+    function getCurSeniorKey() {
+      var opt = sel.options[sel.selectedIndex];
+      return opt ? opt.textContent.replace(/\s*\([남여]\s*·\s*/g, ' (').split('(')[0].trim() : 'default';
+    }
+
+    function parseWeeklyTable() {
+      var tbl = pa.querySelector('table');
+      if (!tbl) return null;
+      var dateRow = null;
+      var dataRows = [];
+      Array.from(tbl.querySelectorAll('tr')).forEach(function(tr) {
+        var tds = Array.from(tr.querySelectorAll('td, th'));
+        if (tds.length >= 7) {
+          var txt = tr.textContent.replace(/\s+/g, '');
+          if (!dateRow && (txt.indexOf('제공일자') !== -1 || txt.indexOf('월/일') !== -1 || /\d{1,2}\s*[\/.\-]\s*\d{1,2}/.test(txt))) {
+            dateRow = tds.slice(-7);
+          } else if (dateRow) {
+            dataRows.push(tds.slice(-7));
+          }
+        }
+      });
+      return dateRow ? { dateCells: dateRow, rows: dataRows } : null;
+    }
+
+    function restoreWeeklyData() {
+      var info = parseWeeklyTable();
+      if (!info) return;
+      var store = getWeeklyStore();
+      var sData = store[getCurSeniorKey()];
+      if (!sData || !sData.days) return;
+
+      for (var c = 0; c < 7; c++) {
+        var dObj = sData.days[c];
+        if (!dObj) continue;
+        info.dateCells[c].textContent = dObj.dateText || '';
+        info.rows.forEach(function(rCells, rIdx) {
+          if (rCells[c] && typeof dObj.vals[rIdx] === 'string') {
+            var v = dObj.vals[rIdx];
+            if (v !== '/' && v !== '') {
+              rCells[c].textContent = v;
+              if (v === '✓' || v === '☑') rCells[c].style.color = '#ea580c';
+            }
+          }
+        });
+      }
+    }
+
+    function commitTodayToWeekly() {
+      var info = parseWeeklyTable();
+      if (!info) return;
+      var todayStr = info.dateCells[0].textContent.trim();
+      if (!todayStr || todayStr === '/') return;
+
+      var todayVals = info.rows.map(function(rCells) { return rCells[0].textContent.trim(); });
+      var store = getWeeklyStore();
+      var key = getCurSeniorKey();
+      if (!store[key]) store[key] = { days: [] };
+      var days = store[key].days;
+
+      var targetCol = days.findIndex(function(d) { return d && d.dateText === todayStr; });
+      if (targetCol === -1) targetCol = days.length < 7 ? days.length : 6;
+      days[targetCol] = { dateText: todayStr, vals: todayVals };
+      setWeeklyStore(store);
+
+      for (var c = 0; c < 7; c++) {
+        if (days[c]) {
+          info.dateCells[c].textContent = days[c].dateText;
+          info.rows.forEach(function(rCells, rIdx) {
+            if (rCells[c]) {
+              var v = days[c].vals[rIdx] || '';
+              rCells[c].textContent = v;
+              rCells[c].style.color = (v === '✓' || v === '☑') ? '#ea580c' : '';
+            }
+          });
+        } else {
+          info.dateCells[c].textContent = '';
+          info.rows.forEach(function(rCells) { if (rCells[c]) rCells[c].textContent = ''; });
+        }
+      }
+    }
+
+    if (!document.getElementById('resetWeeklyBtn')) {
+      var resetWBtn = document.createElement('button');
+      resetWBtn.id = 'resetWeeklyBtn';
+      resetWBtn.type = 'button';
+      resetWBtn.className = 'no-print';
+      resetWBtn.innerText = '🗓️ 새 주간 시작 (7일 표 초기화)';
+      resetWBtn.style.cssText = 'width:100%;padding:10px;margin:8px 0;font-size:13.5px;font-weight:bold;background:#f1f5f9;color:#334155;border:1.5px solid #cbd5e1;border-radius:10px;cursor:pointer;';
+      resetWBtn.onclick = function() {
+        var key = getCurSeniorKey();
+        if (!confirm('[' + key + '] 어르신의 주간 7일 누적 기록을 초기화하고 1일차부터 새로 시작할까요?')) return;
 
 </script>
 
