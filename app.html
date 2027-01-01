@@ -1472,17 +1472,31 @@ setInterval(function() {
   var infoBtn = btns.find(function(b) { return b.textContent.indexOf('인적') !== -1; });
   if (infoBtn && infoBtn.textContent.indexOf('📋') === -1) infoBtn.textContent = '📋 인적사항';
 
-  var isCog = !!(sb.querySelector('input[type="checkbox"]')?.checked || (sel.selectedOptions[0]?.text || '').indexOf('5등급') !== -1);
+  var sTxt = sel.selectedOptions[0]?.text || '';
+  var cogChk = sb.querySelector('input[type="checkbox"]');
+  if (sTxt.indexOf('5등급') !== -1 && cogChk && !cogChk.checked) cogChk.checked = true;
+  var isCog = !!(cogChk?.checked || sTxt.indexOf('5등급') !== -1 || sTxt.indexOf('인지') !== -1);
+
+  if (window._prevCogState !== undefined && window._prevCogState !== isCog) {
+    pa.querySelectorAll('td').forEach(function(td) {
+      if (!td.dataset.edited && /^\d+분$/.test(td.textContent.trim())) td.textContent = '';
+    });
+  }
+  window._prevCogState = isCog;
+
   var wTbl = pa.querySelector('table');
   if (wTbl) {
     wTbl.querySelectorAll('tr').forEach(function(tr) {
       var rTxt = (tr.textContent || '').replace(/\s+/g, '');
       var val = '';
       if (rTxt.indexOf('총제공') !== -1 || rTxt.indexOf('제공시간(분)') !== -1) val = '180분';
-      else if (rTxt.indexOf('신체활동') !== -1 && rTxt.indexOf('제공') === -1) val = '120분';
-      else if (rTxt.indexOf('인지활동') !== -1 && rTxt.indexOf('제공') === -1) val = isCog ? '60분' : '0분';
-      else if (rTxt.indexOf('정서') !== -1) val = isCog ? '0분' : '30분';
-      else if (rTxt.indexOf('가사') !== -1 || rTxt.indexOf('일상생활') !== -1) val = isCog ? '0분' : '30분';
+      else if (rTxt.indexOf('인지자극') !== -1) val = isCog ? '60분' : '0분';
+      else if (rTxt.indexOf('일상생활함께') !== -1) val = isCog ? '90분' : '0분';
+      else if (rTxt.indexOf('인지행동') !== -1) val = isCog ? '30분' : '0분';
+      else if (rTxt.indexOf('인지활동') !== -1 && rTxt.indexOf('제공') === -1) val = isCog ? '150분' : '0분';
+      else if (rTxt.indexOf('신체활동') !== -1 && rTxt.indexOf('제공') === -1) val = isCog ? '0분' : '120분';
+      else if (rTxt.indexOf('정서') !== -1 || rTxt.indexOf('의사소통') !== -1) val = isCog ? '0분' : '30분';
+      else if (rTxt.indexOf('가사') !== -1) val = isCog ? '0분' : '30분';
       if (val) {
         var tds = Array.from(tr.querySelectorAll('td')).filter(function(td) {
           return td.colSpan <= 1 && td.rowSpan <= 1 && td.textContent.replace(/\s+/g, '').length <= 6;
@@ -1501,6 +1515,19 @@ setInterval(function() {
       }
     });
   }
+
+  pa.querySelectorAll('td').forEach(function(td) {
+    if (td.innerHTML.indexOf('인지자극활동(') !== -1) {
+      td.innerHTML = td.innerHTML
+        .replace(/인지자극활동\(\d+분\)/g, '인지자극활동(' + (isCog ? '60분' : '0분') + ')')
+        .replace(/일상생활 함께하기\(\d+분\)/g, '일상생활 함께하기(' + (isCog ? '90분' : '0분') + ')');
+    }
+    if (td.innerHTML.indexOf('인지행동변화 관리(') !== -1) {
+      td.innerHTML = td.innerHTML
+        .replace(/인지행동변화 관리\(\d+분\)/g, '인지행동변화 관리(' + (isCog ? '30분' : '0분') + ')')
+        .replace(/격려\(\d+분\)/g, '격려(' + (isCog ? '0분' : '30분') + ')');
+    }
+  });
 
   if (!pa.dataset.delegatedDay) {
     pa.dataset.delegatedDay = '1';
@@ -1575,6 +1602,7 @@ setInterval(function() {
     }, true);
   }
 }, 400);
+
 
 
 
