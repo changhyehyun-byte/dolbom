@@ -46,8 +46,7 @@ th{background:#f1f5f9}.lf{text-align:left;line-height:1.55}
 #lk input{width:100%;padding:14px;font-size:22px;text-align:center;letter-spacing:6px;border:2px solid #185abc;border-radius:12px;margin:14px 0}
 #lk button{width:100%;padding:14px;background:#185abc;color:#fff;border:none;border-radius:12px;font-size:16px;font-weight:bold;cursor:pointer}
 @media print{body *{visibility:hidden}#printArea,#printArea *{visibility:visible}#printArea{position:absolute;left:0;top:0;width:100%}}
-#printArea td[id^="w_"]:not(#w_nt), #printArea td[id^="ck"] { text-align: center !important; vertical-align: middle !important; } #printArea #w_nt { text-align: left !important; padding: 6px 8px !important; vertical-align: top !important; }
-
+/* 1. 1번·2번 서식 모든 체크(✓)·숫자·글자 정중앙 정렬 (.fl 왼쪽 정렬 덮어쓰기) */
 #printArea .fl,
 #printArea td[id^="w_"],
 #printArea td[id^="ck"] {
@@ -1171,31 +1170,7 @@ if (txEl) {
 <script>
 window.addEventListener('load', function() {
     var lk = document.getElementById('lk'); if (lk) lk.style.display = 'none';
-  setInterval(function(){
-  document.querySelectorAll('#printArea td').forEach(function(el){
-    if(el.textContent.indexOf('☑')!==-1) el.style.color='#dc2626';
-  });
-  var txEl=document.getElementById('tx');
-  var paEl=document.getElementById('printArea');
-  if(txEl && paEl){
-    if(!window._draftOk){
-      window._draftOk=true;
-      var d=JSON.parse(localStorage.getItem('dolbom_draft')||'null');
-      if(d && d.tx) txEl.value=d.tx;
-      if(d && d.html) paEl.innerHTML=d.html;
-    } else {
-      localStorage.setItem('dolbom_draft', JSON.stringify({tx:txEl.value, html:paEl.innerHTML}));
-    }
-  }
-  var sel=document.getElementById('seniorSelect');
-  if(sel){
-    Array.from(sel.options).forEach(function(op){
-      if(op.text.indexOf('(여) (')!==-1) op.text=op.text.replace('(여) (','(').replace(')','·여)');
-      if(op.text.indexOf('(남) (')!==-1) op.text=op.text.replace('(남) (','(').replace(')','·남)');
-    });
-  }
-}, 800);
-
+  var mn = document.getElementById('mn'); if (mn) mn.style.display = 'block';
   var am = document.getElementById('am'); if (am) am.style.display = 'block';
     // 1. 숨겨진 모든 영역(display:none)을 강제로 전부 열어 기록지 앱 노출
   document.querySelectorAll('[style*="display:none"], [style*="display: none"]').forEach(function(el) {
@@ -1237,11 +1212,7 @@ window.addEventListener('load', function() {
       '<select id="historySelect" style="padding:7px 8px;font-size:13px;border-radius:6px;border:1px solid #94a3b8;max-width:200px;"><option value="">📂 지난 기록 불러오기</option></select>' +
       '<button type="button" id="delHistoryBtn" style="padding:7px 9px;background:#dc2626;color:#fff;border:none;border-radius:6px;font-weight:bold;font-size:12px;cursor:pointer;">기록삭제</button>' +
       '<button type="button" id="clearDraftBtn" style="padding:7px 9px;background:#64748b;color:#fff;border:none;border-radius:6px;font-size:12px;cursor:pointer;">새로쓰기</button>';
-
-
-
-
-
+    if (!document.getElementById('appTopLogoBar')) { var tb = document.createElement('div'); tb.id = 'appTopLogoBar'; tb.style.cssText = 'width:100%;background:#eef6ff;border-left:5px solid #1a5abc;padding:12px 14px;margin-bottom:6px;border-radius:8px;font-size:18px;font-weight:900;color:#1a5abc;display:flex;align-items:center;gap:8px;box-sizing:border-box;'; tb.innerHTML = '<img src="효나누미.jpg" alt="로고" style="height:28px;vertical-align:middle;border-radius:4px;">말로 쓰는 돌봄노트'; var pNotice = document.createElement('div'); pNotice.id = 'patentNoticeBar'; pNotice.style.cssText = 'width:100%;background:#f8fafc;border:1px solid #cbd5e1;padding:6px 10px;margin-bottom:12px;border-radius:6px;font-size:11.5px;color:#475569;text-align:center;line-height:1.4;box-sizing:border-box;'; pNotice.innerHTML = '<b>특허출원 제10-2026-0262432호 권리 보호 대상</b><br>무단 복제·배포 및 상업적 이용 금지'; var pCard = document.getElementById('tx')?.closest('.card'); if (pCard && pCard.parentElement) { pCard.parentElement.insertBefore(tb, pCard); pCard.parentElement.insertBefore(pNotice, pCard); if (tb.previousElementSibling && tb.previousElementSibling.textContent.indexOf('말로 쓰는 돌봄노트') !== -1) tb.previousElementSibling.style.display = 'none'; } var sb = document.getElementById('seniorBar'); if (sb) { sb.style.cssText = 'display:flex;flex-wrap:wrap;align-items:center;gap:6px;background:#f8fbff;border:1px solid #dbeafe;padding:10px;border-radius:10px;margin-bottom:12px;'; var sel = document.getElementById('seniorSelect'); var btns = sb.querySelectorAll('button'); var cogLbl = sb.querySelector('label'); if (sel) sel.style.cssText = 'flex:1;min-width:130px;padding:7px 8px;border-radius:8px;border:1px solid #cbd5e1;font-size:14px;font-weight:bold;'; if (btns[1]) { btns[1].style.cssText = 'padding:7px 10px;background:#2563eb;color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:bold;white-space:nowrap;'; if (sel) sel.insertAdjacentElement('afterend', btns[1]); } var row2 = document.createElement('div'); row2.style.cssText = 'display:flex;width:100%;align-items:center;justify-content:space-between;gap:5px;margin-top:2px;'; if (cogLbl) { cogLbl.style.cssText = 'display:flex;align-items:center;gap:4px;font-size:12.5px;font-weight:bold;color:#1e3a8a;background:#fefce8;border:1px solid #fde047;padding:6px 8px;border-radius:8px;white-space:nowrap;flex-shrink:0;'; row2.appendChild(cogLbl); } if (btns[0]) { btns[0].style.cssText = 'flex:1;padding:7px 6px;background:#2563eb;color:#fff;border:none;border-radius:8px;font-size:12.5px;font-weight:bold;white-space:nowrap;text-align:center;'; row2.appendChild(btns[0]); } if (btns[2]) { btns[2].style.cssText = 'padding:7px 10px;background:#94a3b8;color:#fff;border:none;border-radius:8px;font-size:12.5px;font-weight:bold;white-space:nowrap;flex-shrink:0;'; row2.appendChild(btns[2]); } sb.appendChild(row2); } }
 
 
     var tx = document.getElementById('tx');
@@ -1369,75 +1340,31 @@ if (!document.getElementById('appTopLogoBar')) { var tb = document.createElement
     });
     applySenior();
   }
-setInterval(function(){var pCard=document.getElementById('tx')?.closest('.card');if(pCard&&pCard.parentElement&&!document.getElementById('patentNoticeBar')){var pn=document.createElement('div');pn.id='patentNoticeBar';pn.style.cssText='width:100%;background:#f8fafc;border:1px solid #cbd5e1;padding:6px 10px;margin-bottom:12px;border-radius:6px;font-size:11.5px;color:#475569;text-align:center;line-height:1.4;box-sizing:border-box;';pn.textContent='특허출원 제10-2026-0262432호 권리 보호 대상 · 무단 복제·배포 및 상업적 이용 금지';pCard.parentElement.insertBefore(pn,pCard);}var fn=document.getElementById('f_name');if(fn&&(fn.textContent.indexOf('(남)')!==-1||fn.textContent.indexOf('(여)')!==-1)){fn.textContent=fn.textContent.replace('(남)','').replace('(여)','').trim();}document.querySelectorAll('#printArea td').forEach(function(el){});var txEl=document.getElementById('tx');var paEl=document.getElementById('printArea');if(txEl&&paEl){if(!window._draftOk){window._draftOk=true;var d=JSON.parse(localStorage.getItem('dolbom_draft')||'null');if(d&&d.tx)txEl.value=d.tx;if(d&&d.html)paEl.innerHTML=d.html;}else{localStorage.setItem('dolbom_draft',JSON.stringify({tx:txEl.value,html:paEl.innerHTML}));}}var sb=document.getElementById('seniorBar');if(sb&&!sb.dataset.fixed2Row){sb.dataset.fixed2Row='1';sb.style.cssText='display:flex !important;flex-wrap:wrap !important;align-items:center !important;justify-content:space-between !important;gap:4px !important;background:#f8fbff;border:1px solid #dbeafe;padding:9px;border-radius:10px;margin-bottom:12px;box-sizing:border-box;';var sel=document.getElementById('seniorSelect');var allBtns=Array.from(sb.querySelectorAll('button'));var infoBtn=allBtns.find(function(b){return b.textContent.indexOf('인적')!==-1;});var addBtn=allBtns.find(function(b){return b.textContent.indexOf('추가')!==-1;});var delBtn=allBtns.find(function(b){return b.textContent.indexOf('삭제')!==-1&&b.textContent.indexOf('기록')===-1;});var cogLbl=sb.querySelector('label');if(sel)sel.setAttribute('style','flex:0 1 118px !important;width:118px !important;min-width:95px !important;max-width:125px !important;padding:6px 3px !important;border-radius:8px;border:1px solid #cbd5e1;font-size:13px;font-weight:bold;');if(infoBtn){infoBtn.textContent='인적사항';infoBtn.setAttribute('style','padding:7px 8px !important;background:#2563eb;color:#fff;border:none;border-radius:8px;font-size:12px;font-weight:bold;white-space:nowrap;flex-shrink:0;margin:0 !important;');sb.insertBefore(infoBtn,cogLbl||null);}var row2=document.createElement('div');row2.style.cssText='display:flex;width:100%;align-items:center;justify-content:space-between;gap:5px;margin-top:5px;';if(cogLbl){cogLbl.style.cssText='display:flex;align-items:center;gap:4px;font-size:12px;font-weight:bold;color:#1e3a8a;background:#fefce8;border:1px solid #fde047;padding:6px 8px;border-radius:8px;white-space:nowrap;flex-shrink:0;';row2.appendChild(cogLbl);}if(addBtn){addBtn.style.cssText='flex:1;padding:7px 6px;background:#2563eb;color:#fff;border:none;border-radius:8px;font-size:12px;font-weight:bold;white-space:nowrap;text-align:center;';row2.appendChild(addBtn);addBtn.addEventListener('click',function(){window._lastG=confirm('등록하실 어르신의 성별을 선택해 주세요.\n\n[확인] = 여성 (여)\n[취소] = 남성 (남)')?'여':'남';},true);}if(delBtn){delBtn.style.cssText='padding:7px 10px;background:#94a3b8;color:#fff;border:none;border-radius:8px;font-size:12px;font-weight:bold;white-space:nowrap;flex-shrink:0;';row2.appendChild(delBtn);}sb.appendChild(row2);}var sel2=document.getElementById('seniorSelect');if(sel2){var sList=JSON.parse(localStorage.getItem('dolbom_seniors_v1')||'[]');var sIdx=sel2.selectedIndex;if(window._lastG&&sList[sIdx]&&String(sList[sIdx].grade||'').indexOf('·')===-1){sList[sIdx].grade=(sList[sIdx].grade||'3등급')+'·'+window._lastG;sList[sIdx].name=sList[sIdx].name.replace(/\((남|여)\)/g,'').trim();localStorage.setItem('dolbom_seniors_v1',JSON.stringify(sList));window._lastG='';}Array.from(sel2.options).forEach(function(op,i){if(sList[i]&&String(sList[i].grade||'').indexOf('·')!==-1){var base=op.text.split(' (')[0].replace(/\((남|여)\)/g,'').trim();var want=base+' ('+sList[i].grade+')';if(op.text!==want)op.text=want;}});}var pa=document.getElementById('printArea');if(pa&&!document.getElementById('customHistWrap')){var oldSave=document.getElementById('saveRecordBtn');if(oldSave&&oldSave.parentElement)oldSave.parentElement.remove();var hw=document.createElement('div');hw.id='customHistWrap';hw.style.cssText='display:flex;flex-wrap:wrap;align-items:center;gap:6px;width:100%;background:#ffffff;border:1px solid #cbd5e1;padding:10px;border-radius:10px;margin:10px 0 12px 0;box-sizing:border-box;';var bSave=document.createElement('button');bSave.type='button';bSave.id='saveRecordBtn';bSave.textContent='💾 오늘 기록 보관';bSave.style.cssText='padding:7px 10px;background:#059669;color:#fff;border:none;border-radius:6px;font-weight:bold;font-size:12.5px;cursor:pointer;';var sHist=document.createElement('select');sHist.id='historySelect';sHist.style.cssText='flex:1;min-width:130px;padding:7px 6px;border-radius:6px;border:1px solid #94a3b8;font-size:12.5px;';var bDel=document.createElement('button');bDel.type='button';bDel.textContent='기록삭제';bDel.style.cssText='padding:7px 8px;background:#dc2626;color:#fff;border:none;border-radius:6px;font-weight:bold;font-size:12px;cursor:pointer;';var bClr=document.createElement('button');bClr.type='button';bClr.textContent='새로쓰기';bClr.style.cssText='padding:7px 8px;background:#64748b;color:#fff;border:none;border-radius:6px;font-size:12px;cursor:pointer;';hw.appendChild(bSave);hw.appendChild(sHist);hw.appendChild(bDel);hw.appendChild(bClr);pa.parentElement.insertBefore(hw,pa);function drawList(){var list=JSON.parse(localStorage.getItem('dolbom_hist_all')||'[]');sHist.innerHTML='';var opt0=document.createElement('option');opt0.value='';opt0.textContent='📂 지난 기록 불러오기 ('+list.length+'건)';sHist.appendChild(opt0);list.forEach(function(item){var op=document.createElement('option');op.value=item.id;op.textContent=item.label;sHist.appendChild(op);});}drawList();bSave.onclick=function(){var sEl=document.getElementById('seniorSelect');var sName=(sEl?.selectedOptions[0]?.text||'수급자').split(' (')[0].trim();var list=JSON.parse(localStorage.getItem('dolbom_hist_all')||'[]');var now=new Date();var dtStr=(now.getMonth()+1)+'/'+now.getDate()+' '+String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');var lbl=sName+' ('+dtStr+')';list.unshift({id:Date.now(),label:lbl,tx:document.getElementById('tx')?.value||'',html:pa.innerHTML});localStorage.setItem('dolbom_hist_all',JSON.stringify(list));drawList();alert(lbl+' 기록이 안전하게 보관되었습니다!');};sHist.onchange=function(){if(!this.value)return;var list=JSON.parse(localStorage.getItem('dolbom_hist_all')||'[]');var found=list.find(function(it){return String(it.id)===String(this.value);},this);if(found){if(document.getElementById('tx'))document.getElementById('tx').value=found.tx;pa.innerHTML=found.html;alert(found.label+' 기록을 불러왔습니다.');}};bDel.onclick=function(){if(!sHist.value){alert('삭제할 기록을 먼저 선택해 주세요.');return;}var list=JSON.parse(localStorage.getItem('dolbom_hist_all')||'[]').filter(function(it){return String(it.id)!==String(sHist.value);});localStorage.setItem('dolbom_hist_all',JSON.stringify(list));drawList();alert('선택한 기록이 삭제되었습니다.');};bClr.onclick=function(){localStorage.removeItem('dolbom_draft');if(document.getElementById('tx'))document.getElementById('tx').value='';};}var wTbl=document.querySelector('#printArea table');if(wTbl&&!wTbl.dataset.dayPickInit){wTbl.dataset.dayPickInit='1';var trs=wTbl.querySelectorAll('tr');var hRow=null;var hIdx=-1;for(var i=0;i<trs.length;i++){if(trs[i].textContent.indexOf('1일차')!==-1){hRow=trs[i];hIdx=i;break;}}if(hRow){var dtRow=trs[hIdx+1];if(dtRow){dtRow.querySelectorAll('td').forEach(function(td){if(td.colSpan<=1){td.contentEditable='true';td.title='터치해서 날짜 직접 수정';}});}var ths=hRow.querySelectorAll('th');var startIdx=-1;for(var j=0;j<ths.length;j++){if(ths[j].textContent.indexOf('1일차')!==-1){startIdx=j;break;}}if(startIdx!==-1){for(var d=1;d<=7;d++){var th=ths[startIdx+d-1];if(th){th.innerHTML='';var lblEl=document.createElement('label');lblEl.style.cssText='display:inline-flex;align-items:center;justify-content:center;gap:2px;cursor:pointer;margin:0;white-space:nowrap;';var chk=document.createElement('input');chk.type='checkbox';chk.className='dayPickChk';chk.setAttribute('data-day',d);if(d===1)chk.checked=true;chk.style.cssText='width:13px;height:13px;margin:0;cursor:pointer;';var sp=document.createElement('span');sp.textContent=d+'일차';lblEl.appendChild(chk);lblEl.appendChild(sp);th.appendChild(lblEl);}}hRow.addEventListener('change',function(e){if(!e.target.classList.contains('dayPickChk'))return;var targetDay=parseInt(e.target.getAttribute('data-day'),10);hRow.querySelectorAll('.dayPickChk').forEach(function(cb){cb.checked=(parseInt(cb.getAttribute('data-day'),10)===targetDay);});var rows=wTbl.querySelectorAll('tr');for(var r=hIdx+1;r<rows.length;r++){var tds=Array.from(rows[r].querySelectorAll('td')).filter(function(td){return td.colSpan<=1&&!td.classList.contains('lf');});if(tds.length<7)continue;var curTd=tds.find(function(td){return td.id&&td.id.indexOf('w_')===0;});var targetTd=tds[targetDay-1];if(curTd&&targetTd&&curTd!==targetTd){targetTd.id=curTd.id;targetTd.className=curTd.className;targetTd.style.cssText=curTd.style.cssText;targetTd.innerHTML=curTd.innerHTML;curTd.removeAttribute('id');curTd.className='';curTd.innerHTML='';}}});}}}},500);
 
   sSel.onchange = applySenior;
-setInterval(function() {
-  var sb = document.getElementById('seniorBar');
-  var sel = document.getElementById('seniorSelect');
-  if (!sb || !sel) return;
-  var btns = Array.from(sb.querySelectorAll('button'));
-  var infoBtn = btns.find(function(b) { return b.textContent.indexOf('인적') !== -1; });
-  var addBtn = btns.find(function(b) { return b.textContent.indexOf('추가') !== -1; });
-  var delBtn = btns.find(function(b) { return b.textContent.indexOf('삭제') !== -1 && b.textContent.indexOf('기록') === -1; });
+  if (cogChk) cogChk.onchange = function() { var l = getList(); if (l[sSel.selectedIndex]) { l[sSel.selectedIndex].cogContract = cogChk.checked; localStorage.setItem('dolbom_seniors_v1', JSON.stringify(l)); applySenior(); } };
 
-  if (addBtn && !addBtn.dataset.addFixed) {
-    addBtn.dataset.addFixed = '1';
-    addBtn.onclick = function() {
-      var nm = prompt('등록하실 어르신의 성함을 입력해 주세요. (예: 김순자)');
-      if (!nm || !nm.trim()) return;
-      var gr = prompt('장기요양 등급을 입력해 주세요. (예: 3등급)', '3등급');
-      if (gr === null) return;
-      var sx = confirm('어르신의 성별을 선택해 주세요.\n\n[확인] = 여성 (여)\n[취소] = 남성 (남)') ? '여' : '남';
-      var pureN = nm.trim().replace(/\((남|여)\)/g, '').trim();
-      var fullG = (gr.trim() || '3등급').replace(/·(남|여)/g, '').trim() + '·' + sx;
-      var arr = JSON.parse(localStorage.getItem('dolbom_seniors_v1') || '[]');
-      arr.push({ name: pureN + ' (' + fullG + ')', pureName: pureN, grade: fullG, cogContract: false });
-      localStorage.setItem('dolbom_seniors_v1', JSON.stringify(arr));
-      if (typeof loadSeniors === 'function') loadSeniors();
-      sel.selectedIndex = arr.length - 1;
-      sel.dispatchEvent(new Event('change'));
-      alert('등록 완료: ' + pureN + ' (' + fullG + ')');
-    };
-  }
+  document.getElementById('addSeniorBtn').onclick = function() {
+    var nm = prompt('1단계: 어르신 성함 (예: 홍길동)'); if (!nm || !nm.trim()) return;
+    var cert = prompt('2단계: 장기요양인정번호 (없으면 확인)', '') || '';
+    var birth = prompt('3단계: 생년월일 (예: 1942.05.12)', '') || '';
+    var grIn = prompt('4단계: 등급 (예: 3등급 또는 5등급)', '3등급') || '3등급';
+    var gr = grIn.indexOf('5') !== -1 ? '5등급' : (grIn.match(/[1-4]/) ? grIn.match(/[1-4]/)[0] + '등급' : '3등급');
+    var isCog = (gr === '5등급') ? true : confirm('5단계: [인지활동형 방문요양] 계약인가요?\n(확인=인지형 / 취소=일반)');
+    var l = getList(); l.push({ name: nm.trim() + ' (' + gr + ')', pureName: nm.trim(), cert: cert.trim(), birth: birth.trim(), grade: gr, cogContract: isCog });
+    localStorage.setItem('dolbom_seniors_v1', JSON.stringify(l)); loadSeniors(); sSel.selectedIndex = l.length - 1; applySenior();
+  };
 
-  if (infoBtn && !infoBtn.dataset.btnFixed) {
-    infoBtn.dataset.btnFixed = '1';
-    infoBtn.textContent = '📋 인적사항';
-    infoBtn.onclick = function() {
-      var arr = JSON.parse(localStorage.getItem('dolbom_seniors_v1') || '[]');
-      var it = arr[sel.selectedIndex];
-      if (!it) return alert('선택된 수급자 정보가 없습니다.');
-      var nm = (it.pureName || it.name || '').split('(')[0].trim();
-      var gr = it.grade || '3등급';
-      var ct = it.cogContract ? '인지형 방문계약' : '일반 방문계약';
-      alert('📋 수급자 인적사항\n\n• 성명: ' + nm + '\n• 등급/성별: ' + gr + '\n• 계약구분: ' + ct);
-      if (confirm('[' + nm + '] 어르신의 성별을 수정하시겠습니까?\n\n[확인] = 성별 선택하기\n[취소] = 닫기')) {
-        var g = confirm('성별을 선택해 주세요.\n\n[확인] = 여성 (여)\n[취소] = 남성 (남)') ? '여' : '남';
-        it.grade = String(gr).replace(/·(남|여)/g, '').trim() + '·' + g;
-        it.name = nm + ' (' + it.grade + ')';
-        localStorage.setItem('dolbom_seniors_v1', JSON.stringify(arr));
-        if (typeof loadSeniors === 'function') loadSeniors();
-      }
-    };
-  }
+  document.getElementById('infoSeniorBtn').onclick = function() {
+    var it = getList()[sSel.selectedIndex]; if (!it) return;
+    alert('👤 수급자 상세\n• 성함: ' + (it.pureName || it.name) + '\n• 등급: ' + it.grade + '\n• 계약: ' + ((it.grade === '5등급' || it.cogContract) ? '인지형(5등급 적용)' : '일반') + '\n• 인정번호: ' + (it.cert || '-') + '\n• 생년월일: ' + (it.birth || '-'));
+  };
 
-  if (delBtn && !delBtn.dataset.btnFixed) {
-    delBtn.dataset.btnFixed = '1';
-    delBtn.onclick = function() {
-      var arr = JSON.parse(localStorage.getItem('dolbom_seniors_v1') || '[]');
-      if (arr.length <= 1) return alert('최소 1명의 수급자는 남겨야 합니다.');
-      var idx = sel.selectedIndex;
-      var target = arr[idx];
-      if (!target) return;
-      if (!confirm('[' + target.name + '] 어르신 정보를 삭제할까요?')) return;
-      arr.splice(idx, 1);
-      localStorage.setItem('dolbom_seniors_v1', JSON.stringify(arr));
-      if (typeof loadSeniors === 'function') loadSeniors();
-    };
-  }
-}, 400);
-
+  document.getElementById('delSeniorBtn').onclick = function() {
+    var l = getList(); if (l.length <= 1) return alert('최소 1명은 남겨야 합니다.');
+    var idx = sSel.selectedIndex; if (!confirm('[' + l[idx].name + '] 삭제할까요?')) return;
+    l.splice(idx, 1); localStorage.setItem('dolbom_seniors_v1', JSON.stringify(l)); loadSeniors();
+  };
 
   function syncAll() {
     applySenior();
@@ -1462,8 +1389,7 @@ setInterval(function() {
     document.querySelectorAll('textarea, div, p').forEach(function(el) {
       if (el.id === 'tx' || el.closest('#printArea') || el.closest('#seniorBar')) return;
       if (el.tagName === 'TEXTAREA' && (el.value.indexOf('방문요양') !== -1 || el.value.indexOf('김순자') !== -1 || el.value.indexOf('도모함') !== -1)) {
-        setInterval(function(){var sb=document.getElementById('seniorBar'),sel=document.getElementById('seniorSelect'),pa=document.getElementById('printArea');if(!sb||!sel||!pa)return;var sTxt=sel.selectedOptions[0]?.text||'';var cogChk=sb.querySelector('input[type="checkbox"]');if(sTxt.indexOf('5등급')!==-1&&cogChk&&!cogChk.checked)cogChk.checked=true;var isCog=!!(cogChk?.checked||sTxt.indexOf('5등급')!==-1||sTxt.indexOf('인지')!==-1);var wTbl=Array.from(pa.querySelectorAll('table')).find(function(t){return t.textContent.indexOf('1일차')!==-1;});if(wTbl){wTbl.querySelectorAll('tr').forEach(function(tr){var tds=Array.from(tr.querySelectorAll('td'));if(tds.length<7)return;var dayCells=tds.slice(-7);var rTxt=(tr.textContent||'').replace(/\s+/g,'');if(rTxt.indexOf('분')===-1&&rTxt.indexOf('시간')===-1)return;var val='';if(rTxt.indexOf('인지자극')!==-1)val=isCog?'60분':'0분';else if(rTxt.indexOf('일상생활함께')!==-1)val=isCog?'90분':'0분';else if(rTxt.indexOf('인지행동')!==-1)val=isCog?'30분':'0분';else if(rTxt.indexOf('신체')!==-1)val=isCog?'0분':'120분';else if(rTxt.indexOf('인지')!==-1)val=isCog?'180분':'0분';else if(rTxt.indexOf('정서')!==-1||rTxt.indexOf('의사소통')!==-1)val=isCog?'0분':'30분';else if(rTxt.indexOf('가사')!==-1)val=isCog?'0분':'30분';else if(rTxt.indexOf('총')!==-1||rTxt.indexOf('제공시간')!==-1)val='180분';if(val)dayCells.forEach(function(cell){cell.contentEditable='true';if(!cell.dataset.edited&&cell.textContent.trim()!==val){cell.textContent=val;cell.style.textAlign='center';}if(!cell.dataset.ev){cell.dataset.ev='1';cell.addEventListener('input',function(){cell.dataset.edited='1';});}});});}},500);
-
+        el.value = polishGuardianText(el.value);
       } else if (el.children.length === 0 && (el.textContent.indexOf('방문요양') !== -1 || el.textContent.indexOf('김순자') !== -1 || el.textContent.indexOf('도모함') !== -1)) {
         el.textContent = polishGuardianText(el.textContent);
       }
@@ -2747,96 +2673,6 @@ setInterval(function() {
 
 
 </script>
-<script>
-(function(){
-  const K='dolbom_senior_master_v2';
-  const getDB=()=>{try{return JSON.parse(localStorage.getItem(K)||'{}')}catch(e){return{}}};
-  const setDB=d=>localStorage.setItem(K,JSON.stringify(d));
-  function syncForm(info){
-    if(!info)return;
-    const lbl=info.name+' ('+info.grade+'·'+info.gender+')';
-    document.querySelectorAll('#printArea tr').forEach(tr=>{
-      const cells=tr.querySelectorAll('th,td');
-      for(let i=0;i<cells.length-1;i++){
-        const k=cells[i].textContent.replace(/\s+/g,'');
-        if(k.includes('수급자성명'))cells[i+1].textContent=lbl;
-        else if(k.includes('장기요양등급'))cells[i+1].textContent=info.grade;
-        else if(k.includes('생년월일')&&info.birth)cells[i+1].textContent=info.birth;
-        else if((k.includes('인정번호')||k.includes('인증번호'))&&info.certNo)cells[i+1].textContent=info.certNo;
-      }
-    });
-  }
-  function open5(editNm){
-    const db=getDB(),o=editNm&&db[editNm]?db[editNm]:{name:editNm||'',grade:'3등급',birth:'',certNo:'',gender:'여'};
-    const nm=prompt('1단계: 어르신 성함을 입력하세요 (예: 전경숙)',o.name); if(!nm||!nm.trim())return;
-    const gr=prompt('2단계: 장기요양등급을 입력하세요 (1등급~5등급, 인지지원등급)',o.grade); if(gr===null)return;
-    const bt=prompt('3단계: 생년월일을 입력하세요 (예: 1942.05.14)',o.birth); if(bt===null)return;
-    const cn=prompt('4단계: 장기요양인정번호를 입력하세요 (예: L2104081234)',o.certNo); if(cn===null)return;
-    const gd=confirm('5단계: 성별을 선택하세요.\n[확인] = 여 / [취소] = 남')?'여':'남';
-    const n=nm.trim(),g=gr.trim()||'3등급',info={name:n,grade:g,birth:bt.trim(),certNo:cn.trim(),gender:gd,isCog:!!o.isCog};
-    if(editNm&&editNm!==n)delete db[editNm];
-    db[n]=info; setDB(db);
-    const s=document.getElementById('seniorSelect');
-    if(s){
-      let opt=[...s.options].find(x=>x.textContent.split('(')[0].trim()===(editNm||n));
-      if(!opt){opt=document.createElement('option');s.appendChild(opt);}
-      opt.value=n; opt.textContent=n+' ('+g+'·'+gd+')'; s.value=n;
-    }
-    syncForm(info);
-    alert('✅ ['+n+' / '+g+' / '+info.birth+' / '+info.certNo+' / '+gd+'] 저장 완료!');
-  }
-  document.addEventListener('click',function(e){
-    const b=e.target.closest('button'); if(!b)return;
-    const t=(b.textContent||'').trim(),s=document.getElementById('seniorSelect');
-    if(t.includes('인적사항')){
-      e.stopImmediatePropagation();
-      const cur=s&&s.selectedIndex>=0?s.options[s.selectedIndex].textContent.split('(')[0].trim():'';
-      open5(cur);
-    }else if(t.includes('어르신 추가')||t==='+ 추가'){
-      e.stopImmediatePropagation();
-      open5(null);
-    }else if(t==='삭제'){
-      e.stopImmediatePropagation();
-      if(!s||s.selectedIndex<0)return;
-      const cur=s.options[s.selectedIndex].textContent.split('(')[0].trim();
-      if(!confirm('['+cur+'] 어르신을 목록에서 삭제할까요?'))return;
-      const db=getDB(); delete db[cur]; setDB(db);
-      s.remove(s.selectedIndex);
-    }
-  },true);
-  setInterval(function(){
-    const s=document.getElementById('seniorSelect');
-    if(s){
-      s.style.cssText='font-size:13px!important;padding:8px 28px 8px 8px!important;min-width:175px!important;max-width:none!important;';
-      const db=getDB();
-      [...s.options].forEach(o=>{
-        const n=o.textContent.split('(')[0].trim();
-        if(db[n])o.textContent=n+' ('+db[n].grade+'·'+db[n].gender+')';
-      });
-      const cur=s.selectedIndex>=0?s.options[s.selectedIndex].textContent.split('(')[0].trim():'';
-      if(db[cur])syncForm(db[cur]);
-    }
-    document.querySelectorAll('button').forEach(b=>{
-      if((b.textContent||'').includes('인적사항')&&!b.textContent.includes('📋'))b.textContent='📋 인적사항';
-    });
-  },500);
-})();
-<script>
-(function(){
-  const K='dolbom_senior_master_v2',getS=()=>{try{return JSON.parse(localStorage.getItem(K)||'{}')}catch(e){return{}}},setS=d=>localStorage.setItem(K,JSON.stringify(d));
-  function showCard(nm){
-    const db=getS(),o=db[nm]||{name:nm,grade:'3등급',birth:'',certNo:'',gender:'여',isCog:false},m=document.createElement('div');
-    m.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:99999;display:flex;align-items:center;justify-content:center;padding:16px';
-    m.innerHTML=`<div style="background:#fff;padding:18px;border-radius:14px;width:100%;max-width:360px;font-size:14px"><h3 style="margin:0 0 12px;color:#185abc">📋 수급자 인적사항</h3>
-      <div style="display:grid;gap:8px"><input id="e_n" value="${o.name}" placeholder="성함"><input id="e_b" value="${o.birth}" placeholder="생년월일 (예: 1942.05.14)"><input id="e_g" value="${o.grade}" placeholder="장기요양등급 (1~5등급)"><input id="e_c" value="${o.certNo}" placeholder="장기요양인정번호"><select id="e_s"><option value="여"${o.gender==='여'?' selected':''}>여</option><option value="남"${o.gender==='남'?' selected':''}>남</option></select><label><input type="checkbox" id="e_k"${o.isCog?' checked':''}> 인지형 방문계약 대상</label></div>
-      <div style="display:flex;gap:8px;margin-top:14px"><button id="e_x" style="flex:1;padding:10px">닫기</button><button id="e_v" style="flex:1;padding:10px;background:#185abc;color:#fff;border:none;border-radius:8px;font-weight:bold">저장</button></div></div>`;
-    document.body.appendChild(m); m.querySelector('#e_x').onclick=()=>m.remove();
-    m.querySelector('#e_v').onclick=()=>{const n=m.querySelector('#e_n').value.trim();if(!n)return;if(nm!==n)delete db[nm];db[n]={name:n,birth:m.querySelector('#e_b').value.trim(),grade:m.querySelector('#e_g').value.trim()||'3등급',certNo:m.querySelector('#e_c').value.trim(),gender:m.querySelector('#e_s').value,isCog:m.querySelector('#e_k').checked};setS(db);m.remove();location.reload();};
-  }
-  document.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&(b.textContent||'').includes('인적사항')){e.stopImmediatePropagation();const s=document.querySelector('select');showCard(s?s.options[s.selectedIndex].textContent.split('(')[0].trim():'');}},true);
-})();
-</script>
-
 
 </body>
 </html>
