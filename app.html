@@ -3381,6 +3381,41 @@ setInterval(function() {
       setTimeout(enforceStandardMinutes, 3200);
     }
   });
+  // ['새로쓰기' 버튼 100% 복구: 입력창 + 현재 일차 누적 저장 데이터 + 서식 표 전체 깨끗이 초기화]
+  setTimeout(function() {
+    var resetBtn = Array.from(document.querySelectorAll('button')).find(function(b) {
+      return (b.textContent || '').replace(/\s+/g, '').indexOf('새로쓰기') !== -1;
+    });
+    if (!resetBtn) return;
+
+    var cleanReset = resetBtn.cloneNode(true);
+    resetBtn.parentNode.replaceChild(cleanReset, resetBtn);
+
+    cleanReset.onclick = function(e) {
+      e.preventDefault();
+      e.stopPropagation();
+
+      // 1. 말하기 입력창 비우기
+      var tx = document.getElementById('tx');
+      if (tx) tx.value = '';
+
+      // 2. 현재 선택된 어르신·일차의 누적 저장 데이터 삭제
+      var sel = document.getElementById('seniorSelect');
+      var k = (sel && sel.options[sel.selectedIndex]) ? sel.options[sel.selectedIndex].textContent.split('(')[0].trim() : 'default';
+      var colIdx = (typeof window._selectedDayCol === 'number') ? window._selectedDayCol : 0;
+      try {
+        var st = JSON.parse(localStorage.getItem('dolbom_7day_col_store') || '{}');
+        if (st[k] && st[k][colIdx]) {
+          delete st[k][colIdx];
+          localStorage.setItem('dolbom_7day_col_store', JSON.stringify(st));
+        }
+      } catch(err) {}
+
+      // 3. 화면에 새로고침 flag를 남기고 깔끔한 초기 상태로 리로드
+      sessionStorage.setItem('dolbom_just_reset', '1');
+      location.reload();
+    };
+  }, 1500);
 
 </script>
 
