@@ -1,4 +1,1003 @@
-트
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>말로 쓰는 돌봄노트 시제품 체험 및 현장 실증 설문</title>
+<style>
+*{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Malgun Gothic",sans-serif}
+body{margin:0;background:#f3f5f8;color:#111;padding:14px}
+.w{max-width:540px;margin:0 auto}
+.hero{background:#185abc;color:#fff;padding:24px 20px;border-radius:18px;margin-bottom:18px}
+.badge{display:inline-block;background:rgba(255,255,255,.18);padding:5px 12px;border-radius:20px;font-size:12.5px;font-weight:bold;margin-bottom:12px}
+.hero h1{margin:0 0 12px;font-size:24px;line-height:1.35}
+.hero p{margin:0 0 16px;font-size:14.5px;line-height:1.5;opacity:.95}
+.gift{background:#fde68a;color:#111;padding:14px;border-radius:12px;font-size:13.5px;font-weight:bold;line-height:1.5}
+.sec{background:#e8eef7;border-left:5px solid #185abc;padding:12px 14px;border-radius:8px;font-size:17px;font-weight:bold;color:#185abc;margin:20px 0 12px}
+.card{background:#fff;border-radius:16px;padding:18px;box-shadow:0 2px 8px rgba(0,0,0,.05);margin-bottom:14px}
+.qt{font-size:16.5px;font-weight:bold;line-height:1.45;margin-bottom:6px;display:block}
+.sub{font-size:13px;color:#64748b;margin-bottom:12px;display:block}
+.btn-opt{display:flex;align-items:center;border:1.5px solid #cbd5e1;border-radius:12px;padding:13px 14px;margin-bottom:9px;font-size:15px;cursor:pointer;line-height:1.45;background:#fff}
+.btn-opt input{margin-right:10px;transform:scale(1.25);flex-shrink:0}
+.tinp{width:100%;padding:13px;border:1.5px solid #cbd5e1;border-radius:12px;font-size:14.5px;margin-top:4px}
+.cs{display:flex;gap:8px;margin-bottom:10px}
+.c{flex:1;padding:11px;border:2px solid #185abc;border-radius:10px;background:#fff;font-weight:bold;font-size:14px;color:#185abc;cursor:pointer}
+.c.on{background:#185abc;color:#fff}
+#mb{width:100%;padding:18px;font-size:18px;font-weight:bold;border:none;border-radius:12px;background:#d93025;color:#fff;cursor:pointer;margin-bottom:8px}
+#mb.rec{background:#188038}
+.mg{text-align:center;font-size:12.5px;color:#555;margin-bottom:8px}
+.bs{display:flex;gap:8px;margin-top:8px}
+.bs button{flex:1;padding:13px;border:none;border-radius:10px;font-size:15px;font-weight:bold;cursor:pointer}
+.b1{background:#185abc;color:#fff}.b2{background:#e2e8f0;color:#333}
+.st{font-size:13px;font-weight:bold;color:#185abc;margin:14px 0 6px}
+table{width:100%;border-collapse:collapse;font-size:12px;background:#fff}
+th,td{border:1px solid #475569;padding:5px;text-align:center}
+th{background:#f1f5f9}.lf{text-align:left;line-height:1.55}
+.ck{color:#d93025;font-weight:bold}.fl{color:#c92a2a;font-weight:bold}
+.gd{background:#fff3bf;border:2px solid #f59f00;padding:11px;border-radius:10px;font-size:13.5px;line-height:1.5;margin-top:8px}
+.bpdf{width:100%;padding:13px;margin-top:10px;background:#0f766e;color:#fff;border:none;border-radius:10px;font-size:14.5px;font-weight:bold;cursor:pointer}
+.bsub{width:100%;padding:17px;background:#185abc;color:#fff;border:none;border-radius:14px;font-size:17px;font-weight:bold;cursor:pointer;margin:14px 0}
+.ft{text-align:center;font-size:12px;color:#64748b;line-height:1.5;padding-bottom:24px}
+#lk{max-width:400px;margin:50px auto;background:#fff;padding:26px;border-radius:18px;box-shadow:0 4px 16px rgba(0,0,0,.1);text-align:center}
+#lk input{width:100%;padding:14px;font-size:22px;text-align:center;letter-spacing:6px;border:2px solid #185abc;border-radius:12px;margin:14px 0}
+#lk button{width:100%;padding:14px;background:#185abc;color:#fff;border:none;border-radius:12px;font-size:16px;font-weight:bold;cursor:pointer}
+@media print{body *{visibility:hidden}#printArea,#printArea *{visibility:visible}#printArea{position:absolute;left:0;top:0;width:100%}}
+/* 1. 1번·2번 서식 모든 체크(✓)·숫자·글자 정중앙 정렬 (.fl 왼쪽 정렬 덮어쓰기) */
+#printArea .fl,
+#printArea td[id^="w_"],
+#printArea td[id^="ck"] {
+  text-align: center !important;
+  vertical-align: middle !important;
+}
+
+/* 2. 공단 제출용 인쇄 규격: 1·2페이지 모두 A4 1장 전체를 꽉 채우고 칸 균등 고정 */
+@media print {
+  @page { size: A4 portrait; margin: 6mm; }
+  html, body { width: 100% !important; margin: 0 !important; padding: 0 !important; }
+  
+  /* 인쇄 영역 전체 폭 A4 맞춤 및 가로 스크롤(overflow) 해제 */
+  #printArea {
+    position: static !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  #printArea div[style*="overflow-x"] {
+    overflow: visible !important;
+    padding: 4px !important;
+    border: none !important;
+  }
+  #printArea table {
+    width: 100% !important;
+    min-width: 100% !important;
+    border-collapse: collapse !important;
+  }
+
+  /* 1번 서식(주간 기록지) 맨 위 제목과 표가 한 장 안에 꽉 차게 고정 */
+  #printArea > div:nth-of-type(1) {
+    height: 268mm !important;
+    max-height: 268mm !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+    box-sizing: border-box !important;
+    page-break-after: always !important;
+    break-after: page !important;
+    page-break-inside: avoid !important;
+  }
+  #printArea > div:nth-of-type(1) table {
+    height: 100% !important;
+    flex: 1 !important;
+  }
+  #printArea > div:nth-of-type(1) td,
+  #printArea > div:nth-of-type(1) th {
+    padding: 2px 3px !important;
+    font-size: 9.5px !important;
+    line-height: 1.15 !important;
+  }
+
+  /* 2번 서식(일일 상세 기록지)도 A4 둘째 장 맨 아래까지 꽉 차게 고정 */
+  #printArea > div:nth-of-type(2) {
+    height: 268mm !important;
+    max-height: 268mm !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+    box-sizing: border-box !important;
+    page-break-before: always !important;
+    break-before: page !important;
+    page-break-inside: avoid !important;
+  }
+  #printArea > div:nth-of-type(2) table {
+    height: 100% !important;
+    flex: 1 !important;
+  }
+  #printArea > div:nth-of-type(2) td,
+  #printArea > div:nth-of-type(2) th {
+    padding: 5px 6px !important;
+    font-size: 11px !important;
+  }
+}
+
+
+
+
+</style>
+</head>
+<body>
+<div id="lk">
+  <div style="font-size:11.5px;color:#64748b;margin-bottom:8px">특허출원 제10-2026-0262432호 권리 보호 대상<br>무단 복제·배포 및 상업적 이용 금지</div>
+  <h2 style="font-size:19px;color:#185abc">🔒 말로 쓰는 돌봄노트<br>현장 실증 체험 및 설문</h2>
+  <p style="font-size:14px;color:#475569;line-height:1.5">안내받으신 <b>입장 비밀번호(4자리)</b>를 입력하시면<br>시제품 체험과 설문이 열립니다.</p>
+  <input type="password" id="pw" maxlength="4" placeholder="••••" inputmode="numeric">
+  <button type="button" onclick="if(document.getElementById('pw').value==='8357'){document.getElementById('lk').style.display='none';document.getElementById('mn').style.display='block';}else{alert('입장 비밀번호가 일치하지 않습니다.');}">입장하기</button>
+</div>
+
+<div class="w" id="mn" style="display:none">
+  <div class="hero">
+    <div class="badge">AI 기반 ‘말로 쓰는 돌봄노트’ 연구팀 설문</div>
+    <h1>말만 하면 돌봄 기록지가 써져요.</h1>
+   
+    <div class="gift">🎁 감사의 뜻으로 설문을 완료해 주신 분 중 추첨을 통해 20분께 편의점 모바일 상품권 3,000원권을 보내드립니다.</div>
+  </div>
+
+  <div class="sec">1단계. 선생님의 현재 근무 현황</div>
+  <div class="card">
+    <span class="qt">1. 선생님의 연령대는 어떻게 되시나요?</span>
+    <label class="btn-opt"><input type="radio" name="s1_age" value="40대 이하">① 40대 이하 (만 49세 이하)</label>
+    <label class="btn-opt"><input type="radio" name="s1_age" value="50대 초반">② 50대 초반 (만 50세~54세)</label>
+    <label class="btn-opt"><input type="radio" name="s1_age" value="50대 후반">③ 50대 후반 (만 55세~59세)</label>
+    <label class="btn-opt"><input type="radio" name="s1_age" value="60대 초반">④ 60대 초반 (만 60세~64세)</label>
+    <label class="btn-opt"><input type="radio" name="s1_age" value="60대 후반">⑤ 60대 후반 (만 65세~69세)</label>
+    <label class="btn-opt"><input type="radio" name="s1_age" value="70세 이상">⑥ 70세 이상</label>
+  </div>
+  <div class="card">
+    <span class="qt">2. 요양보호사로 근무하신 전체 경력이 어떻게 되시나요?</span>
+    <label class="btn-opt"><input type="radio" name="s1_exp" value="1년 미만">① 1년 미만</label>
+    <label class="btn-opt"><input type="radio" name="s1_exp" value="1년~3년 미만">② 1년 이상 ~ 3년 미만</label>
+    <label class="btn-opt"><input type="radio" name="s1_exp" value="3년~5년 미만">③ 3년 이상 ~ 5년 미만</label>
+    <label class="btn-opt"><input type="radio" name="s1_exp" value="5년~10년 미만">④ 5년 이상 ~ 10년 미만</label>
+    <label class="btn-opt"><input type="radio" name="s1_exp" value="10년 이상">⑤ 10년 이상</label>
+  </div>
+  <div class="card">
+    <span class="qt">3. 일주일 노동시간은 어느 정도인가요?</span>
+    <span class="sub">(다니시는 센터 모두 합산)</span>
+    <label class="btn-opt"><input type="radio" name="s1_hrs" value="주 15시간 미만">① 주 15시간 미만</label>
+    <label class="btn-opt"><input type="radio" name="s1_hrs" value="주 15~25시간 미만">② 주 15시간 이상 ~ 25시간 미만</label>
+    <label class="btn-opt"><input type="radio" name="s1_hrs" value="주 25~40시간 미만">③ 주 25시간 이상 ~ 40시간 미만</label>
+    <label class="btn-opt"><input type="radio" name="s1_hrs" value="주 40시간 이상">④ 주 40시간 이상 (통상근로자 수준)</label>
+  </div>
+  <div class="sec">2단계. 돌봄 기록지 작성 현실</div>
+  <div class="card">
+    <span class="qt">1. 주로 언제 기록지를 작성하시나요?</span>
+    <label class="btn-opt"><input type="radio" name="s2_when" value="어르신 돌봄 중간 틈틈이">① 어르신 돌봄 중간 틈틈이</label>
+    <label class="btn-opt"><input type="radio" name="s2_when" value="출퇴근 시간 이동하면서 조금씩">② 출퇴근 시간 이동하면서 조금씩</label>
+    <label class="btn-opt"><input type="radio" name="s2_when" value="퇴근 후 집에서 몰아서 작성">③ 퇴근 후 집에서 몰아서 작성</label>
+    <label class="btn-opt"><input type="radio" name="s2_when" value="기타">④ 기타 (직접 적어주세요)</label>
+    <input type="text" id="s2_when_etc" class="tinp" placeholder="기타 작성 시점을 편하게 적어주세요">
+  </div>
+  <div class="card">
+    <span class="qt">2. 기록지 작성하는 시간은 하루 평균 얼마나 걸리나요?</span>
+    <label class="btn-opt"><input type="radio" name="s2_time" value="10분 미만">① 10분 미만</label>
+    <label class="btn-opt"><input type="radio" name="s2_time" value="10분~20분 미만">② 10분 ~ 20분 미만</label>
+    <label class="btn-opt"><input type="radio" name="s2_time" value="20분~40분 미만">③ 20분 ~ 40분 미만</label>
+    <label class="btn-opt"><input type="radio" name="s2_time" value="40분 이상">④ 40분 이상</label>
+  </div>
+  <div class="card">
+    <span class="qt">3. 기록지 작성에서 가장 힘든 일은 무엇인가요?</span>
+    <span class="sub">(가장 힘든 일 2가지를 골라 주세요. 더 많으면 모두 고르셔도 괜찮아요)</span>
+    <label class="btn-opt"><input type="checkbox" name="s2_hard" value="서류용 문장 변환 막막">① 말로는 설명하기 쉬운데, 공단 평가 기준에 맞는 ‘서류용 문장(~함, ~제공함)’으로 다듬어 쓰는 것이 막막하다.</label>
+    <label class="btn-opt"><input type="checkbox" name="s2_hard" value="작은 자판 오타·눈 아픔">② 작은 스마트폰 화면과 자판으로 오타 없이 긴 문장을 입력하는 것이 눈도 아프고 시간이 오래 걸린다.</label>
+    <label class="btn-opt"><input type="checkbox" name="s2_hard" value="세부항목 체크·시간 분 계산 번거로움">③ 세부 항목(신체·인지·정서·가사 등)이 너무 잘게 나뉘어 있어 어디에 체크해야 할지 헷갈리고, 제공 시간(분)을 계산해 맞추기가 번거롭다.</label>
+    <label class="btn-opt"><input type="checkbox" name="s2_hard" value="스마트장기요양·종이 이중작업">④ 스마트폰 앱(스마트 장기요양)에 입력하고도, 종이 서식이나 다른 기록지에 비슷한 내용을 또 적어야 하는 이중 작업이 귀찮다.</label>
+    <label class="btn-opt"><input type="checkbox" name="s2_hard" value="퇴근 후 집에서 기억 짜내어 작성">⑤ 어르신을 돌보느라 근무 시간 내에는 쓸 틈이 없어, 결국 피곤한 몸으로 퇴근 후 집에서 기억을 짜내어 작성해야 한다.</label>
+    <label class="btn-opt"><input type="checkbox" name="s2_hard" value="특이사항 없음 금지 스트레스">⑥ 매주 비슷한 일과인데도 ‘특이사항 없음’을 쓰지 말라고 해서 매번 새로운 표현을 지어내는 것이 스트레스다.</label>
+    <label class="btn-opt"><input type="checkbox" name="s2_hard" value="기타">⑦ 기타 (직접 적어주세요)</label>
+    <input type="text" id="s2_hard_etc" class="tinp" placeholder="기록지 작성·제출 시 겪으셨던 다른 어려움">
+  </div>
+
+  <div class="sec">3단계. ‘말로 쓰는 돌봄노트’ 시제품 직접 체험</div>
+  <div class="card">
+    <span class="qt">🎙️ 버튼을 누르고 평소 말투로 말씀해 보세요</span>
+    <span class="sub">※ 체험 시 실제 어르신 성함은 입력하지 마시고 아래 가상 인물을 선택해 주세요.</span>
+    
+    <button type="button" id="mb" onclick="tog()">🎤 눌러서 말하기</button>
+    <div id="mg" class="mg">말씀하신 뒤 [⚡ 공단 서식 자동 변환]을 눌러보세요.</div>
+<textarea id="tx" class="tinp" rows="5" style="width:100%;height:140px;padding:12px;border:1.5px solid #cbd5e1;border-radius:12px;font-size:16px;line-height:1.5;box-sizing:border-box;" placeholder="예: 아침에 가니까 밥도 안 먹고 누워 있어서 반찬 만들어 놓고, 오줌 한 번 쌌길래 목욕시켜 드렸어."></textarea>
+
+    <div class="bs">
+      <button type="button" class="b1" onclick="conv()">⚡ 공단 서식 자동 변환</button>
+      <button type="button" class="b2" onclick="clr()">지우기</button>
+    </div>
+<div id="printArea">
+ <div class="st">■ 장기요양급여 제공기록지(방문요양)</div>
+
+  <div style="border:2px solid #000;padding:6px;background:#fff;overflow-x:auto">
+    <table style="min-width:660px;font-size:11px">
+      <tr><th colspan="2">수급자 성명</th><td colspan="2" id="f_name">김순자 (3등급)</td><th colspan="2">생년월일</th><td colspan="3">1942.05.14</td></tr>
+      <tr><th colspan="2">장기요양등급</th><td colspan="2" id="f_grd">3등급</td><th colspan="2">장기요양인정번호</th><td colspan="3">L2104081234</td></tr>
+      <tr><th colspan="2">장기요양기관명</th><td colspan="2">행복재가복지센터</td><th colspan="2">장기요양기관기호</th><td colspan="3">2-11260-00123</td></tr>
+      <tr><th>구분</th><th>서비스 제공 내용</th><th class="fl">1일차(오늘)</th><th>2일차</th><th>3일차</th><th>4일차</th><th>5일차</th><th>6일차</th><th>7일차</th></tr>
+      <tr><th>일정관리</th><th>( &nbsp;년) 월 / 일</th><td id="w_dt" class="fl">-</td><td>/</td><td>/</td><td>/</td><td>/</td><td>/</td><td>/</td></tr>
+      <tr><th rowspan="3">제공시간</th><th>총 시간 (분)</th><td id="w_tm" class="fl">-</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><th>시작 시간</th><td class="fl">09:00</td><td>:</td><td>:</td><td>:</td><td>:</td><td>:</td><td>:</td></tr>
+      <tr><th>종료 시간</th><td class="fl">12:00</td><td>:</td><td>:</td><td>:</td><td>:</td><td>:</td><td>:</td></tr>
+      <tr><th rowspan="7">신체활동<br>지원</th><th class="lf">개인위생 (옷갈아입기·세면·구강청결·몸단장 등)</th><td id="w_s1" class="fl">□</td><td>□</td><td>□</td><td>□</td><td>□</td><td>□</td><td>□</td></tr>
+      <tr><th class="lf">몸 씻기 도움</th><td id="w_s2" class="fl">□</td><td>□</td><td>□</td><td>□</td><td>□</td><td>□</td><td>□</td></tr>
+      <tr><th class="lf">식사 도움 (영양관리 등)</th><td id="w_s3" class="fl">□</td><td>□</td><td>□</td><td>□</td><td>□</td><td>□</td><td>□</td></tr>
+      <tr><th class="lf">체위 변경</th><td id="w_s4" class="fl">□</td><td>□</td><td>□</td><td>□</td><td>□</td><td>□</td><td>□</td></tr>
+      <tr><th class="lf">이동 도움 (보행·보장구 사용 등)</th><td id="w_s5" class="fl">□</td><td>□</td><td>□</td><td>□</td><td>□</td><td>□</td><td>□</td></tr>
+      <tr><th class="lf">화장실 이용하기</th><td id="w_s6" class="fl">□</td><td>□</td><td>□</td><td>□</td><td>□</td><td>□</td><td>□</td></tr>
+      <tr><th class="lf">제공시간 (분)</th><td id="w_bd" class="fl">0분</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+
+            <tr><th rowspan="2">인지활동<br>지원</th><th class="lf">인지자극활동 (분)</th><td id="w_c1" class="fl">0분</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><th class="lf">일상생활 함께하기 (분)</th><td id="w_c2" class="fl">0분</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><th>인지관리<br>지원</th><th class="lf">인지행동변화 관리 등 (분)</th><td id="w_cm" class="fl">0분</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><th>정서지원</th><th class="lf">의사소통 도움·말벗·격려 (분)</th><td id="w_em" class="fl">0분</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><th rowspan="3">가사 및<br>일상생활<br>지원</th><th class="lf">식사 준비·청소 및 주변정돈·세탁 등</th><td id="w_g1" class="fl">□</td><td>□</td><td>□</td><td>□</td><td>□</td><td>□</td><td>□</td></tr>
+      <tr><th class="lf">개인활동 지원 (외출 시 동행 등)</th><td id="w_g2" class="fl">□</td><td>□</td><td>□</td><td>□</td><td>□</td><td>□</td><td>□</td></tr>
+      <tr><th class="lf">제공시간 (분)</th><td id="w_hs" class="fl">0분</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><th rowspan="5">변화상태</th><th class="lf">신체기능 (호전 · 유지 · 악화)</th><td id="w_st1" class="fl">유지</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><th class="lf">식사기능 (호전 · 유지 · 악화)</th><td id="w_st2" class="fl">유지</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><th class="lf">인지기능 (호전 · 유지 · 악화)</th><td id="w_st3" class="fl">유지</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><th class="lf">대변 실수 횟수 (회)</th><td id="w_fc" class="fl">0회</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><th class="lf">소변 실수 횟수 (회)</th><td id="w_ur" class="fl">0회</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><th colspan="2">특이사항</th><td colspan="7" class="lf" id="w_nt" style="background:#fffbeb">말씀하신 내용이 공단 표준 문구로 자동 기재됩니다.</td></tr>
+      <tr><th colspan="2">서명</th><td colspan="3"><b>장기요양요원:</b> 김요양 (서명)</td><td colspan="4"><b>수급자(보호자):</b> (서명)</td></tr>
+    </table>
+    <div style="font-size:10.5px;color:#333;margin-top:4px;line-height:1.4">※ 신체활동·가사지원은 제공 시 □에 √표, 인지·정서지원은 제공시간(분)을 기재합니다. ※ 변화상태는 호전·유지·악화 중 √표, 배변변화는 실수(또는 기저귀 교환) 횟수를 적습니다.</div>
+  </div>
+  <div class="st">📋 [서식 2] 방문요양 일일 상세 기록지 (특이사항이 많은 날 보조용)</div>
+  <div style="border:2px solid #000;padding:8px;background:#fff">
+    <div style="text-align:center;font-size:16px;font-weight:bold;margin-bottom:6px">방문요양 일일 상세 기록지</div>
+    <table style="font-size:11.5px">
+      <tr><th>제공 일자</th><td id="f_date">-</td><th>급여종류</th><td>방문요양</td></tr>
+      <tr><th>수급자 성명</th><td id="f_name2">김순자 (3등급)</td><th>생년월일</th><td>1942.05.14</td></tr>
+      <tr><th>장기요양인정번호</th><td>L2104081234</td><th>장기요양등급</th><td id="f_grd2">3등급</td></tr>
+      <tr><th>장기요양요원 성명</th><td>김요양</td><th>방문 회차</th><td>1회차</td></tr>
+      <tr><th>시작 시간</th><td>09:00</td><th>종료 시간</th><td>12:00</td></tr>
+      <tr><th>총 제공시간</th><td id="f_tot">180분</td><th>인지활동 제공시간</th><td id="f_cog">0분</td></tr>
+      <tr><th colspan="4" style="text-align:left;background:#e2e8f0">■ 제공 서비스 (제공한 항목에 √ )</th></tr>
+      <tr><th>신체활동 지원</th><td colspan="3" class="lf"><span id="ck1">□</span> 개인위생(옷갈아입기·세면·구강청결·몸단장) &nbsp;<span id="ck1b">□</span> 몸 씻기 &nbsp;<span id="ck2">□</span> 식사 도움<br><span id="ck3a">□</span> 체위변경 &nbsp;<span id="ck3b">□</span> 이동 도움 &nbsp;<span id="ck3c">□</span> 화장실 이용하기</td></tr>
+      <tr><th>인지활동 지원</th><td colspan="3" class="lf"><span id="ck4a">□</span> 인지자극활동(<span id="f_c1">0</span>분) &nbsp;&nbsp;<span id="ck4b">□</span> 일상생활 함께하기(<span id="f_c2">0</span>분)</td></tr>
+      <tr><th>인지관리·정서</th><td colspan="3" class="lf"><span id="ck4c">□</span> 인지행동변화 관리(<span id="f_cm">0</span>분) &nbsp;&nbsp;<span id="ck5">□</span> 의사소통·말벗·격려(<span id="f_em">0</span>분)</td></tr>
+      <tr><th>가사·일상생활</th><td colspan="3" class="lf"><span id="ck6a">□</span> 식사준비 &nbsp;<span id="ck6b">□</span> 청소·주변정돈 &nbsp;<span id="ck6c">□</span> 세탁 &nbsp;<span id="ck7">□</span> 개인활동지원(외출 동행 등)</td></tr>
+      <tr><th colspan="4" style="text-align:left;background:#e2e8f0">■ 변화상태 (해당란에 √ , 배변은 횟수)</th></tr>
+      <tr><th>신체기능</th><td id="f_st1">□호전 ☑유지 □악화</td><th>식사기능</th><td id="f_st2">□호전 ☑유지 □악화</td></tr>
+      <tr><th>인지기능</th><td id="f_st3">□호전 ☑유지 □악화</td><th>배변 실수</th><td id="f_cnt">대변 0회 / 소변 0회</td></tr>
+      <tr><th colspan="4" style="text-align:left;background:#e2e8f0">■ 특이사항 / 조치내용</th></tr>
+      <tr><td colspan="4" class="lf" id="f_note" style="height:65px;vertical-align:top">-</td></tr>
+      <tr><th>장기요양요원</th><td>김요양 &nbsp;&nbsp;(서명)</td><th>수급자(보호자)</th><td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(서명)</td></tr>
+    </table>
+  </div>
+</div>
+
+    <div class="st">💬 보호자 안심 알림 문자 (자동 생성)</div>
+    <div class="gd" id="f_gd">[보호자 안심 알림] 변환 버튼을 누르면 보호자 전송 문구가 생성됩니다.</div>
+    <button type="button" class="bpdf" onclick="window.print()">📄 공단 서식 표 그대로 PDF 저장 / 인쇄하기</button>
+  </div>
+  <div class="sec">4단계. 체험 후 의견</div>
+  <div class="card">
+    <span class="qt">1. 써 보니 이 도구가 선생님께 가장 도움이 될 것 같은 내용은 무엇인가요?</span>
+    <span class="sub">(모두 골라주세요)</span>
+    <label class="btn-opt"><input type="checkbox" name="s4_help" value="신체·정서·가사 분 단위 시간 자동 계산">① 신체·정서·가사 분(분) 단위 시간 자동 계산</label>
+    <label class="btn-opt"><input type="checkbox" name="s4_help" value="특이사항 긴 날 일일 상세 기록지(별지)까지 한 번에 자동 작성">② 특이사항이 긴 날 일일 상세 기록지(별지)까지 한 번에 자동 작성</label>
+    <label class="btn-opt"><input type="checkbox" name="s4_help" value="보호자 카톡 안부 문자 자동 작성">③ 보호자 카톡 안부 문자 자동 작성</label>
+    <label class="btn-opt"><input type="checkbox" name="s4_help" value="종이 인쇄용·센터 앱 입력용 모두 자동 변환">④ 종이 인쇄용·센터 앱 입력용 모두 자동 변환</label>
+    <label class="btn-opt"><input type="checkbox" name="s4_help" value="기타">⑤ 기타 (직접 적어주세요)</label>
+    <input type="text" id="s4_help_etc" class="tinp" placeholder="도움이 될 것 같은 다른 점을 적어주세요">
+  </div>
+  <div class="card">
+    <span class="qt">2. 이 도구를 사용하면 기록지 작성에 시간이 얼마나 줄어들 것 같나요?</span>
+    <label class="btn-opt"><input type="radio" name="s4_save" value="5분 이내 (70% 이상 단축)">① 5분 이내로 끝날 것 같다 (기존 대비 70% 이상 단축)</label>
+    <label class="btn-opt"><input type="radio" name="s4_save" value="절반(50%) 정도 단축">② 절반(50%) 정도로 줄어들 것 같다</label>
+    <label class="btn-opt"><input type="radio" name="s4_save" value="20~30% 정도 단축">③ 20~30% 정도 줄어들 것 같다</label>
+    <label class="btn-opt"><input type="radio" name="s4_save" value="별 차이 없음">④ 별 차이가 없을 것 같다</label>
+  </div>
+  <div class="card">
+    <span class="qt">3. 이 도구를 드리면 실제로 쓰실 의향이 있나요?</span>
+    <label class="btn-opt"><input type="radio" name="s4_use" value="꼭 쓰고 싶다 (당장 현장에 필요함)">① 꼭 쓰고 싶다 (당장 현장에 필요함)</label>
+    <label class="btn-opt"><input type="radio" name="s4_use" value="센터에서 지원해 주면 쓰겠다">② 센터에서 지원해 주면 쓰겠다</label>
+    <label class="btn-opt"><input type="radio" name="s4_use" value="조금 더 지켜보고 결정하겠다">③ 조금 더 지켜보고 결정하겠다</label>
+    <label class="btn-opt"><input type="radio" name="s4_use" value="쓰지 않을 것 같다">④ 쓰지 않을 것 같다</label>
+  </div>
+  <div class="card">
+    <span class="qt">4. 이 도구에서 부족하다고 느끼는 점이나 칭찬하고 싶은 점, 현장에 꼭 필요한 기능을 자유롭게 써 주세요.</span>
+    <span class="sub">(선택 사항)</span>
+    <input type="text" id="s4_free" class="tinp" style="border-color:#f59f00;padding:16px" placeholder="선생님의 솔직한 현장 의견을 자유롭게 남겨주세요.">
+    <div style="margin-top:16px;font-size:14.5px;font-weight:bold;line-height:1.45">※ 편의점 모바일 상품권(3,000원권) 추첨 발송을 위해 휴대폰 번호를 남겨주세요. (선택 사항)</div>
+    <label class="btn-opt" style="margin-top:8px;border-color:#185abc"><input type="checkbox" id="s4_agree" value="동의함">쿠폰 발송 후 즉시 파기에 동의합니다.</label>
+    <input type="text" id="s4_phone" class="tinp" placeholder="예: 010-1234-5678">
+  </div>
+
+  <button type="button" class="bsub" onclick="submitAll()">✅ 설문 응답 완료하기</button>
+  <div class="ft">※ 특허출원 중(출원번호: 10-2026-0262432) | 무단 복제·배포 금지</div>
+</div>
+
+
+<script>
+var cur=0,rec=null,on=false,ft='';
+function sel(i){
+  cur=i;
+  document.getElementById('c0').className=(i===0)?'c on':'c';
+  document.getElementById('c1').className=(i===1)?'c on':'c';
+  var nm=(i===0)?'김순자 (3등급)':'박영수 (4등급)';
+  var gd=(i===0)?'3등급':'4등급';
+  document.getElementById('f_name').innerText=nm;
+  document.getElementById('f_name2').innerText=nm;
+  document.getElementById('f_grd').innerText=gd;
+  document.getElementById('f_grd2').innerText=gd;
+}
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(SR){
+  rec=new SR();
+  rec.lang='ko-KR';
+  rec.continuous=true;
+  rec.interimResults=true;
+  rec.onresult=function(e){
+    var im='';
+    var k=e.resultIndex;
+    while(k<e.results.length){
+      if(e.results[k].isFinal){ft+=e.results[k][0].transcript+' ';}
+      else{im+=e.results[k][0].transcript;}
+      k++;
+    }
+    document.getElementById('tx').value=ft+im;
+  };
+  rec.onend=function(){if(on){try{rec.start();}catch(x){}}};
+}
+function tog(){
+  if(!rec){alert('크롬 브라우저에서 사용해 주세요.');return;}
+  var b=document.getElementById('mb');
+  if(!on){
+    on=true;
+    ft=document.getElementById('tx').value;
+    if(ft&&ft.slice(-1)!==' '){ft+=' ';}
+    b.className='rec';
+    b.innerText='⏹️ 다 말했으면 멈추기';
+    try{rec.start();}catch(x){}
+  }else{
+    on=false;
+    b.className='';
+    b.innerText='🎙️ 눌러서 말하기';
+    try{rec.stop();}catch(x){}
+  }
+}
+function clr(){ft='';document.getElementById('tx').value='';}
+function chk(id,v){var e=document.getElementById(id);if(e){e.innerText=v?'☑':'□';e.className=v?'ck':'';}}
+function wchk(id,v){var e=document.getElementById(id);if(e)e.innerText=v?'√':'□';}
+async function conv(){
+  var r=document.getElementById('tx').value.trim();
+  if(!r){alert('먼저 음성으로 말씀하시거나 내용을 입력해 주세요.');return;}
+  var btn=document.querySelector('button[onclick="conv()"]');
+  var oldTxt=btn?btn.innerText:'⚡ 공단 서식 자동 변환';
+  if(btn){btn.innerText='⏳ 생성형 AI가 공단 서식 분석 중...';btn.disabled=true;}
+  var d=new Date(),ds=(d.getMonth()+1)+'/'+d.getDate(),df=d.getFullYear()+'년 '+(d.getMonth()+1)+'월 '+d.getDate()+'일';
+  document.getElementById('f_date').innerHTML='<span class="fl">'+df+'</span>';
+ var tot=180,hm=r.match(/총\s*(\d+)\s*시간/);
+
+  if(hm){tot=parseInt(hm.slice(1)[0],10)*60;}
+  var nm=(cur===0)?'김순자':'박영수';
+  try{
+       var aiUrl='https://script.google.com/macros/s/AKfycbyHsJbWs0HryB56FO_AhSDzpTtSP6tzjIBRWNLN4AfHfJTQUsCMhGzvfd7NzuFAbmfTGg/exec';
+    var res=await fetch(aiUrl,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({text:r,name:nm,totalMin:tot})});
+
+    var j=await res.json();
+    if(j.error){throw new Error(j.error);}
+    document.getElementById('f_tot').innerHTML='<span class="fl">'+(j.tot||tot)+'분</span>';
+    chk('ck1',j.s1);chk('ck1b',j.s2);chk('ck2',j.s3);chk('ck3a',j.s4);chk('ck3b',j.s5);chk('ck3c',j.s6);
+    j.ck1 = j.s1; j.ck2 = j.s2; j.ck3 = j.s3; j.ck4 = j.s4; j.ck5 = j.s5; j.ck6 = j.s6;
+
+
+if (/산책|외출|외출\s*동행|모시고\s*나가|밖으로\s*나와|밖으로\s*나가|바깥으로|바깥\s*나들이|아파트\s*밖|놀이터|공원|장보기|장\s*보러|시장\s*보러|마트\s*다녀|병원\s*동행|병원\s*모시고|병원\s*다녀|은행\s*업무|우체국|공과금|약\s*타러|약\s*지으러|약국\s*다녀/.test(r) && !/못\s*나가|안\s*나가|나가지\s*못|나가지\s*않|집\s*안|집안|집에서|실내/.test(r) && !/5등급/.test(document.getElementById('seniorSelect')?.selectedOptions[0]?.text || '') && !(j.cog1 > 0 || j.cog2 > 0)) { j.g4 = true; } else { j.g4 = false; }
+
+
+if (/세탁|빨래|빨랫감|헹굼|헹구|탈수|건조기|빨래\s*널|빨래\s*걷|빨래\s*개|(?:옷|이불|수건|양말|속옷|침구).{0,6}(?:빨아|빨고|빨았|널어|널고|개어|개고)/.test(r) && !/5등급/.test(document.getElementById('seniorSelect')?.selectedOptions[0]?.text || '') && !(j.cog1 > 0 || j.cog2 > 0)) { j.g3 = true; }
+
+    chk('ck4a',j.c4a);chk('ck4b',j.c4b);chk('ck4c',j.c4c);chk('ck5',j.c5);chk('ck6a',j.g1);chk('ck6b',j.g2);chk('ck6c',j.g3);chk('ck7',j.g4);
+ if (/부축|부추|보축|지팡이|워커|보행기|휠체어|보행\s*연습|걷기\s*연습|걷게\s*해|걷게\s*하|거동\s*보조|이동\s*도움|이동\s*보조/.test(r) && !/부축\s*안|부축은\s*안|부축하지\s*않|혼자\s*걸|스스로\s*걸/.test(r)) { j.s5 = true; } else { j.s5 = false; }
+
+
+
+if (/리큐어|리츄어|리쿠어|이큐어|리키어|니큐어|리퀴어|리큐르|우유|두유|물|차|음료/.test(r) && !/죽|미음|먹여|떠먹|식사\s*보조|식사\s*도움|밥을\s*먹|밥\s*먹/.test(r)) { j.s3 = false; }
+if (/소변|대변|배변|용변|묽은\s*변|설사|실수|실례|기저귀|화장실|뒤처리/.test(r) || (j.cnt && j.cnt !== '대변 0회 / 소변 0회')) { j.s6 = true; }
+   
+chk('ck6a',j.g1);chk('ck6b',j.g2);chk('ck6c',j.g3);wchk('w_g2',j.g3||j.g4);
+
+chk('ck3a',j.s4);chk('ck3b',j.s5);chk('ck3c',j.s6);
+
+
+
+if (/체위|욕창|돌려눕|뒤집어눕|엎드렸|눕혔/.test(r)) { j.s4 = true; } else { j.s4 = false; }
+
+
+
+
+
+
+
+chk('ck1',j.s1);chk('ck1b',j.s2);chk('ck2',j.s3);chk('ck3a',j.s4);chk('ck3b',j.s5);chk('ck3c',j.s6);
+wchk('w_s1',j.s1);wchk('w_s2',j.s2);wchk('w_s3',j.s3);wchk('w_s4',j.s4);wchk('w_s5',j.s5);wchk('w_s6',j.s6);
+
+
+
+wchk('w_g1',j.g1||j.g2||j.g3);wchk('w_g2',j.g4);
+
+
+    var fc=j.fc||0,uc=j.uc||0;
+    document.getElementById('f_st1').innerHTML=j.st1==='악화'?'□호전 □유지 <b class="fl">☑악화</b>':(j.st1==='호전'?'<b class="fl">☑호전</b> □유지 □악화':'□호전 <b class="fl">☑유지</b> □악화');
+    document.getElementById('f_st2').innerHTML=j.st2==='악화'?'□호전 □유지 <b class="fl">☑악화</b>':(j.st2==='호전'?'<b class="fl">☑호전</b> □유지 □악화':'□호전 <b class="fl">☑유지</b> □악화');
+    document.getElementById('f_st3').innerHTML=j.st3==='악화'?'□호전 □유지 <b class="fl">☑악화</b>':(j.st3==='호전'?'<b class="fl">☑호전</b> □유지 □악화':'□호전 <b class="fl">☑유지</b> □악화');
+    document.getElementById('f_cnt').innerHTML='<span class="fl">대변 '+fc+'회 / 소변 '+uc+'회</span>';
+    var nt=j.note||'일상생활 및 안전 케어 서비스를 정상 제공함.';
+    document.getElementById('f_note').innerHTML='<span class="fl">'+nt+'</span>';
+    document.getElementById('f_gd').innerText='[보호자 안심 알림] 오늘('+ds+') '+nm+' 어르신 방문요양 잘 마쳤습니다. '+nt;
+    var _selEl = document.getElementById('seniorSelect');
+var _realNm = (_selEl && _selEl.options[_selEl.selectedIndex]) ? _selEl.options[_selEl.selectedIndex].textContent.split('(')[0].trim() : nm;
+var _cleanNt = nt.replace(/\s*(진행|제공|도모|유지|완료|보조|실시|수행|지원|관찰)\s*$/, '$1함.');
+var _politeNt = _cleanNt.replace(/도모함\.?/g,'도모했습니다.').replace(/유지함\.?/g,'유지하셨습니다.').replace(/회복함\.?/g,'회복하셨습니다.').replace(/진행함\.?/g,'진행했습니다.').replace(/유도함\.?/g,'유도해 드렸습니다.').replace(/보조함\.?/g,'정성껏 도와드렸습니다.').replace(/완료함\.?/g,'깔끔히 마쳤습니다.').replace(/제공함\.?/g,'제공해 드렸습니다.').replace(/실시함\.?/g,'실시했습니다.').replace(/지원함\.?/g,'지원해 드렸습니다.').replace(/관찰됨\.?/g,'관찰되었습니다.').replace(/관찰함\.?/g,'관찰했습니다.').replace(/됨\.?(?=\s|$)/g,'되었습니다.').replace(/드림\.?/g,'드렸습니다.').replace(/([가-힣])함\.?(?=\s|$)/g,'$1했습니다.');
+
+document.getElementById('f_gd').innerText = '[보호자 안심 알림] 오늘(' + ds + ') ' + _realNm + ' 어르신 방문요양 잘 마쳤습니다. ' + _politeNt;
+
+    var c1t=j.c1||0,c2t=j.c2||0,cmt=j.cm||0,em=j.em||0,hs=j.hs||0,bd=j.bd||120;
+    document.getElementById('f_cog').innerText=(c1t+c2t)+'분';document.getElementById('f_c1').innerText=c1t;document.getElementById('f_c2').innerText=c2t;document.getElementById('f_cm').innerText=cmt;document.getElementById('f_em').innerText=em;
+   var _selG = document.getElementById('seniorSelect');
+var _anyCogChecked = Array.from(document.querySelectorAll('input[type="checkbox"]')).some(function(cb) { return cb.checked; });
+var _gradeTxt = (_selG && _selG.options[_selG.selectedIndex]) ? _selG.options[_selG.selectedIndex].textContent : '';
+
+var _isCog5 = (window.curGrade === '5등급') || (_gradeTxt.indexOf('5등급') !== -1) || (_gradeTxt.indexOf('인지') !== -1) || (document.getElementById('printArea') && document.getElementById('printArea').textContent.indexOf('5등급') !== -1) || _anyCogChecked;
+
+if (_isCog5) {
+  if (!/지팡이|워커|보행기|보행차|실버카|휠체어|목발|부축/.test(r)) {
+    j.s5 = false;
+    chk('ck3b', false);
+    wchk('w_s5', false);
+  }
+  if (document.getElementById('f_bd')) document.getElementById('f_bd').innerText = '0분';
+  if (document.getElementById('w_bd')) document.getElementById('w_bd').innerText = '0분';
+  document.querySelectorAll('#printArea td, #printArea span, #printArea b').forEach(function(el) {
+    if (el.children.length === 0 && /^120\s*분?$/.test(el.textContent.trim())) {
+      el.textContent = el.textContent.replace('120', '0');
+    }
+  });
+}
+
+
+    document.getElementById('w_dt').innerText=ds;document.getElementById('w_tm').innerText=(j.tot||tot)+'분';document.getElementById('w_bd').innerText=bd+'분';document.getElementById('w_c1').innerText=c1t+'분';document.getElementById('w_c2').innerText=c2t+'분';document.getElementById('w_cm').innerText=cmt+'분';document.getElementById('w_em').innerText=em+'분';document.getElementById('w_hs').innerText=hs+'분';
+    document.getElementById('w_st1').innerText=j.st1||'유지';document.getElementById('w_st2').innerText=j.st2||'유지';document.getElementById('w_st3').innerText=j.st3||'유지';
+    document.getElementById('w_fc').innerText=fc+'회';document.getElementById('w_ur').innerText=uc+'회';document.getElementById('w_nt').innerText='['+ds+'] '+nt;
+  }catch(e){
+    alert('AI 연결 중 잠시 오류가 발생했습니다. 다시 한 번 눌러주세요: '+e.message);
+  }finally{
+    if(btn){btn.innerText=oldTxt;btn.disabled=false;}
+  }
+}
+function gr(n){var e=document.querySelector('input[name="'+n+'"]:checked');return e?e.value:'미선택';}
+function gc(n){var a=[];document.querySelectorAll('input[name="'+n+'"]:checked').forEach(function(e){a.push(e.value);});return a.length?a.join(', '):'미선택';}
+function submitAll(){
+  var data={
+    구분:'현장실증설문_생성형AI연동완전판',
+    S1_1_연령대:gr('s1_age'),S1_2_경력:gr('s1_exp'),S1_3_주간노동시간:gr('s1_hrs'),
+    S2_1_작성시점:gr('s2_when')+(document.getElementById('s2_when_etc').value?' ('+document.getElementById('s2_when_etc').value+')':''),
+    S2_2_하루작성시간:gr('s2_time'),
+    S2_3_가장힘든일:gc('s2_hard')+(document.getElementById('s2_hard_etc').value?' / 기타: '+document.getElementById('s2_hard_etc').value:''),
+    S3_체험음성원문:document.getElementById('tx').value.trim()||'미입력',
+    서식1_주간배분표:'일자:'+document.getElementById('w_dt').innerText+' / 총:'+document.getElementById('w_tm').innerText+' (신체:'+document.getElementById('w_bd').innerText+', 인지:'+document.getElementById('f_cog').innerText+', 정서:'+document.getElementById('w_em').innerText+', 가사:'+document.getElementById('w_hs').innerText+') / 대변:'+document.getElementById('w_fc').innerText+' / 소변:'+document.getElementById('w_ur').innerText,
+    서식2_공단기록지특이사항:document.getElementById('f_note').innerText,
+    서식3_보호자안심알림:document.getElementById('f_gd').innerText,
+    S4_1_도움될내용:gc('s4_help')+(document.getElementById('s4_help_etc').value?' / 기타: '+document.getElementById('s4_help_etc').value:''),
+    S4_2_시간단축예상:gr('s4_save'),S4_3_실제사용의향:gr('s4_use'),
+    S4_4_자유의견:document.getElementById('s4_free').value.trim()||'없음',
+    상품권추첨_파기동의:document.getElementById('s4_agree').checked?'동의함':'미동의',
+    상품권추첨_연락처:document.getElementById('s4_phone').value.trim()||'미기재'
+  };
+   var svUrl='https://script.google.com/macros/s/AKfycbyHsJbWs0HryB56FO_AhSDzpTtSP6tzjIBRWNLN4AfHfJTQUsCMhGzvfd7NzuFAbmfTGg/exec';
+  fetch(svUrl,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({mode:'survey',data:data})})
+  .then(function(res){return res.json();})
+  .then(function(j){if(j.ok){alert('✅ 소중한 설문과 생성형 AI 공단 서식 2종 체험 응답이 정상 제출되었습니다. 감사합니다!');}else{alert('전송 오류: '+(j.error||'다시 시도해 주세요.'));}})
+  .catch(function(){alert('네트워크 상태를 확인해 주세요.');});
+
+}
+document.getElementById('printArea').addEventListener('click',function(e){
+  var t=e.target;
+  if(t.innerText==='□'||t.innerText==='☑'||t.innerText==='√'){t.innerText=(t.innerText==='□')?'☑':'□';t.className=(t.innerText==='☑')?'ck':'';}
+  else if(t.tagName==='TD'||t.tagName==='SPAN'){t.contentEditable='true';t.focus();}
+});
+</script>
+<script>
+(function() {
+  var lk = document.getElementById('lk');
+  if (lk) lk.style.display = 'none';
+  var mn = document.getElementById('mn');
+  if (mn) mn.style.display = 'block';
+
+  document.querySelectorAll('.sec, .gift, .badge, .bsub').forEach(function(el) {
+    el.style.display = 'none';
+  });
+
+  document.querySelectorAll('input[type="radio"], input[type="checkbox"]').forEach(function(el) {
+    var box = el.closest('.card, .box, section, div');
+    if (box && !box.closest('#printArea') && !box.querySelector('textarea') && !box.querySelector('#recBtn') && !box.querySelector('#micBtn')) {
+      box.style.display = 'none';
+    }
+  });
+
+  // 1. 말하는 칸(textarea, .tinp, #txt 등 모든 입력창) 시원하게 150px로 넓히기
+  document.querySelectorAll('textarea, .tinp, #txt, #res, .res, .tbox').forEach(function(el) {
+    if (el.id === 'centerMailInput') return;
+    el.style.setProperty('height', '150px', 'important');
+    el.style.setProperty('min-height', '150px', 'important');
+    el.style.setProperty('max-height', 'none', 'important');
+    el.style.overflowY = 'auto';
+    el.style.fontSize = '16px';
+    el.style.lineHeight = '1.5';
+    el.style.whiteSpace = 'pre-wrap';
+  });
+
+  var s = document.createElement('script');
+  s.src = 'https://cdn' + 'js.cloud' + 'flare.c' + 'om/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js';
+  document.head.appendChild(s);
+
+  var pa = document.getElementById('printArea');
+  if (!pa) return;
+  var box = document.createElement('div');
+  box.style.cssText = 'background:#eff6ff;border:2px solid #1d4ed8;border-radius:14px;padding:16px;margin-top:16px;text-align:center;';
+  var savedMail = localStorage.getItem('center_email') || 'terese7@naver.com';
+  box.innerHTML =
+    '<div style="font-weight:800;color:#1e3a8a;margin-bottom:8px;font-size:0.95rem;">📧 센터장님 이메일로 급여제공기록지 PDF 전송</div>' +
+    '<input type="email" id="centerMailInput" value="' + savedMail + '" placeholder="센터장님 이메일 입력 (예: center@naver.com)" style="width:100%;padding:11px;border:1.5px solid #93c5fd;border-radius:10px;font-size:0.95rem;margin-bottom:10px;box-sizing:border-box;">' +
+    '<button type="button" id="sendPdfMailBtn" style="width:100%;padding:14px;background:#1d4ed8;color:#fff;border:none;border-radius:10px;font-size:1.02rem;font-weight:800;cursor:pointer;">📨 센터장님 메일로 PDF 바로 보내기</button>';
+  pa.parentNode.insertBefore(box, pa.nextSibling);
+
+  // 2. 구글 CORS 차단 없이 안정적으로 PDF 전송하기 (no-cors 방식 적용)
+  document.getElementById('sendPdfMailBtn').onclick = async function() {
+    var email = document.getElementById('centerMailInput').value.trim();
+    if (!email || email.indexOf('@') === -1) return alert('센터장님 이메일 주소를 정확히 입력해 주세요.');
+    localStorage.setItem('center_email', email);
+    var btn = this;
+    btn.disabled = true; btn.innerText = '⏳ PDF 생성 및 메일 전송 중...';
+    try {
+      
+
+
+
+
+
+
+
+     var targetUrl='https://script.google.com/macros/s/AKfycbyHsJbWs0HryB56FO_AhSDzpTtSP6tzjIBRWNLN4AfHfJTQUsCMhGzvfd7NzuFAbmfTGg/exec';
+      var sName = (document.querySelector('#printArea td') || {}).innerText || '수급자';
+      await fetch(targetUrl, {
+        method: 'POST',
+        mode: 'no-cors',
+       body: JSON.stringify({ mode: 'htmlpdf', email: email, name: sName, html: pa.innerHTML })
+
+      });
+      alert('✅ ' + email + ' 메일로 급여제공기록지 PDF 전송 요청을 완료했습니다! (약 10초 뒤 메일함을 확인해 주세요)');
+    } catch (e) {
+      alert('전송 중 오류: ' + e.message);
+    } finally {
+      btn.disabled = false; btn.innerText = '📨 센터장님 메일로 PDF 바로 보내기';
+    }
+  };
+})();
+var txEl = document.getElementById('tx');
+if (txEl) {
+  txEl.style.cssText = 'display:block !important; width:100% !important; height:150px !important; min-height:150px !important; padding:12px !important; line-height:1.5 !important; font-size:16px !important; text-align:left !important; vertical-align:top !important; white-space:pre-wrap !important; overflow-y:auto !important; box-sizing:border-box !important; border:1.5px solid #93c5fd !important; border-radius:12px !important;';
+}
+  (function() {
+  function initDolbomAddons() {
+    document.querySelectorAll('div, p, h1, h2, h3, span, section, form').forEach(function(el) {
+      if (el.id === 'printArea' || el.closest('#printArea') || el.id === 'tx' || el.contains(document.getElementById('tx'))) return;
+      var t = el.textContent || '';
+      if (t.indexOf('말로 하면 글씨가 되는 기록지에 대해서') !== -1 || t.indexOf('실증 설문') !== -1 || t.indexOf('설문 제출') !== -1) {
+        if (el.children.length === 0 || el.tagName === 'FORM' || (el.className && String(el.className).indexOf('survey') !== -1)) {
+          el.style.display = 'none';
+        }
+      }
+    });
+
+    var seniors = [];
+    try { seniors = JSON.parse(localStorage.getItem('dolbom_seniors_v2') || '[]'); } catch(e) {}
+
+    var tx = document.getElementById('tx');
+    if (tx && !document.getElementById('seniorBar')) {
+      var bar = document.createElement('div');
+      bar.id = 'seniorBar';
+      bar.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0;padding:8px;background:#f0f4f8;border:1px solid #cbd5e1;border-radius:8px;';
+      bar.innerHTML = '<span style="font-weight:bold;font-size:13px;">👤 수급자 선택:</span>' +
+        '<select id="seniorSelect" style="padding:6px 8px;font-size:13px;font-weight:bold;border-radius:6px;border:1px solid #94a3b8;max-width:210px;"></select>' +
+        '<button type="button" id="addSeniorBtn" style="padding:6px 10px;background:#2563eb;color:#fff;border:none;border-radius:6px;font-weight:bold;font-size:13px;cursor:pointer;">+ 추가</button>' +
+        '<button type="button" id="delSeniorBtn" style="padding:6px 8px;background:#dc2626;color:#fff;border:none;border-radius:6px;font-weight:bold;font-size:12px;cursor:pointer;">삭제</button>';
+      tx.parentNode.insertBefore(bar, tx);
+
+      var sel = document.getElementById('seniorSelect');
+      function renderSeniors(selectedIdx) {
+        sel.innerHTML = '';
+        if (!seniors.length) {
+          var emptyOpt = document.createElement('option');
+          emptyOpt.value = '';
+          emptyOpt.textContent = '어르신을 추가해 주세요';
+          sel.appendChild(emptyOpt);
+          return;
+        }
+        seniors.forEach(function(s, idx) {
+          var opt = document.createElement('option');
+          opt.value = idx;
+          opt.textContent = s.name + ' (' + s.grade + ' / ' + (s.certNo || '') + ')';
+          sel.appendChild(opt);
+        });
+        if (typeof selectedIdx === 'number' && seniors[selectedIdx]) sel.value = selectedIdx;
+        applySeniorToForm();
+      }
+
+      function applySeniorToForm() {
+        if (!seniors.length) return;
+        var cur = seniors[Number(sel.value) || 0] || seniors[0];
+        var label = cur.name + ' (' + cur.grade + ')';
+        document.querySelectorAll('#printArea td, #printArea span, #printArea div').forEach(function(el) {
+          if (el.children.length > 0) return;
+          var t = el.textContent.trim();
+          if (/^[가-힣]{2,4}\s*\(\d등급\)$/.test(t)) el.textContent = label;
+          if (/^L\d{8,12}$/.test(t) && cur.certNo) el.textContent = cur.certNo;
+          if (/^(19|20)\d{2}[.\-/]\d{2}[.\-/]\d{2}$/.test(t) && cur.birth) el.textContent = cur.birth;
+        });
+        if (cur.grade === '5등급') {
+          var fBd = document.getElementById('f_bd');
+          if (fBd && fBd.textContent.indexOf('120') !== -1) fBd.innerHTML = '<span class="fl"><b>0</b></span>';
+        }
+      }
+
+      sel.onchange = applySeniorToForm;
+      document.getElementById('addSeniorBtn').onclick = function() {
+        var nm = prompt('1단계: 어르신 성함을 입력하세요 (예: 이순신):');
+        if (!nm || !nm.trim()) return;
+        var gr = prompt('2단계: 장기요양등급을 숫자로 입력하세요 (1, 2, 3, 4, 5 중 입력):', '5');
+        if (!gr) return;
+        gr = (gr.replace(/[^1-5]/g, '') || '3') + '등급';
+        var cert = prompt('3단계: 장기요양인정번호를 입력하세요 (예: L1234567890):', 'L');
+        if (!cert || !cert.trim()) return;
+        var birth = prompt('4단계: 생년월일을 입력하세요 (예: 1940.05.12):', '1940.01.01');
+        if (!birth || !birth.trim()) return;
+
+        seniors.push({ name: nm.trim(), grade: gr, certNo: cert.trim(), birth: birth.trim() });
+        localStorage.setItem('dolbom_seniors_v2', JSON.stringify(seniors));
+        renderSeniors(seniors.length - 1);
+      };
+      document.getElementById('delSeniorBtn').onclick = function() {
+        if (!seniors.length) return;
+        var idx = Number(sel.value) || 0;
+        if (!confirm(seniors[idx].name + ' 어르신을 목록에서 삭제할까요?')) return;
+        seniors.splice(idx, 1);
+        localStorage.setItem('dolbom_seniors_v2', JSON.stringify(seniors));
+        renderSeniors(0);
+      };
+      renderSeniors(0);
+    }
+
+    function toPoliteKorean(txt) {
+      if (!txt) return txt;
+      return txt
+        .replace(/안심시켜\s*드림(?=\s*\.|\s*$)/g, '안심시켜 드렸습니다.')
+        .replace(/되찾으심(?=\s*\.|\s*$)/g, '되찾으셨습니다.')
+        .replace(/([가-힣])드림(?=\s*\.|\s*$)/g, '$1드렸습니다.')
+        .replace(/([가-힣])하심(?=\s*\.|\s*$)/g, '$1하셨습니다.')
+        .replace(/([가-힣])으심(?=\s*\.|\s*$)/g, '$1으셨습니다.')
+        .replace(/진행함(?=\s*\.|\s*$)/g, '진행했습니다.')
+        .replace(/회복함(?=\s*\.|\s*$)/g, '회복하셨습니다.')
+        .replace(/유도함(?=\s*\.|\s*$)/g, '유도했습니다.')
+        .replace(/보조함(?=\s*\.|\s*$)/g, '보조해 드렸습니다.')
+        .replace(/제공함(?=\s*\.|\s*$)/g, '제공해 드렸습니다.')
+        .replace(/실시함(?=\s*\.|\s*$)/g, '실시했습니다.')
+        .replace(/격려함(?=\s*\.|\s*$)/g, '격려해 드렸습니다.')
+        .replace(/확인함(?=\s*\.|\s*$)/g, '확인했습니다.')
+        .replace(/정돈함(?=\s*\.|\s*$)/g, '정돈했습니다.')
+        .replace(/안정됨(?=\s*\.|\s*$)/g, '안정을 되찾으셨습니다.')
+        .replace(/함께\s*함(?=\s*\.|\s*$)/g, '함께 했습니다.')
+        .replace(/([가-힣])왔음(?=\s*\.|\s*$)/g, '$1왔습니다.')
+                .replace(/([가-힣])옴(?=\s*\.|\s*$)/g, '$1왔습니다.')
+
+        .replace(/([가-힣])했음(?=\s*\.|\s*$)/g, '$1했습니다.')
+        .replace(/([가-힣])드렸음(?=\s*\.|\s*$)/g, '$1드렸습니다.')
+        .replace(/([가-힣])하셨음(?=\s*\.|\s*$)/g, '$1하셨습니다.')
+        .replace(/([가-힣])되었음(?=\s*\.|\s*$)/g, '$1되었습니다.')
+        .replace(/([가-힣])됨(?=\s*\.|\s*$)/g, '$1되었습니다.')
+        .replace(/([가-힣])보임(?=\s*\.|\s*$)/g, '$1보이셨습니다.')
+        .replace(/([가-힣])있음(?=\s*\.|\s*$)/g, '$1있었습니다.')
+        .replace(/([가-힣])없음(?=\s*\.|\s*$)/g, '$1없었습니다.')
+        .replace(/([가-힣])함(?=\s*\.|\s*$)/g, '$1했습니다.')
+        .replace(/\.+/g, '.');
+    }
+
+    setInterval(function() {
+      var sel = document.getElementById('seniorSelect');
+      var cur = sel ? (seniors[Number(sel.value) || 0] || seniors[0]) : null;
+      if (cur && cur.grade === '5등급') {
+        var fBd = document.getElementById('f_bd');
+        if (fBd && fBd.textContent.indexOf('120') !== -1) fBd.innerHTML = '<span class="fl"><b>0</b></span>';
+        document.querySelectorAll('#printArea tr').forEach(function(tr) {
+          if (tr.textContent && tr.textContent.indexOf('신체활동') !== -1 && tr.textContent.indexOf('120') !== -1) {
+            tr.querySelectorAll('td, span, b').forEach(function(cell) {
+              if (cell.children.length === 0 && cell.textContent.trim() === '120') cell.textContent = '0';
+              if (cell.children.length === 0 && cell.textContent.trim() === '120분') cell.textContent = '0분';
+            });
+          }
+        });
+      }
+      document.querySelectorAll('div, pre, p, span, textarea').forEach(function(el) {
+        if (el.closest('#printArea') || el.id === 'tx' || el.id === 'nt' || (el.id && el.id.indexOf('note') !== -1) || (el.className && String(el.className).indexOf('note') !== -1)) return;
+        var box = el.parentElement;
+        var isGuardianBox = (el.id && el.id.toLowerCase().indexOf('guard') !== -1) || (box && box.textContent && (box.textContent.indexOf('보호자') !== -1 || box.textContent.indexOf('안심') !== -1));
+        if (!isGuardianBox) return;
+        var v = (el.tagName === 'TEXTAREA') ? el.value : (el.children.length === 0 ? el.textContent : '');
+        if (v && (v.indexOf('함') !== -1 || v.indexOf('음') !== -1 || v.indexOf('됨') !== -1 || v.indexOf('임') !== -1 || v.indexOf('심') !== -1 || v.indexOf('드림') !== -1)) {
+          var polite = toPoliteKorean(v);
+          if (polite !== v) {
+            if (el.tagName === 'TEXTAREA') el.value = polite;
+            else el.textContent = polite;
+          }
+        }
+      });
+    }, 800);
+
+    var pa = document.getElementById('printArea');
+    if (pa) {
+      pa.addEventListener('click', function(e) {
+        var target = e.target;
+        if (!target) return;
+        var txt = target.textContent || '';
+        if (txt.indexOf('(서명)') !== -1 || (txt.indexOf('서명') !== -1 && target.tagName === 'TD')) {
+          openSignPad(target);
+        }
+      });
+    }
+
+    function openSignPad(cell) {
+      if (document.getElementById('signModal')) return;
+      var modal = document.createElement('div');
+      modal.id = 'signModal';
+      modal.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.65);z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;';
+      modal.innerHTML = '<div style="background:#fff;padding:16px;border-radius:12px;width:100%;max-width:420px;text-align:center;">' +
+        '<div style="font-weight:bold;font-size:16px;margin-bottom:8px;">✍️ 손가락으로 크게 서명해 주세요</div>' +
+        '<canvas id="signCanvas" width="360" height="180" style="border:2px solid #334155;border-radius:8px;background:#fff;touch-action:none;width:100%;height:180px;"></canvas>' +
+        '<div style="display:flex;gap:8px;margin-top:12px;">' +
+        '<button type="button" id="signClear" style="flex:1;padding:10px;background:#e2e8f0;border:none;border-radius:8px;font-weight:bold;">지우기</button>' +
+        '<button type="button" id="signCancel" style="flex:1;padding:10px;background:#94a3b8;color:#fff;border:none;border-radius:8px;font-weight:bold;">취소</button>' +
+        '<button type="button" id="signDone" style="flex:2;padding:10px;background:#16a34a;color:#fff;border:none;border-radius:8px;font-weight:bold;">서명 완료</button>' +
+        '</div></div>';
+      document.body.appendChild(modal);
+
+      var cvs = document.getElementById('signCanvas');
+      var ctx = cvs.getContext('2d');
+      ctx.lineWidth = 3;
+      ctx.lineCap = 'round';
+      ctx.strokeStyle = '#000';
+      var drawing = false;
+      function getPos(ev) {
+        var r = cvs.getBoundingClientRect();
+        var t = ev.touches ? ev.touches[0] : ev;
+        return { x: (t.clientX - r.left) * (cvs.width / r.width), y: (t.clientY - r.top) * (cvs.height / r.height) };
+      }
+      cvs.addEventListener('pointerdown', function(ev) { drawing = true; var p = getPos(ev); ctx.beginPath(); ctx.moveTo(p.x, p.y); });
+      cvs.addEventListener('pointermove', function(ev) { if (!drawing) return; var p = getPos(ev); ctx.lineTo(p.x, p.y); ctx.stroke(); });
+      cvs.addEventListener('pointerup', function() { drawing = false; });
+
+      document.getElementById('signClear').onclick = function() { ctx.clearRect(0, 0, cvs.width, cvs.height); };
+      document.getElementById('signCancel').onclick = function() { modal.remove(); };
+      document.getElementById('signDone').onclick = function() {
+        var dataUrl = cvs.toDataURL('image/png');
+        var img = document.createElement('img');
+        img.src = dataUrl;
+        img.style.cssText = 'height:26px;vertical-align:middle;';
+        cell.innerHTML = '';
+        cell.appendChild(img);
+        cell.appendChild(document.createTextNode(' (서명완료)'));
+        modal.remove();
+      };
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initDolbomAddons);
+  else initDolbomAddons();
+      function initStorageAndSync() {
+    var tx = document.getElementById('tx');
+    var bar = document.getElementById('seniorBar');
+    if (bar && !document.getElementById('saveRecordBtn')) {
+      var histWrap = document.createElement('div');
+      histWrap.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px;align-items:center;width:100%;margin-top:6px;padding-top:6px;border-top:1px dashed #cbd5e1;';
+      histWrap.innerHTML =
+        '<button type="button" id="saveRecordBtn" style="padding:6px 10px;background:#059669;color:#fff;border:none;border-radius:6px;font-weight:bold;font-size:13px;cursor:pointer;">💾 오늘 기록 보관</button>' +
+        '<select id="historySelect" style="padding:6px 8px;font-size:13px;border-radius:6px;border:1px solid #94a3b8;max-width:190px;"><option value="">📂 지난 기록 불러오기 (날짜별)</option></select>' +
+        '<button type="button" id="delHistoryBtn" style="padding:6px 8px;background:#dc2626;color:#fff;border:none;border-radius:6px;font-weight:bold;font-size:12px;cursor:pointer;">기록삭제</button>' +
+        '<button type="button" id="clearDraftBtn" style="padding:6px 8px;background:#64748b;color:#fff;border:none;border-radius:6px;font-size:12px;cursor:pointer;">새로쓰기</button>';
+            var paTarget = document.getElementById('printArea');
+      if (paTarget) paTarget.parentNode.insertBefore(histWrap, paTarget);
+      else bar.appendChild(histWrap);
+
+
+      var hSel = document.getElementById('historySelect');
+      function refreshHistoryList() {
+        var list = [];
+        try { list = JSON.parse(localStorage.getItem('dolbom_history_v1') || '[]'); } catch(e) {}
+        hSel.innerHTML = '<option value="">📂 지난 기록 불러오기 (' + list.length + '건)</option>';
+        list.forEach(function(item, idx) {
+          var opt = document.createElement('option');
+          opt.value = idx;
+          opt.textContent = item.date + ' | ' + item.senior;
+          hSel.appendChild(opt);
+        });
+      }
+
+      document.getElementById('saveRecordBtn').onclick = function() {
+        var list = [];
+        try { list = JSON.parse(localStorage.getItem('dolbom_history_v1') || '[]'); } catch(e) {}
+        var d = new Date();
+        var dateStr = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+        var sel = document.getElementById('seniorSelect');
+        var sName = (sel && sel.options[sel.selectedIndex]) ? sel.options[sel.selectedIndex].textContent : '수급자';
+        var pa = document.getElementById('printArea');
+        var newItem = {
+          date: dateStr,
+          senior: sName,
+          tx: tx ? tx.value : '',
+          html: pa ? pa.innerHTML : ''
+        };
+        var existIdx = list.findIndex(function(x) { return x.date === dateStr && x.senior === sName; });
+        if (existIdx !== -1) list[existIdx] = newItem;
+        else list.unshift(newItem);
+        if (list.length > 60) list.pop();
+        localStorage.setItem('dolbom_history_v1', JSON.stringify(list));
+        refreshHistoryList();
+        alert('✅ [' + dateStr + ' ' + sName + '] 기록이 저장(업데이트)되었습니다.');
+      };
+
+      document.getElementById('delHistoryBtn').onclick = function() {
+        if (hSel.value === '') { alert('먼저 삭제할 지난 기록을 목록에서 선택해 주세요.'); return; }
+        var list = [];
+        try { list = JSON.parse(localStorage.getItem('dolbom_history_v1') || '[]'); } catch(e) {}
+        var idx = Number(hSel.value);
+        if (!list[idx]) return;
+        if (!confirm('[' + list[idx].date + ' | ' + list[idx].senior + '] 기록을 삭제할까요?')) return;
+        list.splice(idx, 1);
+        localStorage.setItem('dolbom_history_v1', JSON.stringify(list));
+        refreshHistoryList();
+      };
+
+      hSel.onchange = function() {
+        if (hSel.value === '') return;
+        var list = [];
+        try { list = JSON.parse(localStorage.getItem('dolbom_history_v1') || '[]'); } catch(e) {}
+        var item = list[Number(hSel.value)];
+        if (!item) return;
+        if (!confirm('[' + item.date + ' | ' + item.senior + '] 기록을 불러올까요?')) { hSel.value = ''; return; }
+        var sel = document.getElementById('seniorSelect');
+        if (sel && item.senior) {
+          for (var k = 0; k < sel.options.length; k++) {
+            if (sel.options[k].textContent === item.senior) { sel.selectedIndex = k; break; }
+          }
+        }
+        if (tx) tx.value = item.tx || '';
+        var pa = document.getElementById('printArea');
+        if (pa && item.html) {
+          pa.innerHTML = item.html;
+          try {
+            localStorage.setItem('dolbom_autosave_v1', JSON.stringify({ tx: tx ? tx.value : '', html: pa.innerHTML }));
+          } catch(e) {}
+        }
+      };
+
+      document.getElementById('clearDraftBtn').onclick = function() {
+        if (!confirm('화면을 비우고 새 기록을 작성할까요? (보관함에 저장된 기록은 유지됩니다)')) return;
+        localStorage.removeItem('dolbom_autosave_v1');
+        location.reload();
+      };
+
+      refreshHistoryList();
+    }
+
+    try {
+      var draft = JSON.parse(localStorage.getItem('dolbom_autosave_v1') || 'null');
+      if (draft && draft.html) {
+        if (tx && draft.tx) tx.value = draft.tx;
+        var pa = document.getElementById('printArea');
+        if (pa) pa.innerHTML = draft.html;
+      }
+    } catch(e) {}
+
+    setInterval(function() {
+      var sel = document.getElementById('seniorSelect');
+      var curText = (sel && sel.options[sel.selectedIndex]) ? sel.options[sel.selectedIndex].textContent : '';
+      var gMatch = curText.match(/(\d등급)/);
+      var curGrade = gMatch ? gMatch[1] : '';
+
+      document.querySelectorAll('#printArea tr').forEach(function(tr) {
+        var cells = tr.querySelectorAll('td, th');
+        for (var i = 0; i < cells.length - 1; i++) {
+          var key = cells[i].textContent.replace(/\s+/g, '');
+          if (curGrade && key.indexOf('장기요양등급') !== -1) {
+            cells[i + 1].textContent = curGrade;
+          }
+        }
+      });
+      var txNow = document.getElementById('tx');
+      var txtVal = txNow ? txNow.value : '';
+      if (txtVal && !/휠체어|지팡이|워커|보행기|실버카|목발|부축|이동도움/.test(txtVal)) {
+        document.querySelectorAll('#printArea td, #printArea th, #printArea span, #printArea div').forEach(function(cell) {
+          var ct = (cell.textContent || '').replace(/\s+/g, '');
+                    if ((ct.indexOf('이동도움') !== -1 || ct.indexOf('보행') !== -1 || ct.indexOf('장구') !== -1) && ct.indexOf('이동변기') === -1) {
+            [cell, cell.nextElementSibling, cell.previousElementSibling].forEach(function(box) {
+              if (!box) return;
+              box.querySelectorAll('input[type="checkbox"]').forEach(function(cb) { cb.checked = false; });
+              if (box.children.length === 0) box.innerHTML = box.innerHTML.replace(/☑|✔|■|V/g, '□');
+            });
+          }
+
+        });
+      }
+
+      if (curGrade === '5등급') {
+        document.querySelectorAll('#printArea td, #printArea span, #printArea b, #printArea div').forEach(function(cell) {
+          if (cell.children.length > 0) return;
+          var noSpace = cell.textContent.trim().replace(/\s+/g, '');
+          if (noSpace === '120') cell.textContent = '0';
+          if (noSpace === '120분') cell.textContent = '0분';
+        });
+      }
+
+      var pa = document.getElementById('printArea');
+      if (pa) {
+        try {
+          localStorage.setItem('dolbom_autosave_v1', JSON.stringify({
+            tx: tx ? tx.value : '',
+            html: pa.innerHTML
+          }));
+        } catch(e) {}
+      }
+    }, 1000);
+  }
+  document.addEventListener('click', function(e) {
+    var btn = e.target && e.target.closest('button');
+    if (!btn || (btn.textContent || '').indexOf('변환') === -1) return;
+
+    // 변환 전 같은 어르신의 이전 날짜 기록(주간 누적용) 확인
+    var selBefore = document.getElementById('seniorSelect');
+    var sNameBefore = (selBefore && selBefore.options[selBefore.selectedIndex]) ? selBefore.options[selBefore.selectedIndex].textContent : '';
+    var dNow = new Date();
+    var todayStr = dNow.getFullYear() + '-' + String(dNow.getMonth() + 1).padStart(2, '0') + '-' + String(dNow.getDate()).padStart(2, '0');
+    var prevList = [];
+    try { prevList = JSON.parse(localStorage.getItem('dolbom_history_v1') || '[]'); } catch(err) {}
+    var prevRecord = prevList.find(function(x) { return x.senior === sNameBefore && x.date !== todayStr && x.html; });
+
+    [2500, 4500].forEach(function(ms) {
+      setTimeout(function() {
+        var tx = document.getElementById('tx');
+        var v = tx ? tx.value : '';
+        var hasPosture = /체위|눕|엎드|돌아눕|자세변경/.test(v);
+        var hasWalkAid = /휠체어|지팡이|워커|보행기|실버카|목발|부축|이동도움/.test(v);
+        var hasExercise = /운동기구|놀이기구|놀이터|스트레칭|근력|관절|재활|운동/.test(v);
+
+        function setItemCheck(el, isChecked) {
+          var cbs = el.querySelectorAll('input[type="checkbox"]');
+          if (cbs.length) {
+            cbs.forEach(function(cb) { cb.checked = isChecked; });
+          } else {
+            el.innerHTML = isChecked
+              ? el.innerHTML.replace(/□/g, '☑')
+              : el.innerHTML.replace(/☑|✔|■|V/g, '□');
+          }
+        }
+
+        document.querySelectorAll('#printArea td, #printArea tr').forEach(function(el) {
+          if (el.tagName === 'TR' && el.querySelectorAll('td').length > 2) return;
+          var t = (el.textContent || '').replace(/\s+/g, '');
+          if (t.indexOf('체위변경') !== -1) setItemCheck(el, hasPosture);
+          if ((t.indexOf('이동도움') !== -1 || t.indexOf('보행') !== -1 || t.indexOf('장구') !== -1) && t.indexOf('이동변기') === -1) {
+            [el, el.nextElementSibling, el.previousElementSibling].forEach(function(box) {
+              if (!box) return;
               box.querySelectorAll('input[type="checkbox"]').forEach(function(cb) { cb.checked = hasWalkAid; });
               if (box.children.length === 0) {
                 box.innerHTML = hasWalkAid ? box.innerHTML.replace(/□/g, '☑') : box.innerHTML.replace(/☑|✔|■|V/g, '□');
@@ -213,7 +1212,7 @@ window.addEventListener('load', function() {
       '<select id="historySelect" style="padding:7px 8px;font-size:13px;border-radius:6px;border:1px solid #94a3b8;max-width:200px;"><option value="">📂 지난 기록 불러오기</option></select>' +
       '<button type="button" id="delHistoryBtn" style="padding:7px 9px;background:#dc2626;color:#fff;border:none;border-radius:6px;font-weight:bold;font-size:12px;cursor:pointer;">기록삭제</button>' +
       '<button type="button" id="clearDraftBtn" style="padding:7px 9px;background:#64748b;color:#fff;border:none;border-radius:6px;font-size:12px;cursor:pointer;">새로쓰기</button>';
-if (!document.getElementById('appTopLogoBar')) { var tb = document.createElement('div'); tb.id = 'appTopLogoBar'; tb.style.cssText = 'width:100%;background:#eef6ff;border-left:5px solid #1a5abc;padding:12px 14px;margin-bottom:6px;border-radius:8px;font-size:18px;font-weight:900;color:#1a5abc;display:flex;align-items:center;gap:8px;box-sizing:border-box;'; tb.innerHTML = '<img src="효나누미.jpg" alt="로고" style="height:28px;vertical-align:middle;border-radius:4px;">말로 쓰는 돌봄노트'; var pNotice = document.createElement('div'); pNotice.id = 'patentNoticeBar'; pNotice.style.cssText = 'width:100%;background:#f8fafc;border:1px solid #cbd5e1;padding:6px 10px;margin-bottom:12px;border-radius:6px;font-size:11.5px;color:#475569;text-align:center;line-height:1.4;box-sizing:border-box;'; pNotice.innerHTML = '<b>특허출원 제10-2026-0262432호 권리 보호 대상</b><br>무단 복제·배포 및 상업적 이용 금지'; var pCard = document.getElementById('tx')?.closest('.card'); if (pCard && pCard.parentElement) { pCard.parentElement.insertBefore(tb, pCard); pCard.parentElement.insertBefore(pNotice, pCard); if (tb.previousElementSibling && tb.previousElementSibling.textContent.indexOf('말로 쓰는 돌봄노트') !== -1) tb.previousElementSibling.style.display = 'none'; } var fixTimer = setInterval(function() { var fn = document.getElementById('f_name'); if (fn && /\((남|여)\)/.test(fn.textContent)) fn.textContent = fn.textContent.replace(/\s*\((남|여)\)/g, ''); var sb = document.getElementById('seniorBar'); if (sb && !sb.dataset.fixed2Row) { sb.dataset.fixed2Row = '1'; sb.style.cssText = 'display:flex !important;flex-wrap:wrap !important;align-items:center !important;justify-content:space-between !important;gap:4px !important;background:#f8fbff;border:1px solid #dbeafe;padding:9px;border-radius:10px;margin-bottom:12px;box-sizing:border-box;'; var sel = document.getElementById('seniorSelect'); var allBtns = Array.from(sb.querySelectorAll('button')); var infoBtn = allBtns.find(function(b) { return b.textContent.indexOf('인적') !== -1; }); var addBtn = allBtns.find(function(b) { return b.textContent.indexOf('추가') !== -1; }); var delBtn = allBtns.find(function(b) { return b.textContent.indexOf('삭제') !== -1 && b.textContent.indexOf('기록') === -1; }); var cogLbl = sb.querySelector('label'); if (sel) sel.setAttribute('style', 'flex:1 1 auto !important;width:auto !important;min-width:80px !important;max-width:45% !important;padding:6px 3px !important;border-radius:8px;border:1px solid #cbd5e1;font-size:13px;font-weight:bold;'); if (infoBtn) { infoBtn.textContent = '인적사항'; infoBtn.setAttribute('style', 'padding:7px 8px !important;background:#2563eb;color:#fff;border:none;border-radius:8px;font-size:12px;font-weight:bold;white-space:nowrap;flex-shrink:0;margin:0 !important;'); sb.insertBefore(infoBtn, cogLbl || null); } var row2 = document.createElement('div'); row2.style.cssText = 'display:flex;width:100%;align-items:center;justify-content:space-between;gap:5px;margin-top:5px;'; if (cogLbl) { cogLbl.style.cssText = 'display:flex;align-items:center;gap:4px;font-size:12px;font-weight:bold;color:#1e3a8a;background:#fefce8;border:1px solid #fde047;padding:6px 8px;border-radius:8px;white-space:nowrap;flex-shrink:0;'; row2.appendChild(cogLbl); } if (addBtn) { addBtn.style.cssText = 'flex:1;padding:7px 6px;background:#2563eb;color:#fff;border:none;border-radius:8px;font-size:12px;font-weight:bold;white-space:nowrap;text-align:center;'; row2.appendChild(addBtn); } if (delBtn) { delBtn.style.cssText = 'padding:7px 10px;background:#94a3b8;color:#fff;border:none;border-radius:8px;font-size:12px;font-weight:bold;white-space:nowrap;flex-shrink:0;'; row2.appendChild(delBtn); } sb.appendChild(row2); } document.querySelectorAll('div').forEach(function(m) { if (m.style.position === 'fixed' && m.textContent.indexOf('어르신 추가') !== -1 && !m.dataset.genderAdded) { m.dataset.genderAdded = '1'; var inp = m.querySelector('input[type="text"]'); if (inp) { var gWrap = document.createElement('div'); gWrap.style.cssText = 'margin:8px 0;padding:8px;background:#f1f5f9;border-radius:8px;font-size:13px;font-weight:bold;display:flex;align-items:center;gap:12px;'; gWrap.innerHTML = '<span>성별 선택:</span><label style="cursor:pointer;"><input type="radio" name="popGender" value="여" checked> 여성(여)</label><label style="cursor:pointer;"><input type="radio" name="popGender" value="남"> 남성(남)</label>'; inp.insertAdjacentElement('afterend', gWrap); var okBtn = Array.from(m.querySelectorAll('button')).find(function(b) { return b.textContent.indexOf('추가') !== -1 || b.textContent.indexOf('저장') !== -1 || b.textContent.indexOf('확인') !== -1; }); if (okBtn) { okBtn.addEventListener('click', function() { var gv = m.querySelector('input[name="popGender"]:checked')?.value || '여'; if (inp.value && !/\((남|여)\)/.test(inp.value)) inp.value = inp.value.trim() + '(' + gv + ')'; }, true); } } } }); var pa = document.getElementById('printArea'); if (pa && !document.getElementById('customHistWrap')) { var oldSave = document.getElementById('saveRecordBtn'); if (oldSave && oldSave.parentElement) oldSave.parentElement.remove(); var hw = document.createElement('div'); hw.id = 'customHistWrap'; hw.style.cssText = 'display:flex !important;flex-wrap:wrap !important;align-items:center !important;gap:6px !important;width:100% !important;background:#ffffff !important;border:1px solid #cbd5e1 !important;padding:10px !important;border-radius:10px !important;margin:10px 0 12px 0 !important;box-sizing:border-box !important;'; hw.innerHTML = '<button type="button" id="saveRecordBtn" style="padding:7px 10px;background:#059669;color:#fff;border:none;border-radius:6px;font-weight:bold;font-size:12.5px;cursor:pointer;">💾 오늘 기록 보관</button><select id="historySelect" style="flex:1;min-width:120px;padding:7px 6px;border-radius:6px;border:1px solid #94a3b8;font-size:12.5px;"><option value="">📂 지난 기록 불러오기</option></select><button type="button" id="delHistoryBtn" style="padding:7px 8px;background:#dc2626;color:#fff;border:none;border-radius:6px;font-weight:bold;font-size:12px;cursor:pointer;">기록삭제</button><button type="button" id="clearDraftBtn" style="padding:7px 8px;background:#64748b;color:#fff;border:none;border-radius:6px;font-size:12px;cursor:pointer;">새로쓰기</button>'; pa.parentElement.insertBefore(hw, pa); if (typeof refreshHistoryList === 'function') refreshHistoryList(); } var wTbl = document.querySelector('#printArea table'); if (wTbl && !wTbl.dataset.dayPickInit) { wTbl.dataset.dayPickInit = '1'; var trs = wTbl.querySelectorAll('tr'); var hRow = null; for (var i = 0; i < trs.length; i++) { if (trs[i].textContent.indexOf('1일차') !== -1) { hRow = trs[i]; break; } } if (hRow) { var ths = hRow.querySelectorAll('th'); var startIdx = -1; for (var j = 0; j < ths.length; j++) { if (ths[j].textContent.indexOf('1일차') !== -1) { startIdx = j; break; } } if (startIdx !== -1) { for (var d = 1; d <= 7; d++) { var th = ths[startIdx + d - 1]; if (th) { th.innerHTML = '<label style="display:inline-flex;align-items:center;justify-content:center;gap:2px;cursor:pointer;margin:0;white-space:nowrap;"><input type="checkbox" class="dayPickChk" data-day="' + d + '" ' + (d === 1 ? 'checked' : '') + ' style="width:13px;height:13px;margin:0;cursor:pointer;"><span>' + d + '일차</span></label>'; } } hRow.addEventListener('change', function(e) { if (!e.target.classList.contains('dayPickChk')) return; var targetDay = parseInt(e.target.getAttribute('data-day'), 10); hRow.querySelectorAll('.dayPickChk').forEach(function(cb) { cb.checked = (parseInt(cb.getAttribute('data-day'), 10) === targetDay); }); var rows = wTbl.querySelectorAll('tr'); for (var r = 5; r < rows.length; r++) { var tds = rows[r].querySelectorAll('td'); if (tds.length < 7) continue; var curTd = rows[r].querySelector('td[id^="w_"]'); var targetTd = tds[targetDay - 1]; if (curTd && targetTd && curTd !== targetTd) { targetTd.id = curTd.id; targetTd.className = curTd.className; targetTd.style.cssText = curTd.style.cssText; targetTd.innerHTML = curTd.innerHTML; curTd.removeAttribute('id'); curTd.className = ''; curTd.innerHTML = ''; } } }); } } } }, 300); }
+ if (!document.getElementById('appTopLogoBar')) { var tb = document.createElement('div'); tb.id = 'appTopLogoBar'; tb.style.cssText = 'width:100%;background:#eef6ff;border-left:5px solid #1a5abc;padding:12px 14px;margin-bottom:6px;border-radius:8px;font-size:18px;font-weight:900;color:#1a5abc;display:flex;align-items:center;gap:8px;box-sizing:border-box;'; tb.innerHTML = '<img src="효나누미.jpg" alt="로고" style="height:28px;vertical-align:middle;border-radius:4px;">말로 쓰는 돌봄노트'; var pNotice = document.createElement('div'); pNotice.id = 'patentNoticeBar'; pNotice.style.cssText = 'width:100%;background:#f8fafc;border:1px solid #cbd5e1;padding:6px 10px;margin-bottom:12px;border-radius:6px;font-size:11.5px;color:#475569;text-align:center;line-height:1.4;box-sizing:border-box;'; pNotice.innerHTML = '<b>특허출원 제10-2026-0262432호 권리 보호 대상</b><br>무단 복제·배포 및 상업적 이용 금지'; var pCard = document.getElementById('tx')?.closest('.card'); if (pCard && pCard.parentElement) { pCard.parentElement.insertBefore(tb, pCard); pCard.parentElement.insertBefore(pNotice, pCard); if (tb.previousElementSibling && tb.previousElementSibling.textContent.indexOf('말로 쓰는 돌봄노트') !== -1) tb.previousElementSibling.style.display = 'none'; } setTimeout(function() { var sb = document.getElementById('seniorBar') || document.getElementById('seniorSelect')?.closest('div'); if (sb && !sb.dataset.fixed2Row) { sb.dataset.fixed2Row = '1'; sb.style.cssText = 'display:flex !important;flex-wrap:wrap !important;align-items:center !important;justify-content:space-between !important;gap:6px !important;background:#f8fbff;border:1px solid #dbeafe;padding:10px;border-radius:10px;margin-bottom:12px;'; var sel = document.getElementById('seniorSelect'); var allBtns = Array.from(sb.querySelectorAll('button')); var infoBtn = allBtns.find(function(b) { return b.textContent.indexOf('인적') !== -1; }); var addBtn = allBtns.find(function(b) { return b.textContent.indexOf('추가') !== -1; }); var delBtn = allBtns.find(function(b) { return b.textContent.indexOf('삭제') !== -1; }); var cogLbl = sb.querySelector('label'); if (sel) sel.setAttribute('style', 'flex:1 1 auto !important;width:auto !important;min-width:95px !important;max-width:46% !important;padding:6px 4px !important;border-radius:8px;border:1px solid #cbd5e1;font-size:13.5px;font-weight:bold;'); if (infoBtn) { infoBtn.setAttribute('style', 'padding:7px 9px !important;background:#2563eb;color:#fff;border:none;border-radius:8px;font-size:12.5px;font-weight:bold;white-space:nowrap;flex-shrink:0;margin:0 !important;'); sb.insertBefore(infoBtn, cogLbl || null); } var row2 = document.createElement('div'); row2.style.cssText = 'display:flex;width:100%;align-items:center;justify-content:space-between;gap:5px;margin-top:4px;'; if (cogLbl) { cogLbl.style.cssText = 'display:flex;align-items:center;gap:4px;font-size:12px;font-weight:bold;color:#1e3a8a;background:#fefce8;border:1px solid #fde047;padding:6px 8px;border-radius:8px;white-space:nowrap;flex-shrink:0;'; row2.appendChild(cogLbl); } if (addBtn) { addBtn.style.cssText = 'flex:1;padding:7px 6px;background:#2563eb;color:#fff;border:none;border-radius:8px;font-size:12px;font-weight:bold;white-space:nowrap;text-align:center;'; row2.appendChild(addBtn); } if (delBtn) { delBtn.style.cssText = 'padding:7px 10px;background:#94a3b8;color:#fff;border:none;border-radius:8px;font-size:12px;font-weight:bold;white-space:nowrap;flex-shrink:0;'; row2.appendChild(delBtn); } sb.appendChild(row2); } var wTbl = document.querySelector('#printArea table'); if (wTbl && !wTbl.dataset.dayPickInit) { wTbl.dataset.dayPickInit = '1'; var trs = wTbl.querySelectorAll('tr'); var hRow = null; for (var i = 0; i < trs.length; i++) { if (trs[i].textContent.indexOf('1일차') !== -1) { hRow = trs[i]; break; } } if (hRow) { var ths = hRow.querySelectorAll('th'); var startIdx = -1; for (var j = 0; j < ths.length; j++) { if (ths[j].textContent.indexOf('1일차') !== -1) { startIdx = j; break; } } if (startIdx !== -1) { for (var d = 1; d <= 7; d++) { var th = ths[startIdx + d - 1]; if (th) { th.innerHTML = '<label style="display:inline-flex;align-items:center;justify-content:center;gap:2px;cursor:pointer;margin:0;white-space:nowrap;"><input type="checkbox" class="dayPickChk" data-day="' + d + '" ' + (d === 1 ? 'checked' : '') + ' style="width:13px;height:13px;margin:0;cursor:pointer;"><span>' + d + '일차</span></label>'; } } hRow.addEventListener('change', function(e) { if (!e.target.classList.contains('dayPickChk')) return; var targetDay = parseInt(e.target.getAttribute('data-day'), 10); hRow.querySelectorAll('.dayPickChk').forEach(function(cb) { cb.checked = (parseInt(cb.getAttribute('data-day'), 10) === targetDay); }); var rows = wTbl.querySelectorAll('tr'); for (var r = 5; r < rows.length; r++) { var tds = rows[r].querySelectorAll('td'); if (tds.length < 7) continue; var curTd = rows[r].querySelector('td[id^="w_"]'); var targetTd = tds[targetDay - 1]; if (curTd && targetTd && curTd !== targetTd) { targetTd.id = curTd.id; targetTd.className = curTd.className; targetTd.style.cssText = curTd.style.cssText; targetTd.innerHTML = curTd.innerHTML; curTd.removeAttribute('id'); curTd.className = ''; curTd.innerHTML = ''; } } }); } } } }, 400); }
 
 
 
