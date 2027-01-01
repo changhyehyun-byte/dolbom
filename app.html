@@ -3077,6 +3077,15 @@ setInterval(function() {
     st.innerHTML = '#printArea, #printArea * { color: #000000 !important; font-family: "Malgun Gothic", "맑은 고딕", dotum, sans-serif !important; } #printArea td, #printArea span, #printArea b, #printArea p, #printArea div { font-weight: normal !important; } #printArea th, #printArea th * { font-weight: bold !important; }';
     document.head.appendChild(st);
   })();
+  // [글씨는 전부 검정색 통일 + 체크 기호(☑, ✓)만 강조색 유지]
+  setInterval(function() {
+    document.querySelectorAll('table td, table span, table b, table label').forEach(function(el) {
+      if (el.children.length === 0) {
+        var t = (el.textContent || '').trim();
+        if (t === '☑' || t === '✓' || t === '✔') el.style.setProperty('color', '#dc2626', 'important');
+      }
+    });
+  }, 500);
 
 </script>
 
