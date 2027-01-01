@@ -46,7 +46,8 @@ th{background:#f1f5f9}.lf{text-align:left;line-height:1.55}
 #lk input{width:100%;padding:14px;font-size:22px;text-align:center;letter-spacing:6px;border:2px solid #185abc;border-radius:12px;margin:14px 0}
 #lk button{width:100%;padding:14px;background:#185abc;color:#fff;border:none;border-radius:12px;font-size:16px;font-weight:bold;cursor:pointer}
 @media print{body *{visibility:hidden}#printArea,#printArea *{visibility:visible}#printArea{position:absolute;left:0;top:0;width:100%}}
-/* 1. 1번·2번 서식 모든 체크(✓)·숫자·글자 정중앙 정렬 (.fl 왼쪽 정렬 덮어쓰기) */
+#printArea td[id^="w_"]:not(#w_nt), #printArea td[id^="ck"] { text-align: center !important; vertical-align: middle !important; } #printArea #w_nt { text-align: left !important; padding: 6px 8px !important; vertical-align: top !important; }
+
 #printArea .fl,
 #printArea td[id^="w_"],
 #printArea td[id^="ck"] {
