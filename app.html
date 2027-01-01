@@ -2787,6 +2787,151 @@ setInterval(function() {
     }
   }, 1300);
 
+  // [7일차 선택 누적 + 날짜 자동입력 및 터치 직접수정 + 설문 숨김/로고·특허]
+  setTimeout(function() {
+    document.querySelectorAll('h1,h2,h3,div,p,span,button,a,label').forEach(function(el) {
+      if (el.closest('#printArea')) return;
+      var t = (el.textContent || '').trim();
+      if (el.children.length === 0 && (t.indexOf('말로 쓰는 돌봄노트') !== -1 || t.indexOf('시제품 직접 체험') !== -1 || t.indexOf('3단계.') !== -1)) {
+        el.style.cssText += ';display:flex;flex-direction:column;align-items:center;text-align:center;';
+        el.innerHTML = '<div style="display:flex;align-items:center;gap:8px;"><img src="효나누미.jpg" onerror="this.style.display=\'none\'" style="width:34px;height:34px;border-radius:8px;background:#fff;padding:2px;"><span>말로 쓰는 돌봄노트</span></div><div style="font-size:11px;font-weight:normal;line-height:1.4;margin-top:5px;opacity:0.9;">(특허출원 제10-2026-0262432호 권리 보호 대상<br>무단 복제·배포 및 상업적 이용 금지)</div>';
+      } else if (el.children.length === 0 && (t.indexOf('가상 인물을 선택') !== -1 || t.indexOf('실제 어르신 성함은 입력하지') !== -1)) {
+        el.style.display = 'none';
+      } else if (/설문 응답 완료|1단계\.|2단계\.|4단계\.|현장 실증 설문|만족도|개인정보 수집|입장 비밀번호/.test(t)) {
+        var c = el.closest('.card') || el.closest('button') || el;
+        if (c && !c.querySelector('#seniorSelect') && !c.querySelector('#tx') && !c.querySelector('#printArea')) c.style.display = 'none';
+      }
+    });
+
+    var sel = document.getElementById('seniorSelect'), pa = document.getElementById('printArea');
+    window._selectedDayCol = 0;
+
+    function getSKey() {
+      if (!sel || !sel.options[sel.selectedIndex]) return 'default';
+      return sel.options[sel.selectedIndex].textContent.replace(/\s*\([남여]\s*·\s*/g, ' (').split('(')[0].trim();
+    }
+    function getWStore() { try { return JSON.parse(localStorage.getItem('dolbom_7day_col_store') || '{}'); } catch(e) { return {}; } }
+    function setWStore(o) { localStorage.setItem('dolbom_7day_col_store', JSON.stringify(o)); }
+
+    function findWeeklyCols() {
+      if (!pa) return null;
+      var tbl = pa.querySelector('table');
+      if (!tbl) return null;
+      var headerCells = null, dateCells = null, rows = [];
+      Array.from(tbl.querySelectorAll('tr')).forEach(function(tr) {
+        var tds = Array.from(tr.querySelectorAll('td, th'));
+        var txt = tr.textContent.replace(/\s+/g, '');
+        if (!headerCells && txt.indexOf('1일차') !== -1 && txt.indexOf('7일차') !== -1 && tds.length >= 7) headerCells = tds.slice(-7);
+        else if (headerCells && !dateCells && (txt.indexOf('월/일') !== -1 || txt.indexOf('제공일자') !== -1) && tds.length >= 7) dateCells = tds.slice(-7);
+        else if (dateCells && tds.length >= 7) rows.push(tds.slice(-7));
+      });
+      return (headerCells && dateCells) ? { headers: headerCells, dates: dateCells, rows: rows } : null;
+    }
+
+    var colsInfo = findWeeklyCols();
+    if (colsInfo && pa && !document.getElementById('dayPickerBar')) {
+      var bar = document.createElement('div');
+      bar.id = 'dayPickerBar'; bar.className = 'no-print';
+      bar.style.cssText = 'padding:10px;margin:10px 0;background:#eff6ff;border:1.5px solid #3b82f6;border-radius:10px;';
+      bar.innerHTML = '<div style="font-size:12.5px;font-weight:bold;color:#1e3a8a;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;"><span>📅 일차 선택 (날짜 칸 터치 시 직접 수정 가능)</span><button type="button" id="clr7DayBtn" style="padding:4px 8px;font-size:11.5px;background:#fff;border:1px solid #93c5fd;border-radius:6px;color:#1d4ed8;font-weight:bold;cursor:pointer;">주간 초기화</button></div>';
+      var btnRow = document.createElement('div');
+      btnRow.style.cssText = 'display:grid;grid-template-columns:repeat(7,1fr);gap:4px;';
+      for (var d = 0; d < 7; d++) {
+        (function(idx) {
+          var lb = document.createElement('label');
+          lb.style.cssText = 'display:flex;flex-direction:column;align-items:center;padding:6px 2px;background:#fff;border:1.5px solid #cbd5e1;border-radius:8px;font-size:12px;font-weight:bold;cursor:pointer;';
+          var cb = document.createElement('input');
+          cb.type = 'radio'; cb.name = 'dolbomDayRadio';
+          if (idx === 0) { cb.checked = true; lb.style.borderColor = '#2563eb'; lb.style.background = '#dbeafe'; }
+          cb.onchange = function() {
+            window._selectedDayCol = idx;
+            Array.from(btnRow.querySelectorAll('label')).forEach(function(l, i) {
+              l.style.borderColor = (i === idx) ? '#2563eb' : '#cbd5e1';
+              l.style.background = (i === idx) ? '#dbeafe' : '#fff';
+            });
+          };
+          var sp = document.createElement('span'); sp.textContent = (idx + 1) + '일차'; sp.style.marginTop = '3px';
+          lb.appendChild(cb); lb.appendChild(sp); btnRow.appendChild(lb);
+        })(d);
+      }
+      bar.appendChild(btnRow);
+      pa.parentNode.insertBefore(bar, pa);
+      document.getElementById('clr7DayBtn').onclick = function() {
+        var k = getSKey();
+        if (!confirm('[' + k + '] 어르신의 1~7일차 누적 기록을 초기화할까요?')) return;
+        var st = getWStore(); delete st[k]; setWStore(st); location.reload();
+      };
+
+      // 각 날짜 칸을 터치/클릭하면 직접 날짜를 고칠 수 있게 활성화
+      colsInfo.dates.forEach(function(cell, cIdx) {
+        cell.contentEditable = 'true';
+        cell.title = '터치하여 날짜 직접 수정';
+        cell.style.cursor = 'text';
+        cell.addEventListener('blur', function() {
+          var editedDate = cell.textContent.trim();
+          var st = getWStore(), k = getSKey();
+          if (!st[k]) st[k] = {};
+          if (!st[k][cIdx]) st[k][cIdx] = { date: editedDate, vals: [] };
+          else st[k][cIdx].date = editedDate;
+          setWStore(st);
+        });
+      });
+    }
+
+    function renderAllCols() {
+      var inf = findWeeklyCols();
+      if (!inf) return;
+      var sData = getWStore()[getSKey()] || {};
+      for (var c = 0; c < 7; c++) {
+        var colObj = sData[c];
+        if (colObj) {
+          inf.dates[c].textContent = colObj.date || '/';
+          inf.rows.forEach(function(rCells, ri) {
+            if (rCells[c] && typeof colObj.vals[ri] === 'string') {
+              rCells[c].textContent = colObj.vals[ri];
+              rCells[c].style.color = (colObj.vals[ri] === '✓' || colObj.vals[ri] === '☑') ? '#ea580c' : '';
+            }
+          });
+        } else {
+          inf.dates[c].textContent = '/';
+          inf.rows.forEach(function(rCells) {
+            if (rCells[c]) {
+              var curT = rCells[c].textContent.trim();
+              if (curT === '✓' || curT === '☑' || curT === '□') rCells[c].textContent = '□';
+              else if (/\d+분/.test(curT)) rCells[c].textContent = '0분';
+              rCells[c].style.color = '';
+            }
+          });
+        }
+      }
+    }
+
+    function saveSelectedCol() {
+      var inf = findWeeklyCols();
+      if (!inf) return;
+      var colIdx = window._selectedDayCol || 0;
+      var st = getWStore(), k = getSKey();
+      if (!st[k]) st[k] = {};
+      var prevCustomDate = (st[k][colIdx] && st[k][colIdx].date && st[k][colIdx].date !== '/' && st[k][colIdx].date !== '-') ? st[k][colIdx].date : '';
+      var now = new Date();
+      var autoDate = (now.getMonth() + 1) + '/' + now.getDate();
+      var finalDate = prevCustomDate || autoDate;
+      var newVals = inf.rows.map(function(rCells) { return rCells[0].textContent.trim(); });
+      st[k][colIdx] = { date: finalDate, vals: newVals };
+      setWStore(st);
+      renderAllCols();
+    }
+
+    document.addEventListener('click', function(e) {
+      var btn = e.target && e.target.closest('button');
+      if (btn && (btn.textContent || '').indexOf('변환') !== -1) {
+        setTimeout(saveSelectedCol, 1600);
+        setTimeout(saveSelectedCol, 3500);
+      }
+    });
+    if (sel) sel.addEventListener('change', function() { setTimeout(renderAllCols, 200); });
+    setTimeout(renderAllCols, 400);
+  }, 1500);
 
 </script>
 
