@@ -2685,6 +2685,132 @@ if (!document.getElementById('appTopLogoBar')) { var tb = document.createElement
       pa.parentNode.insertBefore(rBtn, pa);
     }
   }, 1500);
+  // [수급자 2줄 정렬 + 7일 주간 누적 저장·복원 + 표 위 초기화 버튼]
+  setTimeout(function() {
+    var sel = document.getElementById('seniorSelect');
+    var pa = document.getElementById('printArea');
+    if (!sel) return;
+
+    // 1. 수급자 영역 2줄 강제 정렬
+    var allEls = Array.from(document.querySelectorAll('label, button, div, span')).filter(function(el) {
+      return !el.closest('#printArea') && !el.contains(sel);
+    });
+    function pickEl(txt, ex) {
+      var arr = allEls.filter(function(el) {
+        var t = (el.textContent || '').trim();
+        if (ex && t.indexOf(ex) !== -1) return false;
+        return t.indexOf(txt) !== -1 && t.length <= 16;
+      });
+      arr.sort(function(a, b) { return a.children.length - b.children.length; });
+      return arr[0] || null;
+    }
+    var cogEl = pickEl('인지형') || pickEl('인지활동');
+    var addEl = pickEl('어르신 추가') || pickEl('추가');
+    var infoEl = pickEl('인적사항');
+    var delEl = pickEl('삭제', '기록');
+
+    var box = sel.parentElement;
+    for (var i = 0; i < 5; i++) {
+      if (box && cogEl && addEl && infoEl && delEl && box.contains(cogEl) && box.contains(delEl)) break;
+      if (box) box = box.parentElement;
+    }
+    if (box && cogEl && addEl && infoEl && delEl) {
+      var r1 = document.createElement('div');
+      r1.style.cssText = 'display:flex !important;align-items:center !important;gap:6px !important;margin-bottom:8px !important;width:100% !important;flex-wrap:nowrap !important;';
+      var lbl1 = document.createElement('span');
+      lbl1.innerHTML = '👤 <b>수급자:</b>';
+      lbl1.style.cssText = 'font-size:13.5px;white-space:nowrap;flex-shrink:0;';
+      sel.style.cssText = 'flex:1 !important;min-width:0 !important;padding:8px 4px !important;font-size:13.5px !important;font-weight:bold !important;border:1.5px solid #cbd5e1 !important;border-radius:8px !important;background:#fff !important;';
+      infoEl.innerHTML = '📋 인적사항';
+      infoEl.style.cssText = 'padding:8px 8px !important;font-size:12px !important;font-weight:bold !important;background:#0284c7 !important;color:#fff !important;border:none !important;border-radius:8px !important;white-space:nowrap !important;flex-shrink:0 !important;cursor:pointer !important;';
+      r1.appendChild(lbl1); r1.appendChild(sel); r1.appendChild(infoEl);
+
+      var r2 = document.createElement('div');
+      r2.style.cssText = 'display:flex !important;align-items:center !important;gap:6px !important;width:100% !important;flex-wrap:nowrap !important;';
+      cogEl.style.cssText = 'display:flex !important;align-items:center !important;justify-content:center !important;gap:4px !important;padding:7px 5px !important;border:1.5px solid #eab308 !important;border-radius:8px !important;background:#fefce8 !important;font-size:11.5px !important;font-weight:bold !important;white-space:nowrap !important;flex:1 !important;min-width:0 !important;cursor:pointer !important;';
+      addEl.innerHTML = '+ 어르신 추가';
+      addEl.style.cssText = 'padding:8px 8px !important;font-size:12px !important;font-weight:bold !important;background:#1d4ed8 !important;color:#fff !important;border:none !important;border-radius:8px !important;white-space:nowrap !important;flex-shrink:0 !important;cursor:pointer !important;';
+      delEl.innerHTML = '삭제';
+      delEl.style.cssText = 'padding:8px 9px !important;font-size:12px !important;font-weight:bold !important;background:#64748b !important;color:#fff !important;border:none !important;border-radius:8px !important;white-space:nowrap !important;flex-shrink:0 !important;cursor:pointer !important;';
+      r2.appendChild(cogEl); r2.appendChild(addEl); r2.appendChild(delEl);
+
+      while (box.firstChild) box.removeChild(box.firstChild);
+      box.appendChild(r1); box.appendChild(r2);
+    }
+
+    // 2. 1일차~7일차 주간 표 누적 저장·복원 엔진
+    if (!pa) return;
+    function getWS() { try { return JSON.parse(localStorage.getItem('dolbom_weekly_7days_v1') || '{}'); } catch(e) { return {}; } }
+    function setWS(o) { localStorage.setItem('dolbom_weekly_7days_v1', JSON.stringify(o)); }
+    function getSKey() {
+      var o = sel.options[sel.selectedIndex];
+      return o ? o.textContent.replace(/\s*\([남여]\s*·\s*/g, ' (').split('(')[0].trim() : 'default';
+    }
+    function getWTbl() {
+      var tbl = pa.querySelector('table');
+      if (!tbl) return null;
+      var dRow = null, rows = [];
+      Array.from(tbl.querySelectorAll('tr')).forEach(function(tr) {
+        var tds = Array.from(tr.querySelectorAll('td, th'));
+        if (tds.length >= 7) {
+          var t = tr.textContent.replace(/\s+/g, '');
+          if (!dRow && (t.indexOf('제공일자') !== -1 || t.indexOf('월/일') !== -1 || /\d{1,2}\s*[\/.\-]\s*\d{1,2}/.test(t))) dRow = tds.slice(-7);
+          else if (dRow) rows.push(tds.slice(-7));
+        }
+      });
+      return dRow ? { dCells: dRow, rows: rows } : null;
+    }
+    function loadW() {
+      var inf = getWTbl(); if (!inf) return;
+      var sd = getWS()[getSKey()]; if (!sd || !sd.days) return;
+      for (var c = 0; c < 7; c++) {
+        var d = sd.days[c]; if (!d) continue;
+        inf.dCells[c].textContent = d.dateText || '';
+        inf.rows.forEach(function(rc, ri) {
+          if (rc[c] && typeof d.vals[ri] === 'string' && d.vals[ri] !== '/' && d.vals[ri] !== '') {
+            rc[c].textContent = d.vals[ri];
+            if (d.vals[ri] === '✓' || d.vals[ri] === '☑') rc[c].style.color = '#ea580c';
+          }
+        });
+      }
+    }
+    function saveW() {
+      var inf = getWTbl(); if (!inf) return;
+      var dt = inf.dCells[0].textContent.trim();
+      if (!dt || dt === '/') return;
+      var vals = inf.rows.map(function(rc) { return rc[0].textContent.trim(); });
+      var st = getWS(), k = getSKey();
+      if (!st[k]) st[k] = { days: [] };
+      var days = st[k].days;
+      var idx = days.findIndex(function(x) { return x && x.dateText === dt; });
+      if (idx === -1) idx = days.length < 7 ? days.length : 6;
+      days[idx] = { dateText: dt, vals: vals };
+      setWS(st);
+      for (var c = 0; c < 7; c++) {
+        if (days[c]) {
+          inf.dCells[c].textContent = days[c].dateText;
+          inf.rows.forEach(function(rc, ri) {
+            if (rc[c]) {
+              var v = days[c].vals[ri] || '';
+              rc[c].textContent = v;
+              rc[c].style.color = (v === '✓' || v === '☑') ? '#ea580c' : '';
+            }
+          });
+        } else {
+          inf.dCells[c].textContent = '';
+          inf.rows.forEach(function(rc) { if (rc[c]) rc[c].textContent = ''; });
+        }
+      }
+    }
+    document.addEventListener('click', function(e) {
+      var b = e.target && e.target.closest('button');
+      if (b && (b.textContent || '').indexOf('변환') !== -1) {
+        setTimeout(saveW, 1800); setTimeout(saveW, 3800);
+      }
+    });
+    sel.addEventListener('change', function() { setTimeout(loadW, 200); });
+    setTimeout(loadW, 300);
+  }, 1900);
 
 </script>
 
