@@ -3783,6 +3783,93 @@ setInterval(function() {
       syncSeniorAll();
     }, 900);
   })();
+  // ['📋 인적사항' 이모지 복구 + 인적사항 버튼 클릭 시 한 페이지 통합 팝업 표시]
+  (function() {
+    function getMDB() { try { return JSON.parse(localStorage.getItem('dolbom_senior_master_v2') || '{}'); } catch(e) { return {}; } }
+    function setMDB(d) { localStorage.setItem('dolbom_senior_master_v2', JSON.stringify(d)); }
+
+    function showSingleInfoModal(curName) {
+      var old = document.getElementById('singleInfoCard');
+      if (old) old.remove();
+
+      var db = getMDB();
+      var info = db[curName] || { name: curName, birth: '', certNo: '', grade: '3등급', gender: (curName === '장길수' ? '남' : '여'), isCog: false };
+
+      var wrap = document.createElement('div');
+      wrap.id = 'singleInfoCard';
+      wrap.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:999999;display:flex;align-items:center;justify-content:center;padding:16px;';
+      wrap.innerHTML =
+        '<div style="background:#fff;width:100%;max-width:360px;border-radius:16px;padding:18px;box-shadow:0 10px 25px rgba(0,0,0,0.28);">' +
+          '<div style="font-size:17px;font-weight:bold;color:#1e3a8a;margin-bottom:12px;border-bottom:1.5px solid #e2e8f0;padding-bottom:8px;">📋 수급자 인적사항 확인·수정</div>' +
+          '<div style="margin-bottom:8px;"><div style="font-size:12px;font-weight:bold;color:#475569;margin-bottom:3px;">어르신 성함</div><input id="si_name" value="' + (info.name || '') + '" style="width:100%;padding:9px;border:1.5px solid #cbd5e1;border-radius:8px;font-size:14px;box-sizing:border-box;"></div>' +
+          '<div style="display:flex;gap:8px;margin-bottom:8px;">' +
+            '<div style="flex:1;"><div style="font-size:12px;font-weight:bold;color:#475569;margin-bottom:3px;">성별</div><select id="si_gender" style="width:100%;padding:9px;border:1.5px solid #cbd5e1;border-radius:8px;font-size:14px;"><option value="여"' + (info.gender === '여' ? ' selected' : '') + '>여성 (여)</option><option value="남"' + (info.gender === '남' ? ' selected' : '') + '>남성 (남)</option></select></div>' +
+            '<div style="flex:1;"><div style="font-size:12px;font-weight:bold;color:#475569;margin-bottom:3px;">장기요양등급</div><select id="si_grade" style="width:100%;padding:9px;border:1.5px solid #cbd5e1;border-radius:8px;font-size:14px;">' +
+              ['1등급','2등급','3등급','4등급','5등급','인지지원등급'].map(function(g) { return '<option value="' + g + '"' + (info.grade === g ? ' selected' : '') + '>' + g + '</option>'; }).join('') +
+            '</select></div>' +
+          '</div>' +
+          '<div style="margin-bottom:8px;"><div style="font-size:12px;font-weight:bold;color:#475569;margin-bottom:3px;">생년월일</div><input id="si_birth" value="' + (info.birth || '') + '" placeholder="예: 1942.05.12" style="width:100%;padding:9px;border:1.5px solid #cbd5e1;border-radius:8px;font-size:14px;box-sizing:border-box;"></div>' +
+          '<div style="margin-bottom:10px;"><div style="font-size:12px;font-weight:bold;color:#475569;margin-bottom:3px;">장기요양인정번호</div><input id="si_cert" value="' + (info.certNo || '') + '" placeholder="예: L1234567890" style="width:100%;padding:9px;border:1.5px solid #cbd5e1;border-radius:8px;font-size:14px;box-sizing:border-box;"></div>' +
+          '<label style="display:flex;align-items:center;gap:6px;padding:9px;background:#fefce8;border:1.5px solid #eab308;border-radius:8px;font-size:13px;font-weight:bold;margin-bottom:14px;cursor:pointer;"><input type="checkbox" id="si_cog"' + (info.isCog ? ' checked' : '') + '> 인지활동형 방문요양 계약 대상</label>' +
+          '<div style="display:flex;gap:8px;"><button type="button" id="si_close" style="flex:1;padding:11px;background:#e2e8f0;border:none;border-radius:10px;font-weight:bold;font-size:14px;cursor:pointer;">닫기</button><button type="button" id="si_save" style="flex:2;padding:11px;background:#0284c7;color:#fff;border:none;border-radius:10px;font-weight:bold;font-size:14px;cursor:pointer;">수정 저장</button></div>' +
+        '</div>';
+      document.body.appendChild(wrap);
+
+      document.getElementById('si_close').onclick = function() { wrap.remove(); };
+      document.getElementById('si_save').onclick = function() {
+        var newName = document.getElementById('si_name').value.trim();
+        if (!newName) { alert('어르신 성함을 입력해 주세요.'); return; }
+        var newGender = document.getElementById('si_gender').value;
+        var newGrade = document.getElementById('si_grade').value;
+        var newBirth = document.getElementById('si_birth').value.trim();
+        var newCert = document.getElementById('si_cert').value.trim();
+        var newCog = document.getElementById('si_cog').checked;
+
+        var d = getMDB();
+        if (curName && curName !== newName) delete d[curName];
+        d[newName] = { name: newName, gender: newGender, grade: newGrade, birth: newBirth, certNo: newCert, isCog: newCog };
+        setMDB(d);
+
+        var sel = document.getElementById('seniorSelect');
+        if (sel) {
+          var opt = Array.from(sel.options).find(function(o) { return o.textContent.split('(')[0].trim() === curName; });
+          if (opt) {
+            opt.value = newName;
+            opt.textContent = newName + '(' + newGrade + '/' + newGender + ')';
+            sel.value = newName;
+          }
+        }
+        var topCog = document.querySelector('input[type="checkbox"]');
+        if (topCog && topCog.checked !== newCog) topCog.click();
+        wrap.remove();
+      };
+    }
+
+    // '인적사항' 버튼 클릭 시 한 페이지 팝업이 가장 먼저 열리도록 가로채기
+    document.addEventListener('click', function(e) {
+      var btn = e.target && e.target.closest('button');
+      if (!btn) return;
+      if ((btn.textContent || '').indexOf('인적사항') !== -1) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        var sel = document.getElementById('seniorSelect');
+        var curNm = (sel && sel.options[sel.selectedIndex]) ? sel.options[sel.selectedIndex].textContent.split('(')[0].trim() : '';
+        showSingleInfoModal(curNm);
+      }
+    }, true);
+
+    // 버튼에 '📋 인적사항' 이모지 강제 복구
+    setInterval(function() {
+      document.querySelectorAll('button').forEach(function(b) {
+        var t = (b.textContent || '').trim();
+        if (t === '인적사항') {
+          b.innerHTML = '📋 인적사항';
+          b.style.padding = '8px 6px';
+          b.style.fontSize = '11.5px';
+        }
+      });
+    }, 500);
+  })();
 
 </script>
 
