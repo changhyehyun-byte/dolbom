@@ -1171,7 +1171,31 @@ if (txEl) {
 <script>
 window.addEventListener('load', function() {
     var lk = document.getElementById('lk'); if (lk) lk.style.display = 'none';
-  var mn = document.getElementById('mn'); if (mn) mn.style.display = 'block';
+  setInterval(function(){
+  document.querySelectorAll('#printArea td').forEach(function(el){
+    if(el.textContent.indexOf('☑')!==-1) el.style.color='#dc2626';
+  });
+  var txEl=document.getElementById('tx');
+  var paEl=document.getElementById('printArea');
+  if(txEl && paEl){
+    if(!window._draftOk){
+      window._draftOk=true;
+      var d=JSON.parse(localStorage.getItem('dolbom_draft')||'null');
+      if(d && d.tx) txEl.value=d.tx;
+      if(d && d.html) paEl.innerHTML=d.html;
+    } else {
+      localStorage.setItem('dolbom_draft', JSON.stringify({tx:txEl.value, html:paEl.innerHTML}));
+    }
+  }
+  var sel=document.getElementById('seniorSelect');
+  if(sel){
+    Array.from(sel.options).forEach(function(op){
+      if(op.text.indexOf('(여) (')!==-1) op.text=op.text.replace('(여) (','(').replace(')','·여)');
+      if(op.text.indexOf('(남) (')!==-1) op.text=op.text.replace('(남) (','(').replace(')','·남)');
+    });
+  }
+}, 800);
+
   var am = document.getElementById('am'); if (am) am.style.display = 'block';
     // 1. 숨겨진 모든 영역(display:none)을 강제로 전부 열어 기록지 앱 노출
   document.querySelectorAll('[style*="display:none"], [style*="display: none"]').forEach(function(el) {
