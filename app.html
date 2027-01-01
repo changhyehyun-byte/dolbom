@@ -4055,6 +4055,45 @@ setInterval(function() {
     });
     setInterval(syncAllFormsSeniorInfo, 600);
   })();
+  // [5등급 및 인지형 방문계약 대상자 선택 시 '인지형 방문계약' 자동 체크 & 시간배분 즉시 연동]
+  (function() {
+    function syncCogCheckboxBySenior() {
+      var sel = document.getElementById('seniorSelect');
+      if (!sel || !sel.options[sel.selectedIndex]) return;
+
+      var optText = sel.options[sel.selectedIndex].textContent.trim();
+      var curName = optText.split('(')[0].trim();
+      var db = {};
+      try { db = JSON.parse(localStorage.getItem('dolbom_senior_master_v2') || '{}'); } catch(e) {}
+      var info = db[curName] || {};
+
+      // 5등급·인지지원등급이거나 인적사항에서 인지형 계약(isCog: true)으로 등록된 경우 자동 체크
+      var shouldBeCog = (optText.indexOf('5등급') !== -1 || optText.indexOf('인지지원') !== -1 || !!info.isCog);
+
+      // 상단 '인지형 방문계약' 체크박스 찾기
+      var cogCb = null;
+      document.querySelectorAll('label').forEach(function(lbl) {
+        if ((lbl.textContent || '').indexOf('인지형') !== -1) {
+          var inp = lbl.querySelector('input[type="checkbox"]');
+          if (inp) cogCb = inp;
+        }
+      });
+      if (!cogCb) cogCb = document.querySelector('input[type="checkbox"]');
+
+      if (cogCb && cogCb.checked !== shouldBeCog) {
+        cogCb.checked = shouldBeCog;
+        cogCb.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+    }
+
+    document.addEventListener('change', function(e) {
+      if (e.target && e.target.id === 'seniorSelect') {
+        setTimeout(syncCogCheckboxBySenior, 50);
+      }
+    });
+    setTimeout(syncCogCheckboxBySenior, 600);
+    setTimeout(syncCogCheckboxBySenior, 1800);
+  })();
 
 </script>
 
