@@ -2434,6 +2434,137 @@ if (!document.getElementById('appTopLogoBar')) { var tb = document.createElement
     setInterval(applyGenderAll, 1000);
     applyGenderAll();
   }, 1800);
+  // [수기 방식 1일차~7일차 주간 표 누적 기입 및 어르신별 자동 저장·복원]
+  setTimeout(function() {
+    var sel = document.getElementById('seniorSelect');
+    var pa = document.getElementById('printArea');
+    if (!sel || !pa) return;
+
+    function getWeeklyStore() {
+      try { return JSON.parse(localStorage.getItem('dolbom_weekly_7days_v1') || '{}'); } catch(e) { return {}; }
+    }
+    function setWeeklyStore(obj) {
+      localStorage.setItem('dolbom_weekly_7days_v1', JSON.stringify(obj));
+    }
+    function getCurSeniorKey() {
+      var opt = sel.options[sel.selectedIndex];
+      return opt ? opt.textContent.replace(/\s*\([남여]\s*·\s*/g, ' (').split('(')[0].trim() : 'default';
+    }
+
+    // 주간 표(첫 번째 table)의 날짜 행(7칸)과 각 데이터 행(7칸) 추출
+    function parseWeeklyTable() {
+      var tbl = pa.querySelector('table');
+      if (!tbl) return null;
+      var dateRow = null;
+      var dataRows = [];
+      Array.from(tbl.querySelectorAll('tr')).forEach(function(tr) {
+        var tds = Array.from(tr.querySelectorAll('td, th'));
+        if (tds.length >= 7) {
+          var txt = tr.textContent.replace(/\s+/g, '');
+          if (!dateRow && (txt.indexOf('제공일자') !== -1 || txt.indexOf('월/일') !== -1 || /\d{1,2}\s*[\/.\-]\s*\d{1,2}/.test(txt))) {
+            dateRow = tds.slice(-7);
+          } else if (dateRow) {
+            dataRows.push(tds.slice(-7));
+          }
+        }
+      });
+      return dateRow ? { dateCells: dateRow, rows: dataRows } : null;
+    }
+
+    // 현재 어르신의 누적된 7일치 주간 기록을 표에 복원
+    function restoreWeeklyData() {
+      var info = parseWeeklyTable();
+      if (!info) return;
+      var store = getWeeklyStore();
+      var sData = store[getCurSeniorKey()];
+      if (!sData || !sData.days) return;
+
+      for (var c = 0; c < 7; c++) {
+        var dObj = sData.days[c];
+        if (!dObj) continue;
+        info.dateCells[c].textContent = dObj.dateText || '';
+        info.rows.forEach(function(rCells, rIdx) {
+          if (rCells[c] && typeof dObj.vals[rIdx] === 'string') {
+            var v = dObj.vals[rIdx];
+            if (v !== '/' && v !== '') {
+              rCells[c].textContent = v;
+              if (v === '✓' || v === '☑') rCells[c].style.color = '#ea580c';
+            }
+          }
+        });
+      }
+    }
+
+    // 오늘 변환된 1일차 결과를 어르신의 주간 누적 칸(오늘 날짜 열 또는 다음 빈 열)에 누적 저장
+    function commitTodayToWeekly() {
+      var info = parseWeeklyTable();
+      if (!info) return;
+      var todayStr = info.dateCells[0].textContent.trim();
+      if (!todayStr || todayStr === '/') return;
+
+      var todayVals = info.rows.map(function(rCells) { return rCells[0].textContent.trim(); });
+      var store = getWeeklyStore();
+      var key = getCurSeniorKey();
+      if (!store[key]) store[key] = { days: [] };
+      var days = store[key].days;
+
+      // 같은 날짜가 이미 있으면 해당 열 덮어쓰기, 없으면 다음 빈 열(최대 7열)에 추가
+      var targetCol = days.findIndex(function(d) { return d && d.dateText === todayStr; });
+      if (targetCol === -1) {
+        targetCol = days.length < 7 ? days.length : 6;
+      }
+      days[targetCol] = { dateText: todayStr, vals: todayVals };
+      setWeeklyStore(store);
+
+      // 표 전체(1일차~오늘차) 다시 그리기
+      for (var c = 0; c < 7; c++) {
+        if (days[c]) {
+          info.dateCells[c].textContent = days[c].dateText;
+          info.rows.forEach(function(rCells, rIdx) {
+            if (rCells[c]) {
+              var v = days[c].vals[rIdx] || '';
+              rCells[c].textContent = v;
+              rCells[c].style.color = (v === '✓' || v === '☑') ? '#ea580c' : '';
+            }
+          });
+        } else {
+          info.dateCells[c].textContent = '';
+          info.rows.forEach(function(rCells) { if (rCells[c]) rCells[c].textContent = ''; });
+        }
+      }
+    }
+
+    // [새 주간 시작(7일 초기화)] 버튼 추가
+    if (!document.getElementById('resetWeeklyBtn')) {
+      var resetWBtn = document.createElement('button');
+      resetWBtn.id = 'resetWeeklyBtn';
+      resetWBtn.type = 'button';
+      resetWBtn.className = 'no-print';
+      resetWBtn.innerText = '🗓️ 새 주간 시작 (7일 표 초기화)';
+      resetWBtn.style.cssText = 'width:100%;padding:10px;margin:8px 0;font-size:13.5px;font-weight:bold;background:#f1f5f9;color:#334155;border:1.5px solid #cbd5e1;border-radius:10px;cursor:pointer;';
+      resetWBtn.onclick = function() {
+        var key = getCurSeniorKey();
+        if (!confirm('[' + key + '] 어르신의 주간 7일 누적 기록을 초기화하고 1일차부터 새로 시작할까요?')) return;
+        var store = getWeeklyStore();
+        delete store[key];
+        setWeeklyStore(store);
+        location.reload();
+      };
+      pa.parentNode.insertBefore(resetWBtn, pa);
+    }
+
+    // 변환 버튼 클릭 시 누적 반영
+    document.addEventListener('click', function(e) {
+      var btn = e.target && e.target.closest('button');
+      if (btn && (btn.textContent || '').indexOf('변환') !== -1) {
+        setTimeout(commitTodayToWeekly, 1700);
+        setTimeout(commitTodayToWeekly, 3600);
+      }
+    });
+
+    sel.addEventListener('change', function() { setTimeout(restoreWeeklyData, 200); });
+    setTimeout(restoreWeeklyData, 400);
+  }, 2000);
 
 </script>
 
