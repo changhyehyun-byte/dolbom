@@ -4289,6 +4289,101 @@ setInterval(function() {
       });
     }
   })();
+  // [최종 확정 시간배분 규칙 & 시간 칸 직접 터치 수정 가능]
+  // 1) 일반 1~4등급: 신체 120분 / 정서(의사소통) 30분 / 가사 30분 (인지 0분)
+  // 2) 5등급·인지지원·인지형계약: 인지자극 30분 / 일상생활 함께하기 90분 / 인지행동변화 30분 (+신체·가사 30분)
+  function applyExactTimeRules() {
+    var sel = document.getElementById('seniorSelect');
+    var cogCb = null;
+    document.querySelectorAll('label').forEach(function(l) {
+      if ((l.textContent || '').indexOf('인지형') !== -1) cogCb = l.querySelector('input[type="checkbox"]');
+    });
+    if (!cogCb) cogCb = document.querySelector('input[type="checkbox"]');
+
+    var optTxt = (sel && sel.options[sel.selectedIndex]) ? sel.options[sel.selectedIndex].textContent : '';
+    var isCogOr5 = (optTxt.indexOf('5등급') !== -1 || optTxt.indexOf('인지지원') !== -1 || (cogCb && cogCb.checked));
+    var colIdx = (typeof window._selectedDayCol === 'number') ? window._selectedDayCol : 0;
+
+    // [서식 1] 주간 기록지 시간 배분
+    var tbl1 = document.querySelector('table');
+    if (tbl1) {
+      var timeRows = [];
+      Array.from(tbl1.querySelectorAll('tr')).forEach(function(tr) {
+        var rTxt = tr.textContent.replace(/\s+/g, '');
+        var tds = Array.from(tr.querySelectorAll('td, th'));
+        if (tds.length >= 7) {
+          var c7 = tds.slice(-7)[colIdx];
+          if (!c7) return;
+          if (rTxt.indexOf('제공시간(분)') !== -1) timeRows.push(c7);
+          else if (rTxt.indexOf('인지자극활동') !== -1) c7.textContent = isCogOr5 ? '30분' : '0분';
+          else if (rTxt.indexOf('일상생활함께') !== -1) c7.textContent = isCogOr5 ? '90분' : '0분';
+          else if (rTxt.indexOf('인지행동변화') !== -1) c7.textContent = isCogOr5 ? '30분' : '0분';
+          else if (rTxt.indexOf('의사소통도움') !== -1) c7.textContent = isCogOr5 ? '0분' : '30분';
+        }
+      });
+      if (timeRows[0]) timeRows[0].textContent = isCogOr5 ? '30분' : '120분'; // 신체활동지원
+      if (timeRows[1]) timeRows[1].textContent = isCogOr5 ? '0분' : '30분';  // 가사 및 일상생활지원
+    }
+
+    // [서식 2] 1일 상세 기록지 시간 및 체크 동기화
+    document.querySelectorAll('table').forEach(function(tbl, idx) {
+      if (idx === 0) return;
+      Array.from(tbl.querySelectorAll('tr')).forEach(function(tr) {
+        var rTxt = tr.textContent.replace(/\s+/g, '');
+        if (rTxt.indexOf('인지활동제공시간') !== -1) {
+          var cells = Array.from(tr.querySelectorAll('td, th'));
+          cells.forEach(function(td, i) {
+            if (td.textContent.replace(/\s+/g, '') === '인지활동제공시간' && cells[i + 1]) {
+              cells[i + 1].textContent = isCogOr5 ? '150분' : '0분';
+            }
+          });
+        }
+        if (!isCogOr5) {
+          if (rTxt.indexOf('인지자극활동') !== -1) {
+            tr.innerHTML = tr.innerHTML
+              .replace(/[☑✓✔■]\s*인지자극활동\(\s*\d+\s*분\)/g, '□ 인지자극활동(0분)')
+              .replace(/□\s*인지자극활동\(\s*\d+\s*분\)/g, '□ 인지자극활동(0분)')
+              .replace(/[☑✓✔■]\s*일상생활\s*함께하기\(\s*\d+\s*분\)/g, '□ 일상생활 함께하기(0분)')
+              .replace(/□\s*일상생활\s*함께하기\(\s*\d+\s*분\)/g, '□ 일상생활 함께하기(0분)');
+          }
+          if (rTxt.indexOf('인지행동변화') !== -1) {
+            tr.innerHTML = tr.innerHTML
+              .replace(/[☑✓✔■]\s*인지행동변화\s*관리\(\s*\d+\s*분\)/g, '□ 인지행동변화 관리(0분)')
+              .replace(/□\s*인지행동변화\s*관리\(\s*\d+\s*분\)/g, '□ 인지행동변화 관리(0분)')
+              .replace(/의사소통·\s*말벗·\s*격려\(\s*\d+\s*분\)/g, '의사소통·말벗·격려(30분)');
+          }
+        } else {
+          if (rTxt.indexOf('인지자극활동') !== -1) {
+            tr.innerHTML = tr.innerHTML
+              .replace(/□\s*인지자극활동\(\s*\d+\s*분\)/g, '☑ 인지자극활동(30분)')
+              .replace(/인지자극활동\(\s*\d+\s*분\)/g, '인지자극활동(30분)')
+              .replace(/□\s*일상생활\s*함께하기\(\s*\d+\s*분\)/g, '☑ 일상생활 함께하기(90분)')
+              .replace(/일상생활\s*함께하기\(\s*\d+\s*분\)/g, '일상생활 함께하기(90분)');
+          }
+          if (rTxt.indexOf('인지행동변화') !== -1) {
+            tr.innerHTML = tr.innerHTML
+              .replace(/□\s*인지행동변화\s*관리\(\s*\d+\s*분\)/g, '☑ 인지행동변화 관리(30분)')
+              .replace(/인지행동변화\s*관리\(\s*\d+\s*분\)/g, '인지행동변화 관리(30분)')
+              .replace(/의사소통·\s*말벗·\s*격려\(\s*\d+\s*분\)/g, '의사소통·말벗·격려(0분)');
+          }
+        }
+      });
+    });
+
+    // 표 안의 모든 분(시간) 칸을 터치하면 언제든 현장에서 직접 숫자 수정 가능하도록 개방
+    document.querySelectorAll('table td').forEach(function(td) {
+      if (/\d+\s*분/.test(td.textContent)) td.contentEditable = 'true';
+    });
+  }
+
+  document.addEventListener('click', function(e) {
+    var b = e.target && e.target.closest('button');
+    if (b && (b.textContent || '').indexOf('변환') !== -1) {
+      setTimeout(applyExactTimeRules, 1600);
+      setTimeout(applyExactTimeRules, 3400);
+      setTimeout(applyExactTimeRules, 4400);
+    }
+  });
 
 </script>
 
