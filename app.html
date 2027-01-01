@@ -3446,6 +3446,59 @@ setInterval(function() {
       location.reload();
     };
   }, 1800);
+  // ['지우기' 및 '새로쓰기' 버튼 모두 입력창 + 표 찌꺼기 100% 완전 초기화]
+  setTimeout(function() {
+    function clearAllFormAndDraft() {
+      var tx = document.getElementById('tx');
+      if (tx) tx.value = '';
+
+      // 임시 자동복원 찌꺼기 삭제 (어르신 명단·센터 메일·보관함은 보존)
+      var keepKeys = ['dolbom_senior_master_v2', 'dolbom_gender_map', 'dolbom_center_email', 'dolbom_history'];
+      Object.keys(localStorage).forEach(function(key) {
+        if (keepKeys.indexOf(key) === -1 && key.indexOf('hist') === -1) {
+          localStorage.removeItem(key);
+        }
+      });
+
+      // 화면의 모든 표(주간 기록지 + 1일 상세 기록지) 체크·시간·특이사항 즉시 초기 백지화
+      document.querySelectorAll('table td, table span, table b, table label').forEach(function(el) {
+        if (el.children.length === 0) {
+          var t = (el.textContent || '').trim();
+          if (t === '☑' || t === '✓' || t === '✔') {
+            el.textContent = '□';
+            el.style.color = '#000000';
+          } else if (/^[1-9]\d*분$/.test(t)) {
+            el.textContent = '0분';
+          }
+        }
+      });
+      document.querySelectorAll('table tr').forEach(function(tr) {
+        var rTxt = tr.textContent.replace(/\s+/g, '');
+        if (rTxt.indexOf('특이사항') !== -1 && rTxt.indexOf('말씀하신내용이') === -1) {
+          var tds = tr.querySelectorAll('td');
+          if (tds.length > 0) {
+            var lastTd = tds[tds.length - 1];
+            if (lastTd.textContent.indexOf('특이사항') === -1) lastTd.textContent = '-';
+          }
+        }
+      });
+
+      location.reload();
+    }
+
+    document.querySelectorAll('button').forEach(function(b) {
+      var txt = (b.textContent || '').replace(/\s+/g, '');
+      if (txt === '지우기' || txt === '새로쓰기') {
+        var cleanB = b.cloneNode(true);
+        b.parentNode.replaceChild(cleanB, b);
+        cleanB.onclick = function(e) {
+          e.preventDefault();
+          e.stopPropagation();
+          clearAllFormAndDraft();
+        };
+      }
+    });
+  }, 2000);
 
 </script>
 
