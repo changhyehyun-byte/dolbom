@@ -3309,6 +3309,78 @@ setInterval(function() {
     setInterval(syncAllSeniorUI, 1000);
     syncAllSeniorUI();
   }, 1600);
+  // [공단 표준 시간 배분 100% 복구: 1~4등급(신체120/정서30/가사30) & 5등급·인지형(인지활동60/인지관리30/나머지90)]
+  function enforceStandardMinutes() {
+    var sel = document.getElementById('seniorSelect');
+    var cogCb = document.querySelector('input[type="checkbox"]');
+    var curTxt = (sel && sel.options[sel.selectedIndex]) ? sel.options[sel.selectedIndex].textContent : '';
+    var is5OrCog = (curTxt.indexOf('5등급') !== -1 || curTxt.indexOf('인지지원') !== -1 || (cogCb && cogCb.checked));
+
+    // 일차 선택 라디오(0~6열)가 있으면 해당 열에, 없으면 1일차(0열)에 적용
+    var colIdx = (typeof window._selectedDayCol === 'number') ? window._selectedDayCol : 0;
+
+    document.querySelectorAll('table').forEach(function(tbl) {
+      var curSection = '';
+      Array.from(tbl.querySelectorAll('tr')).forEach(function(tr) {
+        var rowTxt = tr.textContent.replace(/\s+/g, '');
+        if (rowTxt.indexOf('신체활동지원') !== -1) curSection = 'body';
+        else if (rowTxt.indexOf('인지활동지원') !== -1) curSection = 'cogAct';
+        else if (rowTxt.indexOf('인지관리지원') !== -1) curSection = 'cogMng';
+        else if (rowTxt.indexOf('정서지원') !== -1 && rowTxt.indexOf('의사소통') === -1) curSection = 'emo';
+        else if (rowTxt.indexOf('가사및일상생활') !== -1 || rowTxt.indexOf('가사·일상생활') !== -1) curSection = 'house';
+
+        var tds = Array.from(tr.querySelectorAll('td, th'));
+        // 1. 주간 표(7열)의 '제공시간(분)' 행 자동 기입
+        if (tds.length >= 7 && (rowTxt.indexOf('제공시간(분)') !== -1 || rowTxt.indexOf('의사소통도움') !== -1 || rowTxt.indexOf('인지자극활동') !== -1 || rowTxt.indexOf('인지행동변화') !== -1)) {
+          var cells7 = tds.slice(-7);
+          var targetCell = cells7[colIdx];
+          if (targetCell) {
+            if (!is5OrCog) {
+              // 일반 1~4등급 표준: 신체 120분 / 정서 30분 / 가사 30분 (인지 0분)
+              if (curSection === 'body' && rowTxt.indexOf('제공시간(분)') !== -1) targetCell.textContent = '120분';
+              else if (rowTxt.indexOf('의사소통도움') !== -1) targetCell.textContent = '30분';
+              else if (curSection === 'house' && rowTxt.indexOf('제공시간(분)') !== -1) targetCell.textContent = '30분';
+              else if (rowTxt.indexOf('인지자극활동') !== -1 || rowTxt.indexOf('일상생활함께') !== -1 || rowTxt.indexOf('인지행동변화') !== -1) targetCell.textContent = '0분';
+            } else {
+              // 5등급 또는 인지형 계약 표준: 인지활동 60분 / 인지관리 30분 / 나머지(신체·가사) 90분
+              if (rowTxt.indexOf('인지자극활동') !== -1) targetCell.textContent = '60분';
+              else if (rowTxt.indexOf('일상생활함께') !== -1) targetCell.textContent = '0분';
+              else if (rowTxt.indexOf('인지행동변화') !== -1) targetCell.textContent = '30분';
+              else if (rowTxt.indexOf('의사소통도움') !== -1) targetCell.textContent = '0분';
+              else if (curSection === 'body' && rowTxt.indexOf('제공시간(분)') !== -1) targetCell.textContent = '60분';
+              else if (curSection === 'house' && rowTxt.indexOf('제공시간(분)') !== -1) targetCell.textContent = '30분';
+            }
+          }
+        }
+
+        // 2. [서식 2] 일일 상세 기록지 상단 '인지활동 제공시간' 및 괄호 안 (분) 자동 동기화
+        if (rowTxt.indexOf('인지활동제공시간') !== -1) {
+          tds.forEach(function(td, i) {
+            if (td.textContent.replace(/\s+/g, '') === '인지활동제공시간' && tds[i + 1]) {
+              tds[i + 1].textContent = is5OrCog ? '90분' : '0분';
+            }
+          });
+        }
+        if (rowTxt.indexOf('의사소통·말벗·격려') !== -1) {
+          tr.innerHTML = tr.innerHTML.replace(/의사소통·\s*말벗·\s*격려\(\s*\d+\s*분\)/, '의사소통·말벗·격려(' + (is5OrCog ? '0' : '30') + '분)');
+        }
+        if (rowTxt.indexOf('인지자극활동(') !== -1) {
+          tr.innerHTML = tr.innerHTML.replace(/인지자극활동\(\s*\d+\s*분\)/, '인지자극활동(' + (is5OrCog ? '60' : '0') + '분)');
+        }
+        if (rowTxt.indexOf('인지행동변화관리(') !== -1) {
+          tr.innerHTML = tr.innerHTML.replace(/인지행동변화\s*관리\(\s*\d+\s*분\)/, '인지행동변화 관리(' + (is5OrCog ? '30' : '0') + '분)');
+        }
+      });
+    });
+  }
+
+  document.addEventListener('click', function(e) {
+    var btn = e.target && e.target.closest('button');
+    if (btn && (btn.textContent || '').indexOf('변환') !== -1) {
+      setTimeout(enforceStandardMinutes, 1400);
+      setTimeout(enforceStandardMinutes, 3200);
+    }
+  });
 
 </script>
 
