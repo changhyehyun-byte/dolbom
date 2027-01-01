@@ -4094,6 +4094,25 @@ setInterval(function() {
     setTimeout(syncCogCheckboxBySenior, 600);
     setTimeout(syncCogCheckboxBySenior, 1800);
   })();
+  // [초기 백지 상태 및 지우기/새로쓰기 시 변화상태(신체·식사·인지기능) 체크도 전부 □로 비우기]
+  function uncheckStatusWhenEmpty() {
+    var tx = document.getElementById('tx');
+    if (tx && tx.value.trim() === '') {
+      document.querySelectorAll('table tr').forEach(function(tr) {
+        var rTxt = tr.textContent.replace(/\s+/g, '');
+        if (rTxt.indexOf('호전') !== -1 && rTxt.indexOf('유지') !== -1 && rTxt.indexOf('악화') !== -1) {
+          if (tr.innerHTML.indexOf('☑') !== -1 || tr.innerHTML.indexOf('✓') !== -1) {
+            tr.innerHTML = tr.innerHTML.replace(/[☑✓✔■]/g, '□');
+          }
+        }
+      });
+    }
+  }
+  setTimeout(uncheckStatusWhenEmpty, 500);
+  document.addEventListener('click', function(e) {
+    var b = e.target && e.target.closest('button');
+    if (b && /지우기|새로쓰기/.test(b.textContent || '')) setTimeout(uncheckStatusWhenEmpty, 100);
+  });
 
 </script>
 
