@@ -1384,32 +1384,37 @@ setInterval(function() {
     infoBtn.textContent = '📋 인적사항';
   }
 
+  function moveToPickedDay() {
+    var chk = document.querySelector('.dayPickChk:checked');
+    var targetDay = chk ? parseInt(chk.getAttribute('data-day'), 10) : 1;
+    var wTbl = document.querySelector('#printArea table');
+    if (!wTbl || targetDay < 1 || targetDay > 7) return;
+    var rows = wTbl.querySelectorAll('tr');
+    for (var r = 0; r < rows.length; r++) {
+      var tds = Array.from(rows[r].querySelectorAll('td')).filter(function(td) { return td.colSpan <= 1 && !td.classList.contains('lf'); });
+      if (tds.length < 7) continue;
+      var curTd = tds.find(function(td) { return td.id && td.id.indexOf('w_') === 0; });
+      var targetTd = tds[targetDay - 1];
+      if (curTd && targetTd && curTd !== targetTd) {
+        targetTd.id = curTd.id;
+        targetTd.className = curTd.className;
+        targetTd.style.cssText = curTd.style.cssText;
+        targetTd.innerHTML = curTd.innerHTML;
+        curTd.removeAttribute('id');
+        curTd.className = '';
+        curTd.innerHTML = '';
+      }
+    }
+  }
+
   var convBtn = Array.from(document.querySelectorAll('button')).find(function(b) { return b.textContent.indexOf('공단 서식 자동 변환') !== -1; });
   if (convBtn && !convBtn.dataset.daySyncHook) {
     convBtn.dataset.daySyncHook = '1';
     convBtn.addEventListener('click', function() {
-      var chk = document.querySelector('.dayPickChk:checked');
-      var targetDay = chk ? parseInt(chk.getAttribute('data-day'), 10) : 1;
-      var wTbl = document.querySelector('#printArea table');
-      if (wTbl && targetDay >= 1 && targetDay <= 7) {
-        var rows = wTbl.querySelectorAll('tr');
-        for (var r = 0; r < rows.length; r++) {
-          var tds = Array.from(rows[r].querySelectorAll('td')).filter(function(td) { return td.colSpan <= 1 && !td.classList.contains('lf'); });
-          if (tds.length < 7) continue;
-          var curTd = tds.find(function(td) { return td.id && td.id.indexOf('w_') === 0; });
-          var targetTd = tds[targetDay - 1];
-          if (curTd && targetTd && curTd !== targetTd) {
-            targetTd.id = curTd.id;
-            targetTd.className = curTd.className;
-            targetTd.style.cssText = curTd.style.cssText;
-            targetTd.innerHTML = curTd.innerHTML;
-            curTd.removeAttribute('id');
-            curTd.className = '';
-            curTd.innerHTML = '';
-          }
-        }
-      }
-    }, true);
+      moveToPickedDay();
+      setTimeout(moveToPickedDay, 200);
+      setTimeout(moveToPickedDay, 600);
+    });
   }
 
   var curArr = JSON.parse(localStorage.getItem('dolbom_seniors_v1') || '[]');
@@ -1507,6 +1512,7 @@ setInterval(function() {
     };
   }
 }, 400);
+
 
 
 
