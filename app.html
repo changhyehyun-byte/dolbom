@@ -131,6 +131,112 @@ th{background:#f1f5f9}.lf{text-align:left;line-height:1.55}
 </style>
 </head>
 <body>
+  <script>
+window.addEventListener('DOMContentLoaded', function() {
+  setTimeout(function() {
+    // 1. 설문 문항(1~4단계)·가상인물 안내 숨김 및 타이틀에 특허출원 문구 고정
+    document.querySelectorAll('h1,h2,h3,div,p,span,button,a,label').forEach(function(el) {
+      if (el.closest('#printArea')) return;
+      var t = (el.textContent || '').trim();
+      if (el.children.length === 0 && (t.indexOf('시제품 직접 체험') !== -1 || t.indexOf('3단계.') !== -1 || t === '말로 쓰는 돌봄노트')) {
+        el.style.cssText += ';display:flex;flex-direction:column;align-items:center;text-align:center;';
+        el.innerHTML = '<div style="display:flex;align-items:center;gap:8px;"><img src="효나누미.jpg" onerror="this.style.display=\'none\'" style="width:34px;height:34px;border-radius:8px;background:#fff;padding:2px;"><span>말로 쓰는 돌봄노트</span></div><div style="font-size:11px;font-weight:normal;line-height:1.4;margin-top:5px;opacity:0.9;">(특허출원 제10-2026-0262432호 권리 보호 대상<br>무단 복제·배포 및 상업적 이용 금지)</div>';
+      } else if (el.children.length === 0 && (t.indexOf('가상 인물을 선택') !== -1 || t.indexOf('실제 어르신 성함은 입력하지') !== -1)) {
+        el.style.display = 'none';
+      } else if (/설문 응답 완료|1단계\.|2단계\.|4단계\.|현장 실증 설문|만족도|개인정보 수집|편의점 모바일/.test(t)) {
+        var c = el.closest('.card') || el.closest('button') || el;
+        if (c && !c.querySelector('#seniorSelect') && !c.querySelector('#tx') && !c.querySelector('#printArea')) c.style.display = 'none';
+      }
+    });
+
+    // 2. '돌 같았어요' 잔여 문구 완전 삭제
+    var tx = document.getElementById('tx');
+    if (tx && tx.value.indexOf('돌 같았어요') !== -1) tx.value = '';
+    Object.keys(localStorage).forEach(function(k) {
+      if ((localStorage.getItem(k) || '').indexOf('돌 같았어요') !== -1) localStorage.removeItem(k);
+    });
+
+    // 3. 수급자 드롭다운 '(3등급/여)' 괄호 안 잘림 조정 및 표 동기화
+    var sel = document.getElementById('seniorSelect');
+    if (!sel) return;
+    function getDB() { try { return JSON.parse(localStorage.getItem('dolbom_senior_master_v2') || '{}'); } catch(e) { return {}; } }
+    function setDB(d) { localStorage.setItem('dolbom_senior_master_v2', JSON.stringify(d)); }
+
+    function syncUI() {
+      var db = getDB();
+      Array.from(sel.options).forEach(function(o) {
+        var nm = o.textContent.split('(')[0].trim(), info = db[nm] || {};
+        var gr = info.grade || (o.textContent.match(/(\d등급|인지지원등급)/) ? o.textContent.match(/(\d등급|인지지원등급)/)[1] : '3등급');
+        var gd = info.gender || (nm === '장길수' ? '남' : '여');
+        if (!db[nm]) { db[nm] = { name: nm, grade: gr, gender: gd, certNo: '', birth: '', isCog: false }; setDB(db); }
+        o.textContent = nm + '(' + gr + '/' + gd + ')';
+      });
+      sel.style.setProperty('font-size', '12px', 'important');
+      sel.style.setProperty('padding', '8px 2px', 'important');
+      sel.style.setProperty('letter-spacing', '-0.6px', 'important');
+
+      var cur = sel.options[sel.selectedIndex];
+      if (cur) {
+        var cNm = cur.textContent.split('(')[0].trim(), cInfo = getDB()[cNm] || { grade: '3등급', gender: '여', certNo: '', birth: '' };
+        document.querySelectorAll('table td, table th').forEach(function(td) {
+          var t = td.textContent.replace(/\s+/g, ''), nxt = td.nextElementSibling;
+          if (!nxt) return;
+          if (t === '성별' || t === '성별(남/여)') nxt.textContent = cInfo.gender;
+          else if ((t === '생년월일' || t === '생년월일(나이)') && cInfo.birth) nxt.textContent = cInfo.birth;
+          else if ((t === '장기요양인정번호' || t === '인정번호') && cInfo.certNo) nxt.textContent = cInfo.certNo;
+          else if ((t === '장기요양등급' || t === '등급') && cInfo.grade) nxt.textContent = cInfo.grade;
+        });
+      }
+    }
+
+    // 4. 어르신 추가·인적사항 6단계 차근차근 팝업 복구
+    function open6Steps(editName) {
+      var db = getDB(), old = editName ? (db[editName] || { name: editName, birth: '', certNo: '', grade: '3등급', gender: '여', isCog: false }) : { name: '', birth: '', certNo: '', grade: '3등급', gender: '여', isCog: false };
+      var name = window.prompt('1단계: 어르신 성함을 입력하세요 (예: 홍길동)', old.name);
+      if (!name || !name.trim()) return; name = name.trim();
+      var birth = window.prompt('2단계: 생년월일을 입력하세요 (예: 1942.05.12)', old.birth); if (birth === null) return;
+      var certNo = window.prompt('3단계: 장기요양인정번호를 입력하세요 (예: L1234567890)', old.certNo); if (certNo === null) return;
+      var grade = window.prompt('4단계: 장기요양등급을 입력하세요 (1등급, 2등급, 3등급, 4등급, 5등급)', old.grade || '3등급'); if (grade === null) return; grade = grade.trim() || '3등급';
+      var gender = window.confirm('5단계: 어르신 성별을 선택하세요.\n\n[확인] = 여성 (여)\n[취소] = 남성 (남)') ? '여' : '남';
+      var isCog = window.confirm('6단계: [인지활동형 방문요양] 계약 대상자인가요?\n\n[확인] = 인지형 계약 (O)\n[취소] = 일반 계약 (X)');
+
+      if (editName && editName !== name) delete db[editName];
+      db[name] = { name: name, birth: birth.trim(), certNo: certNo.trim(), grade: grade, gender: gender, isCog: isCog }; setDB(db);
+
+      var opt = Array.from(sel.options).find(function(o) { return o.textContent.split('(')[0].trim() === (editName || name); });
+      if (!opt) { opt = document.createElement('option'); sel.appendChild(opt); }
+      opt.value = name; opt.textContent = name + '(' + grade + '/' + gender + ')'; sel.value = name;
+
+      var topCog = document.querySelector('input[type="checkbox"]');
+      if (topCog && topCog.checked !== isCog) topCog.click();
+
+      syncUI();
+      window.alert('✅ [' + name + '(' + grade + '/' + gender + ')] ' + (isCog ? '인지형 계약' : '일반 계약') + ' 저장 완료!');
+    }
+
+    document.querySelectorAll('button').forEach(function(b) {
+      var txt = (b.textContent || '').trim();
+      if (txt.indexOf('인적사항') !== -1) {
+        var ci = b.cloneNode(true); ci.innerHTML = '📋 인적사항'; ci.style.padding = '8px 6px'; ci.style.fontSize = '11.5px';
+        b.parentNode.replaceChild(ci, b);
+        ci.onclick = function() { open6Steps(sel.options[sel.selectedIndex] ? sel.options[sel.selectedIndex].textContent.split('(')[0].trim() : ''); };
+      } else if (txt.indexOf('어르신 추가') !== -1) {
+        var ca = b.cloneNode(true); b.parentNode.replaceChild(ca, b);
+        ca.onclick = function() { open6Steps(null); };
+      }
+    });
+
+    sel.addEventListener('change', function() {
+      var cInfo = getDB()[sel.options[sel.selectedIndex] ? sel.options[sel.selectedIndex].textContent.split('(')[0].trim() : ''];
+      var topCog = document.querySelector('input[type="checkbox"]');
+      if (cInfo && topCog && topCog.checked !== !!cInfo.isCog) topCog.click();
+      setTimeout(syncUI, 100);
+    });
+    syncUI();
+  }, 1500);
+});
+</script>
+
 <div id="lk">
   <div style="font-size:11.5px;color:#64748b;margin-bottom:8px">특허출원 제10-2026-0262432호 권리 보호 대상<br>무단 복제·배포 및 상업적 이용 금지</div>
   <h2 style="font-size:19px;color:#185abc">🔒 말로 쓰는 돌봄노트<br>현장 실증 체험 및 설문</h2>
