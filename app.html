@@ -2621,20 +2621,30 @@ if (!document.getElementById('appTopLogoBar')) { var tb = document.createElement
       cardBox.appendChild(r2);
     }
   }, 2200);
-     // [최종 통합본] 1. 타이틀 로고 + 특허출원 보호문구 + 설문지 숨김
+     // [무결점 통합본] 설문지 숨김 + 로고 + 특허출원 문구 + 수급자 2줄 + 성별 + 7일 누적 저장
   setTimeout(function() {
-    var logoSvg = '<svg viewBox="0 0 120 110" style="width:36px;height:33px;vertical-align:middle;margin-right:8px;background:#fff;border-radius:8px;padding:3px;box-shadow:0 1px 3px rgba(0,0,0,0.15);flex-shrink:0;" xmlns="http://w3.org"><circle cx="26" cy="24" r="9" fill="#6387c5"/><circle cx="94" cy="22" r="9.5" fill="#0093d5"/><path d="M52 38 C62 28, 74 22, 85 25 C77 32, 66 40, 56 43 Z" fill="#f5a623"/><path d="M22 39 C35 32, 48 35, 55 43 C42 42, 33 48, 36 63 C40 78, 65 88, 102 91 L98 103 C58 98, 28 84, 21 62 C18 52, 18 44, 22 39 Z" fill="#6387c5"/><path d="M86 26 C97 34, 103 48, 98 65 C91 84, 62 96, 18 101 L15 88 C55 83, 79 73, 84 56 C87 45, 84 35, 80 30 Z" fill="#0093d5"/></svg>';
-    var patentHtml = '<div style="font-size:11.5px;font-weight:normal;line-height:1.45;margin-top:6px;opacity:0.92;text-align:center;">(특허출원 제10-2026-0262432호 권리 보호 대상<br>무단 복제·배포 및 상업적 이용 금지)</div>';
-
+    // 1. 설문지 숨김 + 타이틀 로고 + 특허출원 문구
     document.querySelectorAll('h1,h2,h3,div,p,span,button,a,label').forEach(function(el) {
       if (el.closest('#printArea')) return;
       var t = (el.textContent || '').trim();
       if (el.children.length === 0 && (t.indexOf('말로 쓰는 돌봄노트') !== -1 || t.indexOf('시제품 직접 체험') !== -1 || t.indexOf('3단계.') !== -1)) {
-        el.style.display = 'flex';
-        el.style.flexDirection = 'column';
-        el.style.alignItems = 'center';
-        el.style.justifyContent = 'center';
-        el.innerHTML = '<div style="display:flex;align-items:center;justify-content:center;">' + logoSvg + '<span>말로 쓰는 돌봄노트</span></div>' + patentHtml;
+        el.textContent = '';
+        el.style.cssText += ';display:flex;flex-direction:column;align-items:center;justify-content:center;';
+        var topRow = document.createElement('div');
+        topRow.style.cssText = 'display:flex;align-items:center;justify-content:center;gap:8px;';
+        var img = document.createElement('img');
+        img.src = '효나누미.jpg';
+        img.onerror = function() { this.style.display = 'none'; };
+        img.style.cssText = 'width:34px;height:34px;border-radius:8px;background:#fff;padding:2px;object-fit:contain;';
+        var tit = document.createElement('span');
+        tit.textContent = '말로 쓰는 돌봄노트';
+        topRow.appendChild(img);
+        topRow.appendChild(tit);
+        var pat = document.createElement('div');
+        pat.style.cssText = 'font-size:11.5px;font-weight:normal;line-height:1.45;margin-top:6px;opacity:0.92;text-align:center;';
+        pat.innerText = '(특허출원 제10-2026-0262432호 권리 보호 대상\n무단 복제·배포 및 상업적 이용 금지)';
+        el.appendChild(topRow);
+        el.appendChild(pat);
       } else if (el.children.length === 0 && (t.indexOf('가상 인물을 선택') !== -1 || t.indexOf('실제 어르신 성함은 입력하지') !== -1)) {
         el.style.display = 'none';
       } else if (t.indexOf('설문 응답 완료') !== -1 || t.indexOf('1단계.') !== -1 || t.indexOf('2단계.') !== -1 || t.indexOf('4단계.') !== -1 || t.indexOf('현장 실증 설문') !== -1 || t.indexOf('만족도') !== -1 || t.indexOf('개인정보 수집') !== -1) {
@@ -2660,8 +2670,8 @@ if (!document.getElementById('appTopLogoBar')) { var tb = document.createElement
         if (infoB && addB && delB && cogL) {
           var row1 = document.createElement('div');
           row1.style.cssText = 'display:flex;align-items:center;gap:6px;margin-bottom:8px;width:100%;';
-          var sp = document.createElement('span');
-          sp.innerHTML = '👤 <b>수급자:</b>';
+          var sp = document.createElement('b');
+          sp.textContent = '👤 수급자:';
           sp.style.cssText = 'font-size:13.5px;white-space:nowrap;flex-shrink:0;';
           sel.style.cssText = 'flex:1;min-width:0;padding:8px 4px;font-size:13.5px;font-weight:bold;border:1.5px solid #cbd5e1;border-radius:8px;background:#fff;';
           infoB.textContent = '📋 인적사항';
@@ -2677,7 +2687,7 @@ if (!document.getElementById('appTopLogoBar')) { var tb = document.createElement
           delB.style.cssText = 'padding:8px 9px;font-size:12px;font-weight:bold;background:#64748b;color:#fff;border:none;border-radius:8px;white-space:nowrap;flex-shrink:0;';
           row2.appendChild(cogL); row2.appendChild(addB); row2.appendChild(delB);
 
-          wrap.innerHTML = '';
+          while (wrap.firstChild) wrap.removeChild(wrap.firstChild);
           wrap.appendChild(row1);
           wrap.appendChild(row2);
         }
@@ -2781,6 +2791,8 @@ if (!document.getElementById('appTopLogoBar')) { var tb = document.createElement
 
       if (!document.getElementById('weeklyStatusBanner')) {
         var banner = document.createElement('div');
+        banner.id = 'weeklyStatusBanner';
+        banner.className = 'no-print';
 
 </script>
 
