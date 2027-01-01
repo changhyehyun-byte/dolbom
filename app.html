@@ -2883,8 +2883,13 @@ setInterval(function() {
   setInterval(()=>{
     const s=document.querySelector('select');
     if(s){
-      s.style.cssText='font-size:12.5px!important;padding:7px 22px 7px 7px!important;min-width:0!important;width:auto!important;max-width:155px!important;flex:1 1 auto!important;';
-      if(s.parentElement)s.parentElement.style.cssText='display:flex!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:space-between!important;gap:5px!important;';
+      s.style.cssText='font-size:13px!important;padding:8px 24px 8px 10px!important;min-width:142px!important;max-width:168px!important;width:auto!important;flex:1 1 auto!important;';
+      const row=s.parentElement;
+      if(row){
+        row.style.cssText='display:flex!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:space-between!important;gap:6px!important;width:100%!important;';
+        const lbl=row.querySelector('span,label,div');
+        if(lbl&&lbl!==s)lbl.style.setProperty('white-space','nowrap','important');
+      }
       const db=getS();
       [...s.options].forEach(o=>{
         const n=o.textContent.split('(')[0].trim();
@@ -2894,12 +2899,13 @@ setInterval(function() {
     document.querySelectorAll('button').forEach(b=>{
       if((b.textContent||'').includes('인적사항')){
         if(!b.textContent.includes('📋'))b.innerHTML='📋 인적사항';
-        b.style.cssText='white-space:nowrap!important;padding:7px 9px!important;font-size:12.5px!important;flex-shrink:0!important;';
+        b.style.cssText='white-space:nowrap!important;padding:8px 10px!important;font-size:13px!important;flex-shrink:0!important;';
       }
     });
-  },300);
+  },250);
 })();
 </script>
+
 
 </body>
 </html>
