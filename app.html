@@ -3071,6 +3071,12 @@ setInterval(function() {
   }
   setInterval(forceAllBlack, 600);
 
+  // [CSS !important 강제 통일] 1일차 빨간색 + 배변 실수 빨간 고딕체 완벽 제거
+  (function() {
+    var st = document.createElement('style');
+    st.innerHTML = '#printArea, #printArea * { color: #000000 !important; font-family: "Malgun Gothic", "맑은 고딕", dotum, sans-serif !important; } #printArea td, #printArea span, #printArea b, #printArea p, #printArea div { font-weight: normal !important; } #printArea th, #printArea th * { font-weight: bold !important; }';
+    document.head.appendChild(st);
+  })();
 
 </script>
 
