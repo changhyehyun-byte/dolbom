@@ -3565,6 +3565,78 @@ setInterval(function() {
       }
     });
   }, 2200);
+  // [찌꺼기 0.0% 완전 박멸] 괄호 안 (30분) + 특이사항 아래행 + 변화상태(☑유지 기본복원)까지 싹 초기화
+  setTimeout(function() {
+    function totalCleanReset() {
+      document.querySelectorAll('textarea, input[type="text"]').forEach(function(el) {
+        if (el.id !== 'centerEmailInput' && el.id !== 'pw') el.value = '';
+      });
+      Object.keys(localStorage).forEach(function(k) {
+        if (k !== 'dolbom_senior_master_v2' && k !== 'dolbom_gender_map' && k !== 'dolbom_center_email' && k !== 'dolbom_history') {
+          localStorage.removeItem(k);
+        }
+      });
+
+      document.querySelectorAll('table').forEach(function(tbl) {
+        var rows = Array.from(tbl.querySelectorAll('tr'));
+        rows.forEach(function(tr, rIdx) {
+          var rTxt = tr.textContent.replace(/\s+/g, '');
+
+          // 1. 변화상태 행은 기본값 '□호전 ☑유지 □악화'로 복원
+          if (rTxt.indexOf('호전') !== -1 && rTxt.indexOf('유지') !== -1 && rTxt.indexOf('악화') !== -1) {
+            tr.innerHTML = tr.innerHTML.replace(/[☑✓✔■]\s*호전/g, '□호전').replace(/[☑✓✔■]\s*악화/g, '□악화').replace(/□\s*유지/g, '☑유지');
+            return;
+          }
+
+          // 2. 나머지 칸들의 ☑/✓ -> □, 괄호 안 (30분) -> (0분), 배변 -> 0회
+          Array.from(tr.querySelectorAll('td, th')).forEach(function(cell) {
+            if (cell.querySelector('table')) return;
+            var h = cell.innerHTML;
+            h = h.replace(/[☑✓✔■]/g, '□');
+            h = h.replace(/\(\s*[1-9]\d*\s*분\s*\)/g, '(0분)');
+            h = h.replace(/대변\s*\d+회\s*\/\s*소변\s*\d+회/g, '대변 0회 / 소변 0회');
+            if (/^[1-9]\d*분$/.test(cell.textContent.trim())) cell.textContent = '0분';
+            else if (/^[1-9]\d*회$/.test(cell.textContent.trim())) cell.textContent = '0회';
+            else if (/^\d{1,2}\/\d{1,2}$/.test(cell.textContent.trim())) cell.textContent = '/';
+            else if (h !== cell.innerHTML) cell.innerHTML = h;
+          });
+
+          // 3. [서식 2] '특이사항 / 조치내용' 제목 행 바로 아래 행 비우기
+          if (rTxt.indexOf('특이사항/조치내용') !== -1 && rows[rIdx + 1]) {
+            var nextTd = rows[rIdx + 1].querySelector('td');
+            if (nextTd) nextTd.textContent = '-';
+          }
+          // 4. [서식 1] 주간 표의 '특이사항' 오른쪽 칸 비우기
+          if (rTxt.indexOf('특이사항') !== -1 && rTxt.indexOf('조치내용') === -1 && rTxt.indexOf('말씀하신내용이') === -1) {
+            var tds = Array.from(tr.querySelectorAll('td'));
+            var lastTd = tds[tds.length - 1];
+            if (lastTd && lastTd.textContent.indexOf('특이사항') === -1) {
+              lastTd.textContent = '말씀하신 내용이 공단 표준 문구로 자동 기재됩니다.';
+            }
+          }
+        });
+      });
+
+      document.querySelectorAll('div, p, textarea').forEach(function(el) {
+        if (el.children.length === 0 && (el.textContent || '').indexOf('안녕하세요, 보호자님') !== -1) {
+          el.textContent = '[보호자 안심 알림] 변환 버튼을 누르면 보호자 전송 문구가 생성됩니다.';
+        }
+      });
+    }
+
+    document.querySelectorAll('button').forEach(function(b) {
+      var txt = (b.textContent || '').replace(/\s+/g, '');
+      if (txt === '지우기' || txt === '새로쓰기') {
+        var cleanB = b.cloneNode(true);
+        b.parentNode.replaceChild(cleanB, b);
+        cleanB.onclick = function(e) {
+          e.preventDefault();
+          e.stopPropagation();
+          totalCleanReset();
+        };
+      }
+    });
+  }, 2400);
 
 </script>
 
