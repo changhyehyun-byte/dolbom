@@ -1374,20 +1374,97 @@ setInterval(function(){var pCard=document.getElementById('tx')?.closest('.card')
 setInterval(function() {
   var sb = document.getElementById('seniorBar');
   var sel = document.getElementById('seniorSelect');
-  if (!sb || !sel) return;
+  var pa = document.getElementById('printArea');
+  if (!sb || !sel || !pa) return;
+
   var btns = Array.from(sb.querySelectorAll('button'));
   var infoBtn = btns.find(function(b) { return b.textContent.indexOf('인적') !== -1; });
   var addBtn = btns.find(function(b) { return b.textContent.indexOf('추가') !== -1; });
   var delBtn = btns.find(function(b) { return b.textContent.indexOf('삭제') !== -1 && b.textContent.indexOf('기록') === -1; });
+  if (infoBtn && infoBtn.textContent.indexOf('📋') === -1) infoBtn.textContent = '📋 인적사항';
 
-  if (infoBtn && infoBtn.textContent.indexOf('📋') === -1) {
-    infoBtn.textContent = '📋 인적사항';
+  if (!pa.dataset.delegatedDay) {
+    pa.dataset.delegatedDay = '1';
+    pa.addEventListener('change', function(e) {
+      if (!e.target.classList.contains('dayPickChk')) return;
+      var targetDay = parseInt(e.target.getAttribute('data-day'), 10);
+      pa.querySelectorAll('.dayPickChk').forEach(function(cb) {
+        cb.checked = (parseInt(cb.getAttribute('data-day'), 10) === targetDay);
+      });
+    });
+    pa.addEventListener('input', function() {
+      var nm = (sel.selectedOptions[0]?.text || 'default').split('(')[0].trim();
+      localStorage.setItem('dolbom_weekly_v2_' + nm, pa.innerHTML);
+    });
   }
 
+  pa.querySelectorAll('td').forEach(function(td) {
+    if (td.colSpan <= 1 && !td.classList.contains('lf') && td.contentEditable !== 'true') {
+      td.contentEditable = 'true';
+    }
+  });
+
+  var curName = (sel.selectedOptions[0]?.text || 'default').split('(')[0].trim();
+  var sKey = 'dolbom_weekly_v2_' + curName;
+
+  if (window._activeSeniorKey !== sKey) {
+    window._activeSeniorKey = sKey;
+    var savedHtml = localStorage.getItem(sKey);
+    if (savedHtml) {
+      pa.innerHTML = savedHtml;
+    }
+    setTimeout(function() {
+      var wTbl = pa.querySelector('table');
+      if (!wTbl) return;
+      var trs = wTbl.querySelectorAll('tr');
+      var hRow = null, hIdx = -1;
+      for (var i = 0; i < trs.length; i++) {
+        if (trs[i].textContent.indexOf('1일차') !== -1) { hRow = trs[i]; hIdx = i; break; }
+      }
+      if (hRow && trs[hIdx + 1]) {
+        var dtCells = Array.from(trs[hIdx + 1].querySelectorAll('td')).filter(function(td) { return td.colSpan <= 1 && !td.classList.contains('lf'); });
+        var nextDay = 1;
+        for (var d = 0; d < 7; d++) {
+          if (dtCells[d] && dtCells[d].textContent.trim() !== '' && dtCells[d].textContent.trim() !== '-') {
+            nextDay = Math.min(7, d + 2);
+          }
+        }
+        hRow.querySelectorAll('.dayPickChk').forEach(function(cb) {
+          cb.checked = (parseInt(cb.getAttribute('data-day'), 10) === nextDay);
+        });
+      }
+    }, 120);
+  }
+
+  Array.from(document.querySelectorAll('button')).forEach(function(btn) {
+    var t = btn.textContent.trim();
+    if ((t === '새로쓰기' || t === '지우기') && !btn.dataset.freeClear) {
+      btn.dataset.freeClear = '1';
+      btn.addEventListener('click', function() {
+        var chk = pa.querySelector('.dayPickChk:checked');
+        var targetDay = chk ? parseInt(chk.getAttribute('data-day'), 10) : 1;
+        var nm = (sel.selectedOptions[0]?.text || 'default').split('(')[0].trim();
+        if (confirm('[' + nm + '] 어르신의 [' + targetDay + '일차] 기록만 지울까요?\n(다른 일차 기록은 그대로 유지됩니다.)')) {
+          var wTbl = pa.querySelector('table');
+          if (wTbl) {
+            var rows = wTbl.querySelectorAll('tr');
+            for (var r = 0; r < rows.length; r++) {
+              var tds = Array.from(rows[r].querySelectorAll('td')).filter(function(td) { return td.colSpan <= 1 && !td.classList.contains('lf'); });
+              if (tds.length >= 7 && tds[targetDay - 1]) {
+                tds[targetDay - 1].innerHTML = '';
+              }
+            }
+          }
+          localStorage.setItem('dolbom_weekly_v2_' + nm, pa.innerHTML);
+        }
+      });
+    }
+  });
+
   function keepAndWritePickedDay() {
-    var chk = document.querySelector('.dayPickChk:checked');
+    var chk = pa.querySelector('.dayPickChk:checked');
     var targetDay = chk ? parseInt(chk.getAttribute('data-day'), 10) : 1;
-    var wTbl = document.querySelector('#printArea table');
+    var wTbl = pa.querySelector('table');
     if (!wTbl || targetDay < 1 || targetDay > 7) return;
     var rows = wTbl.querySelectorAll('tr');
     for (var r = 0; r < rows.length; r++) {
@@ -1395,30 +1472,29 @@ setInterval(function() {
       if (tds.length < 7) continue;
       var curTd = tds.find(function(td) { return td.id && td.id.indexOf('w_') === 0; });
       var targetTd = tds[targetDay - 1];
-      if (curTd && targetTd && curTd !== targetTd) {
-        if (curTd.dataset.prevHtml !== undefined) {
-          targetTd.innerHTML = curTd.innerHTML;
-          targetTd.style.cssText = curTd.style.cssText;
-          curTd.innerHTML = curTd.dataset.prevHtml;
-        }
+      if (curTd && targetTd && curTd !== targetTd && curTd.dataset.prevHtml !== undefined) {
+        targetTd.innerHTML = curTd.innerHTML;
+        targetTd.style.cssText = curTd.style.cssText;
+        curTd.innerHTML = curTd.dataset.prevHtml;
       }
     }
+    var saveName = (sel.selectedOptions[0]?.text || 'default').split('(')[0].trim();
+    localStorage.setItem('dolbom_weekly_v2_' + saveName, pa.innerHTML);
   }
 
   var convBtn = Array.from(document.querySelectorAll('button')).find(function(b) { return b.textContent.indexOf('공단 서식 자동 변환') !== -1; });
   if (convBtn && !convBtn.dataset.daySyncHook) {
     convBtn.dataset.daySyncHook = '1';
     convBtn.addEventListener('click', function() {
-      var chk = document.querySelector('.dayPickChk:checked');
+      var chk = pa.querySelector('.dayPickChk:checked');
       var targetDay = chk ? parseInt(chk.getAttribute('data-day'), 10) : 1;
-      var wTbl = document.querySelector('#printArea table');
-      if (wTbl && targetDay > 1) {
-        wTbl.querySelectorAll('td[id^="w_"]').forEach(function(td) {
+      if (targetDay > 1) {
+        pa.querySelectorAll('td[id^="w_"]').forEach(function(td) {
           td.dataset.prevHtml = td.innerHTML;
         });
       }
       setTimeout(keepAndWritePickedDay, 200);
-      setTimeout(keepAndWritePickedDay, 600);
+      setTimeout(keepAndWritePickedDay, 650);
     }, true);
   }
 
@@ -1445,8 +1521,7 @@ setInterval(function() {
     freshAdd.dataset.step5Ok = '1';
     addBtn.parentElement.replaceChild(freshAdd, addBtn);
     freshAdd.onclick = function(e) {
-      e.preventDefault();
-      e.stopPropagation();
+      e.preventDefault(); e.stopPropagation();
       var nm = prompt('1단계/5: 수급자 성함을 입력해 주세요. (예: 김순자)');
       if (!nm || !nm.trim()) return;
       var br = prompt('2단계/5: 생년월일을 입력해 주세요. (예: 1942.05.14)', '');
@@ -1459,18 +1534,10 @@ setInterval(function() {
       var pureN = nm.trim().replace(/\((남|여)\)/g, '').trim();
       var fullG = (gr.trim() || '3등급').replace(/·(남|여)/g, '').trim() + '·' + sx;
       var arr = JSON.parse(localStorage.getItem('dolbom_seniors_v1') || '[]');
-      arr.push({
-        name: pureN + ' (' + fullG + ')',
-        pureName: pureN,
-        birth: br.trim(),
-        ltcNo: no.trim(),
-        grade: fullG,
-        cogContract: false
-      });
+      arr.push({ name: pureN + ' (' + fullG + ')', pureName: pureN, birth: br.trim(), ltcNo: no.trim(), grade: fullG, cogContract: false });
       localStorage.setItem('dolbom_seniors_v1', JSON.stringify(arr));
       if (typeof renderSeniors === 'function') renderSeniors(arr.length - 1);
       else location.reload();
-      alert('등록 완료!\n• 성명: ' + pureN + '\n• 생년월일: ' + br.trim() + '\n• 인정번호: ' + no.trim() + '\n• 등급/성별: ' + fullG);
     };
   }
 
@@ -1482,16 +1549,13 @@ setInterval(function() {
       if (!it) return alert('선택된 수급자 정보가 없습니다.');
       var nm = (it.pureName || it.name || '').split('(')[0].trim();
       var gr = it.grade || '3등급';
-      var br = it.birth || '미입력';
-      var no = it.ltcNo || '미입력';
-      var ct = it.cogContract ? '인지형 방문계약' : '일반 방문계약';
-      alert('📋 수급자 인적사항\n\n• 성명: ' + nm + '\n• 생년월일: ' + br + '\n• 장기요양인정번호: ' + no + '\n• 등급/성별: ' + gr + '\n• 계약구분: ' + ct);
-      if (confirm('[' + nm + '] 어르신의 인적사항(생년월일·인정번호·성별)을 수정하시겠습니까?')) {
-        var nBr = prompt('생년월일 수정 (예: 1942.05.14)', it.birth || '');
+      alert('📋 수급자 인적사항\n\n• 성명: ' + nm + '\n• 생년월일: ' + (it.birth || '미입력') + '\n• 장기요양인정번호: ' + (it.ltcNo || '미입력') + '\n• 등급/성별: ' + gr);
+      if (confirm('[' + nm + '] 어르신의 인적사항을 수정하시겠습니까?')) {
+        var nBr = prompt('생년월일 수정', it.birth || '');
         if (nBr !== null) it.birth = nBr.trim();
-        var nNo = prompt('장기요양인정번호 수정 (예: L1234567890)', it.ltcNo || '');
+        var nNo = prompt('장기요양인정번호 수정', it.ltcNo || '');
         if (nNo !== null) it.ltcNo = nNo.trim();
-        var g = confirm('성별을 선택해 주세요.\n\n[확인] = 여성 (여)\n[취소] = 남성 (남)') ? '여' : '남';
+        var g = confirm('성별 선택 ([확인]=여성 / [취소]=남성)') ? '여' : '남';
         it.grade = String(gr).replace(/·(남|여)/g, '').trim() + '·' + g;
         it.name = nm + ' (' + it.grade + ')';
         localStorage.setItem('dolbom_seniors_v1', JSON.stringify(arr));
@@ -1507,9 +1571,7 @@ setInterval(function() {
       var arr = JSON.parse(localStorage.getItem('dolbom_seniors_v1') || '[]');
       if (arr.length <= 1) return alert('최소 1명의 수급자는 남겨야 합니다.');
       var idx = sel.selectedIndex;
-      var target = arr[idx];
-      if (!target) return;
-      if (!confirm('[' + target.name + '] 어르신 정보를 삭제할까요?')) return;
+      if (!confirm('[' + arr[idx].name + '] 어르신 정보를 삭제할까요?')) return;
       arr.splice(idx, 1);
       localStorage.setItem('dolbom_seniors_v1', JSON.stringify(arr));
       if (typeof renderSeniors === 'function') renderSeniors(0);
@@ -1517,6 +1579,7 @@ setInterval(function() {
     };
   }
 }, 400);
+
 
 
 
