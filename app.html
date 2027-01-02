@@ -6161,6 +6161,48 @@ setInterval(function() {
     });
   }, 100);
 </script>
+<script>
+  // ['새로쓰기' 버튼 터치 시 현재 선택된 [N일차]를 안내하며 실수 방지 확인창 먼저 띄우기]
+  (function() {
+    function confirmBeforeReset(e) {
+      var btn = e.target && e.target.closest('button');
+      if (!btn) return;
+      var txt = (btn.textContent || '').replace(/\s+/g, '');
+      if (txt.indexOf('새로쓰기') === -1) return;
+
+      // pointerdown과 click이 연속 발생할 때 두 번 묻지 않도록 0.5초 중복 방지
+      if (window._resetConfirming) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        return;
+      }
+      window._resetConfirming = true;
+      setTimeout(function() { window._resetConfirming = false; }, 500);
+
+      var dayNum = 1;
+      var tbl1 = document.querySelector('table');
+      if (tbl1) {
+        Array.from(tbl1.querySelectorAll('tr')).forEach(function(tr) {
+          var t = tr.textContent.replace(/\s+/g, '');
+          if (t.indexOf('1일차') !== -1 && t.indexOf('7일차') !== -1) {
+            Array.from(tr.querySelectorAll('input[type="checkbox"]')).forEach(function(cb, idx) {
+              if (cb.checked) dayNum = idx + 1;
+            });
+          }
+        });
+      }
+
+      var ok = window.confirm('현재 선택된 [' + dayNum + '일차] 기록을 지우고 새로 쓰시겠습니까?\n(다른 일차에 저장된 기록은 그대로 유지됩니다)');
+      if (!ok) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+      }
+    }
+
+    window.addEventListener('pointerdown', confirmBeforeReset, true);
+    window.addEventListener('click', confirmBeforeReset, true);
+  })();
+</script>
 
 </body>
 </html>
