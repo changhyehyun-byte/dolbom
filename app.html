@@ -5772,6 +5772,46 @@ setInterval(function() {
     targetBox.appendChild(btn);
   }, 1500);
 </script>
+<script>
+  // [1. 음성 구술 중복 반복 입력 실시간 제거 + 2. 나갔다 들어와도 쓰던 구술 내용 자동 복원]
+  (function() {
+    var tx = document.getElementById('tx');
+    if (!tx) return;
+
+    // 페이지 열릴 때 이전에 쓰던 구술 내용 자동 복원
+    var saved = localStorage.getItem('dolbom_live_draft_tx');
+    if (saved && !tx.value.trim()) {
+      tx.value = saved;
+    }
+
+    // 0.3초마다 중복 구절 제거 + 실시간 자동 임시저장
+    setInterval(function() {
+      var cur = tx.value || '';
+      if (cur.trim()) {
+        // 1) 연속으로 똑같이 반복되는 구절 압축 (예: "식사하셨어요 식사하셨어요" -> "식사하셨어요")
+        var cleaned = cur
+          .replace(/([가-힣a-zA-Z0-9,\s]{4,40}?)\s*\1+/g, '$1')
+          .replace(/\s{2,}/g, ' ')
+          .trim();
+
+        // 2) 문장 단위로 쪼개어 이미 들어간 똑같은 문장이 또 붙었으면 제거
+        var parts = cleaned.split(/(?<=[.?!요다])\s+/);
+        var uniq = [];
+        parts.forEach(function(p) {
+          var s = p.trim();
+          if (s && uniq.indexOf(s) === -1) uniq.push(s);
+        });
+        var finalStr = uniq.join(' ').trim();
+
+        if (finalStr && finalStr !== cur) {
+          tx.value = finalStr;
+          cur = finalStr;
+        }
+      }
+      localStorage.setItem('dolbom_live_draft_tx', cur);
+    }, 300);
+  })();
+</script>
 
 </body>
 </html>
