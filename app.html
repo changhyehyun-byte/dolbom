@@ -5674,6 +5674,66 @@ setInterval(function() {
     }
   });
 </script>
+<script>
+  // ['지우기' = 구술 입력창만 비움 / '새로쓰기' = 기존 저장된 날짜 보존 + 현재 선택된 당일 서식만 비움]
+  window.addEventListener('click', function(e) {
+    var btn = e.target && e.target.closest('button');
+    if (!btn) return;
+    var txt = (btn.textContent || '').replace(/\s+/g, '');
+
+    if (txt === '지우기') {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      var tx = document.getElementById('tx');
+      if (tx) tx.value = '';
+      localStorage.removeItem('dolbom_live_draft_tx');
+    } else if (txt === '새로쓰기') {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      var tx2 = document.getElementById('tx');
+      if (tx2) tx2.value = '';
+      localStorage.removeItem('dolbom_live_draft_tx');
+
+      // 1. 주간 표([서식 1])에서 현재 체크된 당일 열(colIdx)만 비우고 다른 날 저장 기록은 보존
+      var tbl1 = document.querySelector('table');
+      if (tbl1) {
+        var colIdx = 0;
+        Array.from(tbl1.querySelectorAll('tr')).forEach(function(tr) {
+          var t = tr.textContent.replace(/\s+/g, '');
+          if (t.indexOf('1일차') !== -1 && t.indexOf('7일차') !== -1) {
+            Array.from(tr.querySelectorAll('input[type="checkbox"]')).forEach(function(cb, idx) {
+              if (cb.checked) colIdx = idx;
+            });
+          }
+        });
+        Array.from(tbl1.querySelectorAll('tr')).forEach(function(tr) {
+          var rTxt = tr.textContent.replace(/\s+/g, '');
+          var tds = Array.from(tr.querySelectorAll('td, th'));
+          if (tds.length < 6) return;
+          var c = tds.slice(-7)[colIdx];
+          if (!c) return;
+          delete c.dataset.userEdited;
+          if (rTxt.indexOf('월/일') !== -1 || rTxt.indexOf('제공일자') !== -1) c.textContent = '/';
+          else if (/개인위생|몸씻기|식사도움|체위변경|이동도움|화장실이용|식사준비|개인활동|외출시/.test(rTxt)) c.textContent = '□';
+          else if (/신체기능|식사기능|인지기능|대변실수|소변실수|시작시간|종료시간/.test(rTxt)) c.textContent = '';
+        });
+      }
+
+      // 2. [서식 2] 일일 상세 기록지 당일 내용 비움
+      document.querySelectorAll('table').forEach(function(tbl, i) {
+        if (i === 0) return;
+        Array.from(tbl.querySelectorAll('tr')).forEach(function(tr, rIdx, rows) {
+          var rTxt = tr.textContent.replace(/\s+/g, '');
+          tr.innerHTML = tr.innerHTML.replace(/[☑✓✔■]/g, '□').replace(/대변\s*\d+회\s*\/\s*소변\s*\d+회/g, '대변 0회 / 소변 0회');
+          if (rTxt.indexOf('특이사항/조치내용') !== -1 && rows[rIdx + 1]) {
+            var nextTd = rows[rIdx + 1].querySelector('td');
+            if (nextTd) nextTd.textContent = '-';
+          }
+        });
+      });
+    }
+  }, true);
+</script>
 
 </body>
 </html>
