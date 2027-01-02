@@ -5056,6 +5056,35 @@ setInterval(function() {
     window.addEventListener('pointerdown', openAddSeniorPopup, true);
     window.addEventListener('click', openAddSeniorPopup, true);
   })();
+  // [일반 1~4등급 시 인지 3개 항목(인지자극·일상생활 함께하기·인지행동변화) '0분' 쓰지 않고 깔끔한 빈칸 유지 + 정서 30분]
+  setInterval(function() {
+    var sel = document.getElementById('seniorSelect');
+    var cogCb = null;
+    document.querySelectorAll('label').forEach(function(l) {
+      if ((l.textContent || '').indexOf('인지형') !== -1) cogCb = l.querySelector('input[type="checkbox"]');
+    });
+    if (!cogCb) cogCb = document.querySelector('input[type="checkbox"]');
+
+    var optTxt = (sel && sel.options[sel.selectedIndex]) ? sel.options[sel.selectedIndex].textContent : '';
+    var is5OrCog = (optTxt.indexOf('5등급') !== -1 || optTxt.indexOf('인지지원') !== -1 || (cogCb && cogCb.checked));
+    if (is5OrCog) return;
+
+    // [서식 1] 주간 기록지에서 인지 3개 항목 칸의 '0분'을 빈칸('')으로 비움
+    var tbl1 = document.querySelector('table');
+    if (tbl1) {
+      Array.from(tbl1.querySelectorAll('tr')).forEach(function(tr) {
+        var rTxt = tr.textContent.replace(/\s+/g, '');
+        if (/인지자극활동|일상생활함께|인지행동변화/.test(rTxt)) {
+          var tds = Array.from(tr.querySelectorAll('td, th'));
+          if (tds.length >= 7) {
+            tds.slice(-7).forEach(function(c) {
+              if (!c.dataset.userEdited && c.textContent.trim() === '0분') c.textContent = '';
+            });
+          }
+        }
+      });
+    }
+  }, 200);
 
 </script>
 
