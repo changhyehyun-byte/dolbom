@@ -6398,5 +6398,30 @@ setInterval(function() {
   }, true);
 })();
 </script>
+<script>
+setInterval(function() {
+  var tx = document.getElementById('tx');
+  var r = tx ? (tx.value || '') : '';
+  var noMealHelp = (/뉴\s*케어|뉴\s*케오|리\s*큐어|리\s*큐르/.test(r) && !/밥|죽|미음|반찬/.test(r)) || (/끓여\s*놓|끓여\s*놨|만들어\s*놓|만들어\s*놨|차려\s*놓|차려\s*놨/.test(r) && !/먹여|떠먹|먹게\s*했|먹게\s*하|식사\s*보조|식사\s*도움/.test(r));
+  if (/뉴\s*케어|뉴\s*케오|리\s*큐어|리\s*큐르/.test(r) && tx) {
+    tx.value = r.replace(/뉴\s*케어|뉴\s*케오|리\s*큐어|리\s*큐르/g, '음료');
+  }
+  if (noMealHelp) {
+    var ck2 = document.getElementById('ck2');
+    if (ck2) { ck2.textContent = '□'; ck2.style.color = '#000'; }
+    var ws3 = document.getElementById('w_s3');
+    if (ws3) ws3.textContent = '□';
+  }
+  ['w_nt', 'f_note'].forEach(function(id) {
+    var el = document.getElementById(id);
+    if (el && /뉴\s*케어|뉴\s*케오|리\s*큐어|리\s*큐르/.test(el.textContent || '')) {
+      var fixed = el.textContent.replace(/(?:뉴\s*케어|뉴\s*케오|리\s*큐어|리\s*큐르)[^.\n]*/g, '음료 제공함');
+      if (id === 'f_note') el.innerHTML = '<span class="fl">' + fixed + '</span>';
+      else el.textContent = fixed;
+    }
+  });
+}, 200);
+</script>
+
 </body>
 </html>
