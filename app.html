@@ -5638,6 +5638,42 @@ setInterval(function() {
     window.addEventListener('click', openAddSeniorCard, true);
   })();
 </script>
+<script>
+  // [1. 추가한 어르신 영구 복원 + 2. 쓰던 구술 내용 자동 임시저장(나갔다 들어와도 그대로 유지)]
+  window.addEventListener('load', function() {
+    // (1) 저장된 모든 어르신 명단을 드롭다운에 영구 복원
+    function restoreAllSeniors() {
+      var sel = document.getElementById('seniorSelect');
+      if (!sel) return;
+      var db = {};
+      try { db = JSON.parse(localStorage.getItem('dolbom_senior_master_v2') || '{}'); } catch(e) {}
+      var existing = Array.from(sel.options).map(function(o) { return o.textContent.split('(')[0].trim(); });
+      Object.keys(db).forEach(function(nm) {
+        if (!nm || existing.indexOf(nm) !== -1) return;
+        var info = db[nm];
+        var opt = document.createElement('option');
+        opt.value = nm;
+        opt.textContent = nm + '(' + (info.grade || '3등급') + '/' + (info.gender || '여') + ')';
+        sel.appendChild(opt);
+      });
+    }
+    restoreAllSeniors();
+    setTimeout(restoreAllSeniors, 800);
+    setTimeout(restoreAllSeniors, 2000);
+
+    // (2) 쓰던 구술 입력창(#tx) 실시간 자동저장 및 재접속 시 복구
+    var tx = document.getElementById('tx');
+    if (tx) {
+      var savedDraft = localStorage.getItem('dolbom_live_draft_tx');
+      if (savedDraft && !tx.value.trim()) {
+        tx.value = savedDraft;
+      }
+      setInterval(function() {
+        localStorage.setItem('dolbom_live_draft_tx', tx.value || '');
+      }, 600);
+    }
+  });
+</script>
 
 </body>
 </html>
