@@ -4956,6 +4956,35 @@ setInterval(function() {
       }
     });
   }, 150);
+  // [신체활동지원 제공시간: 1일차~7일차 전체 7칸 모두 '0분'(인지형·5등급) / '120분'(일반 1~4등급) 고정]
+  setInterval(function() {
+    var sel = document.getElementById('seniorSelect');
+    var cogCb = null;
+    document.querySelectorAll('label').forEach(function(l) {
+      if ((l.textContent || '').indexOf('인지형') !== -1) cogCb = l.querySelector('input[type="checkbox"]');
+    });
+    if (!cogCb) cogCb = document.querySelector('input[type="checkbox"]');
+
+    var optTxt = (sel && sel.options[sel.selectedIndex]) ? sel.options[sel.selectedIndex].textContent : '';
+    var is5OrCog = (optTxt.indexOf('5등급') !== -1 || optTxt.indexOf('인지지원') !== -1 || (cogCb && cogCb.checked));
+
+    var tbl1 = document.querySelector('table');
+    if (!tbl1) return;
+
+    var timeRowIdx = 0;
+    Array.from(tbl1.querySelectorAll('tr')).forEach(function(tr) {
+      var rTxt = tr.textContent.replace(/\s+/g, '');
+      var tds = Array.from(tr.querySelectorAll('td, th'));
+      if (tds.length >= 7 && rTxt.indexOf('제공시간(분)') !== -1) {
+        timeRowIdx++;
+        if (timeRowIdx === 1) {
+          tds.slice(-7).forEach(function(c) {
+            if (!c.dataset.userEdited) c.textContent = is5OrCog ? '0분' : '120분';
+          });
+        }
+      }
+    });
+  }, 120);
 
 </script>
 
