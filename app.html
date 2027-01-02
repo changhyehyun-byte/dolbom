@@ -5369,6 +5369,42 @@ setInterval(function() {
 </script>
 </body>
 </html>
+<script>
+  // [안전 단일 규칙] 5등급·인지형 신체활동지원 '0분' 고정 (일반 1~4등급은 '120분' 고정)
+  setInterval(function() {
+    var sel = document.getElementById('seniorSelect');
+    var optTxt = (sel && sel.options[sel.selectedIndex]) ? sel.options[sel.selectedIndex].textContent : '';
+
+    var cogChecked = false;
+    document.querySelectorAll('input[type="checkbox"]').forEach(function(cb) {
+      if (cb.closest('table')) return;
+      var wrapTxt = (cb.parentElement ? cb.parentElement.textContent : '') + (cb.nextSibling ? cb.nextSibling.textContent : '');
+      if (wrapTxt.indexOf('인지형') !== -1 && cb.checked) cogChecked = true;
+    });
+
+    var is5OrCog = (optTxt.indexOf('5등급') !== -1 || optTxt.indexOf('인지지원') !== -1 || cogChecked);
+
+    var tbl1 = document.querySelector('table');
+    if (!tbl1) return;
+
+    var timeRowIdx = 0;
+    Array.from(tbl1.querySelectorAll('tr')).forEach(function(tr) {
+      var rTxt = tr.textContent.replace(/\s+/g, '');
+      var tds = Array.from(tr.querySelectorAll('td, th'));
+      if (tds.length < 7) return;
+
+      if (rTxt.indexOf('제공시간(분)') !== -1) {
+        timeRowIdx++;
+        if (timeRowIdx === 1) {
+          // 1번째 제공시간(분) = 신체활동지원 (5등급·인지형: '0분' / 일반 1~4등급: '120분')
+          tds.slice(-7).forEach(function(c) {
+            if (!c.dataset.userEdited) c.textContent = is5OrCog ? '0분' : '120분';
+          });
+        }
+      }
+    });
+  }, 150);
+</script>
 
 </body>
 </html>
