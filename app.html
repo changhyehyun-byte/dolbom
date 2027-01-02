@@ -6122,6 +6122,45 @@ setInterval(function() {
     }, false);
   })();
 </script>
+<script>
+  // [5등급·인지형 계약 어르신 '신체활동지원 제공시간(분)' 30분 -> 0분 강제 고정]
+  setInterval(function() {
+    var sel = document.getElementById('seniorSelect');
+    var optTxt = (sel && sel.options[sel.selectedIndex]) ? sel.options[sel.selectedIndex].textContent : '';
+
+    var cogChecked = false;
+    document.querySelectorAll('input[type="checkbox"]').forEach(function(cb) {
+      if (cb.closest('table')) return;
+      var wrapTxt = (cb.parentElement ? cb.parentElement.textContent : '') + (cb.nextSibling ? cb.nextSibling.textContent : '');
+      if (wrapTxt.indexOf('인지형') !== -1 && cb.checked) cogChecked = true;
+    });
+
+    var is5OrCog = (optTxt.indexOf('5등급') !== -1 || optTxt.indexOf('인지지원') !== -1 || cogChecked);
+    if (!is5OrCog) return;
+
+    var tbl1 = document.querySelector('table');
+    if (!tbl1) return;
+
+    var timeRowIdx = 0;
+    Array.from(tbl1.querySelectorAll('tr')).forEach(function(tr) {
+      var rTxt = tr.textContent.replace(/\s+/g, '');
+      var tds = Array.from(tr.querySelectorAll('td, th'));
+      if (tds.length < 6) return;
+
+      if (rTxt.indexOf('제공시간(분)') !== -1) {
+        timeRowIdx++;
+        if (timeRowIdx === 1) {
+          // 1번째 제공시간(분) = 신체활동지원 -> 5등급·인지형은 '0분' 고정 (미방문 열 빈칸은 유지)
+          tds.slice(-7).forEach(function(c) {
+            if (c.dataset.userEdited) return;
+            var cur = c.textContent.trim();
+            if (cur !== '') c.textContent = '0분';
+          });
+        }
+      }
+    });
+  }, 100);
+</script>
 
 </body>
 </html>
