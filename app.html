@@ -4924,6 +4924,38 @@ setInterval(function() {
       }
     });
   }, 200);
+  // [신체활동지원 제공시간: 제목 바로 옆(1일차)만 '0분'(1~4등급은 '120분'), 나머지 2~7일차 칸의 '30분'은 전부 지우고 빈칸 유지]
+  setInterval(function() {
+    var sel = document.getElementById('seniorSelect');
+    var cogCb = null;
+    document.querySelectorAll('label').forEach(function(l) {
+      if ((l.textContent || '').indexOf('인지형') !== -1) cogCb = l.querySelector('input[type="checkbox"]');
+    });
+    if (!cogCb) cogCb = document.querySelector('input[type="checkbox"]');
+
+    var optTxt = (sel && sel.options[sel.selectedIndex]) ? sel.options[sel.selectedIndex].textContent : '';
+    var is5OrCog = (optTxt.indexOf('5등급') !== -1 || optTxt.indexOf('인지지원') !== -1 || (cogCb && cogCb.checked));
+
+    var tbl1 = document.querySelector('table');
+    if (!tbl1) return;
+
+    var timeRowIdx = 0;
+    Array.from(tbl1.querySelectorAll('tr')).forEach(function(tr) {
+      var rTxt = tr.textContent.replace(/\s+/g, '');
+      var tds = Array.from(tr.querySelectorAll('td, th'));
+      if (tds.length >= 7 && rTxt.indexOf('제공시간(분)') !== -1) {
+        timeRowIdx++;
+        if (timeRowIdx === 1) {
+          var cells7 = tds.slice(-7);
+          cells7.forEach(function(c, idx) {
+            if (c.dataset.userEdited) return;
+            // 제목 바로 옆 첫 번째 칸(0번 인덱스)만 '0분'(일반 1~4등급은 '120분'), 나머지 칸(1~6번)은 전부 빈칸('')
+            c.textContent = (idx === 0) ? (is5OrCog ? '0분' : '120분') : '';
+          });
+        }
+      }
+    });
+  }, 150);
 
 </script>
 
