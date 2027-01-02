@@ -5987,6 +5987,106 @@ setInterval(function() {
     }, true);
   })();
 </script>
+<script>
+  // [요양보호사·수급자 서명 캔버스 터치 오픈 + 지우기 + 서명 완료 100% 영구 복구]
+  (function() {
+    function openUniversalSignPad(targetCell) {
+      if (document.getElementById('univSignOverlay')) return;
+
+      var isCaregiver = (targetCell.textContent || '').indexOf('요양') !== -1 || (targetCell.previousElementSibling && (targetCell.previousElementSibling.textContent || '').indexOf('요양') !== -1);
+      var titleText = isCaregiver ? '✍️ 장기요양요원 서명' : '✍️ 수급자(보호자) 서명';
+
+      var overlay = document.createElement('div');
+      overlay.id = 'univSignOverlay';
+      overlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:99999999;display:flex;align-items:center;justify-content:center;padding:16px;';
+      overlay.innerHTML =
+        '<div style="background:#fff;width:100%;max-width:360px;border-radius:16px;padding:16px;box-shadow:0 10px 25px rgba(0,0,0,0.3);">' +
+          '<div style="font-size:16px;font-weight:bold;color:#1e3a8a;margin-bottom:10px;">' + titleText + '</div>' +
+          '<canvas id="univSignCanvas" width="320" height="160" style="width:100%;height:160px;border:2px dashed #94a3b8;border-radius:10px;background:#f8fafc;touch-action:none;display:block;"></canvas>' +
+          '<div style="font-size:12px;color:#64748b;margin:6px 0 12px;text-align:center;">네모 칸 안에 손가락으로 서명해 주세요</div>' +
+          '<div style="display:flex;gap:8px;">' +
+            '<button type="button" id="uSignClose" style="flex:1;padding:11px;background:#e2e8f0;border:none;border-radius:10px;font-weight:bold;font-size:14px;">취소</button>' +
+            '<button type="button" id="uSignClear" style="flex:1;padding:11px;background:#fef08a;border:none;border-radius:10px;font-weight:bold;font-size:14px;">지우기</button>' +
+            '<button type="button" id="uSignDone" style="flex:1.5;padding:11px;background:#0284c7;color:#fff;border:none;border-radius:10px;font-weight:bold;font-size:14px;">서명 완료</button>' +
+          '</div>' +
+        '</div>';
+      document.body.appendChild(overlay);
+
+      var cvs = document.getElementById('univSignCanvas');
+      var ctx = cvs.getContext('2d');
+      ctx.lineWidth = 3;
+      ctx.lineCap = 'round';
+      ctx.strokeStyle = '#000';
+
+      var drawing = false;
+      function getPos(ev) {
+        var rect = cvs.getBoundingClientRect();
+        var clientX = ev.touches ? ev.touches[0].clientX : ev.clientX;
+        var clientY = ev.touches ? ev.touches[0].clientY : ev.clientY;
+        return {
+          x: (clientX - rect.left) * (cvs.width / rect.width),
+          y: (clientY - rect.top) * (cvs.height / rect.height)
+        };
+      }
+
+      cvs.addEventListener('pointerdown', function(ev) {
+        drawing = true;
+        var p = getPos(ev);
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+      });
+      cvs.addEventListener('pointermove', function(ev) {
+        if (!drawing) return;
+        ev.preventDefault();
+        var p = getPos(ev);
+        ctx.lineTo(p.x, p.y);
+        ctx.stroke();
+      });
+      window.addEventListener('pointerup', function() { drawing = false; });
+
+      document.getElementById('uSignClose').onclick = function() { overlay.remove(); };
+      document.getElementById('uSignClear').onclick = function() {
+        ctx.clearRect(0, 0, cvs.width, cvs.height);
+      };
+      document.getElementById('uSignDone').onclick = function() {
+        var dataUrl = cvs.toDataURL('image/png');
+        var label = isCaregiver ? '장기요양요원: ' : '수급자(보호자): ';
+        // [서식 1]과 [서식 2]의 동일한 서명란(요양보호사 또는 수급자)에 동시에 서명 이미지 삽입
+        document.querySelectorAll('table tr').forEach(function(tr) {
+          if ((tr.textContent || '').indexOf('서명') !== -1) {
+            Array.from(tr.querySelectorAll('td')).forEach(function(td) {
+              var t = td.textContent || '';
+              var prevT = td.previousElementSibling ? (td.previousElementSibling.textContent || '') : '';
+              var matchCare = isCaregiver && (t.indexOf('요양') !== -1 || prevT.indexOf('요양') !== -1);
+              var matchUser = !isCaregiver && (t.indexOf('수급자') !== -1 || t.indexOf('보호자') !== -1 || prevT.indexOf('수급자') !== -1 || prevT.indexOf('보호자') !== -1);
+              if (matchCare || matchUser) {
+                if (prevT.indexOf('요양') !== -1 || prevT.indexOf('수급자') !== -1) {
+                  td.innerHTML = '<img src="' + dataUrl + '" style="height:26px;vertical-align:middle;"> <span style="font-size:11px;">(서명완료)</span>';
+                } else {
+                  td.innerHTML = label + '<img src="' + dataUrl + '" style="height:26px;vertical-align:middle;"> <span style="font-size:11px;">(서명완료)</span>';
+                }
+              }
+            });
+          }
+        });
+        overlay.remove();
+      };
+    }
+
+    // 표 안의 어떤 서명 칸이든 터치/클릭하면 무조건 서명 팝업 오픈
+    document.addEventListener('click', function(e) {
+      var td = e.target && e.target.closest('td');
+      if (!td) return;
+      var tr = td.closest('tr');
+      if (!tr || (tr.textContent || '').indexOf('서명') === -1) return;
+      if ((td.textContent || '').trim() === '서명') return;
+
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      openUniversalSignPad(td);
+    }, true);
+  })();
+</script>
 
 </body>
 </html>
