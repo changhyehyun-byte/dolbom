@@ -5466,6 +5466,26 @@ setInterval(function() {
 </script>
 </body>
 </html>
+<script>
+  // [시작시간(09:00) · 종료시간(12:00) · 콜론(:) 전부 제거 후 빈칸 유지 + 터치 직접입력 개방]
+  setInterval(function() {
+    document.querySelectorAll('table tr').forEach(function(tr) {
+      var rTxt = tr.textContent.replace(/\s+/g, '');
+      if (rTxt.indexOf('시작시간') !== -1 || rTxt.indexOf('종료시간') !== -1) {
+        Array.from(tr.querySelectorAll('td, th')).forEach(function(c) {
+          var t = c.textContent.trim();
+          if (t === '시작 시간' || t === '시작시간' || t === '종료 시간' || t === '종료시간' || t === '제공시간') return;
+          c.contentEditable = 'true';
+          if (!c.dataset.userEdited && (t === '09:00' || t === '12:00' || t === ':' || t === '-')) {
+            c.textContent = '';
+          }
+        });
+      }
+    });
+  }, 150);
+</script>
+</body>
+</html>
 
 </body>
 </html>
