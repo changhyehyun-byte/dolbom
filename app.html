@@ -6290,8 +6290,9 @@ setInterval(function() {
     };
   })();
 </script>
+
 <script>
-  // [최종 확정 매핑 보강: 1.세탁 2.아파트 놀이터(외출 동행) 3.식사 차려 먹음(식사 도움)]
+  // [최종 확정 매핑 보강: 1.세탁 2.아파트 놀이터 3.식사 차려 먹음 4.뉴케어->음료 제공 순화]
   (function() {
     function applyFinalCareMappings() {
       var tx = document.getElementById('tx');
@@ -6308,19 +6309,39 @@ setInterval(function() {
       });
       var is5OrCog = (optTxt.indexOf('5등급') !== -1 || optTxt.indexOf('인지지원') !== -1 || cogChecked);
 
-      // 1. 식사 차려 먹음 / 식사 준비 후 섭취 -> '식사 도움' & '식사 준비' 동시 체크
-      var hasMealHelp = /식사|밥|죽|미음|반찬|차려|먹었|먹임|드셨|섭취/.test(r) && !/안\s*먹|못\s*먹|거부/.test(r);
+      // 0. 뉴케어·리큐어 등 영양음료 단독 섭취 판별 및 특이사항 문구 자동 순화 ('음료 제공')
+      var hasDrinkOnly = /뉴케어|리큐어|리츄어|리쿠어|이큐어|리키어|니큐어|리퀴어|리큐르|두유|우유|음료/.test(r) && !/밥|죽|미음|반찬|식사\s*보조|식사\s*도움|식사를\s*먹|식사\s*먹/.test(r);
+      if (/뉴케어|리큐어|리츄어|리쿠어|이큐어|리키어|니큐어|리퀴어|리큐르/.test(r)) {
+        ['w_nt', 'f_note'].forEach(function(id) {
+          var el = document.getElementById(id);
+          if (!el) return;
+          var s = el.textContent || '';
+          var fixed = s
+            .replace(/(?:영양식\s*\(?\s*)?(?:뉴케어|리큐어|리츄어|리쿠어|이큐어|리키어|니큐어|리퀴어|리큐르)\s*\)?(?:를|을|로|으로|와|과)?\s*(?:식사\s*보조|식사\s*도움|섭취\s*보조|제공|섭취|복용|드림|함)\.?/g, '음료 제공함.')
+            .replace(/뉴케어|리큐어|리츄어|리쿠어|이큐어|리키어|니큐어|리퀴어|리큐르/g, '음료');
+          if (fixed !== s) {
+            if (id === 'f_note') el.innerHTML = '<span class="fl">' + fixed + '</span>';
+            else el.textContent = fixed;
+          }
+        });
+        var gd = document.getElementById('f_gd');
+        if (gd && gd.innerText) {
+          gd.innerText = gd.innerText.replace(/뉴케어|리큐어|리츄어|리쿠어|이큐어|리키어|니큐어|리퀴어|리큐르/g, '음료');
+        }
+      }
+
+      // 1. 식사 차려 먹음 / 식사 준비 후 섭취 -> '식사 도움' & '식사 준비' 동시 체크 (음료 단독 섭취는 제외)
+      var hasMealHelp = !hasDrinkOnly && /식사|밥|죽|미음|반찬|차려|먹었|먹임|드셨|섭취/.test(r) && !/안\s*먹|못\s*먹|거부/.test(r);
       var hasMealPrep = /차려|반찬|국|죽\s*끓|식사\s*준비|조리/.test(r);
 
       // 2. 세탁 / 세탁기 / 빨래 -> '세탁' 및 가사지원 체크 (일반 1~4등급)
       var hasLaundry = !is5OrCog && /세탁|빨래|빨랫감|헹굼|헹구|탈수|건조기|빨래\s*널|빨래\s*걷|빨래\s*개/.test(r);
 
-      // 3. 아파트 놀이터 / 산책 / 외출 동행 -> 일반 1~4등급은 '개인활동 지원(외출 동행)', 5등급·인지형은 '일상생활 함께하기'
+      // 3. 아파트 놀이터 / 산책 / 외출 동행
       var wantOuting = /산책|외출|동행|모시고\s*나가|밖으로\s*나|바깥|아파트\s*밖|놀이터|공원|장보기|장\s*보러|시장|마트|병원|은행|약국/.test(r) && !/못\s*나가|안\s*나가|나가지\s*못|나가지\s*않|집\s*안|집안|실내/.test(r);
       var hasPersonalOuting = !is5OrCog && wantOuting;
       var hasCogTogether = is5OrCog && wantOuting;
 
-      // 체크된 일차 열(0~6) 확인
       var colIdx = 0;
       var tbl1 = document.querySelector('table');
       if (tbl1) {
@@ -6333,7 +6354,6 @@ setInterval(function() {
           }
         });
 
-        // [서식 1] 주간 기록지 해당 일차 열 체크 반영
         Array.from(tbl1.querySelectorAll('tr')).forEach(function(tr) {
           var rTxt = tr.textContent.replace(/\s+/g, '');
           var tds = Array.from(tr.querySelectorAll('td, th'));
@@ -6341,32 +6361,34 @@ setInterval(function() {
           var cell = tds.slice(-7)[colIdx];
           if (!cell) return;
 
-          if (rTxt.indexOf('식사도움') !== -1 && hasMealHelp) cell.textContent = '√';
+          if (rTxt.indexOf('식사도움') !== -1) {
+            if (hasMealHelp) cell.textContent = '√';
+            else if (hasDrinkOnly) cell.textContent = '□';
+          }
           if (rTxt.indexOf('식사준비') !== -1 && (hasMealPrep || hasLaundry)) cell.textContent = '√';
           if ((rTxt.indexOf('개인활동') !== -1 || rTxt.indexOf('외출시동행') !== -1) && hasPersonalOuting) cell.textContent = '√';
         });
       }
 
-      // [서식 2] 일일 상세 기록지 네모(☑) 정확히 체크 및 빨간색 표시
-      function setDetailBox(labelKey, checked) {
-        if (!checked) return;
+      function setDetailBox(labelKey, state, allowUncheck) {
+        if (!state && !allowUncheck) return;
         document.querySelectorAll('#printArea span, #printArea [id^="ck"]').forEach(function(el) {
           if (el.children.length > 0) return;
           var sym = el.textContent.trim();
           if (sym !== '□' && sym !== '☑') return;
           var nextTxt = (el.nextSibling && el.nextSibling.textContent ? el.nextSibling.textContent : '').replace(/\s+/g, '');
           if (nextTxt.indexOf(labelKey) === 0) {
-            el.textContent = '☑';
-            el.style.color = '#d93025';
+            el.textContent = state ? '☑' : '□';
+            el.style.color = state ? '#d93025' : '#000000';
           }
         });
       }
 
-      setDetailBox('식사도움', hasMealHelp);
-      setDetailBox('식사준비', hasMealPrep);
-      setDetailBox('세탁', hasLaundry);
-      setDetailBox('개인활동지원', hasPersonalOuting);
-      setDetailBox('일상생활함께하기', hasCogTogether);
+      setDetailBox('식사도움', hasMealHelp, hasDrinkOnly);
+      setDetailBox('식사준비', hasMealPrep, false);
+      setDetailBox('세탁', hasLaundry, false);
+      setDetailBox('개인활동지원', hasPersonalOuting, false);
+      setDetailBox('일상생활함께하기', hasCogTogether, false);
     }
 
     document.addEventListener('click', function(e) {
