@@ -5858,6 +5858,60 @@ setInterval(function() {
     }
   })();
 </script>
+<script>
+  // [카톡 공유 버튼 클릭 시 보호자 안심 알림 박스 안의 생성된 문구를 100% 정확히 추출해 전송]
+  setTimeout(function() {
+    var kBtn = document.getElementById('kakaoShareBtn2') || document.getElementById('kakaoShareBtn');
+    if (!kBtn) return;
+
+    kBtn.onclick = function() {
+      var msg = '';
+      var box = kBtn.parentElement;
+
+      // 1. 카톡 버튼 바로 위(같은 박스 안)에 있는 textarea 또는 안내 문구 요소에서 직접 추출
+      if (box) {
+        var ta = box.querySelector('textarea');
+        if (ta && ta.value.trim()) {
+          msg = ta.value.trim();
+        } else {
+          Array.from(box.querySelectorAll('div, p, span, pre')).forEach(function(el) {
+            if (el === kBtn || el.contains(kBtn)) return;
+            var t = (el.textContent || '').trim();
+            if (t.length > msg.length && t.indexOf('카톡 바로 보내기') === -1 && t.indexOf('변환 버튼을 누르면') === -1) {
+              msg = t;
+            }
+          });
+        }
+      }
+
+      // 2. 혹시 못 찾았으면 문서 전체에서 '보호자' 또는 '어르신'이 포함된 알림 문구 탐색
+      if (!msg || msg.length < 15) {
+        document.querySelectorAll('textarea, div, p').forEach(function(el) {
+          var v = (el.value !== undefined ? el.value : el.textContent) || '';
+          v = v.trim();
+          if ((v.indexOf('보호자') !== -1 || v.indexOf('어르신') !== -1) && v.length > 25 && v.length < 1200 && v.indexOf('장기요양급여') === -1) {
+            if (v.length > msg.length) msg = v;
+          }
+        });
+      }
+
+      // 제목 줄('보호자 안심 알림' 등)만 있으면 제거하고 실제 본문만 깔끔히 정리
+      msg = msg.replace(/^.*보호자\s*안심\s*알림[^\n]*\n?/, '').trim();
+
+      if (!msg || msg.length < 10 || msg.indexOf('변환 버튼을 누르면') !== -1) {
+        alert('먼저 [공단 서식 자동 변환]을 눌러 보호자 안심 알림 내용을 생성해 주세요.');
+        return;
+      }
+
+      if (navigator.share) {
+        navigator.share({ text: msg }).catch(function(){});
+      } else if (navigator.clipboard) {
+        navigator.clipboard.writeText(msg);
+        alert('보호자 안심 알림 문구가 복사되었습니다. 카톡 채팅창에 붙여넣기 해주세요!');
+      }
+    };
+  }, 2600);
+</script>
 
 </body>
 </html>
