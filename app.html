@@ -5283,6 +5283,63 @@ setInterval(function() {
     });
   }, 100);
 </script>
+<script>
+  // [셀 개수 무관 100% 정밀 타격] 일반 1~4등급 신체 120분 고정 + 인지 3칸 빈칸 처리
+  setInterval(function() {
+    var sel = document.getElementById('seniorSelect');
+    var optTxt = (sel && sel.options[sel.selectedIndex]) ? sel.options[sel.selectedIndex].textContent : '';
+
+    var cogChecked = false;
+    document.querySelectorAll('input[type="checkbox"]').forEach(function(cb) {
+      if (cb.closest('table')) return;
+      var wrapTxt = (cb.parentElement ? cb.parentElement.textContent : '') + (cb.nextSibling ? cb.nextSibling.textContent : '');
+      if (wrapTxt.indexOf('인지형') !== -1 && cb.checked) cogChecked = true;
+    });
+
+    var is5OrCog = (optTxt.indexOf('5등급') !== -1 || optTxt.indexOf('인지지원') !== -1 || cogChecked);
+    if (is5OrCog) return;
+
+    var tbl1 = document.querySelector('table');
+    if (!tbl1) return;
+
+    var timeRowIdx = 0;
+    Array.from(tbl1.querySelectorAll('tr')).forEach(function(tr) {
+      var rTxt = tr.textContent.replace(/\s+/g, '');
+      var tds = Array.from(tr.querySelectorAll('td, th'));
+
+      // 1. 제공시간(분) 줄: 제목 셀 바로 다음 첫 번째 데이터 셀('0분' 또는 '30분'이 들어있는 칸)을 '120분'(2번째 줄은 '30분')으로 교체
+      if (rTxt.indexOf('제공시간(분)') !== -1) {
+        timeRowIdx++;
+        var dataCells = tds.filter(function(c) {
+          var t = c.textContent.replace(/\s+/g, '');
+          return t !== '제공시간(분)' && t !== '신체활동지원' && t !== '가사및일상생활지원';
+        });
+        if (timeRowIdx === 1 && dataCells[0] && !dataCells[0].dataset.userEdited) {
+          dataCells[0].textContent = '120분';
+          for (var i = 1; i < dataCells.length; i++) {
+            if (!dataCells[i].dataset.userEdited) dataCells[i].textContent = '';
+          }
+        } else if (timeRowIdx === 2 && dataCells[0] && !dataCells[0].dataset.userEdited) {
+          dataCells[0].textContent = '30분';
+          for (var j = 1; j < dataCells.length; j++) {
+            if (!dataCells[j].dataset.userEdited) dataCells[j].textContent = '';
+          }
+        }
+      }
+
+      // 2. 일반 1~4등급과 관계없는 인지 3개 항목(인지자극활동·일상생활 함께하기·인지행동변화 관리) 칸의 '0분' 전부 빈칸('')으로 비움
+      if (/인지자극활동|일상생활함께|인지행동변화/.test(rTxt)) {
+        tds.forEach(function(c) {
+          if (!c.dataset.userEdited && c.textContent.trim() === '0분') {
+            c.textContent = '';
+          }
+        });
+      }
+    });
+  }, 60);
+</script>
+</body>
+</html>
 
 </body>
 </html>
