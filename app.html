@@ -4551,6 +4551,102 @@ setInterval(function() {
       setTimeout(lockAllThreeTimeRows, 4800);
     }
   });
+  // [최종 정밀 교정] 하지 않은 치매항목 완전 차단 + 말한 내용 100% 사실 매핑 + 일반 1~4등급(120/30/30분) 정확 고정
+  function finalFactBasedCorrection() {
+    var sel = document.getElementById('seniorSelect');
+    var cogCb = null;
+    document.querySelectorAll('label').forEach(function(l) {
+      if ((l.textContent || '').indexOf('인지형') !== -1) cogCb = l.querySelector('input[type="checkbox"]');
+    });
+    if (!cogCb) cogCb = document.querySelector('input[type="checkbox"]');
+
+    var optTxt = (sel && sel.options[sel.selectedIndex]) ? sel.options[sel.selectedIndex].textContent : '';
+    var isCogOr5 = (optTxt.indexOf('5등급') !== -1 || optTxt.indexOf('인지지원') !== -1 || (cogCb && cogCb.checked));
+
+    // 체크된 일차 열(0~6) 찾기
+    var colIdx = 0;
+    var tbl1 = document.querySelector('table');
+    if (tbl1) {
+      Array.from(tbl1.querySelectorAll('tr')).forEach(function(tr) {
+        var t = tr.textContent.replace(/\s+/g, '');
+        if (t.indexOf('1일차') !== -1 && t.indexOf('7일차') !== -1) {
+          Array.from(tr.querySelectorAll('input[type="checkbox"]')).forEach(function(cb, idx) {
+            if (cb.checked) colIdx = idx;
+          });
+        }
+      });
+    }
+
+    // 1. [서식 1] 주간 기록지: 왼쪽 항목명( 앞쪽 칸들 텍스트 )을 직접 대조하여 100% 정확한 줄에 기입
+    if (tbl1) {
+      var prevSection = '';
+      Array.from(tbl1.querySelectorAll('tr')).forEach(function(tr) {
+        var tds = Array.from(tr.querySelectorAll('td, th'));
+        if (tds.length < 7) return;
+
+        // 앞쪽 라벨 칸들(마지막 7열 제외)의 글자만 추출
+        var labelPart = tds.slice(0, tds.length - 7).map(function(c) { return c.textContent.replace(/\s+/g, ''); }).join('');
+        var targetCell = tds.slice(-7)[colIdx];
+        if (!targetCell) return;
+
+        if (labelPart.indexOf('신체활동지원') !== -1) prevSection = 'body';
+        else if (labelPart.indexOf('인지활동지원') !== -1) prevSection = 'cogAct';
+        else if (labelPart.indexOf('인지관리지원') !== -1) prevSection = 'cogMng';
+        else if (labelPart.indexOf('정서지원') !== -1) prevSection = 'emo';
+        else if (labelPart.indexOf('가사및일상생활') !== -1 || labelPart.indexOf('가사·일상생활') !== -1) prevSection = 'house';
+
+        // 각 항목별 정확한 시간 배분
+        if (prevSection === 'body' && labelPart.indexOf('제공시간') !== -1) {
+          targetCell.textContent = isCogOr5 ? '30분' : '120분';
+        } else if (labelPart.indexOf('인지자극활동') !== -1) {
+          targetCell.textContent = isCogOr5 ? '30분' : '0분';
+        } else if (labelPart.indexOf('일상생활함께') !== -1) {
+          targetCell.textContent = isCogOr5 ? '90분' : '0분';
+        } else if (labelPart.indexOf('인지행동변화') !== -1) {
+          targetCell.textContent = isCogOr5 ? '30분' : '0분';
+        } else if (prevSection === 'emo' || labelPart.indexOf('의사소통') !== -1 || labelPart.indexOf('정서지원') !== -1) {
+          targetCell.textContent = isCogOr5 ? '0분' : '30분';
+        } else if (prevSection === 'house' && labelPart.indexOf('제공시간') !== -1) {
+          targetCell.textContent = isCogOr5 ? '0분' : '30분';
+        }
+      });
+    }
+
+    // 2. [서식 2] 1일 상세 기록지: 일반 1~4등급이면 치매 전용 항목 3개(인지자극·일상생활함께·인지행동변화) 강제 □(0분) 잠금
+    document.querySelectorAll('table').forEach(function(tbl, idx) {
+      if (idx === 0) return;
+      Array.from(tbl.querySelectorAll('tr')).forEach(function(tr) {
+        var rTxt = tr.textContent.replace(/\s+/g, '');
+        var h = tr.innerHTML;
+
+        if (!isCogOr5) {
+          if (rTxt.indexOf('인지자극활동') !== -1 || rTxt.indexOf('일상생활함께하기') !== -1) {
+            h = h.replace(/[☑✓✔■]\s*인지자극활동\(\s*\d+\s*분\)/g, '□ 인지자극활동(0분)')
+                 .replace(/인지자극활동\(\s*\d+\s*분\)/g, '인지자극활동(0분)')
+                 .replace(/[☑✓✔■]\s*일상생활\s*함께하기\(\s*\d+\s*분\)/g, '□ 일상생활 함께하기(0분)')
+                 .replace(/일상생활\s*함께하기\(\s*\d+\s*분\)/g, '일상생활 함께하기(0분)');
+          }
+          if (rTxt.indexOf('인지행동변화') !== -1 || rTxt.indexOf('의사소통') !== -1) {
+            h = h.replace(/[☑✓✔■]\s*인지행동변화\s*관리\(\s*\d+\s*분\)/g, '□ 인지행동변화 관리(0분)')
+                 .replace(/인지행동변화\s*관리\(\s*\d+\s*분\)/g, '인지행동변화 관리(0분)')
+                 .replace(/□\s*의사소통·\s*말벗·\s*격려\(\s*\d+\s*분\)/g, '☑ 의사소통·말벗·격려(30분)')
+                 .replace(/의사소통·\s*말벗·\s*격려\(\s*\d+\s*분\)/g, '의사소통·말벗·격려(30분)');
+          }
+        }
+        if (h !== tr.innerHTML) tr.innerHTML = h;
+      });
+    });
+  }
+
+  // 변환 완료 후 기존 원본 엔진이 덮어쓰지 못하도록 1.8초 / 3.8초 / 5.2초에 최종 교정 실행
+  document.addEventListener('click', function(e) {
+    var b = e.target && e.target.closest('button');
+    if (b && (b.textContent || '').indexOf('변환') !== -1) {
+      setTimeout(finalFactBasedCorrection, 1800);
+      setTimeout(finalFactBasedCorrection, 3800);
+      setTimeout(finalFactBasedCorrection, 5200);
+    }
+  });
 
 </script>
 
