@@ -4899,6 +4899,31 @@ setInterval(function() {
       }
     });
   }, 250);
+  // [인지형 계약·5등급 '인지자극활동 60분' 고정 (60분 + 90분 + 30분 = 180분)]
+  setInterval(function() {
+    var sel = document.getElementById('seniorSelect');
+    var cogCb = null;
+    document.querySelectorAll('label').forEach(function(l) {
+      if ((l.textContent || '').indexOf('인지형') !== -1) cogCb = l.querySelector('input[type="checkbox"]');
+    });
+    if (!cogCb) cogCb = document.querySelector('input[type="checkbox"]');
+
+    var optTxt = (sel && sel.options[sel.selectedIndex]) ? sel.options[sel.selectedIndex].textContent : '';
+    var is5OrCog = (optTxt.indexOf('5등급') !== -1 || optTxt.indexOf('인지지원') !== -1 || (cogCb && cogCb.checked));
+    if (!is5OrCog) return;
+
+    document.querySelectorAll('table tr').forEach(function(tr) {
+      var t = tr.textContent.replace(/\s+/g, '');
+      if (t.indexOf('인지자극활동') !== -1) {
+        tr.querySelectorAll('td').forEach(function(td) {
+          if (td.textContent.trim() === '30분' && !td.dataset.userEdited) td.textContent = '60분';
+        });
+        if (tr.innerHTML.indexOf('인지자극활동(30분)') !== -1) {
+          tr.innerHTML = tr.innerHTML.replace('인지자극활동(30분)', '인지자극활동(60분)');
+        }
+      }
+    });
+  }, 200);
 
 </script>
 
