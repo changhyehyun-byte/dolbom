@@ -5566,6 +5566,78 @@ setInterval(function() {
     }, 2000);
   });
 </script>
+<script>
+  // ['+ 어르신 추가' 한 페이지 통합 등록 팝업 + 영구 저장 복구]
+  (function() {
+    function openAddSeniorCard(e) {
+      var btn = e.target && e.target.closest('button');
+      if (!btn || (btn.textContent || '').indexOf('어르신 추가') === -1) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+
+      if (document.getElementById('addSeniorModal')) return;
+
+      var wrap = document.createElement('div');
+      wrap.id = 'addSeniorModal';
+      wrap.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:99999999;display:flex;align-items:center;justify-content:center;padding:16px;';
+      wrap.innerHTML =
+        '<div style="background:#fff;width:100%;max-width:360px;border-radius:16px;padding:18px;box-shadow:0 10px 25px rgba(0,0,0,0.28);">' +
+          '<div style="font-size:17px;font-weight:bold;color:#1e3a8a;margin-bottom:12px;border-bottom:1.5px solid #e2e8f0;padding-bottom:8px;">➕ 새 어르신 등록</div>' +
+          '<div style="margin-bottom:8px;"><div style="font-size:12px;font-weight:bold;color:#475569;margin-bottom:3px;">어르신 성함</div><input id="ns_name" placeholder="예: 홍길동" style="width:100%;padding:9px;border:1.5px solid #cbd5e1;border-radius:8px;font-size:14px;box-sizing:border-box;"></div>' +
+          '<div style="display:flex;gap:8px;margin-bottom:8px;">' +
+            '<div style="flex:1;"><div style="font-size:12px;font-weight:bold;color:#475569;margin-bottom:3px;">성별</div><select id="ns_gender" style="width:100%;padding:9px;border:1.5px solid #cbd5e1;border-radius:8px;font-size:14px;"><option value="여">여성 (여)</option><option value="남">남성 (남)</option></select></div>' +
+            '<div style="flex:1;"><div style="font-size:12px;font-weight:bold;color:#475569;margin-bottom:3px;">장기요양등급</div><select id="ns_grade" style="width:100%;padding:9px;border:1.5px solid #cbd5e1;border-radius:8px;font-size:14px;">' +
+              ['1등급','2등급','3등급','4등급','5등급','인지지원등급'].map(function(g) { return '<option value="' + g + '"' + (g === '3등급' ? ' selected' : '') + '>' + g + '</option>'; }).join('') +
+            '</select></div>' +
+          '</div>' +
+          '<div style="margin-bottom:8px;"><div style="font-size:12px;font-weight:bold;color:#475569;margin-bottom:3px;">생년월일</div><input id="ns_birth" placeholder="예: 1942.05.12" style="width:100%;padding:9px;border:1.5px solid #cbd5e1;border-radius:8px;font-size:14px;box-sizing:border-box;"></div>' +
+          '<div style="margin-bottom:10px;"><div style="font-size:12px;font-weight:bold;color:#475569;margin-bottom:3px;">장기요양인정번호</div><input id="ns_cert" placeholder="예: L1234567890" style="width:100%;padding:9px;border:1.5px solid #cbd5e1;border-radius:8px;font-size:14px;box-sizing:border-box;"></div>' +
+          '<label style="display:flex;align-items:center;gap:6px;padding:9px;background:#fefce8;border:1.5px solid #eab308;border-radius:8px;font-size:13px;font-weight:bold;margin-bottom:14px;cursor:pointer;"><input type="checkbox" id="ns_cog"> 인지활동형 방문요양 계약 대상</label>' +
+          '<div style="display:flex;gap:8px;"><button type="button" id="ns_cancel" style="flex:1;padding:11px;background:#e2e8f0;border:none;border-radius:10px;font-weight:bold;font-size:14px;cursor:pointer;">취소</button><button type="button" id="ns_save" style="flex:2;padding:11px;background:#1d4ed8;color:#fff;border:none;border-radius:10px;font-weight:bold;font-size:14px;cursor:pointer;">등록 완료</button></div>' +
+        '</div>';
+      document.body.appendChild(wrap);
+
+      document.getElementById('ns_cancel').onclick = function() { wrap.remove(); };
+      document.getElementById('ns_save').onclick = function() {
+        var nm = document.getElementById('ns_name').value.trim();
+        if (!nm) { alert('어르신 성함을 입력해 주세요.'); return; }
+        var gd = document.getElementById('ns_gender').value;
+        var gr = document.getElementById('ns_grade').value;
+        var bt = document.getElementById('ns_birth').value.trim();
+        var ct = document.getElementById('ns_cert').value.trim();
+        var cg = document.getElementById('ns_cog').checked || (gr === '5등급' || gr === '인지지원등급');
+
+        var db = {};
+        try { db = JSON.parse(localStorage.getItem('dolbom_senior_master_v2') || '{}'); } catch(err) {}
+        db[nm] = { name: nm, gender: gd, grade: gr, birth: bt, certNo: ct, isCog: cg };
+        localStorage.setItem('dolbom_senior_master_v2', JSON.stringify(db));
+
+        var sel = document.getElementById('seniorSelect');
+        if (sel) {
+          var opt = Array.from(sel.options).find(function(o) { return o.textContent.split('(')[0].trim() === nm; });
+          if (!opt) { opt = document.createElement('option'); sel.appendChild(opt); }
+          opt.value = nm;
+          opt.textContent = nm + '(' + gr + '/' + gd + ')';
+          sel.value = nm;
+          sel.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+
+        document.querySelectorAll('input[type="checkbox"]').forEach(function(cb) {
+          if (cb.closest('table')) return;
+          var wt = (cb.parentElement ? cb.parentElement.textContent : '') + (cb.nextSibling ? cb.nextSibling.textContent : '');
+          if (wt.indexOf('인지형') !== -1 && cb.checked !== cg) {
+            cb.checked = cg;
+            cb.dispatchEvent(new Event('change', { bubbles: true }));
+          }
+        });
+        wrap.remove();
+      };
+    }
+
+    window.addEventListener('pointerdown', openAddSeniorCard, true);
+    window.addEventListener('click', openAddSeniorCard, true);
+  })();
+</script>
 
 </body>
 </html>
