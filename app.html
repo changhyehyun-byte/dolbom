@@ -4647,6 +4647,92 @@ setInterval(function() {
       setTimeout(finalFactBasedCorrection, 5200);
     }
   });
+  // [1. 구술 구절 중복 완벽 제거 + 2. 1~7일차 전체 열 표준 시간 못 박기(터치 직접수정 가능)]
+  (function() {
+    // (1) 안드로이드 음성인식 구절 되풀이 완벽 제거 (앞에 나온 6글자 이상 구절이 뒤에서 또 반복되면 즉시 제거)
+    setInterval(function() {
+      var tx = document.getElementById('tx');
+      if (!tx || !tx.value) return;
+      var orig = tx.value;
+      var cleaned = orig
+        .replace(/([가-힣a-zA-Z0-9,\s]{6,45}?)\s*\1+/g, '$1')
+        .replace(/\s{2,}/g, ' ')
+        .trim();
+      if (cleaned && cleaned !== orig) {
+        tx.value = cleaned;
+      }
+    }, 300);
+
+    // (2) 1일차 ~ 7일차 7개 열 전체에 표준 시간 못 박아 두기 (터치 시 직접 수정 가능)
+    function pinAll7DaysStandardTimes() {
+      var sel = document.getElementById('seniorSelect');
+      var cogCb = null;
+      document.querySelectorAll('label').forEach(function(l) {
+        if ((l.textContent || '').indexOf('인지형') !== -1) cogCb = l.querySelector('input[type="checkbox"]');
+      });
+      if (!cogCb) cogCb = document.querySelector('input[type="checkbox"]');
+
+      var optTxt = (sel && sel.options[sel.selectedIndex]) ? sel.options[sel.selectedIndex].textContent : '';
+      var isCogOr5 = (optTxt.indexOf('5등급') !== -1 || optTxt.indexOf('인지지원') !== -1 || (cogCb && cogCb.checked));
+
+      var tbl1 = document.querySelector('table');
+      if (!tbl1) return;
+
+      var prevSec = '';
+      Array.from(tbl1.querySelectorAll('tr')).forEach(function(tr) {
+        var tds = Array.from(tr.querySelectorAll('td, th'));
+        if (tds.length < 7) return;
+
+        var labelPart = tds.slice(0, tds.length - 7).map(function(c) { return c.textContent.replace(/\s+/g, ''); }).join('');
+        var cells7 = tds.slice(-7);
+
+        if (labelPart.indexOf('신체활동지원') !== -1) prevSec = 'body';
+        else if (labelPart.indexOf('인지활동지원') !== -1) prevSec = 'cogAct';
+        else if (labelPart.indexOf('인지관리지원') !== -1) prevSec = 'cogMng';
+        else if (labelPart.indexOf('정서지원') !== -1) prevSec = 'emo';
+        else if (labelPart.indexOf('가사및일상생활') !== -1 || labelPart.indexOf('가사·일상생활') !== -1) prevSec = 'house';
+
+        var fixedVal = null;
+        if (prevSec === 'body' && labelPart.indexOf('제공시간') !== -1) fixedVal = isCogOr5 ? '30분' : '120분';
+        else if (labelPart.indexOf('인지자극활동') !== -1) fixedVal = isCogOr5 ? '30분' : '0분';
+        else if (labelPart.indexOf('일상생활함께') !== -1) fixedVal = isCogOr5 ? '90분' : '0분';
+        else if (labelPart.indexOf('인지행동변화') !== -1) fixedVal = isCogOr5 ? '30분' : '0분';
+        else if (prevSec === 'emo' || labelPart.indexOf('의사소통') !== -1 || labelPart.indexOf('정서지원') !== -1) fixedVal = isCogOr5 ? '0분' : '30분';
+        else if (prevSec === 'house' && labelPart.indexOf('제공시간') !== -1) fixedVal = isCogOr5 ? '0분' : '30분';
+
+        if (fixedVal !== null) {
+          cells7.forEach(function(c) {
+            // 요양보호사가 손으로 직접 고친 칸(dataset.userEdited)은 존중하고, 나머지 칸은 1~7일차 전체 못 박기
+            if (!c.dataset.userEdited) c.textContent = fixedVal;
+            c.contentEditable = 'true';
+            if (!c.dataset.editHook) {
+              c.dataset.editHook = '1';
+              c.addEventListener('input', function() { c.dataset.userEdited = '1'; });
+            }
+          });
+        }
+      });
+    }
+
+    setTimeout(pinAll7DaysStandardTimes, 1000);
+    setTimeout(pinAll7DaysStandardTimes, 2500);
+    document.addEventListener('change', function(e) {
+      if (e.target && (e.target.id === 'seniorSelect' || e.target.type === 'checkbox')) {
+        // 어르신이나 인지형 계약 여부가 바뀌면 수동 수정 플래그 초기화 후 새 등급 기준 1~7일차 전체 못 박기
+        document.querySelectorAll('table td').forEach(function(td) { delete td.dataset.userEdited; });
+        setTimeout(pinAll7DaysStandardTimes, 150);
+      }
+    });
+    document.addEventListener('click', function(e) {
+      var b = e.target && e.target.closest('button');
+      if (b && /변환|지우기|새로쓰기/.test(b.textContent || '')) {
+        setTimeout(pinAll7DaysStandardTimes, 300);
+        setTimeout(pinAll7DaysStandardTimes, 1900);
+        setTimeout(pinAll7DaysStandardTimes, 3900);
+        setTimeout(pinAll7DaysStandardTimes, 5300);
+      }
+    });
+  })();
 
 </script>
 
