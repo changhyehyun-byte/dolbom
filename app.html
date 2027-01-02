@@ -5734,6 +5734,44 @@ setInterval(function() {
     }
   }, true);
 </script>
+<script>
+  // [보호자 안심 알림 '💬 보호자 카톡 바로 보내기' 원터치 버튼 생성 및 공유 연동]
+  setTimeout(function() {
+    if (document.getElementById('kakaoShareBtn')) return;
+    var targetBox = null;
+    document.querySelectorAll('div, p, textarea').forEach(function(el) {
+      if (el.children.length === 0 && (el.textContent || '').indexOf('보호자 안심 알림') !== -1) {
+        targetBox = el.parentElement || el;
+      }
+    });
+    if (!targetBox) return;
+
+    var btn = document.createElement('button');
+    btn.id = 'kakaoShareBtn';
+    btn.type = 'button';
+    btn.innerHTML = '💬 보호자 카톡 바로 보내기';
+    btn.style.cssText = 'width:100%;margin-top:8px;padding:12px;background:#FEE500;color:#191919;border:none;border-radius:10px;font-weight:bold;font-size:15px;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,0.12);';
+    btn.onclick = function() {
+      var msg = '';
+      document.querySelectorAll('div, p, textarea').forEach(function(el) {
+        if (el.children.length === 0 && (el.textContent || '').indexOf('보호자님') !== -1) {
+          msg = (el.value || el.textContent || '').trim();
+        }
+      });
+      if (!msg || msg.indexOf('변환 버튼을 누르면') !== -1) {
+        alert('먼저 [공단 서식 자동 변환]을 눌러 보호자 안심 알림 문구를 생성해 주세요.');
+        return;
+      }
+      if (navigator.share) {
+        navigator.share({ title: '돌봄 안심 알림', text: msg }).catch(function(){});
+      } else {
+        navigator.clipboard.writeText(msg);
+        alert('안심 알림 문구가 복사되었습니다. 카카오톡 채팅방에 붙여넣기 해주세요!');
+      }
+    };
+    targetBox.appendChild(btn);
+  }, 1500);
+</script>
 
 </body>
 </html>
