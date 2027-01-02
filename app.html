@@ -6292,26 +6292,32 @@ setInterval(function() {
 </script>
 
 <script>
-  // [최종 확정 매핑 + '뉴케어' 0.2초 실시간 영구 치환('음료 제공함.')]
+  // [최종 확정: 1.'뉴케어' 구술·특이사항·알림 전 구간 0.1초 강제 순화 2.죽 끓임/먹임 분리 3.세탁·놀이터]
   (function() {
     var brandRe = /(?:영양식\s*\(?\s*)?(?:뉴\s*케어|뉴\s*케오|뉴\s*캐어|리\s*큐어|리\s*츄어|리\s*쿠어|이\s*큐어|리\s*키어|니\s*큐어|리\s*퀴어|리\s*큐르|엔슈어|그린비아)\s*\)?/g;
 
-    function cleanDrinkBrandEverywhere() {
-      // 1. 주간표 특이사항(#w_nt), 일일상세 특이사항(#f_note) 실시간 치환
+    function purgeDrinkBrandAll() {
+      // 1. 구술 입력창(#tx)에 '뉴케어'가 들어오는 즉시 '음료'로 원천 치환
+      var tx = document.getElementById('tx');
+      if (tx && brandRe.test(tx.value || '')) {
+        tx.value = tx.value.replace(brandRe, '음료');
+      }
+
+      // 2. 특이사항(#w_nt, #f_note)과 보호자 알림(#f_gd, #guardianMsgArea)에서 '뉴케어' 강제 제거
       ['w_nt', 'f_note'].forEach(function(id) {
         var el = document.getElementById(id);
         if (!el) return;
         var s = el.textContent || '';
         if (brandRe.test(s)) {
           var fixed = s
-            .replace(/(?:영양식\s*\(?\s*)?(?:뉴\s*케어|뉴\s*케오|뉴\s*캐어|리\s*큐어|리\s*츄어|리\s*쿠어|이\s*큐어|리\s*키어|니\s*큐어|리\s*퀴어|리\s*큐르|엔슈어|그린비아)\s*\)?(?:를|을|로|으로|와|과)?\s*(?:식사\s*보조|식사\s*도움|섭취\s*보조|제공|섭취|복용|드림|함|했음|해드림)?\.?/g, '음료 제공함.')
+            .replace(/(?:영양식\s*\(?\s*)?(?:뉴\s*케어|뉴\s*케오|뉴\s*캐어|리\s*큐어|리\s*츄어|리\s*쿠어|이\s*큐어|리\s*키어|니\s*큐어|리\s*퀴어|리\s*큐르|엔슈어|그린비아)\s*\)?(?:를|을|로|으로|와|과)?\s*(?:식사\s*보조|식사\s*도움|섭취\s*보조|직접\s*식사|제공|섭취|복용|드림|함|했음|해드림)?\.?/g, '음료 제공함.')
+            .replace(brandRe, '음료')
             .replace(/음료\s*제공함\.\s*(?:제공함\.|음료\s*제공함\.)/g, '음료 제공함.');
           if (id === 'f_note') el.innerHTML = '<span class="fl">' + fixed + '</span>';
           else el.textContent = fixed;
         }
       });
 
-      // 2. 보호자 안심 알림(#f_gd 및 동적 생성 textarea/div) 실시간 치환
       var gd = document.getElementById('f_gd');
       if (gd && brandRe.test(gd.innerText || '')) {
         gd.innerText = gd.innerText.replace(brandRe, '음료');
@@ -6323,7 +6329,7 @@ setInterval(function() {
     }
 
     function applyFinalCareMappings() {
-      cleanDrinkBrandEverywhere();
+      purgeDrinkBrandAll();
       var tx = document.getElementById('tx');
       var r = tx ? tx.value.trim() : '';
       if (!r) return;
@@ -6338,10 +6344,9 @@ setInterval(function() {
       });
       var is5OrCog = (optTxt.indexOf('5등급') !== -1 || optTxt.indexOf('인지지원') !== -1 || cogChecked);
 
-      var hasDrinkBrand = brandRe.test(r);
-      var hasDrinkOnly = (hasDrinkBrand || /두유|우유|음료/.test(r)) && !/밥|죽|미음|반찬|식사\s*보조|식사\s*도움|식사를\s*먹|식사\s*먹/.test(r);
-      var hasMealHelp = !hasDrinkOnly && /식사|밥|죽|미음|반찬|차려|먹었|먹임|드셨|섭취/.test(r) && !/안\s*먹|못\s*먹|거부/.test(r);
-      var hasMealPrep = /차려|반찬|국|죽\s*끓|식사\s*준비|조리/.test(r);
+      var hasDrinkOnly = /음료|두유|우유/.test(r) && !/밥|죽|미음|반찬|식사\s*보조|식사\s*도움|식사를\s*먹|식사\s*먹/.test(r);
+      var hasMealHelp = !hasDrinkOnly && /식사\s*도움|식사\s*보조|먹여|떠먹|먹게\s*했|먹게\s*하|섭취\s*보조|섭취\s*도움|(?:식사|밥|죽|미음).{0,6}(?:먹었|드셨|드심|섭취)/.test(r) && !/안\s*먹|못\s*먹|거부|끓여\s*놓|끓여\s*놨|만들어\s*놓|만들어\s*놨|차려\s*놓|차려\s*놨/.test(r);
+      var hasMealPrep = /차려|반찬|국|죽\s*끓|죽을\s*끓|식사\s*준비|조리|만들어\s*놓|만들어\s*놨/.test(r);
       var hasLaundry = !is5OrCog && /세탁|빨래|빨랫감|헹굼|헹구|탈수|건조기|빨래\s*널|빨래\s*걷|빨래\s*개/.test(r);
       var wantOuting = /산책|외출|동행|모시고\s*나가|밖으로\s*나|바깥|아파트\s*밖|놀이터|공원|장보기|장\s*보러|시장|마트|병원|은행|약국/.test(r) && !/못\s*나가|안\s*나가|나가지\s*못|나가지\s*않|집\s*안|집안|실내/.test(r);
       var hasPersonalOuting = !is5OrCog && wantOuting;
@@ -6396,17 +6401,19 @@ setInterval(function() {
       setDetailBox('일상생활함께하기', hasCogTogether, false);
     }
 
-    setInterval(cleanDrinkBrandEverywhere, 200);
+    setInterval(purgeDrinkBrandAll, 100);
     document.addEventListener('click', function(e) {
       var btn = e.target && e.target.closest('button');
       if (btn && (btn.textContent || '').indexOf('변환') !== -1) {
+        purgeDrinkBrandAll();
         [1500, 3000, 4800, 6200].forEach(function(ms) {
           setTimeout(applyFinalCareMappings, ms);
         });
       }
-    });
+    }, true);
   })();
 </script>
+
 
 
 
