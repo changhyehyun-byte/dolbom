@@ -5405,67 +5405,6 @@ setInterval(function() {
     });
   }, 150);
 </script>
-<script>
-  // [충돌 타이머 전부 정지 후 단일 규칙 실행] 5등급·인지형: 신체 0분 고정 + 정서지원(의사소통·말벗) 빈칸 유지
-  (function() {
-    var maxId = window.setInterval(function(){}, 99999);
-    for (var id = 1; id <= maxId; id++) {
-      window.clearInterval(id);
-    }
-
-    setInterval(function() {
-      var sel = document.getElementById('seniorSelect');
-      var optTxt = (sel && sel.options[sel.selectedIndex]) ? sel.options[sel.selectedIndex].textContent : '';
-
-      var cogChecked = false;
-      document.querySelectorAll('input[type="checkbox"]').forEach(function(cb) {
-        if (cb.closest('table')) return;
-        var wrapTxt = (cb.parentElement ? cb.parentElement.textContent : '') + (cb.nextSibling ? cb.nextSibling.textContent : '');
-        if (wrapTxt.indexOf('인지형') !== -1 && cb.checked) cogChecked = true;
-      });
-
-      var is5OrCog = (optTxt.indexOf('5등급') !== -1 || optTxt.indexOf('인지지원') !== -1 || cogChecked);
-
-      var tbl1 = document.querySelector('table');
-      if (!tbl1) return;
-
-      var timeRowIdx = 0;
-      Array.from(tbl1.querySelectorAll('tr')).forEach(function(tr) {
-        var rTxt = tr.textContent.replace(/\s+/g, '');
-        var tds = Array.from(tr.querySelectorAll('td, th'));
-        if (tds.length < 7) return;
-        var cells7 = tds.slice(-7);
-
-        // 1. 신체활동지원 제공시간(분): 5등급·인지형은 '0분', 일반 1~4등급은 '120분'
-        if (rTxt.indexOf('제공시간(분)') !== -1) {
-          timeRowIdx++;
-          if (timeRowIdx === 1) {
-            cells7.forEach(function(c) {
-              if (!c.dataset.userEdited) c.textContent = is5OrCog ? '0분' : '120분';
-            });
-          } else if (timeRowIdx === 2) {
-            cells7.forEach(function(c) {
-              if (!c.dataset.userEdited) c.textContent = is5OrCog ? '0분' : '30분';
-            });
-          }
-        }
-        // 2. 정서지원(의사소통 도움·말벗·격려): 5등급·인지형은 '0분' 없이 빈칸('') + 터치 직접입력 개방 / 일반 1~4등급은 '30분'
-        else if (rTxt.indexOf('의사소통') !== -1 || rTxt.indexOf('정서지원') !== -1) {
-          cells7.forEach(function(c) {
-            c.contentEditable = 'true';
-            if (!c.dataset.editHook) {
-              c.dataset.editHook = '1';
-              c.addEventListener('input', function() { c.dataset.userEdited = '1'; });
-            }
-            if (!c.dataset.userEdited) {
-              c.textContent = is5OrCog ? '' : '30분';
-            }
-          });
-        }
-      });
-    }, 150);
-  })();
-</script>
 
 </body>
 </html>
