@@ -6278,6 +6278,18 @@ setInterval(function() {
     }, true);
   })();
 </script>
+<script>
+  // ['지우고 새로 쓰시겠습니까?' 확인창 완전 제거 + 오직 '새로쓰기' 버튼 직접 터치 시에만 한 번 실행]
+  (function() {
+    var origConfirm = window.confirm;
+    window.confirm = function(msg) {
+      if (String(msg || '').indexOf('새로 쓰시겠습니까') !== -1) {
+        return true; // 확인창을 띄우지 않고 즉시 통과
+      }
+      return origConfirm ? origConfirm.apply(this, arguments) : true;
+    };
+  })();
+</script>
 
 </body>
 </html>
