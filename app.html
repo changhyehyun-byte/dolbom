@@ -5812,6 +5812,52 @@ setInterval(function() {
     }, 300);
   })();
 </script>
+<script>
+  // [안드로이드 음성인식 겹쳐 쓰기(누적 중복) 입력 순간 100% 자동 차단]
+  (function() {
+    var tx = document.getElementById('tx');
+    if (!tx) return;
+
+    function cleanVoiceOverlap(str) {
+      var s = String(str || '');
+      if (!s.trim()) return s;
+
+      // 1. 안드로이드 특유의 누적 겹침 제거 ("오늘 오늘 식사 오늘 식사 잘" -> "오늘 식사 잘")
+      var words = s.trim().split(/\s+/);
+      var out = [];
+      for (var i = 0; i < words.length; i++) {
+        out.push(words[i]);
+        // 방금 추가된 끝부분(1~8어절)이 바로 앞 어절들과 똑같으면 앞의 중복 구간 제거
+        for (var len = Math.min(8, Math.floor(out.length / 2)); len >= 1; len--) {
+          var tail = out.slice(out.length - len).join(' ');
+          var prev = out.slice(out.length - len * 2, out.length - len).join(' ');
+          if (tail === prev) {
+            out.splice(out.length - len * 2, len);
+            break;
+          }
+        }
+      }
+      var res = out.join(' ');
+
+      // 2. 붙여쓰기 된 반복 구절 제거 ("식사하셨어요식사하셨어요" -> "식사하셨어요")
+      res = res.replace(/([가-힣a-zA-Z0-9]{2,25})\s*\1+/g, '$1');
+      return res;
+    }
+
+    // 입력창(tx.value)에 글자가 들어가는 즉시(화면 표시 전) 겹침을 걷어냄
+    var desc = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value');
+    if (desc && desc.set && desc.get) {
+      Object.defineProperty(tx, 'value', {
+        get: function() { return desc.get.call(this); },
+        set: function(val) {
+          var cleaned = cleanVoiceOverlap(val);
+          desc.set.call(this, cleaned);
+          localStorage.setItem('dolbom_live_draft_tx', cleaned);
+        }
+      });
+    }
+  })();
+</script>
 
 </body>
 </html>
