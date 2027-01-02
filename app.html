@@ -5182,6 +5182,41 @@ setInterval(function() {
     });
   }, 80);
 </script>
+<script>
+  // [인지형·5등급 시 '의사소통 도움·말벗·격려' 0분 제거 -> 빈칸 유지 및 터치 직접입력 개방]
+  setInterval(function() {
+    var sel = document.getElementById('seniorSelect');
+    var optTxt = (sel && sel.options[sel.selectedIndex]) ? sel.options[sel.selectedIndex].textContent : '';
+
+    var cogChecked = false;
+    document.querySelectorAll('input[type="checkbox"]').forEach(function(cb) {
+      if (cb.closest('table')) return;
+      var wrapTxt = (cb.parentElement ? cb.parentElement.textContent : '') + (cb.nextSibling ? cb.nextSibling.textContent : '');
+      if (wrapTxt.indexOf('인지형') !== -1 && cb.checked) cogChecked = true;
+    });
+
+    var is5OrCog = (optTxt.indexOf('5등급') !== -1 || optTxt.indexOf('인지지원') !== -1 || cogChecked);
+    if (!is5OrCog) return;
+
+    var tbl1 = document.querySelector('table');
+    if (!tbl1) return;
+
+    Array.from(tbl1.querySelectorAll('tr')).forEach(function(tr) {
+      var rTxt = tr.textContent.replace(/\s+/g, '');
+      if (rTxt.indexOf('의사소통') !== -1 || rTxt.indexOf('정서지원') !== -1) {
+        var tds = Array.from(tr.querySelectorAll('td, th'));
+        if (tds.length >= 7) {
+          tds.slice(-7).forEach(function(c) {
+            c.contentEditable = 'true';
+            if (!c.dataset.userEdited && c.textContent.trim() === '0분') {
+              c.textContent = '';
+            }
+          });
+        }
+      }
+    });
+  }, 60);
+</script>
 
 </body>
 </html>
