@@ -6292,130 +6292,111 @@ setInterval(function() {
 </script>
 
 <script>
-  // [최종 확정: 1.'뉴케어' 구술·특이사항·알림 전 구간 0.1초 강제 순화 2.죽 끓임/먹임 분리 3.세탁·놀이터]
-  (function() {
-    var brandRe = /(?:영양식\s*\(?\s*)?(?:뉴\s*케어|뉴\s*케오|뉴\s*캐어|리\s*큐어|리\s*츄어|리\s*쿠어|이\s*큐어|리\s*키어|니\s*큐어|리\s*퀴어|리\s*큐르|엔슈어|그린비아)\s*\)?/g;
+(function() {
+  var brandRe = /(?:영양식\s*\(?\s*)?(?:뉴\s*케어|뉴\s*케오|뉴\s*캐어|리\s*큐어|리\s*츄어|리\s*쿠어|이\s*큐어|리\s*키어|니\s*큐어|리\s*퀴어|리\s*큐르|엔슈어|그린비아)\s*\)?/g;
 
-    function purgeDrinkBrandAll() {
-      // 1. 구술 입력창(#tx)에 '뉴케어'가 들어오는 즉시 '음료'로 원천 치환
-      var tx = document.getElementById('tx');
-      if (tx && brandRe.test(tx.value || '')) {
-        tx.value = tx.value.replace(brandRe, '음료');
+  function purgeDrinkBrandAll() {
+    var tx = document.getElementById('tx');
+    if (tx && brandRe.test(tx.value || '')) {
+      tx.value = tx.value.replace(brandRe, '음료');
+    }
+    ['w_nt', 'f_note'].forEach(function(id) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      var s = el.textContent || '';
+      if (brandRe.test(s)) {
+        var fixed = s
+          .replace(/(?:영양식\s*\(?\s*)?(?:뉴\s*케어|뉴\s*케오|뉴\s*캐어|리\s*큐어|리\s*츄어|리\s*쿠어|이\s*큐어|리\s*키어|니\s*큐어|리\s*퀴어|리\s*큐르|엔슈어|그린비아)\s*\)?(?:를|을|로|으로|와|과)?\s*(?:식사\s*보조|식사\s*도움|섭취\s*보조|직접\s*식사|제공|섭취|복용|드림|함|했음|해드림)?\.?/g, '음료 제공함.')
+          .replace(brandRe, '음료')
+          .replace(/음료\s*제공함\.\s*(?:제공함\.|음료\s*제공함\.)/g, '음료 제공함.');
+        if (id === 'f_note') el.innerHTML = '<span class="fl">' + fixed + '</span>';
+        else el.textContent = fixed;
       }
+    });
+    var gd = document.getElementById('f_gd');
+    if (gd && brandRe.test(gd.innerText || '')) gd.innerText = gd.innerText.replace(brandRe, '음료');
+    var ga = document.getElementById('guardianMsgArea');
+    if (ga && brandRe.test(ga.value || '')) ga.value = ga.value.replace(brandRe, '음료');
+  }
 
-      // 2. 특이사항(#w_nt, #f_note)과 보호자 알림(#f_gd, #guardianMsgArea)에서 '뉴케어' 강제 제거
-      ['w_nt', 'f_note'].forEach(function(id) {
-        var el = document.getElementById(id);
-        if (!el) return;
-        var s = el.textContent || '';
-        if (brandRe.test(s)) {
-          var fixed = s
-            .replace(/(?:영양식\s*\(?\s*)?(?:뉴\s*케어|뉴\s*케오|뉴\s*캐어|리\s*큐어|리\s*츄어|리\s*쿠어|이\s*큐어|리\s*키어|니\s*큐어|리\s*퀴어|리\s*큐르|엔슈어|그린비아)\s*\)?(?:를|을|로|으로|와|과)?\s*(?:식사\s*보조|식사\s*도움|섭취\s*보조|직접\s*식사|제공|섭취|복용|드림|함|했음|해드림)?\.?/g, '음료 제공함.')
-            .replace(brandRe, '음료')
-            .replace(/음료\s*제공함\.\s*(?:제공함\.|음료\s*제공함\.)/g, '음료 제공함.');
-          if (id === 'f_note') el.innerHTML = '<span class="fl">' + fixed + '</span>';
-          else el.textContent = fixed;
+  function applyFinalCareMappings() {
+    purgeDrinkBrandAll();
+    var tx = document.getElementById('tx');
+    var r = tx ? tx.value.trim() : '';
+    if (!r) return;
+
+    var sel = document.getElementById('seniorSelect');
+    var optTxt = (sel && sel.options[sel.selectedIndex]) ? sel.options[sel.selectedIndex].textContent : '';
+    var cogChecked = false;
+    document.querySelectorAll('input[type="checkbox"]').forEach(function(cb) {
+      if (cb.closest('table')) return;
+      var wt = (cb.parentElement ? cb.parentElement.textContent : '') + (cb.nextSibling ? cb.nextSibling.textContent : '');
+      if (wt.indexOf('인지형') !== -1 && cb.checked) cogChecked = true;
+    });
+    var is5OrCog = (optTxt.indexOf('5등급') !== -1 || optTxt.indexOf('인지지원') !== -1 || cogChecked);
+
+    // 1. 식사 못 함 / 음료만 드림 -> '식사 도움' 100% 해제
+    var noMeal = /식사\s*못|식사를\s*못|밥\s*못|밥을\s*못|안\s*먹|못\s*먹|거부|결식/.test(r);
+    var hasDrinkOnly = /음료|두유|우유/.test(r) && !/밥|죽|미음|반찬/.test(r);
+    var hasMealHelp = !noMeal && !hasDrinkOnly && /식사\s*도움|식사\s*보조|먹여|떠먹|먹게\s*했|먹게\s*하|섭취\s*보조|섭취\s*도움|(?:식사|밥|죽|미음).{0,6}(?:먹었|드셨|드심|섭취)/.test(r) && !/끓여\s*놓|끓여\s*놨|만들어\s*놓|만들어\s*놨|차려\s*놓|차려\s*놨/.test(r);
+    var hasMealPrep = /차려|반찬|국|죽\s*끓|죽을\s*끓|식사\s*준비|조리|만들어\s*놓|만들어\s*놨/.test(r);
+
+    // 2. 세탁 / 세탁기 / 빨래 -> '세탁' 무조건 체크 (1~4등급)
+    var hasLaundry = !is5OrCog && /세탁|빨래|빨랫감|헹굼|헹구|탈수|건조기|빨래\s*널|빨래\s*걷|빨래\s*개/.test(r);
+
+    // 3. 아파트 놀이터 / 산책 / 외출 동행
+    var wantOuting = /산책|외출|동행|모시고\s*나가|밖으로\s*나|바깥|아파트\s*밖|놀이터|공원|장보기|장\s*보러|시장|마트|병원|은행|약국/.test(r) && !/못\s*나가|안\s*나가|나가지\s*못|나가지\s*않|집\s*안|집안|실내/.test(r);
+    var hasPersonalOuting = !is5OrCog && wantOuting;
+    var hasCogTogether = is5OrCog && wantOuting;
+
+    // [서식 1] 주간 기록지 반영
+    var colIdx = 0;
+    var tbl1 = document.querySelector('table');
+    if (tbl1) {
+      Array.from(tbl1.querySelectorAll('tr')).forEach(function(tr) {
+        var t = tr.textContent.replace(/\s+/g, '');
+        if (t.indexOf('1일차') !== -1 && t.indexOf('7일차') !== -1) {
+          Array.from(tr.querySelectorAll('input[type="checkbox"]')).forEach(function(cb, idx) {
+            if (cb.checked) colIdx = idx;
+          });
         }
       });
-
-      var gd = document.getElementById('f_gd');
-      if (gd && brandRe.test(gd.innerText || '')) {
-        gd.innerText = gd.innerText.replace(brandRe, '음료');
-      }
-      var ga = document.getElementById('guardianMsgArea');
-      if (ga && brandRe.test(ga.value || '')) {
-        ga.value = ga.value.replace(brandRe, '음료');
-      }
-    }
-
-    function applyFinalCareMappings() {
-      purgeDrinkBrandAll();
-      var tx = document.getElementById('tx');
-      var r = tx ? tx.value.trim() : '';
-      if (!r) return;
-
-      var sel = document.getElementById('seniorSelect');
-      var optTxt = (sel && sel.options[sel.selectedIndex]) ? sel.options[sel.selectedIndex].textContent : '';
-      var cogChecked = false;
-      document.querySelectorAll('input[type="checkbox"]').forEach(function(cb) {
-        if (cb.closest('table')) return;
-        var wt = (cb.parentElement ? cb.parentElement.textContent : '') + (cb.nextSibling ? cb.nextSibling.textContent : '');
-        if (wt.indexOf('인지형') !== -1 && cb.checked) cogChecked = true;
+      Array.from(tbl1.querySelectorAll('tr')).forEach(function(tr) {
+        var rTxt = tr.textContent.replace(/\s+/g, '');
+        var tds = Array.from(tr.querySelectorAll('td, th'));
+        if (tds.length < 6) return;
+        var cell = tds.slice(-7)[colIdx];
+        if (!cell) return;
+        if (rTxt.indexOf('식사도움') !== -1) cell.textContent = hasMealHelp ? '√' : '□';
+        if (rTxt.indexOf('식사준비') !== -1 && (hasMealPrep || hasLaundry)) cell.textContent = '√';
+        if ((rTxt.indexOf('개인활동') !== -1 || rTxt.indexOf('외출시동행') !== -1) && hasPersonalOuting) cell.textContent = '√';
       });
-      var is5OrCog = (optTxt.indexOf('5등급') !== -1 || optTxt.indexOf('인지지원') !== -1 || cogChecked);
-
-      var hasDrinkOnly = /음료|두유|우유/.test(r) && !/밥|죽|미음|반찬|식사\s*보조|식사\s*도움|식사를\s*먹|식사\s*먹/.test(r);
-      var hasMealHelp = !hasDrinkOnly && /식사\s*도움|식사\s*보조|먹여|떠먹|먹게\s*했|먹게\s*하|섭취\s*보조|섭취\s*도움|(?:식사|밥|죽|미음).{0,6}(?:먹었|드셨|드심|섭취)/.test(r) && !/안\s*먹|못\s*먹|거부|끓여\s*놓|끓여\s*놨|만들어\s*놓|만들어\s*놨|차려\s*놓|차려\s*놨/.test(r);
-      var hasMealPrep = /차려|반찬|국|죽\s*끓|죽을\s*끓|식사\s*준비|조리|만들어\s*놓|만들어\s*놨/.test(r);
-      var hasLaundry = !is5OrCog && /세탁|빨래|빨랫감|헹굼|헹구|탈수|건조기|빨래\s*널|빨래\s*걷|빨래\s*개/.test(r);
-      var wantOuting = /산책|외출|동행|모시고\s*나가|밖으로\s*나|바깥|아파트\s*밖|놀이터|공원|장보기|장\s*보러|시장|마트|병원|은행|약국/.test(r) && !/못\s*나가|안\s*나가|나가지\s*못|나가지\s*않|집\s*안|집안|실내/.test(r);
-      var hasPersonalOuting = !is5OrCog && wantOuting;
-      var hasCogTogether = is5OrCog && wantOuting;
-
-      var colIdx = 0;
-      var tbl1 = document.querySelector('table');
-      if (tbl1) {
-        Array.from(tbl1.querySelectorAll('tr')).forEach(function(tr) {
-          var t = tr.textContent.replace(/\s+/g, '');
-          if (t.indexOf('1일차') !== -1 && t.indexOf('7일차') !== -1) {
-            Array.from(tr.querySelectorAll('input[type="checkbox"]')).forEach(function(cb, idx) {
-              if (cb.checked) colIdx = idx;
-            });
-          }
-        });
-
-        Array.from(tbl1.querySelectorAll('tr')).forEach(function(tr) {
-          var rTxt = tr.textContent.replace(/\s+/g, '');
-          var tds = Array.from(tr.querySelectorAll('td, th'));
-          if (tds.length < 6) return;
-          var cell = tds.slice(-7)[colIdx];
-          if (!cell) return;
-
-          if (rTxt.indexOf('식사도움') !== -1) {
-            if (hasMealHelp) cell.textContent = '√';
-            else if (hasDrinkOnly) cell.textContent = '□';
-          }
-          if (rTxt.indexOf('식사준비') !== -1 && (hasMealPrep || hasLaundry)) cell.textContent = '√';
-          if ((rTxt.indexOf('개인활동') !== -1 || rTxt.indexOf('외출시동행') !== -1) && hasPersonalOuting) cell.textContent = '√';
-        });
-      }
-
-      function setDetailBox(labelKey, state, allowUncheck) {
-        if (!state && !allowUncheck) return;
-        document.querySelectorAll('#printArea span, #printArea [id^="ck"]').forEach(function(el) {
-          if (el.children.length > 0) return;
-          var sym = el.textContent.trim();
-          if (sym !== '□' && sym !== '☑') return;
-          var nextTxt = (el.nextSibling && el.nextSibling.textContent ? el.nextSibling.textContent : '').replace(/\s+/g, '');
-          if (nextTxt.indexOf(labelKey) === 0) {
-            el.textContent = state ? '☑' : '□';
-            el.style.color = state ? '#d93025' : '#000000';
-          }
-        });
-      }
-
-      setDetailBox('식사도움', hasMealHelp, hasDrinkOnly);
-      setDetailBox('식사준비', hasMealPrep, false);
-      setDetailBox('세탁', hasLaundry, false);
-      setDetailBox('개인활동지원', hasPersonalOuting, false);
-      setDetailBox('일상생활함께하기', hasCogTogether, false);
     }
 
-    setInterval(purgeDrinkBrandAll, 100);
-    document.addEventListener('click', function(e) {
-      var btn = e.target && e.target.closest('button');
-      if (btn && (btn.textContent || '').indexOf('변환') !== -1) {
-        purgeDrinkBrandAll();
-        [1500, 3000, 4800, 6200].forEach(function(ms) {
-          setTimeout(applyFinalCareMappings, ms);
-        });
-      }
-    }, true);
-  })();
+    // [서식 2] 일일 상세 기록지 네모(☑/□) 강제 교정
+    var ck2 = document.getElementById('ck2');
+    if (ck2) { ck2.textContent = hasMealHelp ? '☑' : '□'; ck2.style.color = hasMealHelp ? '#d93025' : '#000000'; }
+    var ck6a = document.getElementById('ck6a');
+    if (ck6a && hasMealPrep) { ck6a.textContent = '☑'; ck6a.style.color = '#d93025'; }
+    var ck6c = document.getElementById('ck6c');
+    if (ck6c && hasLaundry) { ck6c.textContent = '☑'; ck6c.style.color = '#d93025'; }
+    var ck7 = document.getElementById('ck7');
+    if (ck7 && hasPersonalOuting) { ck7.textContent = '☑'; ck7.style.color = '#d93025'; }
+    var ck4b = document.getElementById('ck4b');
+    if (ck4b && hasCogTogether) { ck4b.textContent = '☑'; ck4b.style.color = '#d93025'; }
+  }
+
+  setInterval(purgeDrinkBrandAll, 100);
+  document.addEventListener('click', function(e) {
+    var btn = e.target && e.target.closest('button');
+    if (btn && (btn.textContent || '').indexOf('변환') !== -1) {
+      purgeDrinkBrandAll();
+      [1200, 2600, 4200, 5600, 7000].forEach(function(ms) {
+        setTimeout(applyFinalCareMappings, ms);
+      });
+    }
+  }, true);
+})();
 </script>
-
-
-
-
 </body>
 </html>
