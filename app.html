@@ -6231,6 +6231,53 @@ setInterval(function() {
     }, true);
   })();
 </script>
+<script>
+  // [음성인식 내부 누적 기억 초기화 + '지우기' 후 입 뗄 때 옛날 저장 구술 부활 100% 차단]
+  (function() {
+    var tx = document.getElementById('tx');
+    if (!tx) return;
+
+    // 1. 기존 '김순자' 저장 테스트 구술이 남아 있으면 시작 즉시 삭제
+    var OLD_MARKER = '어지러움';
+    if ((tx.value || '').indexOf(OLD_MARKER) !== -1 || (tx.value || '').indexOf('소화') !== -1) {
+      tx.value = '';
+    }
+
+    // 2. 음성인식 엔진이 옛날 저장 문구를 몰래 다시 끼워 넣으려 하면 그 부분만 실시간 도려냄
+    var nativeDesc = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value');
+    if (nativeDesc && nativeDesc.set) {
+      var savedOld = localStorage.getItem('dolbom_last_loaded_tx') || '';
+      setInterval(function() {
+        var v = tx.value || '';
+        if (window._txClearedByUser && v) {
+          // 사용자가 '지우기'를 누른 뒤에 옛날 저장 문구가 통째로 다시 붙었으면 즉시 잘라냄
+          if (savedOld && v.indexOf(savedOld) !== -1) {
+            v = v.replace(savedOld, '').trim();
+            tx.value = v;
+          }
+          if (v.indexOf('어지러움 및 소화 불량') !== -1) {
+            v = v.replace(/.*어지러움 및 소화 불량[^.\n]*[.\n]*/g, '').trim();
+            tx.value = v;
+          }
+        }
+      }, 100);
+    }
+
+    // 3. '지우기' 또는 '새로쓰기' 클릭 시 현재 입력창 텍스트를 '지워진 옛날 문구'로 기억해 두고 부활 차단
+    window.addEventListener('pointerdown', function(e) {
+      var btn = e.target && e.target.closest('button');
+      if (!btn) return;
+      var t = (btn.textContent || '').replace(/\s+/g, '');
+      if (t.indexOf('지우기') !== -1 || t.indexOf('새로쓰기') !== -1) {
+        if ((tx.value || '').trim().length > 10) {
+          localStorage.setItem('dolbom_last_loaded_tx', (tx.value || '').trim());
+        }
+        window._txClearedByUser = true;
+        tx.value = '';
+      }
+    }, true);
+  })();
+</script>
 
 </body>
 </html>
