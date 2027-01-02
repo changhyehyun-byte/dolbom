@@ -5217,6 +5217,50 @@ setInterval(function() {
     });
   }, 60);
 </script>
+<script>
+  // [일반 1~4등급 최종 고정] 신체활동지원 1~7일차 전체 '120분' + 인지 3칸(인지자극·일상생활·인지행동) '0분' 제거 후 빈칸 유지
+  setInterval(function() {
+    var sel = document.getElementById('seniorSelect');
+    var optTxt = (sel && sel.options[sel.selectedIndex]) ? sel.options[sel.selectedIndex].textContent : '';
+
+    var cogChecked = false;
+    document.querySelectorAll('input[type="checkbox"]').forEach(function(cb) {
+      if (cb.closest('table')) return;
+      var wrapTxt = (cb.parentElement ? cb.parentElement.textContent : '') + (cb.nextSibling ? cb.nextSibling.textContent : '');
+      if (wrapTxt.indexOf('인지형') !== -1 && cb.checked) cogChecked = true;
+    });
+
+    var is5OrCog = (optTxt.indexOf('5등급') !== -1 || optTxt.indexOf('인지지원') !== -1 || cogChecked);
+    if (is5OrCog) return;
+
+    var tbl1 = document.querySelector('table');
+    if (!tbl1) return;
+
+    var timeRowIdx = 0;
+    Array.from(tbl1.querySelectorAll('tr')).forEach(function(tr) {
+      var rTxt = tr.textContent.replace(/\s+/g, '');
+      var tds = Array.from(tr.querySelectorAll('td, th'));
+      if (tds.length < 7) return;
+      var cells7 = tds.slice(-7);
+
+      if (rTxt.indexOf('제공시간(분)') !== -1) {
+        timeRowIdx++;
+        if (timeRowIdx === 1) {
+          // 1번째 제공시간(분) = 신체활동지원 -> 1~7일차 전체 '120분' 고정
+          cells7.forEach(function(c) { if (!c.dataset.userEdited) c.textContent = '120분'; });
+        } else if (timeRowIdx === 2) {
+          // 2번째 제공시간(분) = 가사 및 일상생활지원 -> 1~7일차 전체 '30분' 고정
+          cells7.forEach(function(c) { if (!c.dataset.userEdited) c.textContent = '30분'; });
+        }
+      } else if (/인지자극활동|일상생활함께|인지행동변화/.test(rTxt)) {
+        // 일반 1~4등급과 관계없는 인지 3개 항목은 '0분' 쓰지 않고 1~7일차 전체 빈칸('') 유지
+        cells7.forEach(function(c) { if (!c.dataset.userEdited) c.textContent = ''; });
+      } else if (rTxt.indexOf('의사소통') !== -1 || rTxt.indexOf('정서지원') !== -1) {
+        cells7.forEach(function(c) { if (!c.dataset.userEdited) c.textContent = '30분'; });
+      }
+    });
+  }, 50);
+</script>
 
 </body>
 </html>
