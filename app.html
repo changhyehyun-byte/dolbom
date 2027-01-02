@@ -4479,6 +4479,78 @@ setInterval(function() {
       }
     });
   })();
+  // [주간 표(서식 1) 정서지원 30분 · 가사지원 30분 · 신체지원 120분 절대 누락 방지]
+  function lockAllThreeTimeRows() {
+    var sel = document.getElementById('seniorSelect');
+    var cogCb = null;
+    document.querySelectorAll('label').forEach(function(l) {
+      if ((l.textContent || '').indexOf('인지형') !== -1) cogCb = l.querySelector('input[type="checkbox"]');
+    });
+    if (!cogCb) cogCb = document.querySelector('input[type="checkbox"]');
+
+    var optTxt = (sel && sel.options[sel.selectedIndex]) ? sel.options[sel.selectedIndex].textContent : '';
+    var isCogOr5 = (optTxt.indexOf('5등급') !== -1 || optTxt.indexOf('인지지원') !== -1 || (cogCb && cogCb.checked));
+
+    // 체크된 일차(0~6열) 확인
+    var colIdx = 0;
+    var tbl1 = document.querySelector('table');
+    if (!tbl1) return;
+    Array.from(tbl1.querySelectorAll('tr')).forEach(function(tr) {
+      var t = tr.textContent.replace(/\s+/g, '');
+      if (t.indexOf('1일차') !== -1 && t.indexOf('7일차') !== -1) {
+        Array.from(tr.querySelectorAll('input[type="checkbox"]')).forEach(function(cb, idx) {
+          if (cb.checked) colIdx = idx;
+        });
+      }
+    });
+
+    // 주간 표 전체 행을 순회하며 섹션 추적 후 모든 '제공시간(분)' 및 '정서지원' 칸에 고정 분 기입
+    var curSec = '';
+    Array.from(tbl1.querySelectorAll('tr')).forEach(function(tr) {
+      var rTxt = tr.textContent.replace(/\s+/g, '');
+      if (rTxt.indexOf('신체활동지원') !== -1) curSec = 'body';
+      else if (rTxt.indexOf('인지활동지원') !== -1) curSec = 'cogAct';
+      else if (rTxt.indexOf('인지관리지원') !== -1) curSec = 'cogMng';
+      else if (rTxt.indexOf('정서지원') !== -1) curSec = 'emo';
+      else if (rTxt.indexOf('가사및일상생활') !== -1 || rTxt.indexOf('가사·일상생활') !== -1) curSec = 'house';
+
+      var tds = Array.from(tr.querySelectorAll('td, th'));
+      if (tds.length < 7) return;
+      var c7 = tds.slice(-7)[colIdx];
+      if (!c7) return;
+
+      if (curSec === 'body' && rTxt.indexOf('제공시간(분)') !== -1) {
+        c7.textContent = isCogOr5 ? '30분' : '120분';
+      } else if (curSec === 'emo' && (rTxt.indexOf('제공시간(분)') !== -1 || rTxt.indexOf('의사소통') !== -1 || rTxt.indexOf('정서지원') !== -1)) {
+        c7.textContent = isCogOr5 ? '0분' : '30분';
+      } else if (curSec === 'house' && rTxt.indexOf('제공시간(분)') !== -1) {
+        c7.textContent = isCogOr5 ? '0분' : '30분';
+      } else if (rTxt.indexOf('인지자극활동') !== -1) {
+        c7.textContent = isCogOr5 ? '30분' : '0분';
+      } else if (rTxt.indexOf('일상생활함께') !== -1) {
+        c7.textContent = isCogOr5 ? '90분' : '0분';
+      } else if (rTxt.indexOf('인지행동변화') !== -1) {
+        c7.textContent = isCogOr5 ? '30분' : '0분';
+      }
+    });
+  }
+
+  setTimeout(lockAllThreeTimeRows, 900);
+  setTimeout(lockAllThreeTimeRows, 2200);
+  document.addEventListener('change', function(e) {
+    if (e.target && (e.target.id === 'seniorSelect' || e.target.type === 'checkbox')) {
+      setTimeout(lockAllThreeTimeRows, 150);
+    }
+  });
+  document.addEventListener('click', function(e) {
+    var b = e.target && e.target.closest('button');
+    if (b && /변환|지우기|새로쓰기/.test(b.textContent || '')) {
+      setTimeout(lockAllThreeTimeRows, 250);
+      setTimeout(lockAllThreeTimeRows, 1800);
+      setTimeout(lockAllThreeTimeRows, 3600);
+      setTimeout(lockAllThreeTimeRows, 4800);
+    }
+  });
 
 </script>
 
