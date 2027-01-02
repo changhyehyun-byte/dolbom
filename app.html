@@ -6290,6 +6290,95 @@ setInterval(function() {
     };
   })();
 </script>
+<script>
+  // [최종 확정 매핑 보강: 1.세탁 2.아파트 놀이터(외출 동행) 3.식사 차려 먹음(식사 도움)]
+  (function() {
+    function applyFinalCareMappings() {
+      var tx = document.getElementById('tx');
+      var r = tx ? tx.value.trim() : '';
+      if (!r) return;
+
+      var sel = document.getElementById('seniorSelect');
+      var optTxt = (sel && sel.options[sel.selectedIndex]) ? sel.options[sel.selectedIndex].textContent : '';
+      var cogChecked = false;
+      document.querySelectorAll('input[type="checkbox"]').forEach(function(cb) {
+        if (cb.closest('table')) return;
+        var wt = (cb.parentElement ? cb.parentElement.textContent : '') + (cb.nextSibling ? cb.nextSibling.textContent : '');
+        if (wt.indexOf('인지형') !== -1 && cb.checked) cogChecked = true;
+      });
+      var is5OrCog = (optTxt.indexOf('5등급') !== -1 || optTxt.indexOf('인지지원') !== -1 || cogChecked);
+
+      // 1. 식사 차려 먹음 / 식사 준비 후 섭취 -> '식사 도움' & '식사 준비' 동시 체크
+      var hasMealHelp = /식사|밥|죽|미음|반찬|차려|먹었|먹임|드셨|섭취/.test(r) && !/안\s*먹|못\s*먹|거부/.test(r);
+      var hasMealPrep = /차려|반찬|국|죽\s*끓|식사\s*준비|조리/.test(r);
+
+      // 2. 세탁 / 세탁기 / 빨래 -> '세탁' 및 가사지원 체크 (일반 1~4등급)
+      var hasLaundry = !is5OrCog && /세탁|빨래|빨랫감|헹굼|헹구|탈수|건조기|빨래\s*널|빨래\s*걷|빨래\s*개/.test(r);
+
+      // 3. 아파트 놀이터 / 산책 / 외출 동행 -> 일반 1~4등급은 '개인활동 지원(외출 동행)', 5등급·인지형은 '일상생활 함께하기'
+      var wantOuting = /산책|외출|동행|모시고\s*나가|밖으로\s*나|바깥|아파트\s*밖|놀이터|공원|장보기|장\s*보러|시장|마트|병원|은행|약국/.test(r) && !/못\s*나가|안\s*나가|나가지\s*못|나가지\s*않|집\s*안|집안|실내/.test(r);
+      var hasPersonalOuting = !is5OrCog && wantOuting;
+      var hasCogTogether = is5OrCog && wantOuting;
+
+      // 체크된 일차 열(0~6) 확인
+      var colIdx = 0;
+      var tbl1 = document.querySelector('table');
+      if (tbl1) {
+        Array.from(tbl1.querySelectorAll('tr')).forEach(function(tr) {
+          var t = tr.textContent.replace(/\s+/g, '');
+          if (t.indexOf('1일차') !== -1 && t.indexOf('7일차') !== -1) {
+            Array.from(tr.querySelectorAll('input[type="checkbox"]')).forEach(function(cb, idx) {
+              if (cb.checked) colIdx = idx;
+            });
+          }
+        });
+
+        // [서식 1] 주간 기록지 해당 일차 열 체크 반영
+        Array.from(tbl1.querySelectorAll('tr')).forEach(function(tr) {
+          var rTxt = tr.textContent.replace(/\s+/g, '');
+          var tds = Array.from(tr.querySelectorAll('td, th'));
+          if (tds.length < 6) return;
+          var cell = tds.slice(-7)[colIdx];
+          if (!cell) return;
+
+          if (rTxt.indexOf('식사도움') !== -1 && hasMealHelp) cell.textContent = '√';
+          if (rTxt.indexOf('식사준비') !== -1 && (hasMealPrep || hasLaundry)) cell.textContent = '√';
+          if ((rTxt.indexOf('개인활동') !== -1 || rTxt.indexOf('외출시동행') !== -1) && hasPersonalOuting) cell.textContent = '√';
+        });
+      }
+
+      // [서식 2] 일일 상세 기록지 네모(☑) 정확히 체크 및 빨간색 표시
+      function setDetailBox(labelKey, checked) {
+        if (!checked) return;
+        document.querySelectorAll('#printArea span, #printArea [id^="ck"]').forEach(function(el) {
+          if (el.children.length > 0) return;
+          var sym = el.textContent.trim();
+          if (sym !== '□' && sym !== '☑') return;
+          var nextTxt = (el.nextSibling && el.nextSibling.textContent ? el.nextSibling.textContent : '').replace(/\s+/g, '');
+          if (nextTxt.indexOf(labelKey) === 0) {
+            el.textContent = '☑';
+            el.style.color = '#d93025';
+          }
+        });
+      }
+
+      setDetailBox('식사도움', hasMealHelp);
+      setDetailBox('식사준비', hasMealPrep);
+      setDetailBox('세탁', hasLaundry);
+      setDetailBox('개인활동지원', hasPersonalOuting);
+      setDetailBox('일상생활함께하기', hasCogTogether);
+    }
+
+    document.addEventListener('click', function(e) {
+      var btn = e.target && e.target.closest('button');
+      if (btn && (btn.textContent || '').indexOf('변환') !== -1) {
+        [1500, 3000, 4800, 6200].forEach(function(ms) {
+          setTimeout(applyFinalCareMappings, ms);
+        });
+      }
+    });
+  })();
+</script>
 
 </body>
 </html>
