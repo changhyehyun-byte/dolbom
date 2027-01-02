@@ -6309,16 +6309,20 @@ setInterval(function() {
       });
       var is5OrCog = (optTxt.indexOf('5등급') !== -1 || optTxt.indexOf('인지지원') !== -1 || cogChecked);
 
-      // 0. 뉴케어·리큐어 등 영양음료 단독 섭취 판별 및 특이사항 문구 자동 순화 ('음료 제공')
-      var hasDrinkOnly = /뉴케어|리큐어|리츄어|리쿠어|이큐어|리키어|니큐어|리퀴어|리큐르|두유|우유|음료/.test(r) && !/밥|죽|미음|반찬|식사\s*보조|식사\s*도움|식사를\s*먹|식사\s*먹/.test(r);
-      if (/뉴케어|리큐어|리츄어|리쿠어|이큐어|리키어|니큐어|리퀴어|리큐르/.test(r)) {
+      // 0. 뉴케어·리큐어 등 영양음료 단독 섭취 판별 및 특이사항 문구 100% '음료 제공' 순화
+      var brandRegex = /(?:영양식\s*\(?\s*)?(?:뉴케어|뉴케오|뉴캐어|리큐어|리츄어|리쿠어|이큐어|리키어|니큐어|리퀴어|리큐르|엔슈어|그린비아)\s*\)?/g;
+      var hasDrinkBrand = brandRegex.test(r);
+      var hasDrinkOnly = (hasDrinkBrand || /두유|우유|음료/.test(r)) && !/밥|죽|미음|반찬|식사\s*보조|식사\s*도움|식사를\s*먹|식사\s*먹/.test(r);
+
+      if (hasDrinkBrand) {
         ['w_nt', 'f_note'].forEach(function(id) {
           var el = document.getElementById(id);
           if (!el) return;
           var s = el.textContent || '';
           var fixed = s
-            .replace(/(?:영양식\s*\(?\s*)?(?:뉴케어|리큐어|리츄어|리쿠어|이큐어|리키어|니큐어|리퀴어|리큐르)\s*\)?(?:를|을|로|으로|와|과)?\s*(?:식사\s*보조|식사\s*도움|섭취\s*보조|제공|섭취|복용|드림|함)\.?/g, '음료 제공함.')
-            .replace(/뉴케어|리큐어|리츄어|리쿠어|이큐어|리키어|니큐어|리퀴어|리큐르/g, '음료');
+            .replace(/(?:영양식\s*\(?\s*)?(?:뉴케어|뉴케오|뉴캐어|리큐어|리츄어|리쿠어|이큐어|리키어|니큐어|리퀴어|리큐르|엔슈어|그린비아)\s*\)?(?:를|을|로|으로|와|과)?\s*(?:식사\s*보조|식사\s*도움|섭취\s*보조|제공|섭취|복용|드림|함|했음|해드림)?\.?/g, '음료 제공함.')
+            .replace(/음료\s*제공함\.\s*제공함\./g, '음료 제공함.')
+            .replace(/음료\s*제공함\.\s*음료\s*제공함\./g, '음료 제공함.');
           if (fixed !== s) {
             if (id === 'f_note') el.innerHTML = '<span class="fl">' + fixed + '</span>';
             else el.textContent = fixed;
@@ -6326,11 +6330,11 @@ setInterval(function() {
         });
         var gd = document.getElementById('f_gd');
         if (gd && gd.innerText) {
-          gd.innerText = gd.innerText.replace(/뉴케어|리큐어|리츄어|리쿠어|이큐어|리키어|니큐어|리퀴어|리큐르/g, '음료');
+          gd.innerText = gd.innerText.replace(/(?:영양식\s*\(?\s*)?(?:뉴케어|뉴케오|뉴캐어|리큐어|리츄어|리쿠어|이큐어|리키어|니큐어|리퀴어|리큐르|엔슈어|그린비아)\s*\)?/g, '음료');
         }
       }
 
-      // 1. 식사 차려 먹음 / 식사 준비 후 섭취 -> '식사 도움' & '식사 준비' 동시 체크 (음료 단독 섭취는 제외)
+      // 1. 식사 차려 먹음 / 식사 준비 후 섭취 -> '식사 도움' & '식사 준비' 동시 체크 (음료 단독 섭취 제외)
       var hasMealHelp = !hasDrinkOnly && /식사|밥|죽|미음|반찬|차려|먹었|먹임|드셨|섭취/.test(r) && !/안\s*먹|못\s*먹|거부/.test(r);
       var hasMealPrep = /차려|반찬|국|죽\s*끓|식사\s*준비|조리/.test(r);
 
@@ -6401,6 +6405,7 @@ setInterval(function() {
     });
   })();
 </script>
+
 
 </body>
 </html>
