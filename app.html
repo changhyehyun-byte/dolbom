@@ -5213,6 +5213,76 @@ setInterval(function() {
     });
   }, 50);
 </script>
+<script>
+  // [일반 1~4등급 최종 완성] 1.신체 120분 2.인지3칸 빈칸 3.변화상태 '유지' 기본값 비움 4.대·소변 '0회' 비움
+  setInterval(function() {
+    var sel = document.getElementById('seniorSelect');
+    var optTxt = (sel && sel.options[sel.selectedIndex]) ? sel.options[sel.selectedIndex].textContent : '';
+
+    var cogChecked = false;
+    document.querySelectorAll('input[type="checkbox"]').forEach(function(cb) {
+      if (cb.closest('table')) return;
+      var wrapTxt = (cb.parentElement ? cb.parentElement.textContent : '') + (cb.nextSibling ? cb.nextSibling.textContent : '');
+      if (wrapTxt.indexOf('인지형') !== -1 && cb.checked) cogChecked = true;
+    });
+
+    var is5OrCog = (optTxt.indexOf('5등급') !== -1 || optTxt.indexOf('인지지원') !== -1 || cogChecked);
+    var tx = document.getElementById('tx');
+    var isEmptyInput = (!tx || tx.value.trim() === '');
+
+    var tbl1 = document.querySelector('table');
+    if (!tbl1) return;
+
+    var timeRowIdx = 0;
+    Array.from(tbl1.querySelectorAll('tr')).forEach(function(tr) {
+      var rTxt = tr.textContent.replace(/\s+/g, '');
+      var tds = Array.from(tr.querySelectorAll('td, th'));
+      if (tds.length < 7) return;
+      var cells7 = tds.slice(-7);
+
+      // 1. 제공시간(분): 일반 1~4등급은 신체 120분 / 가사 30분 (1일차 열 기준, 나머지 미방문 열은 빈칸)
+      if (rTxt.indexOf('제공시간(분)') !== -1) {
+        timeRowIdx++;
+        if (timeRowIdx === 1) {
+          cells7.forEach(function(c, idx) {
+            if (c.dataset.userEdited) return;
+            c.textContent = (idx === 0) ? (is5OrCog ? '0분' : '120분') : '';
+          });
+        } else if (timeRowIdx === 2) {
+          cells7.forEach(function(c, idx) {
+            if (c.dataset.userEdited) return;
+            c.textContent = (idx === 0) ? (is5OrCog ? '0분' : '30분') : '';
+          });
+        }
+      }
+      // 2. 인지 3개 항목: 일반 1~4등급일 때는 '0분' 없이 전부 빈칸('')
+      else if (/인지자극활동|일상생활함께|인지행동변화/.test(rTxt)) {
+        if (!is5OrCog) {
+          cells7.forEach(function(c) { if (!c.dataset.userEdited) c.textContent = ''; });
+        }
+      }
+      // 3. 정서지원: 일반 1~4등급 30분 / 인지형·5등급 빈칸
+      else if (rTxt.indexOf('의사소통') !== -1 || rTxt.indexOf('정서지원') !== -1) {
+        cells7.forEach(function(c, idx) {
+          if (c.dataset.userEdited) return;
+          c.textContent = (!is5OrCog && idx === 0) ? '30분' : '';
+        });
+      }
+      // 4. 변화상태(신체·식사·인지기능): 기본값 '유지'를 쓰지 않고 빈칸('') 유지
+      else if (/신체기능|식사기능|인지기능/.test(rTxt)) {
+        cells7.forEach(function(c) {
+          if (!c.dataset.userEdited && c.textContent.trim() === '유지') c.textContent = '';
+        });
+      }
+      // 5. 대변 실수 횟수 / 소변 실수 횟수: 기본값 '0회'를 쓰지 않고 빈칸('') 유지
+      else if (/대변실수|소변실수/.test(rTxt)) {
+        cells7.forEach(function(c) {
+          if (!c.dataset.userEdited && c.textContent.trim() === '0회') c.textContent = '';
+        });
+      }
+    });
+  }, 100);
+</script>
 
 </body>
 </html>
