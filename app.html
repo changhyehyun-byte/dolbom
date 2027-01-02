@@ -5340,6 +5340,35 @@ setInterval(function() {
 </script>
 </body>
 </html>
+<script>
+  // [공단 원본 별지 제12호서식 네모(□) 8줄 x 7열 전체 가지런히 통일]
+  setInterval(function() {
+    var tbl1 = document.querySelector('table');
+    if (!tbl1) return;
+
+    Array.from(tbl1.querySelectorAll('tr')).forEach(function(tr) {
+      var rTxt = tr.textContent.replace(/\s+/g, '');
+      // 위쪽 6개 항목(개인위생·몸씻기·식사도움·체위변경·이동도움·화장실이용) + 아래쪽 2개 항목(식사준비·개인활동지원)
+      var isCheckboxRow = /개인위생|몸씻기도움|식사도움|체위변경|이동도움|화장실이용|식사준비|개인활동지원/.test(rTxt);
+      if (!isCheckboxRow) return;
+
+      var tds = Array.from(tr.querySelectorAll('td, th'));
+      if (tds.length < 7) return;
+      var cells7 = tds.slice(-7);
+
+      cells7.forEach(function(c) {
+        var v = c.textContent.trim();
+        // 체크(√, ✓, ☑)가 되어 있는 칸은 그대로 두고, 비어 있는 칸에만 네모(□) 채우기
+        if (v === '' || v === '-' || v === '/') {
+          c.textContent = '□';
+          c.style.textAlign = 'center';
+        }
+      });
+    });
+  }, 150);
+</script>
+</body>
+</html>
 
 </body>
 </html>
