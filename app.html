@@ -4733,6 +4733,62 @@ setInterval(function() {
       }
     });
   })();
+  // [신체활동지원 제공시간 120분 절대 누락 방지: 1번째 '제공시간(분)' 행 1~7일차 전체 120분 못 박기]
+  function pinBody120All7Days() {
+    var sel = document.getElementById('seniorSelect');
+    var cogCb = null;
+    document.querySelectorAll('label').forEach(function(l) {
+      if ((l.textContent || '').indexOf('인지형') !== -1) cogCb = l.querySelector('input[type="checkbox"]');
+    });
+    if (!cogCb) cogCb = document.querySelector('input[type="checkbox"]');
+
+    var optTxt = (sel && sel.options[sel.selectedIndex]) ? sel.options[sel.selectedIndex].textContent : '';
+    var isCogOr5 = (optTxt.indexOf('5등급') !== -1 || optTxt.indexOf('인지지원') !== -1 || (cogCb && cogCb.checked));
+
+    var tbl1 = document.querySelector('table');
+    if (!tbl1) return;
+
+    var timeRowIndex = 0;
+    Array.from(tbl1.querySelectorAll('tr')).forEach(function(tr) {
+      var rTxt = tr.textContent.replace(/\s+/g, '');
+      var tds = Array.from(tr.querySelectorAll('td, th'));
+      if (tds.length >= 7 && rTxt.indexOf('제공시간(분)') !== -1) {
+        timeRowIndex++;
+        var cells7 = tds.slice(-7);
+        var val = null;
+        if (timeRowIndex === 1) val = isCogOr5 ? '30분' : '120분'; // 1번째 제공시간(분) = 신체활동지원
+        else if (timeRowIndex === 2) val = isCogOr5 ? '0분' : '30분'; // 2번째 제공시간(분) = 가사·일상생활지원
+
+        if (val !== null) {
+          cells7.forEach(function(c) {
+            if (!c.dataset.userEdited) c.textContent = val;
+            c.contentEditable = 'true';
+            if (!c.dataset.editHook) {
+              c.dataset.editHook = '1';
+              c.addEventListener('input', function() { c.dataset.userEdited = '1'; });
+            }
+          });
+        }
+      }
+    });
+  }
+
+  setTimeout(pinBody120All7Days, 1100);
+  setTimeout(pinBody120All7Days, 2600);
+  document.addEventListener('change', function(e) {
+    if (e.target && (e.target.id === 'seniorSelect' || e.target.type === 'checkbox')) {
+      setTimeout(pinBody120All7Days, 200);
+    }
+  });
+  document.addEventListener('click', function(e) {
+    var b = e.target && e.target.closest('button');
+    if (b && /변환|지우기|새로쓰기/.test(b.textContent || '')) {
+      setTimeout(pinBody120All7Days, 350);
+      setTimeout(pinBody120All7Days, 2000);
+      setTimeout(pinBody120All7Days, 4000);
+      setTimeout(pinBody120All7Days, 5400);
+    }
+  });
 
 </script>
 
