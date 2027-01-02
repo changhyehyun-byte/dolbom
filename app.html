@@ -5912,6 +5912,81 @@ setInterval(function() {
     };
   }, 2600);
 </script>
+<script>
+  // [카톡 등 다른 앱 갔다 돌아와도 구술창 + 서식1·서식2 표 + 보호자 알림 전체 자동 저장 & 즉시 복원]
+  (function() {
+    var KEY = 'dolbom_full_screen_backup_v1';
+
+    function saveEntireWorkState() {
+      try {
+        var sel = document.getElementById('seniorSelect');
+        var tx = document.getElementById('tx');
+        var tables = Array.from(document.querySelectorAll('table')).map(function(t) { return t.innerHTML; });
+        var alertMsg = '';
+        document.querySelectorAll('textarea, div, p').forEach(function(el) {
+          var v = (el.value !== undefined ? el.value : el.textContent) || '';
+          if (v.indexOf('보호자') !== -1 && v.length > 20 && v.length < 1200 && v.indexOf('장기요양급여') === -1) {
+            if (v.length > alertMsg.length) alertMsg = v.trim();
+          }
+        });
+
+        var payload = {
+          senior: sel ? sel.value : '',
+          tx: tx ? tx.value : '',
+          tables: tables,
+          alertMsg: alertMsg,
+          savedAt: Date.now()
+        };
+        localStorage.setItem(KEY, JSON.stringify(payload));
+      } catch (e) {}
+    }
+
+    function restoreEntireWorkState() {
+      try {
+        var raw = localStorage.getItem(KEY);
+        if (!raw) return;
+        var data = JSON.parse(raw);
+        if (!data || !Array.isArray(data.tables) || data.tables.length === 0) return;
+
+        var sel = document.getElementById('seniorSelect');
+        if (sel && data.senior) {
+          var hasOpt = Array.from(sel.options).some(function(o) { return o.value === data.senior; });
+          if (hasOpt) sel.value = data.senior;
+        }
+
+        var tx = document.getElementById('tx');
+        if (tx && data.tx) tx.value = data.tx;
+
+        var curTables = document.querySelectorAll('table');
+        data.tables.forEach(function(html, idx) {
+          if (curTables[idx] && html) curTables[idx].innerHTML = html;
+        });
+      } catch (e) {}
+    }
+
+    // 1. 페이지 복귀/새로고침 시 즉시 전체 화면 복원
+    window.addEventListener('load', function() {
+      setTimeout(restoreEntireWorkState, 300);
+      setTimeout(restoreEntireWorkState, 1200);
+    });
+
+    // 2. 카톡 확인하러 화면을 벗어나거나 백그라운드로 내려가는 즉시 전체 상태 자동 저장
+    document.addEventListener('visibilitychange', function() {
+      if (document.visibilityState === 'hidden') saveEntireWorkState();
+    });
+    window.addEventListener('pagehide', saveEntireWorkState);
+    window.addEventListener('blur', saveEntireWorkState);
+    setInterval(saveEntireWorkState, 1500);
+
+    // 3. '새로쓰기' 버튼을 눌렀을 때만 백업 초기화
+    window.addEventListener('click', function(e) {
+      var btn = e.target && e.target.closest('button');
+      if (btn && (btn.textContent || '').replace(/\s+/g, '') === '새로쓰기') {
+        localStorage.removeItem(KEY);
+      }
+    }, true);
+  })();
+</script>
 
 </body>
 </html>
