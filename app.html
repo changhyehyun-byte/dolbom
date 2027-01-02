@@ -6087,6 +6087,41 @@ setInterval(function() {
     }, true);
   })();
 </script>
+<script>
+  // [1. '□호전 □유지 □악화' 체크박스와 글자 줄바꿈 분리 방지 + 2. 주간표 수급자 서명 캔버스 제목 정확 판별]
+  (function() {
+    // (1) 변화상태 칸의 체크박스(□/☑)와 '호전·유지·악화' 글자가 따로 떨어져 줄바꿈되지 않도록 묶기
+    setInterval(function() {
+      document.querySelectorAll('table td').forEach(function(td) {
+        var t = td.textContent.replace(/\s+/g, '');
+        if (t.indexOf('호전') !== -1 && t.indexOf('유지') !== -1 && t.indexOf('악화') !== -1) {
+          if (td.innerHTML.indexOf('nowrap') === -1) {
+            td.innerHTML = td.innerHTML.replace(/([□☑✓✔■]\s*(?:호전|유지|악화))/g, '<span style="white-space:nowrap;">$1</span>');
+          }
+        }
+      });
+    }, 300);
+
+    // (2) 주간표([서식 1]) 수급자 서명란 터치 시 제목을 '✍️ 수급자(보호자) 서명'으로 정확히 표시
+    document.addEventListener('click', function(e) {
+      var td = e.target && e.target.closest('td');
+      if (!td) return;
+      var tr = td.closest('tr');
+      if (!tr || (tr.textContent || '').indexOf('서명') === -1) return;
+
+      var cellTxt = (td.textContent || '').replace(/\s+/g, '');
+      // 터치한 칸 자체가 '수급자' 또는 '보호자' 칸인 경우
+      if (cellTxt.indexOf('수급자') !== -1 || cellTxt.indexOf('보호자') !== -1) {
+        setTimeout(function() {
+          var titleEl = document.querySelector('#univSignOverlay div div');
+          if (titleEl && titleEl.textContent.indexOf('서명') !== -1) {
+            titleEl.textContent = '✍️ 수급자(보호자) 서명';
+          }
+        }, 10);
+      }
+    }, false);
+  })();
+</script>
 
 </body>
 </html>
